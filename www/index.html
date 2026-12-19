@@ -89,7 +89,7 @@
 </head>
 <body>
 
-<h1>AUTO-v4 · Jornada, ruta y checkpoints</h1>
+<h1>AUTO-v4 (app 2) · Jornada, ruta y checkpoints</h1>
 
 <div id="gps" class="bad"><span class="dot"></span><span id="gpsTxt">Buscando el GPS…</span></div>
 <div id="ruta"><span id="rutaTxt">Ruta: esperando GPS…</span></div>
@@ -124,11 +124,12 @@
 <h2 id="titulo">Checkpoints de hoy</h2>
 <div id="lista"></div>
 
-<button id="pantalla" class="sec grande" type="button">Pantalla: se queda encendida</button>
+<button id="pantalla" class="sec grande" type="button">Pantalla: NO se apaga mientras AUTO está abierta</button>
 <button id="exportar" class="sec grande" type="button">Guardar copia para Excel</button>
 <button id="vaciar" class="sec grande peligro" type="button">Vaciar todo (después de la copia)</button>
 
 <script src="lib/leaflet.js"></script>
+<script src="lib/capacitor-core.js"></script>
 <script>
 (function () {
   'use strict';
@@ -148,7 +149,11 @@
   var MAX_JSON = 3500000;                 // aviso cuando lo guardado se acerca al límite del móvil
 
   var NATIVO = !!(window.Capacitor && typeof Capacitor.isNativePlatform === 'function' && Capacitor.isNativePlatform());
-  function plug(n) { try { return window.Capacitor.registerPlugin(n); } catch (e) { return null; } }
+  var piezasFaltan = [];
+  function plug(n) {
+    try { return window.Capacitor.registerPlugin(n); }
+    catch (e) { piezasFaltan.push(n); return null; }
+  }
   var Bg = NATIVO ? plug('BackgroundGeolocation') : null;
   var Voz = NATIVO ? plug('SpeechRecognition') : null;
   var Despierta = NATIVO ? plug('KeepAwake') : null;
@@ -169,7 +174,9 @@
   var almacenOk = true;
   var tick = 0;
   var ultimaCopia = 0;
+  var T_ARRANQUE = Date.now();
   var fondoActivo = false;
+  var avisoFijo = null;   // null = sin saber; true/false = el aviso fijo de «grabando» existe o no
   var armado = null, armadoTimer = null, eligiendoFin = false;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -366,18 +373,34 @@
   }
   function arrancarGps() {
     if (NATIVO && Bg) {
-      Bg.addWatcher({
-        backgroundTitle: 'AUTO grabando la ruta',
-        backgroundMessage: 'La ruta se graba aunque apagues la pantalla.',
-        requestPermissions: true,
-        stale: false,
-        distanceFilter: 0
-      }, function (loc, error) {
-        if (error) { errorGps(error.code); return; }
-        if (loc) alLeer(loc.latitude, loc.longitude, loc.accuracy, loc.speed, loc.time);
-      }).then(function () {
-        fondoActivo = true; pintarFondo();
-      }).catch(function () { fondoActivo = false; pintarFondo(); });
+      // addWatcher no devuelve una promesa (devuelve el id al instante), así que no se usa .then.
+      // Si el servicio nativo aún no está listo, se reintenta cada segundo (hasta 15 veces).
+      var ponerWatcher = function (intento) {
+        try {
+          Bg.addWatcher({
+            backgroundTitle: 'AUTO grabando la ruta',
+            backgroundMessage: 'La ruta se graba aunque apagues la pantalla.',
+            requestPermissions: true,
+            stale: false,
+            distanceFilter: 0
+          }, function (loc, error) {
+            if (error) {
+              if (/not running/i.test(String(error.message || '')) && intento < 15) {
+                setTimeout(function () { ponerWatcher(intento + 1); }, 1000);
+                return;
+              }
+              fondoActivo = false; pintarFondo();
+              errorGps(error.code);
+              return;
+            }
+            if (loc) {
+              if (!fondoActivo) { fondoActivo = true; pintarFondo(); }
+              alLeer(loc.latitude, loc.longitude, loc.accuracy, loc.speed, loc.time);
+            }
+          });
+        } catch (e) { fondoActivo = false; pintarFondo(); }
+      };
+      ponerWatcher(0);
       setInterval(estadoGps, 1000);
       return;
     }
@@ -411,11 +434,28 @@
       return;
     }
     aj.style.display = '';
-    if (fondoActivo) { box.className = ''; t.textContent = 'Segundo plano: activo (verás un aviso fijo arriba)'; }
-    else { box.className = 'mal'; t.textContent = 'Segundo plano: NO arrancó. Revisa permisos en «Ajustes»'; }
+    var av = avisoFijo === true ? ' · aviso fijo: SÍ' : (avisoFijo === false ? ' · aviso fijo: NO' : '');
+    if (piezasFaltan.length) av += ' · FALTAN piezas: ' + piezasFaltan.join(', ');
+    if (fondoActivo && avisoFijo !== false) { box.className = ''; t.textContent = 'Segundo plano: el servicio recibe posiciones' + av; }
+    else if (fondoActivo) { box.className = 'mal'; t.textContent = 'Recibo posiciones, pero SIN aviso fijo: se perderá al salir de la pantalla' + av; }
+    else if (Date.now() - T_ARRANQUE < 25000 && !piezasFaltan.length) { box.className = ''; t.textContent = 'Segundo plano: arrancando…'; setTimeout(pintarFondo, 5000); }
+    else { box.className = 'mal'; t.textContent = 'Segundo plano: NO arrancó. Revisa permisos en «Ajustes»' + av; }
   }
+  function mirarAviso() {   // pregunta a Android si el aviso fijo (id 28351) está puesto
+    if (!NATIVO || !Avisos || !Avisos.getDeliveredNotifications) return;
+    try {
+      Avisos.getDeliveredNotifications().then(function (r) {
+        var lista = (r && r.notifications) || [];
+        var hay = false;
+        for (var i = 0; i < lista.length; i++) if (lista[i].id === 28351) hay = true;
+        if (hay !== avisoFijo) { avisoFijo = hay; pintarFondo(); }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  setInterval(mirarAviso, 5000);
   $('ajustes').addEventListener('click', function () {
-    if (Bg && Bg.openSettings) Bg.openSettings();
+    mensaje('Si no se abre solo: Ajustes del móvil > Aplicaciones > AUTO > Permisos.', false);
+    try { if (Bg && Bg.openSettings) Bg.openSettings().catch(function () {}); } catch (e) {}
   });
   function pedirAvisos() {   // permiso para el aviso fijo de «grabando» (Android 13 o más); devuelve una promesa
     if (!Avisos) return Promise.resolve();
@@ -428,7 +468,7 @@
 
   /* ---------- pantalla encendida ---------- */
   function pintarPantalla() {
-    $('pantalla').textContent = pantallaFija ? 'Pantalla: se queda encendida (tocar para que se apague sola)' : 'Pantalla: se apaga sola (tocar para dejarla encendida)';
+    $('pantalla').textContent = pantallaFija ? 'Pantalla: NO se apaga mientras AUTO está abierta. Toca para que se apague sola' : 'Pantalla: se apaga sola como siempre. Toca para que NO se apague con AUTO abierta';
   }
   function mantenerPantalla() {
     if (!pantallaFija) return;
