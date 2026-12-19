@@ -31,6 +31,7 @@ jobs:
           mkdir -p www/lib
           cp node_modules/leaflet/dist/leaflet.js node_modules/leaflet/dist/leaflet.css www/lib/
           cp -r node_modules/leaflet/dist/images www/lib/
+          cp node_modules/@capacitor/core/dist/capacitor.js www/lib/capacitor-core.js
 
       - name: Crear el proyecto Android
         run: |
@@ -39,6 +40,27 @@ jobs:
           sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />\n</manifest>#' $M
           grep -n "uses-permission" $M
           npx cap sync android
+
+      - name: Poner icono y textos propios al aviso fijo
+        run: |
+          R=android/app/src/main/res
+          mkdir -p $R/drawable $R/values
+          cat > $R/drawable/ic_stat_auto.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp"
+              android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#FFFFFFFF"
+                  android:pathData="M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zM12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z"/>
+          </vector>
+          EOF
+          cat > $R/values/auto_aviso.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="capacitor_background_geolocation_notification_icon">drawable/ic_stat_auto</string>
+              <string name="capacitor_background_geolocation_notification_channel_name">AUTO grabando la ruta</string>
+          </resources>
+          EOF
+          head -3 $R/values/auto_aviso.xml
 
       - name: Poner la clave fija de firma
         run: |
