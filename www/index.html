@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>AUTO-v4</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #0e1116; color: #e8edf2;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { padding: 12px 14px 40px; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 16px; font-weight: 600; margin: 4px 0 10px; color: #8a97a6; letter-spacing: .5px; }
+
+  #gps { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px;
+    background: #1a2028; font-size: 18px; line-height: 1.25; }
+  #gps .dot { width: 16px; height: 16px; border-radius: 50%; background: #c0392b; flex: none; }
+  #gps.ok .dot { background: #2ecc71; }
+  #gps.warn .dot { background: #f1c40f; }
+  #gps.bad .dot { background: #e74c3c; }
+
+  #ruta { margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: #1a2028; font-size: 16px; line-height: 1.3; }
+  #fondo { margin-top: 8px; padding: 8px 14px; border-radius: 12px; background: #1a2028; font-size: 15px; line-height: 1.3; color: #b8c2cd;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  #fondo.mal { background: #4a3a14; color: #f5b041; }
+  #fondo button { flex: none; font-size: 15px; padding: 8px 12px; }
+
+  #copia { margin-top: 8px; padding: 8px 14px; border-radius: 12px; background: #1a2028; font-size: 15px; color: #b8c2cd; display: none; }
+  #copia.urgente { background: #5a3a14; color: #f5b041; }
+
+  #jornada { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #1a2028; }
+  #jornada .estado { font-size: 20px; font-weight: 700; }
+  #jornada .detalle { font-size: 15px; color: #8a97a6; margin-top: 2px; }
+  #jornada .km { font-size: 15px; color: #b8c2cd; margin-top: 4px; line-height: 1.35; }
+  #jbotones { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  #jbotones button { width: 100%; border: 0; border-radius: 14px; padding: 18px 12px; font-size: 22px; font-weight: 700;
+    color: #fff; background: #2a5f8f; cursor: pointer; }
+  #jbotones button.clase { background: #1e7f4f; }
+  #jbotones button.desc { background: #9a6a1a; }
+  #jbotones button.casa { background: #5b4a8f; }
+  #jbotones button.fin { background: #444c56; }
+  #jbotones button.armado { background: #c0392b !important; animation: pulso 1.2s infinite; }
+  #jbotones button.gris { background: #2a3441; font-size: 18px; padding: 14px 12px; font-weight: 500; }
+  #mas { margin-top: 10px; }
+  #mas .fila { display: flex; gap: 8px; margin-top: 8px; }
+  #mas .fila button { flex: 1; }
+
+  #boton { display: block; width: 100%; height: 30vh; min-height: 170px; margin: 12px 0; border: 0;
+    border-radius: 28px; background: #1e7f4f; color: #fff; font-size: 32px; font-weight: 700;
+    line-height: 1.2; padding: 16px; text-align: center; cursor: pointer; }
+  #boton small { display: block; font-size: 19px; font-weight: 400; margin-top: 10px; opacity: .85; }
+  #boton.escuchando { background: #c0392b; animation: pulso 1.2s infinite; }
+  #boton:disabled { background: #444c56; }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(231,76,60,.6); } 70% { box-shadow: 0 0 0 26px rgba(231,76,60,0); } 100% { box-shadow: 0 0 0 0 rgba(231,76,60,0); } }
+
+  #vivo { min-height: 56px; padding: 12px 14px; border-radius: 12px; background: #1a2028; font-size: 24px;
+    line-height: 1.3; word-wrap: break-word; }
+  #vivo.aviso { color: #f5b041; font-size: 19px; }
+  #vivo .fila { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  #vivo .cerca { font-size: 18px; color: #f5b041; margin-top: 8px; }
+
+  button.sec { border: 0; border-radius: 10px; background: #2a3441; color: #e8edf2; font-size: 17px;
+    padding: 12px 14px; cursor: pointer; }
+  button.sec.peligro { background: #5a2a26; }
+  button.grande { width: 100%; padding: 16px; font-size: 20px; margin-top: 10px; }
+
+  details { margin-top: 16px; background: #1a2028; border-radius: 12px; padding: 10px 14px; }
+  summary { font-size: 18px; cursor: pointer; padding: 6px 0; }
+  textarea { width: 100%; font-size: 20px; padding: 10px; border-radius: 10px; border: 1px solid #3a4553;
+    background: #0e1116; color: #e8edf2; min-height: 90px; margin-top: 8px; font-family: inherit; }
+  select { font-size: 17px; padding: 10px; border-radius: 10px; border: 1px solid #3a4553; background: #0e1116; color: #e8edf2; }
+
+  #mapa { height: 62vh; min-height: 320px; margin-top: 10px; border-radius: 10px; background: #222; }
+  #mapaInfo { font-size: 15px; color: #b8c2cd; margin-top: 8px; line-height: 1.35; }
+  #mapaInfo.mal { color: #f5b041; }
+  .leaflet-container { font-family: inherit; }
+
+  h2 { font-size: 18px; margin: 22px 0 8px; color: #b8c2cd; }
+  .item { background: #1a2028; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .item .cab { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 15px; color: #8a97a6; }
+  .item .cab .sin { color: #e67e22; }
+  .item .txt { font-size: 20px; margin: 6px 0; line-height: 1.3; word-wrap: break-word; }
+  .item .acc { display: flex; gap: 8px; }
+  .item button { font-size: 15px; padding: 8px 12px; }
+  #vacio { color: #8a97a6; font-size: 17px; }
+</style>
+</head>
+<body>
+
+<h1>AUTO-v4 · Jornada, ruta y checkpoints</h1>
+
+<div id="gps" class="bad"><span class="dot"></span><span id="gpsTxt">Buscando el GPS…</span></div>
+<div id="ruta"><span id="rutaTxt">Ruta: esperando GPS…</span></div>
+<div id="fondo"><span id="fondoTxt">Segundo plano: comprobando…</span><button id="ajustes" class="sec" type="button" style="display:none">Ajustes</button></div>
+<div id="copia"></div>
+
+<div id="jornada">
+  <div class="estado" id="jEstado">Sin jornada</div>
+  <div class="detalle" id="jDetalle"></div>
+  <div class="km" id="jKm"></div>
+  <div id="jbotones"></div>
+  <div id="mas"></div>
+</div>
+
+<button id="boton" type="button">TOCA Y HABLA<small>Checkpoint: se guarda con la hora y el sitio</small></button>
+
+<div id="vivo" aria-live="polite">Listo para anotar.</div>
+
+<details>
+  <summary>Escribir en vez de hablar</summary>
+  <textarea id="campo" placeholder="Escribe o usa el micrófono del teclado"></textarea>
+  <button id="guardarTexto" class="sec grande" type="button">Guardar este texto</button>
+</details>
+
+<details id="mapaBox">
+  <summary>Mapa de la ruta</summary>
+  <div style="margin-top:8px"><select id="periodo"><option value="hoy">Hoy</option><option value="todo">Todo lo guardado</option></select></div>
+  <div id="mapa"></div>
+  <div id="mapaInfo"></div>
+</details>
+
+<h2 id="titulo">Checkpoints de hoy</h2>
+<div id="lista"></div>
+
+<button id="pantalla" class="sec grande" type="button">Pantalla: se queda encendida</button>
+<button id="exportar" class="sec grande" type="button">Guardar copia para Excel</button>
+<button id="vaciar" class="sec grande peligro" type="button">Vaciar todo (después de la copia)</button>
+
+<script src="lib/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- ajustes ---------- */
+  var CLAVE = 'auto-v1-anotaciones';      // checkpoints
+  var CLAVE_RUTA = 'auto-v2-ruta';        // puntos automáticos de la ruta
+  var CLAVE_MARCAS = 'auto-v4-marcas';    // marcas de la jornada (salgo de casa, clases, descansos...)
+  var CLAVE_COPIA = 'auto-v4-copia';      // última vez que se guardó una copia
+  var CLAVE_PANTALLA = 'auto-v4-pantalla';
+  var INTERVALO_MS = 7000;                // un punto automático como mínimo cada 7 s...
+  var DIST_MIN_M = 5;                     // ...y solo si te has movido al menos unos 5 m
+  var PREC_MAX_M = 100;                   // se ignoran lecturas peores de ±100 m
+  var SALTO_MAX_MS = 180000;              // para los km: no se une un punto con otro si pasaron más de 3 min
+  var ATRAS_MS = 4000;                    // el checkpoint coge la posición de unos 4 s antes del toque
+  var CERCA_M = 50;                       // aviso si ya hay un checkpoint a menos de 50 m
+  var MAX_JSON = 3500000;                 // aviso cuando lo guardado se acerca al límite del móvil
+
+  var NATIVO = !!(window.Capacitor && typeof Capacitor.isNativePlatform === 'function' && Capacitor.isNativePlatform());
+  function plug(n) { try { return window.Capacitor.registerPlugin(n); } catch (e) { return null; } }
+  var Bg = NATIVO ? plug('BackgroundGeolocation') : null;
+  var Voz = NATIVO ? plug('SpeechRecognition') : null;
+  var Despierta = NATIVO ? plug('KeepAwake') : null;
+  var Ficheros = NATIVO ? plug('Filesystem') : null;
+  var Compartir = NATIVO ? plug('Share') : null;
+  var Avisos = NATIVO ? plug('LocalNotifications') : null;
+
+  var entradas = [];         // checkpoints
+  var ruta = [];             // puntos automáticos: [ms, lat, lng, precisión, km/h o null]
+  var marcas = [];           // marcas de jornada: {id, ts, tipo, lat, lng, acc}
+  var ultimoReg = null;
+  var fix = null;            // última lectura del GPS
+  var buffer = [];           // últimas lecturas (para coger la de hace unos segundos)
+  var escuchando = false;
+  var rec = null;            // dictado de navegador
+  var bloqueo = null;
+  var pantallaFija = true;
+  var almacenOk = true;
+  var tick = 0;
+  var ultimaCopia = 0;
+  var fondoActivo = false;
+  var armado = null, armadoTimer = null, eligiendoFin = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var boton = $('boton'), vivo = $('vivo'), lista = $('lista'), gpsBox = $('gps'), gpsTxt = $('gpsTxt');
+  var rutaTxt = $('rutaTxt');
+
+  /* ---------- utilidades ---------- */
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  function fechaTxt(d) { return dos(d.getDate()) + '/' + dos(d.getMonth() + 1) + '/' + d.getFullYear(); }
+  function horaTxt(d) { return dos(d.getHours()) + ':' + dos(d.getMinutes()) + ':' + dos(d.getSeconds()); }
+  function hmTxt(d) { return dos(d.getHours()) + ':' + dos(d.getMinutes()); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function mensaje(t, aviso) { vivo.className = aviso ? 'aviso' : ''; vivo.textContent = t; }
+  function vibrar() { try { if (navigator.vibrate) navigator.vibrate(120); } catch (e) {} }
+  function kmTxt(k) { return k.toFixed(1).replace('.', ','); }
+  function minTxt(ms) {
+    var m = Math.max(0, Math.round(ms / 60000));
+    return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + dos(m % 60) + ' min';
+  }
+  function inicioDia(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function claveDia(t) { var d = new Date(t); return d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate()); }
+  function distM(la1, lo1, la2, lo2) {
+    var R = 6371000, r = Math.PI / 180;
+    var dLa = (la2 - la1) * r, dLo = (lo2 - lo1) * r;
+    var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) +
+      Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  /* ---------- guardado en el móvil ---------- */
+  function leer(clave, porDefecto) {
+    try {
+      var s = localStorage.getItem(clave);
+      if (!s) return porDefecto;
+      var v = JSON.parse(s);
+      return Array.isArray(porDefecto) ? (Array.isArray(v) ? v : porDefecto) : v;
+    } catch (e) { almacenOk = false; return porDefecto; }
+  }
+  function cargar() {
+    entradas = leer(CLAVE, []);
+    ruta = leer(CLAVE_RUTA, []);
+    marcas = leer(CLAVE_MARCAS, []);
+    var c = leer(CLAVE_COPIA, 0);
+    ultimaCopia = typeof c === 'number' ? c : 0;
+    try { pantallaFija = localStorage.getItem(CLAVE_PANTALLA) !== 'no'; } catch (e) {}
+    ultimoReg = ruta.length ? ruta[ruta.length - 1] : null;
+  }
+  var avisoLleno = false;
+  function guardarClave(clave, valor, que) {
+    try {
+      var s = JSON.stringify(valor);
+      localStorage.setItem(clave, s);
+      if (s.length > MAX_JSON && !avisoLleno) {
+        avisoLleno = true;
+        mensaje('Lo guardado ya es mucho. Guarda la copia y vacía pronto.', true);
+      }
+    } catch (e) {
+      almacenOk = false;
+      mensaje('Ojo: el móvil no deja guardar ' + que + '. Guarda la copia cuanto antes.', true);
+    }
+  }
+  function persistir() { guardarClave(CLAVE, entradas, 'los checkpoints'); pintarCopia(); }
+  function persistirRuta() { guardarClave(CLAVE_RUTA, ruta, 'la ruta'); }
+  function persistirMarcas() { guardarClave(CLAVE_MARCAS, marcas, 'la jornada'); pintarCopia(); }
+
+  /* ---------- fases de la jornada ---------- */
+  var FASE_DE = { salida: 'trayecto', inicio_clase: 'clase', siguiente_clase: 'clase', fin_clase: 'trayecto',
+    descanso: 'descanso', fin_descanso: 'trayecto', voy_casa: 'casa', fin_jornada: 'fuera' };
+  var ETIQUETA = { salida: 'Salgo de casa', inicio_clase: 'Inicio de clase', fin_clase: 'Fin de clase',
+    siguiente_clase: 'Fin de clase e inicio de la siguiente', descanso: 'Descanso', fin_descanso: 'Fin del descanso',
+    voy_casa: 'Voy a casa', fin_jornada: 'Fin de jornada' };
+  var NOMBRE_FASE = { trayecto: 'Trayecto', clase: 'Clase', descanso: 'Descanso', casa: 'Vuelta a casa', fuera: 'Fuera de jornada' };
+
+  function marcasOrdenadas() {
+    return marcas.slice().sort(function (a, b) { return new Date(a.ts) - new Date(b.ts); });
+  }
+  function faseEn(t, ord) {
+    var f = 'fuera';
+    for (var i = 0; i < ord.length; i++) {
+      if (new Date(ord[i].ts).getTime() <= t) f = FASE_DE[ord[i].tipo] || f; else break;
+    }
+    return f;
+  }
+  function faseActual() {
+    var o = marcasOrdenadas();
+    return o.length ? (FASE_DE[o[o.length - 1].tipo] || 'fuera') : 'fuera';
+  }
+  function ultimaMarca() {
+    var o = marcasOrdenadas();
+    return o.length ? o[o.length - 1] : null;
+  }
+
+  /* ---------- km por fases ---------- */
+  function kmPorDia() {
+    var ord = marcasOrdenadas(), dias = {};
+    for (var i = 1; i < ruta.length; i++) {
+      if (ruta[i][0] - ruta[i - 1][0] > SALTO_MAX_MS) continue;
+      var k = distM(ruta[i - 1][1], ruta[i - 1][2], ruta[i][1], ruta[i][2]) / 1000;
+      var dia = claveDia(ruta[i][0]);
+      var d = dias[dia] || (dias[dia] = { total: 0, clase: 0, descanso: 0 });
+      d.total += k;
+      var f = faseEn(ruta[i][0], ord);
+      if (f === 'clase') d.clase += k; else if (f === 'descanso') d.descanso += k;
+    }
+    return dias;
+  }
+
+  // km de un día, con memoria para no recalcular cada segundo
+  var cacheKm = { clave: '', valor: null };
+  function kmDelDia(dia) {
+    var clave = dia + '|' + ruta.length + '|' + marcas.length + '|' + (marcas.length ? marcas[marcas.length - 1].id : '');
+    if (cacheKm.clave === clave) return cacheKm.valor;
+    var ord = marcasOrdenadas(), d = { total: 0, clase: 0, descanso: 0 };
+    for (var i = ruta.length - 1; i >= 1; i--) {
+      if (claveDia(ruta[i][0]) !== dia) { if (ruta[i][0] < inicioDia(Date.now())) break; else continue; }
+      if (ruta[i][0] - ruta[i - 1][0] > SALTO_MAX_MS) continue;
+      var k = distM(ruta[i - 1][1], ruta[i - 1][2], ruta[i][1], ruta[i][2]) / 1000;
+      d.total += k;
+      var f = faseEn(ruta[i][0], ord);
+      if (f === 'clase') d.clase += k; else if (f === 'descanso') d.descanso += k;
+    }
+    cacheKm = { clave: clave, valor: d };
+    return d;
+  }
+
+  /* ---------- posición aproximada si no hubo GPS ---------- */
+  function posAprox(ts) {
+    var ant = null, sig = null;
+    for (var i = 0; i < ruta.length; i++) {
+      if (ruta[i][0] <= ts) ant = ruta[i];
+      else { sig = ruta[i]; break; }
+    }
+    if (ant && sig) return { lat: (ant[1] + sig[1]) / 2, lng: (ant[2] + sig[2]) / 2, aprox: true };
+    var u = ant || sig;
+    if (u) return { lat: u[1], lng: u[2], aprox: true };
+    return null;
+  }
+  function posDe(x) {
+    if (x.lat !== null && x.lat !== undefined && x.lng !== null && x.lng !== undefined) return { lat: x.lat, lng: x.lng, aprox: false };
+    return posAprox(new Date(x.ts).getTime());
+  }
+
+  /* ---------- ruta automática ---------- */
+  function registrarRuta(f) {
+    if (!(f.acc <= PREC_MAX_M)) return;
+    var t = f.t;
+    if (ultimoReg) {
+      if (t - ultimoReg[0] < INTERVALO_MS) return;
+      var d = distM(ultimoReg[1], ultimoReg[2], f.lat, f.lng);
+      if (d < Math.max(DIST_MIN_M, f.acc / 2)) return;
+    }
+    var r = [t, +f.lat.toFixed(6), +f.lng.toFixed(6), Math.round(f.acc), f.v];
+    ruta.push(r);
+    ultimoReg = r;
+    persistirRuta();
+    pintarRuta();
+  }
+  function pintarRuta() {
+    var dia = claveDia(Date.now());
+    var puntosHoy = 0;
+    for (var i = ruta.length - 1; i >= 0 && claveDia(ruta[i][0]) === dia; i--) puntosHoy++;
+    var km = kmDelDia(dia);
+    rutaTxt.textContent = 'Ruta siempre grabando · hoy ' + puntosHoy + ' puntos · ≈ ' + kmTxt(km.total) + ' km' +
+      (NATIVO ? '' : (bloqueo && !bloqueo.released ? ' · pantalla fija' : ' · pantalla NO fija'));
+  }
+
+  /* ---------- GPS ---------- */
+  function estadoGps() {
+    tick++;
+    if (tick % 30 === 0) mantenerPantalla();
+    pintarRuta();
+    pintarJornadaTiempo();
+    if (!fix) return;
+    var edad = Math.round((Date.now() - fix.t) / 1000);
+    var prec = Math.round(fix.acc);
+    if (edad > 20) { gpsBox.className = 'warn'; gpsTxt.textContent = 'GPS sin señal desde hace ' + edad + ' s'; }
+    else if (prec > 50) { gpsBox.className = 'warn'; gpsTxt.textContent = 'GPS poco preciso (±' + prec + ' m)'; }
+    else { gpsBox.className = 'ok'; gpsTxt.textContent = 'GPS bien (±' + prec + ' m)'; }
+  }
+  function alLeer(lat, lng, acc, speedMs, t) {
+    var v = (speedMs !== null && speedMs !== undefined && !isNaN(speedMs)) ? Math.round(speedMs * 3.6 * 10) / 10 : null;
+    fix = { lat: lat, lng: lng, acc: acc, t: t || Date.now(), v: v };
+    buffer.push(fix);
+    var corte = Date.now() - 40000;
+    while (buffer.length > 1 && buffer[0].t < corte) buffer.shift();
+    estadoGps();
+    registrarRuta(fix);
+  }
+  function errorGps(codigo) {
+    gpsBox.className = 'bad';
+    if (codigo === 1 || codigo === 'NOT_AUTHORIZED') gpsTxt.textContent = 'Sin permiso de ubicación. Pulsa «Ajustes» y permítela.';
+    else if (codigo === 2) gpsTxt.textContent = 'No encuentro el GPS. ¿Está activada la ubicación?';
+    else gpsTxt.textContent = 'El GPS tarda en responder…';
+  }
+  function arrancarGps() {
+    if (NATIVO && Bg) {
+      Bg.addWatcher({
+        backgroundTitle: 'AUTO grabando la ruta',
+        backgroundMessage: 'La ruta se graba aunque apagues la pantalla.',
+        requestPermissions: true,
+        stale: false,
+        distanceFilter: 0
+      }, function (loc, error) {
+        if (error) { errorGps(error.code); return; }
+        if (loc) alLeer(loc.latitude, loc.longitude, loc.accuracy, loc.speed, loc.time);
+      }).then(function () {
+        fondoActivo = true; pintarFondo();
+      }).catch(function () { fondoActivo = false; pintarFondo(); });
+      setInterval(estadoGps, 1000);
+      return;
+    }
+    if (!navigator.geolocation) { gpsBox.className = 'bad'; gpsTxt.textContent = 'Este navegador no da el GPS'; return; }
+    navigator.geolocation.watchPosition(function (p) {
+      alLeer(p.coords.latitude, p.coords.longitude, p.coords.accuracy, p.coords.speed, Date.now());
+    }, function (e) { errorGps(e.code); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+    setInterval(estadoGps, 1000);
+  }
+  function puntoAhora() {
+    if (fix && Date.now() - fix.t <= 60000) return { lat: fix.lat, lng: fix.lng, acc: fix.acc, v: fix.v };
+    return null;
+  }
+  function puntoHace(msAtras) {
+    var objetivo = Date.now() - msAtras, mejor = null, dif = 1e12;
+    for (var i = 0; i < buffer.length; i++) {
+      var d = Math.abs(buffer[i].t - objetivo);
+      if (d < dif) { dif = d; mejor = buffer[i]; }
+    }
+    if (mejor && dif <= 8000 && Date.now() - mejor.t <= 60000) return { lat: mejor.lat, lng: mejor.lng, acc: mejor.acc, v: mejor.v };
+    return puntoAhora();
+  }
+
+  /* ---------- segundo plano: estado y ajustes ---------- */
+  function pintarFondo() {
+    var box = $('fondo'), t = $('fondoTxt'), aj = $('ajustes');
+    if (!NATIVO) {
+      box.className = 'mal';
+      t.textContent = 'Segundo plano: NO (estás en el navegador; hace falta la app)';
+      aj.style.display = 'none';
+      return;
+    }
+    aj.style.display = '';
+    if (fondoActivo) { box.className = ''; t.textContent = 'Segundo plano: activo (verás un aviso fijo arriba)'; }
+    else { box.className = 'mal'; t.textContent = 'Segundo plano: NO arrancó. Revisa permisos en «Ajustes»'; }
+  }
+  $('ajustes').addEventListener('click', function () {
+    if (Bg && Bg.openSettings) Bg.openSettings();
+  });
+  function pedirAvisos() {   // permiso para el aviso fijo de «grabando» (Android 13 o más); devuelve una promesa
+    if (!Avisos) return Promise.resolve();
+    try {
+      return Avisos.checkPermissions().then(function (p) {
+        if (p && p.display !== 'granted') return Avisos.requestPermissions();
+      }).catch(function () {});
+    } catch (e) { return Promise.resolve(); }
+  }
+
+  /* ---------- pantalla encendida ---------- */
+  function pintarPantalla() {
+    $('pantalla').textContent = pantallaFija ? 'Pantalla: se queda encendida (tocar para que se apague sola)' : 'Pantalla: se apaga sola (tocar para dejarla encendida)';
+  }
+  function mantenerPantalla() {
+    if (!pantallaFija) return;
+    try {
+      if (NATIVO && Despierta) { Despierta.keepAwake().catch(function () {}); return; }
+      if (navigator.wakeLock && navigator.wakeLock.request && (!bloqueo || bloqueo.released)) {
+        navigator.wakeLock.request('screen').then(function (l) { bloqueo = l; pintarRuta(); }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function soltarPantalla() {
+    try {
+      if (NATIVO && Despierta) Despierta.allowSleep().catch(function () {});
+      else if (bloqueo && !bloqueo.released) bloqueo.release();
+    } catch (e) {}
+  }
+  $('pantalla').addEventListener('click', function () {
+    pantallaFija = !pantallaFija;
+    try { localStorage.setItem(CLAVE_PANTALLA, pantallaFija ? 'si' : 'no'); } catch (e) {}
+    if (pantallaFija) mantenerPantalla(); else soltarPantalla();
+    pintarPantalla();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') mantenerPantalla();
+  });
+
+  /* ---------- botones de la jornada (siempre con doble toque) ---------- */
+  function nuevaMarca(tipo) {
+    var p = puntoAhora(), ahora = new Date();
+    marcas.push({
+      id: ahora.getTime() + '-' + Math.floor(Math.random() * 1000),
+      ts: ahora.toISOString(), tipo: tipo,
+      lat: p ? p.lat : null, lng: p ? p.lng : null, acc: p ? Math.round(p.acc) : null
+    });
+    persistirMarcas();
+    vibrar();
+    eligiendoFin = false; armado = null;
+    pintarJornada();
+    mensaje(ETIQUETA[tipo] + ' · ' + hmTxt(ahora) + (p ? '' : ' (sin GPS)'));
+  }
+  function botonesSegunFase(f) {
+    if (f === 'fuera') return [['salida', 'Salgo de casa', 'clase']];
+    if (f === 'trayecto') return [['inicio_clase', 'Inicio de clase', 'clase'], ['descanso', 'Descanso', 'desc'], ['voy_casa', 'Voy a casa', 'casa']];
+    if (f === 'clase') return eligiendoFin ?
+      [['siguiente_clase', 'Siguiente clase', 'clase'], ['descanso', 'Descanso', 'desc'], ['voy_casa', 'Voy a casa', 'casa'], ['fin_clase', 'Solo terminar la clase', 'fin']] :
+      [['@fin', 'Fin de clase', 'desc']];
+    if (f === 'descanso') return [['inicio_clase', 'Inicio de clase', 'clase'], ['fin_descanso', 'Fin del descanso', 'fin'], ['voy_casa', 'Voy a casa', 'casa']];
+    if (f === 'casa') return [['fin_jornada', 'Fin de jornada', 'fin']];
+    return [];
+  }
+  function pintarJornada() {
+    var f = faseActual(), um = ultimaMarca();
+    $('jEstado').textContent = f === 'fuera' ? 'Sin jornada abierta' : (NOMBRE_FASE[f] + (f === 'clase' ? ' en curso' : ''));
+    pintarJornadaTiempo();
+    var h = '', bs = botonesSegunFase(f);
+    for (var i = 0; i < bs.length; i++) {
+      var tipo = bs[i][0], txt = bs[i][1], cls = bs[i][2];
+      var esArmado = armado === tipo;
+      h += '<button type="button" class="' + cls + (esArmado ? ' armado' : '') + '" data-j="' + tipo + '">' +
+        (esArmado ? '¿Seguro? Toca otra vez' : esc(txt)) + '</button>';
+    }
+    if (eligiendoFin) h += '<button type="button" class="gris" data-j="@cancelar">Cancelar</button>';
+    $('jbotones').innerHTML = h;
+    var m = '';
+    if (f !== 'fuera') {
+      m = '<details style="margin-top:8px"><summary style="font-size:16px">Otras opciones</summary><div class="fila">' +
+        '<button type="button" class="sec' + (armado === 'fin_jornada' ? ' peligro' : '') + '" data-j="fin_jornada">' + (armado === 'fin_jornada' ? '¿Seguro? Toca otra vez' : 'Fin de jornada ya') + '</button>' +
+        '<button type="button" class="sec' + (armado === '@deshacer' ? ' peligro' : '') + '" data-j="@deshacer">' + (armado === '@deshacer' ? '¿Seguro? Toca otra vez' : 'Deshacer la última marca') + '</button>' +
+        '</div></details>';
+    }
+    $('mas').innerHTML = m;
+  }
+  function pintarJornadaTiempo() {
+    var f = faseActual(), um = ultimaMarca(), t = '';
+    if (f !== 'fuera' && um) {
+      var desde = new Date(um.ts);
+      t = 'Desde las ' + hmTxt(desde) + ' (' + minTxt(Date.now() - desde.getTime()) + ')';
+    } else if (um && um.tipo === 'fin_jornada') {
+      t = 'Última jornada terminada a las ' + hmTxt(new Date(um.ts));
+    }
+    $('jDetalle').textContent = t;
+    var d = kmDelDia(claveDia(Date.now()));
+    $('jKm').textContent = d.total > 0 ? 'Hoy: ' + kmTxt(d.total) + ' km en total · clase ' + kmTxt(d.clase) + ' · descanso ' + kmTxt(d.descanso) +
+      ' · resto ' + kmTxt(Math.max(0, d.total - d.clase - d.descanso)) : '';
+  }
+  function armar(tipo) {
+    armado = tipo;
+    if (armadoTimer) clearTimeout(armadoTimer);
+    armadoTimer = setTimeout(function () { armado = null; pintarJornada(); }, 4000);
+    pintarJornada();
+  }
+  function tocarJornada(ev) {
+    var b = ev.target;
+    while (b && b !== ev.currentTarget && !(b.getAttribute && b.getAttribute('data-j'))) b = b.parentNode;
+    if (!b || !b.getAttribute) return;
+    var tipo = b.getAttribute('data-j');
+    if (!tipo) return;
+    if (tipo === '@fin') { eligiendoFin = true; armado = null; pintarJornada(); return; }
+    if (tipo === '@cancelar') { eligiendoFin = false; armado = null; pintarJornada(); return; }
+    if (armado !== tipo) { armar(tipo); return; }
+    if (armadoTimer) clearTimeout(armadoTimer);
+    if (tipo === '@deshacer') {
+      var um = ultimaMarca();
+      if (um) { marcas = marcas.filter(function (x) { return x.id !== um.id; }); persistirMarcas(); mensaje('Marca borrada: ' + ETIQUETA[um.tipo]); }
+      armado = null; pintarJornada(); return;
+    }
+    nuevaMarca(tipo);
+  }
+  $('jbotones').addEventListener('click', tocarJornada);
+  $('mas').addEventListener('click', tocarJornada);
+
+  /* ---------- guardar un checkpoint ---------- */
+  function cercano(p, salvoId) {
+    if (!p) return null;
+    var mejor = null, dm = 1e12;
+    for (var i = 0; i < entradas.length; i++) {
+      var e = entradas[i];
+      if (e.id === salvoId) continue;
+      var q = posDe(e);
+      if (!q || q.aprox) continue;
+      var d = distM(p.lat, p.lng, q.lat, q.lng);
+      if (d < dm) { dm = d; mejor = e; }
+    }
+    return (mejor && dm <= CERCA_M) ? { e: mejor, d: dm } : null;
+  }
+  function guardar(inst, texto) {
+    var p = inst.punto;
+    var e = {
+      id: inst.ts.getTime() + '-' + Math.floor(Math.random() * 1000),
+      ts: inst.ts.toISOString(),
+      lat: p ? p.lat : null, lng: p ? p.lng : null,
+      acc: p ? Math.round(p.acc) : null, vel: p ? p.v : null,
+      texto: texto
+    };
+    var c = cercano(p, e.id);
+    entradas.unshift(e);
+    persistir();
+    pintar();
+    vibrar();
+    vivo.className = '';
+    var h = '<div>Guardado: ' + esc(texto) + (p ? '' : '<br><b>(sin GPS: se pondrá a medio camino entre el punto de antes y el de después)</b>') + '</div>';
+    if (c) h += '<div class="cerca">Ojo: ya hay uno a ' + Math.round(c.d) + ' m: «' + esc(c.e.texto) + '»</div>';
+    h += '<div class="fila"><button class="sec" type="button" id="deshacer">Borrar esta</button>' +
+      (c ? '<button class="sec" type="button" id="unir">Unir con el de antes</button>' : '') + '</div>';
+    vivo.innerHTML = h;
+    var d = $('deshacer');
+    if (d) d.onclick = function () { borrar(e.id); mensaje('Borrada.'); };
+    var u = $('unir');
+    if (u) u.onclick = function () {
+      c.e.texto = c.e.texto + ' · ' + texto;
+      entradas = entradas.filter(function (x) { return x.id !== e.id; });
+      persistir(); pintar(); mensaje('Unida con la anterior.');
+    };
+  }
+  function borrar(id) {
+    entradas = entradas.filter(function (x) { return x.id !== id; });
+    persistir(); pintar();
+  }
+
+  /* ---------- dictado ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var ultimoTxt = '', instVoz = null, vozTerminada = true;
+
+  function pintarBoton() {
+    if (escuchando) { boton.className = 'escuchando'; boton.innerHTML = 'ESCUCHANDO…<small>Toca para terminar</small>'; }
+    else { boton.className = ''; boton.innerHTML = 'TOCA Y HABLA<small>Checkpoint: se guarda con la hora y el sitio</small>'; }
+  }
+  function cerrarVoz(error) {
+    if (vozTerminada) return;
+    vozTerminada = true;
+    escuchando = false;
+    pintarBoton();
+    var t = (ultimoTxt || '').replace(/\s+/g, ' ').trim();
+    if (t) { guardar(instVoz, t); return; }
+    if (error === 'not-allowed' || error === 'service-not-allowed') mensaje('Sin permiso para el micrófono. Permítelo en Ajustes.', true);
+    else if (error === 'network') mensaje('El dictado necesita conexión a internet.', true);
+    else mensaje('No te he oído. Vuelve a tocar y habla.', true);
+  }
+  function empezarNativo() {
+    var plugin = Voz;
+    plugin.available().then(function (a) {
+      if (!a || !a.available) { mensaje('Este móvil no tiene dictado por voz. Usa «Escribir en vez de hablar».', true); return null; }
+      return plugin.checkPermissions().then(function (p) {
+        if (p && p.speechRecognition === 'granted') return true;
+        return plugin.requestPermissions().then(function (q) { return q && q.speechRecognition === 'granted'; });
+      });
+    }).then(function (ok) {
+      if (ok === null) return;
+      if (!ok) { mensaje('Sin permiso para el micrófono. Permítelo en Ajustes.', true); return; }
+      instVoz = { ts: new Date(), punto: puntoHace(ATRAS_MS) };
+      ultimoTxt = ''; vozTerminada = false; escuchando = true;
+      pintarBoton(); mensaje('Habla ahora…');
+      return plugin.removeAllListeners().then(function () {
+        plugin.addListener('partialResults', function (d) {
+          if (d && d.matches && d.matches.length) { ultimoTxt = d.matches[0]; vivo.className = ''; vivo.textContent = ultimoTxt; }
+        });
+        plugin.addListener('listeningState', function (s) {
+          if (s && s.status === 'stopped') setTimeout(function () { cerrarVoz(''); }, 300);
+        });
+        return plugin.start({ language: 'es-ES', maxResults: 1, partialResults: true, popup: false });
+      });
+    }).catch(function () {
+      if (!vozTerminada) cerrarVoz('error');
+      else mensaje('No he podido arrancar el micrófono. Inténtalo otra vez.', true);
+    });
+  }
+  function empezarNavegador() {
+    if (!SR) { mensaje('Este navegador no dicta. Abre la página en Chrome, o usa «Escribir en vez de hablar».', true); return; }
+    mantenerPantalla();
+    instVoz = { ts: new Date(), punto: puntoHace(ATRAS_MS) };
+    var finalTxt = '', ultimo = '', error = '';
+    ultimoTxt = ''; vozTerminada = false;
+    rec = new SR();
+    rec.lang = 'es-ES'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    rec.onresult = function (ev) {
+      var fin = '', prov = '';
+      for (var i = 0; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) fin += ev.results[i][0].transcript; else prov += ev.results[i][0].transcript;
+      }
+      finalTxt = fin; ultimo = fin + prov;
+      vivo.className = ''; vivo.textContent = ultimo;
+    };
+    rec.onerror = function (ev) { error = ev.error || 'error'; };
+    rec.onend = function () { ultimoTxt = finalTxt || ultimo; cerrarVoz(error); };
+    try { rec.start(); escuchando = true; pintarBoton(); mensaje('Habla ahora…'); }
+    catch (e) { escuchando = false; vozTerminada = true; pintarBoton(); mensaje('No he podido arrancar el micrófono. Inténtalo otra vez.', true); }
+  }
+  boton.addEventListener('click', function () {
+    if (escuchando) {
+      if (NATIVO && Voz) { Voz.stop().catch(function () {}); setTimeout(function () { cerrarVoz(''); }, 1500); }
+      else { try { rec.stop(); } catch (e) {} }
+      return;
+    }
+    if (NATIVO && Voz) empezarNativo(); else empezarNavegador();
+  });
+  $('guardarTexto').addEventListener('click', function () {
+    var c = $('campo');
+    var t = c.value.replace(/\s+/g, ' ').trim();
+    if (!t) return;
+    guardar({ ts: new Date(), punto: puntoAhora() }, t);
+    c.value = '';
+  });
+
+  /* ---------- lista de checkpoints ---------- */
+  function pintar() {
+    $('titulo').textContent = 'Checkpoints guardados (' + entradas.length + ')';
+    if (!entradas.length) { lista.innerHTML = '<div id="vacio">Todavía no hay ninguno.</div>'; return; }
+    var h = '', tope = Math.min(entradas.length, 100);
+    for (var i = 0; i < tope; i++) {
+      var e = entradas[i], d = new Date(e.ts);
+      h += '<div class="item"><div class="cab"><span>' + fechaTxt(d) + ' · ' + horaTxt(d) + '</span>' +
+        (e.lat === null ? '<span class="sin">sin GPS (aprox.)</span>' : '<span>GPS ±' + e.acc + ' m</span>') + '</div>' +
+        '<div class="txt">' + esc(e.texto) + '</div>' +
+        '<div class="acc"><button class="sec" type="button" data-ed="' + e.id + '">Corregir</button>' +
+        '<button class="sec" type="button" data-bo="' + e.id + '">Borrar</button></div></div>';
+    }
+    if (entradas.length > tope) h += '<div id="vacio">Se muestran los ' + tope + ' últimos. Todos van en el archivo.</div>';
+    lista.innerHTML = h;
+  }
+  lista.addEventListener('click', function (ev) {
+    var b = ev.target;
+    if (!b || !b.getAttribute) return;
+    var ed = b.getAttribute('data-ed'), bo = b.getAttribute('data-bo');
+    if (ed) {
+      for (var i = 0; i < entradas.length; i++) {
+        if (entradas[i].id === ed) {
+          var nuevo = window.prompt('Corrige el texto:', entradas[i].texto);
+          if (nuevo !== null && nuevo.trim()) { entradas[i].texto = nuevo.trim(); persistir(); pintar(); }
+          break;
+        }
+      }
+    } else if (bo) {
+      if (window.confirm('¿Borrar este checkpoint?')) borrar(bo);
+    }
+  });
+
+  /* ---------- aviso de copia pendiente ---------- */
+  function pendientes() {
+    var n = 0, i;
+    for (i = 0; i < entradas.length; i++) if (new Date(entradas[i].ts).getTime() > ultimaCopia) n++;
+    for (i = 0; i < marcas.length; i++) if (new Date(marcas[i].ts).getTime() > ultimaCopia) n++;
+    for (i = 0; i < ruta.length; i++) if (ruta[i][0] > ultimaCopia) n++;
+    return n;
+  }
+  function pintarCopia() {
+    var n = pendientes(), box = $('copia');
+    if (!n) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    var edad = ultimaCopia ? Date.now() - ultimaCopia : null;
+    box.className = (edad === null || edad > 12 * 3600000) ? 'urgente' : '';
+    box.textContent = 'Copia pendiente: ' + n + ' datos sin guardar fuera del móvil' +
+      (ultimaCopia ? ' (última copia: ' + fechaTxt(new Date(ultimaCopia)) + ' ' + hmTxt(new Date(ultimaCopia)) + ')' : ' (todavía no has hecho ninguna copia)');
+  }
+  setInterval(pintarCopia, 60000);
+
+  /* ---------- exportar para Excel ---------- */
+  function celda(s) {
+    s = String(s).replace(/[\r\n]+/g, ' ');
+    if (/^[=+\-@]/.test(s)) s = ' ' + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function coma(n) { return n.toFixed(6).replace('.', ','); }
+  function comaV(v) { return (v === null || v === undefined) ? '' : v.toFixed(1).replace('.', ','); }
+
+  function construirCsv() {
+    var filas = ['Tipo;Fecha;Hora;Latitud;Longitud;Precisión (m);Velocidad (km/h);Texto;Mapa;Posición;Fase'];
+    var todos = [], i, ord = marcasOrdenadas();
+    for (i = 0; i < entradas.length; i++) {
+      var e = entradas[i], t0 = new Date(e.ts).getTime(), pe = posDe(e);
+      todos.push({ t: t0, tipo: 'checkpoint', lat: pe ? pe.lat : null, lng: pe ? pe.lng : null, acc: e.acc,
+        v: (e.vel === undefined ? null : e.vel), texto: e.texto, pos: pe ? (pe.aprox ? 'aproximada' : 'GPS') : 'sin', fase: faseEn(t0, ord) });
+    }
+    for (i = 0; i < marcas.length; i++) {
+      var m = marcas[i], t1 = new Date(m.ts).getTime(), pm = posDe(m);
+      todos.push({ t: t1, tipo: 'jornada', lat: pm ? pm.lat : null, lng: pm ? pm.lng : null, acc: m.acc, v: null,
+        texto: ETIQUETA[m.tipo] || m.tipo, pos: pm ? (pm.aprox ? 'aproximada' : 'GPS') : 'sin', fase: FASE_DE[m.tipo] || '' });
+    }
+    for (i = 0; i < ruta.length; i++) {
+      var r = ruta[i];
+      todos.push({ t: r[0], tipo: 'ruta', lat: r[1], lng: r[2], acc: r[3], v: r[4], texto: '', pos: 'GPS', fase: faseEn(r[0], ord) });
+    }
+    todos.sort(function (a, b) { return a.t - b.t; });
+    for (i = 0; i < todos.length; i++) {
+      var x = todos[i], d = new Date(x.t);
+      var tiene = x.lat !== null && x.lng !== null;
+      filas.push([
+        x.tipo, fechaTxt(d), horaTxt(d),
+        tiene ? coma(x.lat) : '', tiene ? coma(x.lng) : '',
+        (tiene && x.acc !== null && x.acc !== undefined) ? x.acc : '',
+        comaV(x.v),
+        x.texto === '' ? '' : celda(x.texto),
+        tiene ? 'https://www.google.com/maps?q=' + x.lat.toFixed(6) + ',' + x.lng.toFixed(6) : '',
+        x.pos, NOMBRE_FASE[x.fase] || ''
+      ].join(';'));
+    }
+    var dias = kmPorDia(), claves = Object.keys(dias).sort();
+    for (i = 0; i < claves.length; i++) {
+      var k = dias[claves[i]], p = claves[i].split('-');
+      filas.push(['resumen', p[2] + '/' + p[1] + '/' + p[0], '', '', '', '', '',
+        celda('Km total ' + kmTxt(k.total) + ' · clase ' + kmTxt(k.clase) + ' · descanso ' + kmTxt(k.descanso) +
+          ' · resto ' + kmTxt(Math.max(0, k.total - k.clase - k.descanso))), '', '', ''].join(';'));
+    }
+    return '\ufeff' + filas.join('\r\n') + '\r\n';
+  }
+  function copiaHecha() { ultimaCopia = Date.now(); guardarClave(CLAVE_COPIA, ultimaCopia, 'la fecha de la copia'); pintarCopia(); }
+
+  $('exportar').addEventListener('click', function () {
+    if (!entradas.length && !ruta.length && !marcas.length) { mensaje('No hay nada que guardar todavía.', true); return; }
+    var d = new Date();
+    var nombre = 'anotaciones-' + d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate()) + '-' + dos(d.getHours()) + dos(d.getMinutes()) + '.csv';
+    var csv = construirCsv();
+    var resumen = entradas.length + ' checkpoints, ' + marcas.length + ' marcas de jornada y ' + ruta.length + ' puntos de ruta.';
+    if (NATIVO && Ficheros && Compartir) {
+      Ficheros.writeFile({ path: nombre, data: csv, directory: 'CACHE', encoding: 'utf8' }).then(function (r) {
+        return Compartir.share({ title: 'AUTO ' + nombre, files: [r.uri], dialogTitle: 'Guardar o enviar la copia' });
+      }).then(function () {
+        copiaHecha();
+        mensaje('Copia «' + nombre + '» compartida: ' + resumen);
+      }).catch(function (err) {
+        var t = String(err && err.message ? err.message : err);
+        if (/cancel/i.test(t)) mensaje('Has cancelado: la copia NO se ha guardado.', true);
+        else mensaje('No se pudo preparar la copia (' + t + ').', true);
+      });
+      return;
+    }
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = nombre;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    copiaHecha();
+    mensaje('Archivo «' + nombre + '» descargado (mira en Descargas): ' + resumen);
+  });
+
+  $('vaciar').addEventListener('click', function () {
+    if (!entradas.length && !ruta.length && !marcas.length) return;
+    var sin = pendientes();
+    var aviso = sin ? '\n\nOJO: hay ' + sin + ' datos que NO están en ninguna copia.' : '';
+    if (window.confirm('Se borrarán los ' + entradas.length + ' checkpoints, las ' + marcas.length + ' marcas y los ' + ruta.length + ' puntos de ruta de este móvil. ¿Ya guardaste la copia?' + aviso)) {
+      entradas = []; ruta = []; marcas = []; ultimoReg = null; avisoLleno = false;
+      persistir(); persistirRuta(); persistirMarcas(); pintar(); pintarRuta(); pintarJornada(); mensaje('Todo vaciado.');
+    }
+  });
+
+  /* ---------- mapa ---------- */
+  var mapa = null, capa = null, capaBase = null, tilesMal = 0;
+  var COLOR_FASE = { clase: '#2ecc71', descanso: '#f39c12', trayecto: '#3498db', casa: '#9b59b6', fuera: '#8a97a6' };
+
+  function abrirMapa() {
+    var info = $('mapaInfo');
+    if (!window.L) { info.className = 'mal'; info.textContent = 'El mapa no se ha podido cargar.'; return; }
+    if (!mapa) {
+      mapa = L.map('mapa', { zoomControl: true });
+      var ign = L.tileLayer('https://www.ign.es/wmts/ign-base?request=getTile&layer=IGNBaseTodo&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileCol={x}&TileRow={y}&format=image/jpeg',
+        { maxZoom: 19, attribution: '© IGN' });
+      var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
+      [ign, osm].forEach(function (l) {
+        l.on('tileerror', function () { tilesMal++; if (tilesMal === 3) { info.className = 'mal'; info.textContent = 'El fondo del mapa no carga (¿sin cobertura?). La ruta se ve igual. Prueba el otro mapa con el icono de capas.'; } });
+        l.on('tileload', function () { if (tilesMal) { tilesMal = 0; info.className = ''; pintarInfoMapa(); } });
+      });
+      capaBase = L.control.layers({ 'IGN': ign, 'OpenStreetMap': osm }).addTo(mapa);
+      ign.addTo(mapa);
+      capa = L.layerGroup().addTo(mapa);
+      mapa.setView([43.18, -2.47], 11);
+    }
+    setTimeout(function () { mapa.invalidateSize(); pintarMapa(); }, 150);
+  }
+  var textoInfo = '';
+  function pintarInfoMapa() { var i = $('mapaInfo'); if (!tilesMal) { i.className = ''; i.textContent = textoInfo; } }
+  function pintarMapa() {
+    if (!mapa) return;
+    capa.clearLayers();
+    var desde = $('periodo').value === 'hoy' ? inicioDia(Date.now()) : 0;
+    var ord = marcasOrdenadas(), todos = [], i;
+    var seg = null, prev = null;
+    function cerrarTramo() {
+      if (seg && seg.pts.length > 1) L.polyline(seg.pts, { color: COLOR_FASE[seg.fase] || '#3498db', weight: 5, opacity: .9 }).addTo(capa);
+    }
+    for (i = 0; i < ruta.length; i++) {
+      var r = ruta[i];
+      if (r[0] < desde) continue;
+      var f = faseEn(r[0], ord);
+      var hueco = prev && (r[0] - prev[0] > SALTO_MAX_MS);
+      if (!seg || hueco || f !== seg.fase) {
+        cerrarTramo();
+        seg = { fase: f, pts: [] };
+        // un cambio de fase sin hueco empieza en el punto anterior, para que la línea no se corte
+        if (prev && !hueco) seg.pts.push([prev[1], prev[2]]);
+      }
+      seg.pts.push([r[1], r[2]]);
+      prev = r;
+      todos.push([r[1], r[2]]);
+    }
+    cerrarTramo();
+    var nc = 0, nm = 0;
+    for (i = 0; i < entradas.length; i++) {
+      var e = entradas[i];
+      if (new Date(e.ts).getTime() < desde) continue;
+      var pe = posDe(e);
+      if (!pe) continue;
+      nc++; todos.push([pe.lat, pe.lng]);
+      L.circleMarker([pe.lat, pe.lng], { radius: 8, color: '#fff', weight: 2, fillColor: '#e74c3c', fillOpacity: 1 })
+        .bindPopup('<b>' + hmTxt(new Date(e.ts)) + '</b>' + (pe.aprox ? ' (posición aproximada)' : '') + '<br>' + esc(e.texto)).addTo(capa);
+    }
+    for (i = 0; i < marcas.length; i++) {
+      var m = marcas[i];
+      if (new Date(m.ts).getTime() < desde) continue;
+      var pm = posDe(m);
+      if (!pm) continue;
+      nm++; todos.push([pm.lat, pm.lng]);
+      L.circleMarker([pm.lat, pm.lng], { radius: 9, color: '#0e1116', weight: 3, fillColor: '#ffffff', fillOpacity: 1 })
+        .bindPopup('<b>' + hmTxt(new Date(m.ts)) + '</b> ' + esc(ETIQUETA[m.tipo] || m.tipo)).addTo(capa);
+    }
+    if (fix) L.circleMarker([fix.lat, fix.lng], { radius: 6, color: '#fff', weight: 2, fillColor: '#2a7fff', fillOpacity: 1 }).bindPopup('Estás aquí').addTo(capa);
+    if (todos.length) mapa.fitBounds(L.latLngBounds(todos), { padding: [24, 24], maxZoom: 17 });
+    textoInfo = 'Verde: clase · naranja: descanso · azul: trayecto · morado: vuelta a casa. Rojo: checkpoints (' + nc + '). Blanco: marcas de jornada (' + nm + ').';
+    pintarInfoMapa();
+    if (!todos.length) { $('mapaInfo').className = ''; $('mapaInfo').textContent = 'Todavía no hay ruta en este periodo.'; }
+  }
+  $('mapaBox').addEventListener('toggle', function () { if ($('mapaBox').open) abrirMapa(); });
+  $('periodo').addEventListener('change', pintarMapa);
+
+  /* ---------- arranque ---------- */
+  cargar();
+  pintar();
+  pintarBoton();
+  pintarRuta();
+  pintarJornada();
+  pintarCopia();
+  pintarPantalla();
+  pintarFondo();
+  pedirAvisos().then(arrancarGps);   // primero el permiso del aviso, después el de la ubicación
+  mantenerPantalla();
+  if (!NATIVO && !SR) mensaje('Este navegador no dicta por voz. Abre la página en Chrome.', true);
+  if (!almacenOk) mensaje('Ojo: este navegador no deja guardar datos. Guarda la copia cuanto antes.', true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+AUTO-v4 (app de Android) - GUIA PARA TONY
+
+QUE ES
+La pagina AUTO-v4 metida dentro de una app. Graba la ruta aunque apagues la pantalla.
+La app solo se puede fabricar en GitHub (aqui no hay Android). Tu subes los archivos y GitHub la fabrica solo.
+
+PASO 1 - Crear el sitio en GitHub (en el PC, con tu cuenta TonyAlin)
+1. github.com > boton verde "New" (nuevo repositorio).
+2. Nombre: auto-app. Marca "Public" (publico). No marques nada mas. "Create repository".
+   (Es publico para poder bajar la app desde el movil. No lleva ningun dato de alumnos.)
+
+PASO 2 - Subir los archivos
+1. Descomprime este zip en una carpeta.
+2. En la pagina del repositorio nuevo: "uploading an existing file".
+3. Arrastra TODO el contenido de la carpeta descomprimida (los archivos sueltos y las carpetas .github, scripts y www).
+   Tiene que verse: package.json, capacitor.config.json, debug.keystore.b64, LEEME.txt y las carpetas.
+4. Abajo: "Commit changes".
+5. Si no aparece la carpeta .github en el repositorio: "Add file" > "Create new file", escribe como nombre
+   .github/workflows/fabricar.yml  (las barras crean las carpetas), abre el fabricar.yml del zip con el Bloc de notas,
+   copia todo, pegalo y "Commit changes".
+
+PASO 3 - Esperar a que GitHub la fabrique (5 a 15 minutos)
+1. Pestana "Actions" del repositorio. Debe haber una tarea "Fabricar AUTO" en marcha (circulo amarillo).
+2. Verde = hecha. Rojo = fallo: abre la tarea, copia el texto del paso que fallo (el que lleva la X roja) y pasamelo.
+   Es normal que la primera vez falle algo; se arregla.
+
+PASO 4 - Bajarla e instalarla en el movil
+1. En el movil, en Chrome: github.com/TonyAlin/auto-app/releases
+2. Baja AUTO-v4.apk.
+3. Abrelo. Android pedira permitir instalar apps de Chrome: permitelo. Si Google Play Protect avisa, "Instalar de todos modos".
+
+PASO 5 - Primer arranque
+1. Al abrir AUTO pide permiso de avisos: Permitir.
+2. Pide la ubicacion: elige "Mientras se usa la app" (o "Solo esta vez" NO).
+3. Pide el microfono la primera vez que dictas: Permitir.
+4. Arriba debe poner "Segundo plano: activo" y en la barra del movil sale un aviso fijo "AUTO grabando la ruta".
+
+PASO 6 - Ajustes del movil (una sola vez, imprescindible en Samsung)
+(Los nombres exactos pueden cambiar un poco en One UI 9.)
+1. Ajustes > Aplicaciones > AUTO > Permisos > Ubicacion > "Permitir siempre".
+2. Ajustes > Aplicaciones > AUTO > Bateria > "Sin restricciones".
+3. Ajustes > Bateria > Limites de uso en segundo plano > "Apps que nunca se suspenden" > anadir AUTO.
+
+PASO 7 - Prueba del paseo con la perra
+1. Abre AUTO, espera "GPS bien". Toca "Salgo de casa" (dos toques).
+2. Apaga la pantalla con el boton lateral y pasea unos 15 minutos.
+3. Al volver, enciende, abre AUTO y mira en "Mapa de la ruta" si la linea sale entera o con huecos.
+4. Si hay huecos, no toques nada: anota a que hora y pasamelo.
+
+ACTUALIZAR A UNA VERSION NUEVA
+Se instala encima y no pierdes datos (la clave de firma es siempre la misma).
+NO desinstales la app antes: se borrarian los datos guardados en ella.
+Antes de actualizar, por si acaso: "Guardar copia para Excel".
+
+DATOS
+Todo vive en el movil. "Guardar copia para Excel" abre el menu de compartir: manda el archivo al correo de la autoescuela o guardalo en el movil.

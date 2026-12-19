@@ -1,0 +1,8 @@
+{
+  "appId": "es.tonyalin.auto",
+  "appName": "AUTO",
+  "webDir": "www",
+  "android": {
+    "useLegacyBridge": true
+  }
+}

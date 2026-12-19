@@ -1,0 +1,18 @@
+{
+  "name": "auto-app",
+  "version": "4.0.0",
+  "private": true,
+  "description": "AUTO-v4 - ruta y checkpoints de clase",
+  "dependencies": {
+    "@capacitor-community/background-geolocation": "^2.0.0",
+    "@capacitor-community/keep-awake": "^9.0.0",
+    "@capacitor-community/speech-recognition": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.2",
+    "leaflet": "^1.9.4"
+  }
+}
