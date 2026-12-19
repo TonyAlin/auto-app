@@ -1,0 +1,62 @@
+name: Fabricar AUTO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar piezas
+        run: npm install --no-audit --no-fund
+
+      - name: Preparar el mapa
+        run: |
+          mkdir -p www/lib
+          cp node_modules/leaflet/dist/leaflet.js node_modules/leaflet/dist/leaflet.css www/lib/
+          cp -r node_modules/leaflet/dist/images www/lib/
+
+      - name: Crear el proyecto Android
+        run: |
+          npx cap add android
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />\n</manifest>#' $M
+          grep -n "uses-permission" $M
+          npx cap sync android
+
+      - name: Poner la clave fija de firma
+        run: |
+          mkdir -p ~/.android
+          base64 -d debug.keystore.b64 > ~/.android/debug.keystore
+
+      - name: Aceptar licencias de Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Fabricar la app
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publicar el archivo de instalación
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v4.apk
+          gh release create "v4-${{ github.run_number }}" AUTO-v4.apk --title "AUTO v4 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v4.apk en el móvil."
