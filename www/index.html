@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
-<title>AUTO-v4</title>
+<title>AUTO-v5</title>
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -85,12 +85,50 @@
   .item .acc { display: flex; gap: 8px; }
   .item button { font-size: 15px; padding: 8px 12px; }
   #vacio { color: #8a97a6; font-size: 17px; }
+
+  /* ---------- v5: pantallas, menú de abajo, formularios ---------- */
+  body { padding-bottom: 100px; }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: #0b0e13; border-top: 1px solid #222a35; max-width: 640px; margin: 0 auto; z-index: 20; }
+  #nav button { flex: 1; border: 0; border-radius: 12px; padding: 16px 4px; font-size: 20px; font-weight: 600; background: #1a2028; color: #e8edf2; }
+  #nav button.on { background: #2a5f8f; color: #fff; }
+  .pant h2 { font-size: 26px; margin: 14px 0 6px; color: #e8edf2; }
+  .b { display: block; width: 100%; border: 0; border-radius: 14px; padding: 18px 14px; margin-top: 10px; font-size: 21px; font-weight: 600;
+    background: #2a3441; color: #fff; text-align: left; cursor: pointer; }
+  .b.ok { background: #1e7f4f; text-align: center; }
+  .b.azul { background: #2a5f8f; text-align: center; }
+  .b.rojo { background: #7a2e28; text-align: center; }
+  .b.centro { text-align: center; }
+  .b.chico { font-size: 17px; padding: 12px 14px; }
+  .b:disabled { background: #333a44; color: #7d8794; }
+  .fila-al { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .fila-al .nom { flex: 1; min-width: 0; word-wrap: break-word; }
+  .chip { font-size: 14px; padding: 3px 9px; border-radius: 20px; background: #2a3441; color: #d5dce4; white-space: nowrap; font-weight: 500; }
+  .chip.f1 { background: #2a5f8f; } .chip.f2 { background: #6a4a9a; } .chip.f3 { background: #1e7f4f; }
+  .chip.pend, .chip.hoy { background: #9a6a1a; } .chip.apto { background: #3a4553; } .chip.baja { background: #5a2a26; }
+  input[type=text], input[type=date], input[type=search] { width: 100%; font-size: 22px; padding: 14px; border-radius: 12px;
+    border: 1px solid #3a4553; background: #0e1116; color: #e8edf2; margin-top: 6px; font-family: inherit; }
+  .pant select { width: 100%; font-size: 21px; padding: 14px; margin-top: 6px; }
+  .pant label { display: block; font-size: 16px; color: #8a97a6; margin-top: 14px; }
+  .paso { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .paso button { width: 92px; font-size: 36px; padding: 10px; border: 0; border-radius: 14px; background: #2a3441; color: #fff; }
+  .paso .v { font-size: 34px; font-weight: 700; text-align: center; flex: 1; }
+  .gt { font-size: 28px; font-weight: 700; line-height: 1.2; word-wrap: break-word; }
+  .sub { color: #8a97a6; font-size: 16px; margin-top: 4px; line-height: 1.35; }
+  .li { background: #1a2028; border-radius: 12px; padding: 14px; margin-top: 8px; font-size: 20px; }
+  .aviso-b { background: #4a3a14; color: #f5b041; padding: 12px 14px; border-radius: 12px; margin-top: 10px; font-size: 17px; line-height: 1.35; }
+  .ok-b { background: #1d3a2b; color: #7fe0a8; padding: 12px 14px; border-radius: 12px; margin-top: 10px; font-size: 17px; line-height: 1.35; }
+  .check { display: flex; align-items: center; gap: 12px; font-size: 22px; padding: 12px 4px; }
+  .check input { width: 28px; height: 28px; flex: none; }
+  #jClase { font-size: 18px; color: #7fe0a8; margin-top: 6px; line-height: 1.3; }
+  #clasesHoy .li { font-size: 18px; }
 </style>
 </head>
 <body>
 
-<h1>AUTO-v4 (app 2) · Jornada, ruta y checkpoints</h1>
+<h1 id="h1">AUTO-v5 · Alumnos, jornada y ruta</h1>
 
+<div id="hoy">
 <div id="gps" class="bad"><span class="dot"></span><span id="gpsTxt">Buscando el GPS…</span></div>
 <div id="ruta"><span id="rutaTxt">Ruta: esperando GPS…</span></div>
 <div id="fondo"><span id="fondoTxt">Segundo plano: comprobando…</span><button id="ajustes" class="sec" type="button" style="display:none">Ajustes</button></div>
@@ -99,6 +137,7 @@
 <div id="jornada">
   <div class="estado" id="jEstado">Sin jornada</div>
   <div class="detalle" id="jDetalle"></div>
+  <div id="jClase"></div>
   <div class="km" id="jKm"></div>
   <div id="jbotones"></div>
   <div id="mas"></div>
@@ -114,9 +153,12 @@
   <button id="guardarTexto" class="sec grande" type="button">Guardar este texto</button>
 </details>
 
+<h2>Clases de hoy</h2>
+<div id="clasesHoy"></div>
+
 <details id="mapaBox">
   <summary>Mapa de la ruta</summary>
-  <div style="margin-top:8px"><select id="periodo"><option value="hoy">Hoy</option><option value="todo">Todo lo guardado</option></select></div>
+  <div style="margin-top:8px"><select id="periodo"><option value="hoy">Hoy</option><option value="sem">Últimos 7 días</option></select></div>
   <div id="mapa"></div>
   <div id="mapaInfo"></div>
 </details>
@@ -125,8 +167,16 @@
 <div id="lista"></div>
 
 <button id="pantalla" class="sec grande" type="button">Pantalla: NO se apaga mientras AUTO está abierta</button>
-<button id="exportar" class="sec grande" type="button">Guardar copia para Excel</button>
-<button id="vaciar" class="sec grande peligro" type="button">Vaciar todo (después de la copia)</button>
+</div>
+
+<div id="otra" class="pant" style="display:none"></div>
+
+<nav id="nav">
+  <button type="button" data-n="hoy">Hoy</button>
+  <button type="button" data-n="alumnos">Alumnos</button>
+  <button type="button" data-n="copias">Copias</button>
+</nav>
+<input type="file" id="fichero" style="display:none">
 
 <script src="lib/leaflet.js"></script>
 <script src="lib/capacitor-core.js"></script>
@@ -206,7 +256,6 @@
     return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  /* ---------- guardado en el móvil ---------- */
   function leer(clave, porDefecto) {
     try {
       var s = localStorage.getItem(clave);
@@ -215,33 +264,124 @@
       return Array.isArray(porDefecto) ? (Array.isArray(v) ? v : porDefecto) : v;
     } catch (e) { almacenOk = false; return porDefecto; }
   }
-  function cargar() {
-    entradas = leer(CLAVE, []);
-    ruta = leer(CLAVE_RUTA, []);
-    marcas = leer(CLAVE_MARCAS, []);
-    var c = leer(CLAVE_COPIA, 0);
-    ultimaCopia = typeof c === 'number' ? c : 0;
-    try { pantallaFija = localStorage.getItem(CLAVE_PANTALLA) !== 'no'; } catch (e) {}
-    ultimoReg = ruta.length ? ruta[ruta.length - 1] : null;
-  }
   var avisoLleno = false;
-  function guardarClave(clave, valor, que) {
-    try {
-      var s = JSON.stringify(valor);
-      localStorage.setItem(clave, s);
-      if (s.length > MAX_JSON && !avisoLleno) {
-        avisoLleno = true;
-        mensaje('Lo guardado ya es mucho. Guarda la copia y vacía pronto.', true);
-      }
-    } catch (e) {
-      almacenOk = false;
-      mensaje('Ojo: el móvil no deja guardar ' + que + '. Guarda la copia cuanto antes.', true);
+  /* ---------- guardado en el móvil: IndexedDB (v5) ---------- */
+  var ST = { alumnos: [], clases: [], zonas: [], pois: [], informes: [] };
+  var NOMBRES_ST = ['alumnos', 'clases', 'checkpoints', 'marcas', 'zonas', 'pois', 'informes'];
+  var SNAP = {}, META = {}, DB = null, nPend = 0, claseAct = null;
+  var AJ_RUTA = { p: 'coche', s: 7, m: 5, prec: true };
+  function arr(n) { return n === 'checkpoints' ? entradas : (n === 'marcas' ? marcas : ST[n]); }
+  function toast(t, mal) {
+    var e = $('toast');
+    if (!e) {
+      e = document.createElement('div'); e.id = 'toast';
+      e.style.cssText = 'position:fixed;left:10px;right:10px;top:10px;z-index:50;padding:14px;border-radius:12px;font-size:18px;line-height:1.3;max-width:620px;margin:0 auto;';
+      document.body.appendChild(e);
     }
+    e.style.background = mal ? '#5a3a14' : '#1d3a2b'; e.style.color = mal ? '#f5b041' : '#7fe0a8';
+    e.textContent = t; e.style.display = 'block';
+    clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, mal ? 7000 : 3500);
   }
-  function persistir() { guardarClave(CLAVE, entradas, 'los checkpoints'); pintarCopia(); }
-  function persistirRuta() { guardarClave(CLAVE_RUTA, ruta, 'la ruta'); }
-  function persistirMarcas() { guardarClave(CLAVE_MARCAS, marcas, 'la jornada'); pintarCopia(); }
-
+  function errAlm(e) {
+    almacenOk = false;
+    toast('Ojo: el móvil no deja guardar (' + (e && e.message ? e.message : e) + '). Guarda la copia cuanto antes.', true);
+  }
+  function abrirDB() {
+    return new Promise(function (ok, ko) {
+      var rq = indexedDB.open('auto-v5', 1);
+      rq.onupgradeneeded = function () {
+        var d = rq.result;
+        d.createObjectStore('meta', { keyPath: 'k' });
+        NOMBRES_ST.forEach(function (n) { d.createObjectStore(n, { keyPath: 'id' }); });
+        var p = d.createObjectStore('puntos', { keyPath: 'n', autoIncrement: true });
+        p.createIndex('t', 't'); p.createIndex('c', 'c');
+      };
+      rq.onsuccess = function () { DB = rq.result; ok(); };
+      rq.onerror = function () { ko(rq.error); };
+    });
+  }
+  function tx(nombres, modo) { return DB.transaction(nombres, modo || 'readonly'); }
+  function pedir(r) { return new Promise(function (ok, ko) { r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); }; }); }
+  function finTx(t) { return new Promise(function (ok, ko) { t.oncomplete = ok; t.onerror = function () { ko(t.error); }; t.onabort = function () { ko(t.error); }; }); }
+  function metaSet(k, v) { META[k] = v; var t = tx(['meta'], 'readwrite'); t.objectStore('meta').put({ k: k, v: v }); return finTx(t).catch(errAlm); }
+  function tocar() { META.cambio = Date.now(); metaSet('cambio', META.cambio); }
+  // escribe en la base solo lo que ha cambiado desde la última vez
+  function sync(nombre) {
+    var a = arr(nombre), prev = SNAP[nombre] || {}, nuevo = {}, t = tx([nombre], 'readwrite'), s = t.objectStore(nombre);
+    a.forEach(function (o) { var j = JSON.stringify(o); nuevo[o.id] = j; if (prev[o.id] !== j) s.put(o); });
+    Object.keys(prev).forEach(function (id) { if (!(id in nuevo)) s['delete'](id); });
+    SNAP[nombre] = nuevo;
+    tocar();
+    return finTx(t).catch(errAlm);
+  }
+  function persistir() { sync('checkpoints'); pintarCopia(); }
+  function persistirRuta() {}
+  function persistirMarcas() { sync('marcas'); pintarCopia(); }
+  function todoDe(n) { return pedir(tx([n]).objectStore(n).getAll()); }
+  function ptAdd(r, c) {
+    var t = tx(['puntos'], 'readwrite');
+    t.objectStore('puntos').add({ t: r[0], la: r[1], lo: r[2], a: r[3], v: r[4], c: c || null });
+    return finTx(t)['catch'](errAlm);
+  }
+  function puntosRango(desde, hasta) {
+    return pedir(tx(['puntos']).objectStore('puntos').index('t').getAll(IDBKeyRange.bound(desde, hasta))).then(function (l) {
+      return l.map(function (p) { return [p.t, p.la, p.lo, p.a, p.v, p.c]; });
+    });
+  }
+  function puntosTodos() { return todoDe('puntos'); }
+  function puntosClase(id) { return pedir(tx(['puntos']).objectStore('puntos').index('c').count(IDBKeyRange.only(id))); }
+  // ids de clase a los que se quita el enlace (o se borran los puntos si borrar=true)
+  function puntosDeClases(ids, borrar) {
+    if (!ids.length) return Promise.resolve();
+    return new Promise(function (ok, ko) {
+      var t = tx(['puntos'], 'readwrite'), s = t.objectStore('puntos'), ix = s.index('c');
+      ids.forEach(function (id) {
+        var rq = ix.openCursor(IDBKeyRange.only(id));
+        rq.onsuccess = function () {
+          var cur = rq.result;
+          if (!cur) return;
+          if (borrar) cur['delete'](); else { var o = cur.value; o.c = null; cur.update(o); }
+          cur['continue']();
+        };
+      });
+      t.oncomplete = ok; t.onerror = function () { ko(t.error); };
+    });
+  }
+  function cargarTodo() {
+    return Promise.all(NOMBRES_ST.map(todoDe).concat([todoDe('meta')])).then(function (r) {
+      NOMBRES_ST.forEach(function (n, i) {
+        var l = r[i];
+        if (n === 'checkpoints') { l.sort(function (a, b) { return new Date(b.ts) - new Date(a.ts); }); entradas = l; }
+        else if (n === 'marcas') marcas = l;
+        else ST[n] = l;
+        SNAP[n] = {}; l.forEach(function (o) { SNAP[n][o.id] = JSON.stringify(o); });
+      });
+      META = {}; r[r.length - 1].forEach(function (m) { META[m.k] = m.v; });
+      ultimaCopia = META.copia || 0;
+      if (META.ajRuta) AJ_RUTA = META.ajRuta;
+      var ab = claseAbierta(); claseAct = ab ? ab.id : null;
+    });
+  }
+  // lo que había en la versión anterior (localStorage) se copia a la base nueva, sin tocar lo viejo
+  function migrar() {
+    if (META.migrado) return Promise.resolve();
+    var ant = { e: leer(CLAVE, []), r: leer(CLAVE_RUTA, []), m: leer(CLAVE_MARCAS, []) };
+    var cop = leer(CLAVE_COPIA, 0);
+    if (!ant.e.length && !ant.r.length && !ant.m.length) return metaSet('migrado', { fecha: Date.now(), e: 0, r: 0, m: 0 });
+    var t = tx(['checkpoints', 'marcas', 'puntos'], 'readwrite');
+    ant.e.forEach(function (x) { x.c = null; t.objectStore('checkpoints').put(x); });
+    ant.m.forEach(function (x) { t.objectStore('marcas').put(x); });
+    ant.r.forEach(function (r) { t.objectStore('puntos').add({ t: r[0], la: r[1], lo: r[2], a: r[3], v: r[4], c: null }); });
+    return finTx(t).then(function () {
+      return metaSet('migrado', { fecha: Date.now(), e: ant.e.length, r: ant.r.length, m: ant.m.length });
+    }).then(function () { return typeof cop === 'number' && cop ? metaSet('copia', cop) : null; }).then(cargarTodo);
+  }
+  function cargarHoy() {
+    return puntosRango(inicioDia(Date.now()), Date.now() + 86400000).then(function (l) {
+      ruta = l; ultimoReg = l.length ? l[l.length - 1] : null;
+      return pedir(tx(['puntos']).objectStore('puntos').index('t').count(IDBKeyRange.lowerBound(ultimaCopia, true)));
+    }).then(function (n) { nPend = n; });
+  }
   /* ---------- fases de la jornada ---------- */
   var FASE_DE = { salida: 'trayecto', inicio_clase: 'clase', siguiente_clase: 'clase', fin_clase: 'trayecto',
     descanso: 'descanso', fin_descanso: 'trayecto', voy_casa: 'casa', fin_jornada: 'fuera' };
@@ -270,7 +410,7 @@
   }
 
   /* ---------- km por fases ---------- */
-  function kmPorDia() {
+  function kmPorDia(ruta) {
     var ord = marcasOrdenadas(), dias = {};
     for (var i = 1; i < ruta.length; i++) {
       if (ruta[i][0] - ruta[i - 1][0] > SALTO_MAX_MS) continue;
@@ -319,19 +459,20 @@
     return posAprox(new Date(x.ts).getTime());
   }
 
-  /* ---------- ruta automática ---------- */
+  /* ---------- ruta automática (v5: ajustable y ligada a la clase) ---------- */
   function registrarRuta(f) {
     if (!(f.acc <= PREC_MAX_M)) return;
-    var t = f.t;
+    var t = f.t, P = AJ_RUTA;
     if (ultimoReg) {
-      if (t - ultimoReg[0] < INTERVALO_MS) return;
+      if (t - ultimoReg[0] < P.s * 1000) return;
       var d = distM(ultimoReg[1], ultimoReg[2], f.lat, f.lng);
-      if (d < Math.max(DIST_MIN_M, f.acc / 2)) return;
+      if (d < Math.max(P.m, P.prec ? f.acc / 2 : 0)) return;
     }
     var r = [t, +f.lat.toFixed(6), +f.lng.toFixed(6), Math.round(f.acc), f.v];
     ruta.push(r);
     ultimoReg = r;
-    persistirRuta();
+    ptAdd(r, claseAct);
+    nPend++;
     pintarRuta();
   }
   function pintarRuta() {
@@ -342,7 +483,6 @@
     rutaTxt.textContent = 'Ruta siempre grabando · hoy ' + puntosHoy + ' puntos · ≈ ' + kmTxt(km.total) + ' km' +
       (NATIVO ? '' : (bloqueo && !bloqueo.released ? ' · pantalla fija' : ' · pantalla NO fija'));
   }
-
   /* ---------- GPS ---------- */
   function estadoGps() {
     tick++;
@@ -495,19 +635,94 @@
     if (document.visibilityState === 'visible') mantenerPantalla();
   });
 
-  /* ---------- botones de la jornada (siempre con doble toque) ---------- */
-  function nuevaMarca(tipo) {
-    var p = puntoAhora(), ahora = new Date();
-    marcas.push({
-      id: ahora.getTime() + '-' + Math.floor(Math.random() * 1000),
+  /* ---------- alumnos y clases: utilidades ---------- */
+  var ESTADOS = { no_empezado: 'No empezado', fase1: 'Fase 1', fase2: 'Fase 2', fase3: 'Fase 3', pendiente: 'Pendiente de resultado', apto: 'Apto', parado: 'Parado', baja: 'Baja' };
+  var ORDEN_ESTADOS = ['no_empezado', 'fase1', 'fase2', 'fase3', 'pendiente', 'apto', 'parado', 'baja'];
+  var TERMINAN = { siguiente_clase: 1, descanso: 1, voy_casa: 1, fin_clase: 1, fin_jornada: 1 };
+  function nuevoId(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36); }
+  function alumnoPorId(id) { for (var i = 0; i < ST.alumnos.length; i++) if (ST.alumnos[i].id === id) return ST.alumnos[i]; return null; }
+  function clasePorId(id) { for (var i = 0; i < ST.clases.length; i++) if (ST.clases[i].id === id) return ST.clases[i]; return null; }
+  function claseAbierta() { for (var i = 0; i < ST.clases.length; i++) if (ST.clases[i].abierta) return ST.clases[i]; return null; }
+  function nombreAl(a) { return a ? (a.apellidos ? a.apellidos + ', ' + a.nombre : a.nombre) : '(alumno borrado)'; }
+  function faseNum(a) { return a.estado === 'fase1' ? 1 : (a.estado === 'fase2' ? 2 : (a.estado === 'fase3' ? 3 : 0)); }
+  function horasDe(a) {
+    var m = 0;
+    for (var i = 0; i < ST.clases.length; i++) { var c = ST.clases[i]; if (c.alumnoId === a.id && c.estado === 'hecha' && !c.abierta) m += c.min; }
+    return (a.histHoras || 0) + m / 60;
+  }
+  function hTxt(h) { return (Math.round(h * 2) / 2).toString().replace('.', ',') + ' h'; }
+  function durTxt(min) { return min < 60 ? min + ' min' : Math.floor(min / 60) + ' h' + (min % 60 ? ' ' + (min % 60) + ' min' : ''); }
+  function clasesDe(id) { return ST.clases.filter(function (c) { return c.alumnoId === id; }).sort(function (a, b) { return (b.fecha + (b.ini || 0)) < (a.fecha + (a.ini || 0)) ? -1 : 1; }); }
+  function cmpAl(a, b) { return (a.apellidos + ' ' + a.nombre).localeCompare(b.apellidos + ' ' + b.nombre, 'es'); }
+  function fechaCorta(f) { var p = f.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+
+  function abrirClase(al, prevMin, ms) {
+    var c = {
+      id: nuevoId('c'), alumnoId: al.id, estado: 'hecha', tipo: 'practica', fecha: claveDia(ms),
+      prevMin: prevMin, min: prevMin, ini: ms, fin: null, fase: 0, manual: false, informeId: null, nota: '',
+      abierta: true, estadoPrevio: al.estado, faseAnteriorPrevia: al.faseAnterior || null
+    };
+    if (al.estado === 'no_empezado') al.estado = 'fase1';
+    else if (al.estado === 'parado') al.estado = al.faseAnterior || 'fase1';
+    c.fase = faseNum(al);
+    ST.clases.push(c);
+    claseAct = c.id;
+    return c;
+  }
+
+  /* ---------- botones de la jornada ---------- */
+  var flujo = null;   // lo que se está haciendo entre pantallas: {tipo, cierre, alumnoId, prevMin}
+  function nuevaMarca(tipo, fl) {
+    var p = puntoAhora(), ahora = new Date(), ms = ahora.getTime();
+    var m = {
+      id: ms + '-' + Math.floor(Math.random() * 1000),
       ts: ahora.toISOString(), tipo: tipo,
       lat: p ? p.lat : null, lng: p ? p.lng : null, acc: p ? Math.round(p.acc) : null
-    });
+    };
+    var ab = claseAbierta();
+    if (ab && TERMINAN[tipo]) {
+      ab.abierta = false; ab.fin = ms;
+      ab.min = (fl && fl.cierre) ? fl.cierre.min : ab.prevMin;
+      m.cerrada = ab.id; claseAct = null;
+    }
+    if (fl && fl.alumnoId && (tipo === 'inicio_clase' || tipo === 'siguiente_clase')) {
+      var al = alumnoPorId(fl.alumnoId);
+      var c = abrirClase(al, fl.prevMin, ms);
+      m.abrio = c.id;
+      sync('alumnos');
+    }
+    sync('clases');
+    marcas.push(m);
     persistirMarcas();
     vibrar();
     eligiendoFin = false; armado = null;
     pintarJornada();
+    pintarClasesHoy();
     mensaje(ETIQUETA[tipo] + ' · ' + hmTxt(ahora) + (p ? '' : ' (sin GPS)'));
+    if (tipo === 'fin_jornada') setTimeout(function () { hacerCopia(true); }, 400);
+  }
+  function deshacerMarca() {
+    var um = ultimaMarca();
+    if (!um) return;
+    if (um.abrio) {
+      var c = clasePorId(um.abrio);
+      if (c) {
+        var al = alumnoPorId(c.alumnoId);
+        if (al) { al.estado = c.estadoPrevio; al.faseAnterior = c.faseAnteriorPrevia; sync('alumnos'); }
+        ST.clases = ST.clases.filter(function (x) { return x.id !== c.id; });
+        puntosDeClases([c.id], false);
+        claseAct = null;
+      }
+    }
+    if (um.cerrada) {
+      var k = clasePorId(um.cerrada);
+      if (k) { k.abierta = true; k.fin = null; k.min = k.prevMin; claseAct = k.id; }
+    }
+    sync('clases');
+    marcas = marcas.filter(function (x) { return x.id !== um.id; });
+    persistirMarcas();
+    mensaje('Marca borrada: ' + ETIQUETA[um.tipo]);
+    pintarJornada(); pintarClasesHoy();
   }
   function botonesSegunFase(f) {
     if (f === 'fuera') return [['salida', 'Salgo de casa', 'clase']];
@@ -520,7 +735,7 @@
     return [];
   }
   function pintarJornada() {
-    var f = faseActual(), um = ultimaMarca();
+    var f = faseActual();
     $('jEstado').textContent = f === 'fuera' ? 'Sin jornada abierta' : (NOMBRE_FASE[f] + (f === 'clase' ? ' en curso' : ''));
     pintarJornadaTiempo();
     var h = '', bs = botonesSegunFase(f);
@@ -534,12 +749,15 @@
     $('jbotones').innerHTML = h;
     var m = '';
     if (f !== 'fuera') {
-      m = '<details style="margin-top:8px"><summary style="font-size:16px">Otras opciones</summary><div class="fila">' +
+      m = '<details style="margin-top:8px"' + ((armado === 'fin_jornada' || armado === '@deshacer') ? ' open' : '') + '><summary style="font-size:16px">Otras opciones</summary><div class="fila">' +
         '<button type="button" class="sec' + (armado === 'fin_jornada' ? ' peligro' : '') + '" data-j="fin_jornada">' + (armado === 'fin_jornada' ? '¿Seguro? Toca otra vez' : 'Fin de jornada ya') + '</button>' +
         '<button type="button" class="sec' + (armado === '@deshacer' ? ' peligro' : '') + '" data-j="@deshacer">' + (armado === '@deshacer' ? '¿Seguro? Toca otra vez' : 'Deshacer la última marca') + '</button>' +
         '</div></details>';
     }
     $('mas').innerHTML = m;
+    var ab = claseAbierta();
+    $('jClase').textContent = ab ? 'Con ' + nombreAl(alumnoPorId(ab.alumnoId)) + ' · ' + (ab.fase ? 'fase ' + ab.fase : 'sin fase') +
+      ' · prevista ' + durTxt(ab.prevMin) + ' (hasta las ' + hmTxt(new Date(ab.ini + ab.prevMin * 60000)) + ')' : '';
   }
   function pintarJornadaTiempo() {
     var f = faseActual(), um = ultimaMarca(), t = '';
@@ -560,6 +778,13 @@
     armadoTimer = setTimeout(function () { armado = null; pintarJornada(); }, 4000);
     pintarJornada();
   }
+  // las marcas que pasan por pantallas de alumno no piden doble toque: la pantalla ya es la confirmación
+  function pedirMarca(tipo) {
+    var ab = claseAbierta();
+    if (tipo === 'inicio_clase') { flujo = { tipo: tipo }; buscaSel = ''; abrir(pantSelector); return; }
+    if (ab && TERMINAN[tipo]) { flujo = { tipo: tipo, cierre: { min: ab.prevMin } }; abrir(pantFin); return; }
+    nuevaMarca(tipo, null);
+  }
   function tocarJornada(ev) {
     var b = ev.target;
     while (b && b !== ev.currentTarget && !(b.getAttribute && b.getAttribute('data-j'))) b = b.parentNode;
@@ -568,18 +793,29 @@
     if (!tipo) return;
     if (tipo === '@fin') { eligiendoFin = true; armado = null; pintarJornada(); return; }
     if (tipo === '@cancelar') { eligiendoFin = false; armado = null; pintarJornada(); return; }
+    if (tipo === 'inicio_clase') { armado = null; pedirMarca(tipo); return; }
+    if (claseAbierta() && TERMINAN[tipo]) { armado = null; pedirMarca(tipo); return; }
     if (armado !== tipo) { armar(tipo); return; }
     if (armadoTimer) clearTimeout(armadoTimer);
-    if (tipo === '@deshacer') {
-      var um = ultimaMarca();
-      if (um) { marcas = marcas.filter(function (x) { return x.id !== um.id; }); persistirMarcas(); mensaje('Marca borrada: ' + ETIQUETA[um.tipo]); }
-      armado = null; pintarJornada(); return;
-    }
-    nuevaMarca(tipo);
+    armado = null;
+    if (tipo === '@deshacer') { deshacerMarca(); return; }
+    pedirMarca(tipo);
   }
   $('jbotones').addEventListener('click', tocarJornada);
   $('mas').addEventListener('click', tocarJornada);
 
+  function pintarClasesHoy() {
+    var hoy = claveDia(Date.now());
+    var l = ST.clases.filter(function (c) { return c.fecha === hoy; }).sort(function (a, b) { return (a.ini || 0) - (b.ini || 0); });
+    if (!l.length) { $('clasesHoy').innerHTML = '<div id="vacio">Todavía no hay clases hoy.</div>'; return; }
+    $('clasesHoy').innerHTML = l.map(function (c) {
+      var a = alumnoPorId(c.alumnoId);
+      return '<button class="b chico" type="button" data-a="clase" data-x="' + c.id + '"><span class="fila-al"><span class="nom">' +
+        (c.ini ? hmTxt(new Date(c.ini)) + ' · ' : '') + esc(nombreAl(a)) + '<br><small style="color:#8a97a6">' +
+        (c.abierta ? 'en curso' : durTxt(c.min)) + (c.fase ? ' · fase ' + c.fase : '') + (c.tipo === 'examen' ? ' · examen' : '') + '</small></span>' +
+        '<span class="chip ' + (c.estado === 'hecha' ? 'f3' : (c.estado === 'prevista' ? 'hoy' : 'baja')) + '">' + c.estado + '</span></span></button>';
+    }).join('');
+  }
   /* ---------- guardar un checkpoint ---------- */
   function cercano(p, salvoId) {
     if (!p) return null;
@@ -601,7 +837,7 @@
       ts: inst.ts.toISOString(),
       lat: p ? p.lat : null, lng: p ? p.lng : null,
       acc: p ? Math.round(p.acc) : null, vel: p ? p.v : null,
-      texto: texto
+      texto: texto, c: claseAct
     };
     var c = cercano(p, e.id);
     entradas.unshift(e);
@@ -745,25 +981,542 @@
     }
   });
 
-  /* ---------- aviso de copia pendiente ---------- */
+  /* ---------- pantallas (v5) ---------- */
+  var pila = [], actual = null, filtroAl = 'activos', busca = '';
+  var ACC = {};
+  function O() { return $('otra'); }
+  function raiz(fn) { pila = []; actual = fn; render(); }
+  function abrir(fn) { pila.push(actual); try { history.pushState({ p: pila.length }, ''); } catch (e) {} actual = fn; render(); }
+  function volver() { if (pila.length) { try { history.back(); return; } catch (e) {} actual = pila.pop(); render(); } else raiz(null); }
+  window.addEventListener('popstate', function () { if (pila.length) { actual = pila.pop(); render(); } });
+  function render() {
+    if (!actual) { $('hoy').style.display = ''; O().style.display = 'none'; pintarClasesHoy(); pintarJornada(); }
+    else { $('hoy').style.display = 'none'; O().style.display = 'block'; actual(); window.scrollTo(0, 0); }
+    var n = actual === pantAlumnos ? 'alumnos' : (actual === pantCopias ? 'copias' : (!actual ? 'hoy' : ''));
+    var bs = document.querySelectorAll('#nav button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = bs[i].getAttribute('data-n') === n ? 'on' : '';
+  }
+  function atras() { return '<button class="b chico centro" type="button" data-a="volver" style="margin-top:0">← Volver</button>'; }
+  O().addEventListener('click', function (ev) {
+    var b = ev.target;
+    while (b && b !== O() && !(b.getAttribute && b.getAttribute('data-a'))) b = b.parentNode;
+    if (!b || !b.getAttribute) return;
+    var a = b.getAttribute('data-a');
+    if (ACC[a]) ACC[a](b.getAttribute('data-x'), b);
+  });
+  $('nav').addEventListener('click', function (ev) {
+    var n = ev.target.getAttribute && ev.target.getAttribute('data-n');
+    if (n === 'hoy') raiz(null);
+    else if (n === 'alumnos') raiz(pantAlumnos);
+    else if (n === 'copias') raiz(pantCopias);
+  });
+  ACC.volver = function () { volver(); };
+  function chipEstado(a) {
+    var c = { fase1: 'f1', fase2: 'f2', fase3: 'f3', pendiente: 'pend', apto: 'apto', baja: 'baja' }[a.estado] || '';
+    return '<span class="chip ' + c + '">' + ESTADOS[a.estado] + '</span>';
+  }
+  function filaAlumno(a, acc) {
+    return '<button class="b" type="button" data-a="' + acc + '" data-x="' + a.id + '"><span class="fila-al"><span class="nom">' + esc(nombreAl(a)) +
+      '<br><small style="color:#8a97a6;font-weight:400">' + hTxt(horasDe(a)) + (a.fechaExamen ? ' · examen ' + fechaCorta(a.fechaExamen) : '') +
+      (a.prueba ? ' · prueba' : '') + (a.revisar ? ' · revisar nombre' : '') + '</small></span>' + chipEstado(a) + '</span></button>';
+  }
+
+  /* ---- lista de alumnos ---- */
+  function listaFiltrada(f, q) {
+    var l = ST.alumnos.slice().sort(cmpAl);
+    q = (q || '').toLowerCase();
+    var sel = l.filter(function (a) {
+      if (f === 'activos') { if (a.estado === 'apto' || a.estado === 'baja' || a.estado === 'pendiente') return false; }
+      else if (f === 'pruebas') { if (!a.prueba) return false; }
+      else if (f !== 'todos' && a.estado !== f) return false;
+      return !q || (a.apellidos + ' ' + a.nombre).toLowerCase().indexOf(q) >= 0;
+    });
+    if (f === 'activos') sel = sel.filter(function (a) { return a.estado !== 'parado'; }).concat(sel.filter(function (a) { return a.estado === 'parado'; }));
+    return sel;
+  }
+  function pintarListaAl() {
+    var l = listaFiltrada(filtroAl, busca), h = '';
+    l.slice(0, 150).forEach(function (a) { h += filaAlumno(a, 'ficha'); });
+    if (l.length > 150) h += '<div class="sub">Se muestran 150 de ' + l.length + '. Usa el buscador.</div>';
+    $('listaAl').innerHTML = h || '<div class="sub">No hay nadie con este filtro.</div>';
+  }
+  function pantAlumnos() {
+    var hayP = ST.alumnos.some(function (a) { return a.prueba; });
+    var op = [['activos', 'En curso (parados al final)'], ['no_empezado', 'No empezados'], ['fase1', 'Fase 1'], ['fase2', 'Fase 2'], ['fase3', 'Fase 3'],
+      ['pendiente', 'Pendientes de resultado'], ['parado', 'Parados'], ['apto', 'Aptos'], ['baja', 'Bajas'], ['pruebas', 'Solo de prueba'], ['todos', 'Todos']];
+    O().innerHTML = '<div class="pant"><h2>Alumnos (' + ST.alumnos.length + ')</h2>' +
+      '<input type="search" id="busca" placeholder="Buscar por apellidos o nombre" value="' + esc(busca) + '">' +
+      '<select id="filtro">' + op.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === filtroAl ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+      '<button class="b azul" type="button" data-a="alta">+ Alta de alumno</button>' +
+      '<div id="listaAl"></div>' +
+      '<button class="b" type="button" data-a="examen">Examen: marcar quién se presenta</button>' +
+      (hayP ? '<button class="b rojo" type="button" data-a="borrarPrueba">Borrar los alumnos de prueba</button>'
+        : '<button class="b" type="button" data-a="crearPrueba">Crear 3 alumnos ficticios</button>') + '</div>';
+    $('busca').addEventListener('input', function () { busca = this.value; pintarListaAl(); });
+    $('filtro').addEventListener('change', function () { filtroAl = this.value; pintarListaAl(); });
+    pintarListaAl();
+  }
+  ACC.alta = function () { abrir(function () { pantFicha(null); }); };
+  ACC.ficha = function (id) { abrir(function () { pantFicha(id); }); };
+  ACC.crearPrueba = function () {
+    var datos = [['Alumno', 'PRUEBA A', 'fase1'], ['Alumno', 'PRUEBA B', 'fase3'], ['Alumno', 'PRUEBA C', 'no_empezado']];
+    datos.forEach(function (d) { ST.alumnos.push({ id: nuevoId('a'), nombre: d[0], apellidos: d[1], estado: d[2], fechaExamen: null, prueba: true, revisar: false, faseAnterior: null, histHoras: 0, histExamenes: 0, nota: '', creado: Date.now() }); });
+    sync('alumnos'); toast('Creados 3 alumnos de prueba.'); pantAlumnos();
+  };
+  ACC.borrarPrueba = function () {
+    var ids = ST.alumnos.filter(function (a) { return a.prueba; }).map(function (a) { return a.id; });
+    var cl = ST.clases.filter(function (c) { return ids.indexOf(c.alumnoId) >= 0; });
+    if (!window.confirm('Se borrarán ' + ids.length + ' alumnos de prueba, sus ' + cl.length + ' clases y la ruta de esas clases. No se puede deshacer. ¿Seguro?')) return;
+    var cids = cl.map(function (c) { return c.id; });
+    puntosDeClases(cids, true).then(function () {
+      ST.clases = ST.clases.filter(function (c) { return cids.indexOf(c.id) < 0; });
+      ST.alumnos = ST.alumnos.filter(function (a) { return !a.prueba; });
+      var ab = claseAbierta(); claseAct = ab ? ab.id : null;
+      sync('alumnos'); sync('clases'); toast('Borrados los alumnos de prueba.'); pantAlumnos();
+    });
+  };
+
+  /* ---- ficha ---- */
+  var fa = null;   // alumno en edición (nuevo o existente)
+  function leerFicha() {
+    if (!fa || !$('fNombre')) return;
+    fa.nombre = $('fNombre').value.trim() || fa.nombre;
+    fa.apellidos = $('fApel').value.trim();
+    var nuevoEst = $('fEstado').value;
+    if (nuevoEst !== fa.estado) {
+      if ((nuevoEst === 'parado' || nuevoEst === 'baja' || nuevoEst === 'pendiente') && faseNum(fa)) fa.faseAnterior = fa.estado;
+      fa.estado = nuevoEst;
+    }
+    fa.fechaExamen = $('fFecha').value || null;
+    fa.revisar = $('fRev').checked;
+    fa.prueba = $('fPrueba').checked;
+  }
+  function pantFicha(id) {
+    var nuevo = !id;
+    if (nuevo) { if (!fa || fa.id) fa = { id: null, nombre: '', apellidos: '', estado: 'no_empezado', fechaExamen: null, prueba: false, revisar: false, faseAnterior: null, histHoras: 0, histExamenes: 0, nota: '', creado: Date.now() }; }
+    else fa = alumnoPorId(id);
+    if (!fa) { raiz(pantAlumnos); return; }
+    var h = '<div class="pant">' + atras() + '<h2>' + (nuevo ? 'Alta de alumno' : esc(nombreAl(fa))) + '</h2>' +
+      '<label>Nombre</label><input type="text" id="fNombre" value="' + esc(fa.nombre) + '">' +
+      '<label>Apellidos (si son hermanos, añade 1 o 2 al apellido)</label><input type="text" id="fApel" value="' + esc(fa.apellidos) + '">' +
+      '<label>Estado</label><select id="fEstado">' + ORDEN_ESTADOS.map(function (e) { return '<option value="' + e + '"' + (e === fa.estado ? ' selected' : '') + '>' + ESTADOS[e] + '</option>'; }).join('') + '</select>' +
+      '<label>Fecha de examen (opcional)</label><input type="date" id="fFecha" value="' + (fa.fechaExamen || '') + '">' +
+      '<label class="check"><input type="checkbox" id="fRev"' + (fa.revisar ? ' checked' : '') + '> Revisar el nombre (dudoso)</label>' +
+      '<label class="check"><input type="checkbox" id="fPrueba"' + (fa.prueba ? ' checked' : '') + '> Alumno de prueba</label>';
+    if (!nuevo) {
+      h += '<div class="li">Horas: <b>' + hTxt(horasDe(fa)) + '</b>' + (fa.histHoras ? ' (' + hTxt(fa.histHoras) + ' anteriores a la app)' : '') +
+        (fa.faseAnterior && (fa.estado === 'parado' || fa.estado === 'baja' || fa.estado === 'pendiente') ? '<br>Estaba en ' + ESTADOS[fa.faseAnterior] : '') + '</div>';
+      if (fa.estado === 'pendiente') h += '<button class="b ok" type="button" data-a="resApto">Resultado: APTO</button><button class="b rojo centro" type="button" data-a="resNoApto">Resultado: NO apto (vuelve a fase 3)</button>';
+    }
+    h += '<button class="b ok" type="button" data-a="guardarFicha">Guardar</button>';
+    if (!nuevo) {
+      h += '<h2>Clases</h2>';
+      var cl = clasesDe(fa.id);
+      h += cl.length ? cl.map(function (c) {
+        return '<button class="b chico" type="button" data-a="clase" data-x="' + c.id + '"><span class="fila-al"><span class="nom">' + fechaCorta(c.fecha) + ' · ' + (c.abierta ? 'en curso' : durTxt(c.min)) +
+          (c.fase ? ' · fase ' + c.fase : '') + (c.tipo === 'examen' ? ' · examen' : '') + (c.manual ? ' · a mano' : '') + '</span><span class="chip ' + (c.estado === 'hecha' ? 'f3' : (c.estado === 'prevista' ? 'hoy' : 'baja')) + '">' + c.estado + '</span></span></button>';
+      }).join('') : '<div class="sub">Aún no tiene clases.</div>';
+      h += '<button class="b" type="button" data-a="claseMano">+ Añadir una clase a mano</button>' +
+        '<button class="b" type="button" data-a="clasePrev">+ Añadir una clase prevista</button>';
+      if (fa.prueba) h += '<button class="b rojo" type="button" data-a="borrarUno">Borrar este alumno de prueba</button>';
+    }
+    O().innerHTML = h + '</div>';
+  }
+  function guardarFichaSilencioso() {
+    leerFicha();
+    if (fa && fa.id === null) return false;
+    if (fa) sync('alumnos');
+    return true;
+  }
+  ACC.guardarFicha = function () {
+    leerFicha();
+    if (!fa.nombre) { toast('Falta el nombre.', true); return; }
+    var nuevo = fa.id === null;
+    if (nuevo) {
+      var igual = ST.alumnos.filter(function (a) { return a.apellidos.toLowerCase() === fa.apellidos.toLowerCase() && fa.apellidos; });
+      if (igual.length && !fa.avisoHerm) {
+        fa.avisoHerm = true;
+        if (!window.confirm('Ya hay ' + nombreAl(igual[0]) + ' con los mismos apellidos. Si son hermanos, añade 1 o 2 al apellido. ¿Guardar así?')) return;
+      }
+      delete fa.avisoHerm;
+      fa.id = nuevoId('a'); ST.alumnos.push(fa);
+    }
+    sync('alumnos');
+    toast('Guardado: ' + nombreAl(fa));
+    if (nuevo) { var id = fa.id; fa = null; volver(); } else pantFicha(fa.id);
+  };
+  ACC.resApto = function () { leerFicha(); fa.estado = 'apto'; fa.histExamenes = (fa.histExamenes || 0) + 1; sync('alumnos'); pantFicha(fa.id); };
+  ACC.resNoApto = function () { leerFicha(); fa.estado = 'fase3'; fa.histExamenes = (fa.histExamenes || 0) + 1; sync('alumnos'); pantFicha(fa.id); };
+  ACC.borrarUno = function () {
+    var id = fa.id, cl = clasesDe(id).map(function (c) { return c.id; });
+    if (!window.confirm('Se borrará ' + nombreAl(fa) + ', sus ' + cl.length + ' clases y la ruta de esas clases. No se puede deshacer. ¿Seguro?')) return;
+    puntosDeClases(cl, true).then(function () {
+      ST.clases = ST.clases.filter(function (c) { return cl.indexOf(c.id) < 0; });
+      ST.alumnos = ST.alumnos.filter(function (a) { return a.id !== id; });
+      var ab = claseAbierta(); claseAct = ab ? ab.id : null;
+      sync('alumnos'); sync('clases'); fa = null; toast('Borrado.'); volver();
+    });
+  };
+  ACC.claseMano = function () {
+    if (!guardarFichaSilencioso()) return;
+    var al = fa;
+    abrir(function () { pantClase({ id: null, alumnoId: al.id, estado: 'hecha', tipo: 'practica', fecha: claveDia(Date.now()), prevMin: 60, min: 60, ini: null, fin: null, fase: faseNum(al), manual: true, informeId: null, nota: '', abierta: false }, true); });
+  };
+  ACC.clasePrev = function () {
+    if (!guardarFichaSilencioso()) return;
+    var al = fa;
+    abrir(function () { pantClase({ id: null, alumnoId: al.id, estado: 'prevista', tipo: 'practica', fecha: claveDia(Date.now() + 86400000), prevMin: 60, min: 60, ini: null, fin: null, fase: faseNum(al), manual: true, informeId: null, nota: '', abierta: false }, true); });
+  };
+
+  /* ---- clase ---- */
+  var cd = null;
+  function leerClase() {
+    if (!cd || !$('cFecha')) return;
+    if (!cd.informeId) cd.fecha = $('cFecha').value || cd.fecha;
+    cd.estado = $('cEstado').value; cd.tipo = $('cTipo').value;
+    cd.fase = parseInt($('cFase').value, 10) || 0; cd.nota = $('cNota').value;
+  }
+  function pantClase(c, nueva) {
+    if (typeof c === 'string') c = clasePorId(c);
+    if (!c) { raiz(null); return; }
+    cd = c;
+    var al = alumnoPorId(c.alumnoId);
+    var real = c.ini && c.fin ? 'Real: ' + hmTxt(new Date(c.ini)) + ' a ' + hmTxt(new Date(c.fin)) + ' (' + minTxt(c.fin - c.ini) + ')' : (c.ini ? 'Empezó a las ' + hmTxt(new Date(c.ini)) : 'Sin hora real (clase a mano o prevista)');
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>' + (nueva ? 'Clase nueva' : 'Clase') + '</h2><div class="gt">' + esc(nombreAl(al)) + '</div>' +
+      '<div class="sub">' + real + '</div>' +
+      '<label>Fecha de la clase' + (c.informeId ? ' (ya está en un informe: no se puede cambiar)' : '') + '</label><input type="date" id="cFecha" value="' + c.fecha + '"' + (c.informeId ? ' disabled' : '') + '>' +
+      '<label>Tiempo que cuenta</label><div class="paso"><button type="button" data-a="cmin" data-x="-30">−</button><div class="v">' + durTxt(c.min) + '</div><button type="button" data-a="cmin" data-x="30">+</button></div>' +
+      '<label>Estado</label><select id="cEstado">' + ['prevista', 'hecha', 'anulada'].map(function (e) { return '<option' + (e === c.estado ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select>' +
+      '<label>Tipo</label><select id="cTipo">' + [['practica', 'Práctica'], ['examen', 'Examen']].map(function (e) { return '<option value="' + e[0] + '"' + (e[0] === c.tipo ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select>' +
+      '<label>Fase del alumno al dar la clase</label><select id="cFase">' + [0, 1, 2, 3].map(function (n) { return '<option value="' + n + '"' + (n === c.fase ? ' selected' : '') + '>' + (n ? 'Fase ' + n : 'Sin fase') + '</option>'; }).join('') + '</select>' +
+      '<label>Nota</label><input type="text" id="cNota" value="' + esc(c.nota || '') + '">' +
+      '<div class="sub" id="cPuntos"></div>' +
+      '<button class="b ok" type="button" data-a="guardarClase">Guardar clase</button>' +
+      (nueva || c.abierta ? '' : '<button class="b rojo" type="button" data-a="borrarClase">Quitar esta clase</button>') + '</div>';
+    if (c.id) puntosClase(c.id).then(function (n) { var e = $('cPuntos'); if (e) e.textContent = n + ' puntos de ruta ligados a esta clase.'; });
+  }
+  ACC.clase = function (id) { abrir(function () { pantClase(id, false); }); };
+  ACC.cmin = function (d) { leerClase(); cd.min = Math.max(0, Math.min(600, cd.min + parseInt(d, 10))); pantClase(cd, cd.id === null); };
+  ACC.guardarClase = function () {
+    leerClase();
+    if (cd.id === null) { cd.id = nuevoId('c'); ST.clases.push(cd); }
+    sync('clases'); toast('Clase guardada.');
+    pintarClasesHoy();
+    if (pila.length) volver(); else render();
+  };
+  ACC.borrarClase = function () {
+    if (!window.confirm('¿Quitar esta clase? La ruta que se grabó se conserva, pero sin ligar a ninguna clase.')) return;
+    var id = cd.id;
+    puntosDeClases([id], false).then(function () {
+      ST.clases = ST.clases.filter(function (c) { return c.id !== id; });
+      sync('clases'); toast('Clase quitada.'); pintarClasesHoy(); volver();
+    });
+  };
+
+  /* ---- examen (versión mínima) ---- */
+  var selEx = {};
+  function pantExamen() {
+    var l = ST.alumnos.filter(function (a) { return a.estado === 'fase3'; }).sort(cmpAl);
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Examen</h2><div class="sub">Salen los alumnos en fase 3. Cada uno recibe una clase de examen de 1 h y pasa a «Pendiente de resultado».</div>' +
+      '<label>Fecha del examen</label><input type="date" id="eFecha" value="' + claveDia(Date.now()) + '">' +
+      (l.length ? l.map(function (a) { return '<label class="check"><input type="checkbox" data-e="' + a.id + '"' + (selEx[a.id] ? ' checked' : '') + '> ' + esc(nombreAl(a)) + '</label>'; }).join('') : '<div class="sub">No hay nadie en fase 3.</div>') +
+      '<button class="b ok" type="button" data-a="hacerExamen">Registrar examen</button></div>';
+  }
+  ACC.examen = function () { selEx = {}; abrir(pantExamen); };
+  O().addEventListener('change', function (ev) { var e = ev.target.getAttribute && ev.target.getAttribute('data-e'); if (e) selEx[e] = ev.target.checked; });
+  ACC.hacerExamen = function () {
+    var f = $('eFecha').value || claveDia(Date.now()), n = 0;
+    ST.alumnos.forEach(function (a) {
+      if (!selEx[a.id] || a.estado !== 'fase3') return;
+      ST.clases.push({ id: nuevoId('c'), alumnoId: a.id, estado: 'hecha', tipo: 'examen', fecha: f, prevMin: 60, min: 60, ini: null, fin: null, fase: 3, manual: true, informeId: null, nota: '', abierta: false });
+      a.faseAnterior = 'fase3'; a.estado = 'pendiente'; n++;
+    });
+    if (!n) { toast('No has marcado a nadie.', true); return; }
+    sync('alumnos'); sync('clases'); toast('Examen registrado para ' + n + ' alumnos.'); raiz(pantAlumnos);
+  };
+
+  /* ---- selector de alumno para empezar clase ---- */
+  var buscaSel = '';
+  function pintarListaSel() {
+    var q = buscaSel.toLowerCase();
+    var l = ST.alumnos.filter(function (a) { return ['no_empezado', 'fase1', 'fase2', 'fase3'].indexOf(a.estado) >= 0; }).sort(cmpAl)
+      .concat(ST.alumnos.filter(function (a) { return a.estado === 'parado'; }).sort(cmpAl))
+      .filter(function (a) { return !q || (a.apellidos + ' ' + a.nombre).toLowerCase().indexOf(q) >= 0; });
+    $('listaSel').innerHTML = l.slice(0, 100).map(function (a) { return filaAlumno(a, 'elegir'); }).join('') || '<div class="sub">No hay nadie. Da de alta al alumno en la pantalla Alumnos.</div>';
+  }
+  function pantSelector() {
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>¿Con quién es la clase?</h2><input type="search" id="buscaSel" placeholder="Buscar" value="' + esc(buscaSel) + '"><div id="listaSel"></div></div>';
+    $('buscaSel').addEventListener('input', function () { buscaSel = this.value; pintarListaSel(); });
+    pintarListaSel();
+  }
+  ACC.elegir = function (id) { flujo.alumnoId = id; if (!flujo.prevMin) flujo.prevMin = 60; abrir(pantInicio); };
+  function pantInicio() {
+    var a = alumnoPorId(flujo.alumnoId), ahora = Date.now();
+    var aviso = a.estado === 'no_empezado' ? 'Pasará a fase 1.' : (a.estado === 'parado' ? 'Vuelve a ' + ESTADOS[a.faseAnterior || 'fase1'] + '.' : '');
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Empezar clase</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' +
+      '<div class="sub">' + ESTADOS[a.estado] + ' · ' + hTxt(horasDe(a)) + ' hechas</div>' + (aviso ? '<div class="aviso-b">' + aviso + '</div>' : '') +
+      '<label>Duración prevista (cambia de 30 en 30 min)</label><div class="paso"><button type="button" data-a="pmin" data-x="-30">−</button><div class="v">' + durTxt(flujo.prevMin) + '</div><button type="button" data-a="pmin" data-x="30">+</button></div>' +
+      '<div class="sub">Ahora son las ' + hmTxt(new Date(ahora)) + ' · sale a las ' + hmTxt(new Date(ahora + flujo.prevMin * 60000)) + '</div>' +
+      '<button class="b ok" type="button" data-a="empezar">Empezar la clase</button></div>';
+  }
+  ACC.pmin = function (d) { flujo.prevMin = Math.max(30, Math.min(300, flujo.prevMin + parseInt(d, 10))); pantInicio(); };
+  ACC.empezar = function () {
+    buscaSel = '';
+    var tipo = flujo.tipo === 'siguiente_clase' ? 'siguiente_clase' : 'inicio_clase';
+    var fl = flujo; flujo = null;
+    nuevaMarca(tipo, fl);
+    raiz(null);
+  };
+  /* ---- fin de clase ---- */
+  function pantFin() {
+    var ab = claseAbierta();
+    if (!ab) { flujo.tipo === 'siguiente_clase' ? abrir(pantSelector) : (nuevaMarca(flujo.tipo, flujo), raiz(null)); return; }
+    var a = alumnoPorId(ab.alumnoId), ahora = Date.now();
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Fin de clase</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' +
+      '<div class="li">Real: ' + hmTxt(new Date(ab.ini)) + ' → ' + hmTxt(new Date(ahora)) + ' = <b>' + minTxt(ahora - ab.ini) + '</b></div>' +
+      '<label>Tiempo que cuenta</label><div class="paso"><button type="button" data-a="fmin" data-x="-30">−</button><div class="v">' + durTxt(flujo.cierre.min) + '</div><button type="button" data-a="fmin" data-x="30">+</button></div>' +
+      '<button class="b ok" type="button" data-a="finSeguir">' + (flujo.tipo === 'siguiente_clase' ? 'Seguir: elegir al siguiente' : 'Terminar la clase (' + ETIQUETA[flujo.tipo].toLowerCase() + ')') + '</button></div>';
+  }
+  ACC.fmin = function (d) { flujo.cierre.min = Math.max(0, Math.min(600, flujo.cierre.min + parseInt(d, 10))); pantFin(); };
+  ACC.finSeguir = function () {
+    if (flujo.tipo === 'siguiente_clase') { buscaSel = ''; abrir(pantSelector); return; }
+    var fl = flujo; flujo = null;
+    nuevaMarca(fl.tipo, fl);
+    raiz(null);
+  };
+  /* ---------- copia completa y restaurar (v5) ---------- */
   function pendientes() {
-    var n = 0, i;
+    var n = nPend, i;
     for (i = 0; i < entradas.length; i++) if (new Date(entradas[i].ts).getTime() > ultimaCopia) n++;
     for (i = 0; i < marcas.length; i++) if (new Date(marcas[i].ts).getTime() > ultimaCopia) n++;
-    for (i = 0; i < ruta.length; i++) if (ruta[i][0] > ultimaCopia) n++;
     return n;
   }
   function pintarCopia() {
-    var n = pendientes(), box = $('copia');
-    if (!n) { box.style.display = 'none'; return; }
+    var n = pendientes(), cambios = (META.cambio || 0) > ultimaCopia, box = $('copia');
+    if (!n && !cambios) { box.style.display = 'none'; return; }
     box.style.display = 'block';
     var edad = ultimaCopia ? Date.now() - ultimaCopia : null;
     box.className = (edad === null || edad > 12 * 3600000) ? 'urgente' : '';
-    box.textContent = 'Copia pendiente: ' + n + ' datos sin guardar fuera del móvil' +
+    box.textContent = 'Copia pendiente: ' + (n ? n + ' datos de ruta y jornada' : 'cambios en alumnos o clases') + ' sin guardar fuera del móvil' +
       (ultimaCopia ? ' (última copia: ' + fechaTxt(new Date(ultimaCopia)) + ' ' + hmTxt(new Date(ultimaCopia)) + ')' : ' (todavía no has hecho ninguna copia)');
   }
   setInterval(pintarCopia, 60000);
+  function copiaHecha() { ultimaCopia = Date.now(); nPend = 0; metaSet('copia', ultimaCopia); pintarCopia(); }
 
+  function b64(u8) { var s = '', n = 0x8000; for (var i = 0; i < u8.length; i += n) s += String.fromCharCode.apply(null, u8.subarray(i, i + n)); return btoa(s); }
+  function gzip(txt) {
+    if (typeof CompressionStream === 'undefined') return Promise.resolve(null);
+    try {
+      var cs = new CompressionStream('gzip'), w = cs.writable.getWriter();
+      w.write(new TextEncoder().encode(txt)); w.close();
+      return new Response(cs.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function gunzip(u8) {
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('Este móvil no sabe abrir copias comprimidas'));
+    var ds = new DecompressionStream('gzip'), w = ds.writable.getWriter();
+    w.write(u8); w.close();
+    return new Response(ds.readable).text();
+  }
+  function codificarPuntos(pts, clases) {
+    var idx = {}; clases.forEach(function (c, i) { idx[c.id] = i + 1; });
+    pts.sort(function (a, b) { return a.t - b.t; });
+    var o = { T: [], LA: [], LO: [], A: [], V: [], C: [] }, pt = 0, pla = 0, plo = 0;
+    pts.forEach(function (p) {
+      var la = Math.round(p.la * 1e6), lo = Math.round(p.lo * 1e6);
+      o.T.push(p.t - pt); o.LA.push(la - pla); o.LO.push(lo - plo);
+      o.A.push(p.a === null || p.a === undefined ? -1 : p.a);
+      o.V.push(p.v === null || p.v === undefined ? -1 : Math.round(p.v * 10));
+      o.C.push(p.c && idx[p.c] ? idx[p.c] : 0);
+      pt = p.t; pla = la; plo = lo;
+    });
+    return o;
+  }
+  function decodificarPuntos(o, clases) {
+    var l = [], t = 0, la = 0, lo = 0;
+    for (var i = 0; i < o.T.length; i++) {
+      t += o.T[i]; la += o.LA[i]; lo += o.LO[i];
+      l.push({ t: t, la: la / 1e6, lo: lo / 1e6, a: o.A[i] < 0 ? null : o.A[i], v: o.V[i] < 0 ? null : o.V[i] / 10, c: o.C[i] ? (clases[o.C[i] - 1] ? clases[o.C[i] - 1].id : null) : null });
+    }
+    return l;
+  }
+  function construirCopia(pts) {
+    return {
+      app: 'AUTO', v: 5, fecha: new Date().toISOString(),
+      alumnos: ST.alumnos, clases: ST.clases, checkpoints: entradas, marcas: marcas, zonas: ST.zonas, pois: ST.pois, informes: ST.informes,
+      meta: { ajRuta: AJ_RUTA },
+      puntos: codificarPuntos(pts, ST.clases)
+    };
+  }
+  function borrarCopiasViejas() {
+    if (!Ficheros || !Ficheros.readdir) return Promise.resolve();
+    return Ficheros.readdir({ path: '', directory: 'CACHE' }).then(function (r) {
+      var l = (r && r.files || []).map(function (f) { return typeof f === 'string' ? f : f.name; }).filter(function (n) { return /^AUTO copia .*\.autocopia$/.test(n); });
+      return Promise.all(l.map(function (n) { return Ficheros.deleteFile({ path: n, directory: 'CACHE' })['catch'](function () {}); }));
+    })['catch'](function () {});
+  }
+  var ultimoArchivo = null;   // para las pruebas en ordenador
+  function hacerCopia(auto) {
+    toast('Preparando la copia…');
+    return puntosTodos().then(function (pts) {
+      var obj = construirCopia(pts), txt = JSON.stringify(obj);
+      return gzip(txt).then(function (gz) { return { gz: gz, txt: txt, obj: obj, n: pts.length }; });
+    }).then(function (r) {
+      var nombre = 'AUTO copia ' + claveDia(Date.now()) + '.autocopia';
+      var resumen = ST.alumnos.length + ' alumnos, ' + ST.clases.length + ' clases, ' + r.n + ' puntos de ruta y ' + entradas.length + ' checkpoints';
+      ultimoArchivo = { nombre: nombre, gz: r.gz, txt: r.txt };
+      if (NATIVO && Ficheros && Compartir) {
+        return borrarCopiasViejas().then(function () {
+          return Ficheros.writeFile(r.gz ? { path: nombre, data: b64(r.gz), directory: 'CACHE' } : { path: nombre, data: r.txt, directory: 'CACHE', encoding: 'utf8' });
+        }).then(function (f) {
+          return Compartir.share({ title: nombre, files: [f.uri], dialogTitle: 'Envía la copia a tu correo y al WhatsApp del trabajo' });
+        }).then(function () {
+          copiaHecha();
+          toast('Copia «' + nombre + '» compartida (' + resumen + '). No puedo comprobar que haya llegado: mira que esté en tu correo o en el WhatsApp.');
+        });
+      }
+      var blob = new Blob([r.gz || r.txt], { type: 'application/octet-stream' });
+      var url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = nombre; document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+      copiaHecha();
+      toast('Archivo «' + nombre + '» descargado (' + resumen + ').');
+    })['catch'](function (err) {
+      var t = String(err && err.message ? err.message : err);
+      if (/cancel/i.test(t)) toast('Has cancelado: la copia NO se ha guardado.', true);
+      else toast('No se pudo preparar la copia (' + t + ').', true);
+    });
+  }
+
+  var modoFichero = '', copiaLeida = null;
+  function leerCopiaFichero(file) {
+    return file.arrayBuffer().then(function (buf) {
+      var u = new Uint8Array(buf);
+      return (u[0] === 0x1f && u[1] === 0x8b) ? gunzip(u) : new TextDecoder().decode(u);
+    }).then(function (txt) {
+      var o = JSON.parse(txt);
+      if (!o || o.app !== 'AUTO' || !o.puntos) throw new Error('este archivo no es una copia de AUTO');
+      return o;
+    });
+  }
+  function pantRestaurar() {
+    var o = copiaLeida;
+    if (!o) { raiz(pantCopias); return; }
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Importar copia</h2>' +
+      '<div class="li">Copia del <b>' + fechaTxt(new Date(o.fecha)) + ' ' + hmTxt(new Date(o.fecha)) + '</b><br>' + o.alumnos.length + ' alumnos<br>' + o.clases.length + ' clases<br>' +
+      o.puntos.T.length + ' puntos de ruta<br>' + o.checkpoints.length + ' checkpoints</div>' +
+      '<div class="aviso-b">Esto REEMPLAZA todo lo que hay ahora en el móvil (' + ST.alumnos.length + ' alumnos, ' + ST.clases.length + ' clases). Lo de ahora que no esté en la copia se pierde.</div>' +
+      '<button class="b rojo" type="button" data-a="aplicarCopia">Sí, reemplazar todo</button></div>';
+  }
+  ACC.aplicarCopia = function () {
+    var o = copiaLeida;
+    var t = tx(NOMBRES_ST.concat(['puntos', 'meta']), 'readwrite');
+    NOMBRES_ST.concat(['puntos', 'meta']).forEach(function (n) { t.objectStore(n).clear(); });
+    var mapa = { alumnos: o.alumnos, clases: o.clases, checkpoints: o.checkpoints, marcas: o.marcas, zonas: o.zonas || [], pois: o.pois || [], informes: o.informes || [] };
+    Object.keys(mapa).forEach(function (n) { mapa[n].forEach(function (x) { t.objectStore(n).put(x); }); });
+    decodificarPuntos(o.puntos, o.clases).forEach(function (p) { t.objectStore('puntos').add(p); });
+    t.objectStore('meta').put({ k: 'migrado', v: { fecha: Date.now(), e: 0, r: 0, m: 0 } });
+    t.objectStore('meta').put({ k: 'copia', v: Date.parse(o.fecha) || Date.now() });
+    if (o.meta && o.meta.ajRuta) t.objectStore('meta').put({ k: 'ajRuta', v: o.meta.ajRuta });
+    finTx(t).then(cargarTodo).then(cargarHoy).then(function () {
+      copiaLeida = null; pintarJornada(); pintarClasesHoy(); pintarCopia(); pintarRuta();
+      toast('Copia importada: ' + ST.alumnos.length + ' alumnos y ' + ST.clases.length + ' clases.');
+      raiz(pantCopias);
+    })['catch'](function (e) { toast('No se pudo importar: ' + (e && e.message ? e.message : e), true); });
+  };
+
+  // lista de alumnos desde un CSV (separado por ;): nombre;apellidos;estado;fecha_examen;horas_previas;examenes_previos;revisar;nota
+  function cargarListaAlumnos(txt) {
+    if (ST.alumnos.some(function (a) { return a.prueba; })) { toast('Primero borra los alumnos de prueba (pantalla Alumnos).', true); return; }
+    var lin = txt.replace(/^\ufeff/, '').split(/\r?\n/).filter(function (l) { return l.trim(); });
+    var cab = lin.shift().split(';').map(function (s) { return s.trim().toLowerCase(); });
+    if (cab.indexOf('nombre') < 0 || cab.indexOf('apellidos') < 0) { toast('El archivo no tiene las columnas nombre y apellidos.', true); return; }
+    var col = function (c, n) { var i = cab.indexOf(n); return i < 0 ? '' : (c[i] || '').trim(); };
+    var hay = {}; ST.alumnos.forEach(function (a) { hay[(a.apellidos + '|' + a.nombre).toLowerCase()] = 1; });
+    var n = 0, om = 0, rev = 0;
+    lin.forEach(function (l) {
+      var c = l.split(';'), nom = col(c, 'nombre'), ap = col(c, 'apellidos');
+      if (!nom && !ap) return;
+      if (hay[(ap + '|' + nom).toLowerCase()]) { om++; return; }
+      var est = col(c, 'estado'); if (!ESTADOS[est]) est = 'apto';
+      var r = !!col(c, 'revisar');
+      ST.alumnos.push({
+        id: nuevoId('a') + n, nombre: nom || '(sin nombre)', apellidos: ap, estado: est, fechaExamen: col(c, 'fecha_examen') || null, prueba: false, revisar: r,
+        faseAnterior: null, histHoras: parseFloat(col(c, 'horas_previas').replace(',', '.')) || 0, histExamenes: parseInt(col(c, 'examenes_previos'), 10) || 0, nota: col(c, 'nota'), creado: Date.now()
+      });
+      n++; if (r) rev++;
+    });
+    sync('alumnos');
+    toast('Cargados ' + n + ' alumnos (' + om + ' repetidos sin cargar, ' + rev + ' con el nombre por revisar).');
+    pantCopias();
+  }
+  $('fichero').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var modo = modoFichero;
+    if (modo === 'copia') {
+      leerCopiaFichero(f).then(function (o) { copiaLeida = o; abrir(pantRestaurar); })['catch'](function (e) { toast('No se pudo leer la copia: ' + (e && e.message ? e.message : e), true); });
+    } else if (modo === 'alumnos') {
+      f.text().then(cargarListaAlumnos)['catch'](function (e) { toast('No se pudo leer el archivo: ' + e, true); });
+    }
+    this.value = '';
+  });
+  ACC.importarCopia = function () { modoFichero = 'copia'; $('fichero').click(); };
+  ACC.importarAlumnos = function () { modoFichero = 'alumnos'; $('fichero').click(); };
+  ACC.copiaYa = function () { hacerCopia(false); };
+
+  function pantCopias() {
+    var P = AJ_RUTA;
+    O().innerHTML = '<div class="pant"><h2>Copias y ajustes</h2>' +
+      '<div class="li">' + ST.alumnos.length + ' alumnos · ' + ST.clases.length + ' clases · ' + entradas.length + ' checkpoints<br>' +
+      (ultimaCopia ? 'Última copia: ' + fechaTxt(new Date(ultimaCopia)) + ' ' + hmTxt(new Date(ultimaCopia)) : 'Todavía no hay ninguna copia') + '</div>' +
+      '<button class="b ok" type="button" data-a="copiaYa">Guardar copia ahora</button>' +
+      '<div class="sub">Se abre el menú de compartir con el archivo ya puesto: elige tu correo o el WhatsApp del trabajo. Esto mismo se abre solo al terminar la jornada.</div>' +
+      '<button class="b" type="button" data-a="importarCopia">Importar copia (reemplaza todo)</button>' +
+      '<button class="b" type="button" data-a="csv">Exportar la ruta y los checkpoints a Excel (CSV)</button>' +
+      '<button class="b" type="button" data-a="importarAlumnos">Cargar lista de alumnos (CSV)</button>' +
+      '<h2>Ruta: cuándo guarda un punto</h2>' +
+      '<div class="sub">Si vas despacio (a pie) y faltan puntos, baja los metros.</div>' +
+      '<div style="display:flex;gap:8px"><button class="b centro' + (P.p === 'coche' ? ' azul' : '') + '" type="button" data-a="preset" data-x="coche">Coche</button>' +
+      '<button class="b centro' + (P.p === 'paseo' ? ' azul' : '') + '" type="button" data-a="preset" data-x="paseo">Paseo a pie</button></div>' +
+      '<label>Como mucho un punto cada…</label><div class="paso"><button type="button" data-a="aj" data-x="s:-1">−</button><div class="v">' + P.s + ' s</div><button type="button" data-a="aj" data-x="s:1">+</button></div>' +
+      '<label>…y solo si te has movido al menos…</label><div class="paso"><button type="button" data-a="aj" data-x="m:-1">−</button><div class="v">' + P.m + ' m</div><button type="button" data-a="aj" data-x="m:1">+</button></div>' +
+      '<div class="sub">' + (P.prec ? 'Con mala señal GPS pide algo más de movimiento (para no dibujar temblores).' : 'No se tiene en cuenta la precisión del GPS.') + '</div>' +
+      '<button class="b rojo" type="button" data-a="vaciar">Vaciar TODO el móvil (después de la copia)</button></div>';
+  }
+  function guardarAj() { metaSet('ajRuta', AJ_RUTA); pantCopias(); }
+  ACC.preset = function (p) { AJ_RUTA = p === 'coche' ? { p: 'coche', s: 7, m: 5, prec: true } : { p: 'paseo', s: 7, m: 2, prec: false }; guardarAj(); };
+  ACC.aj = function (x) {
+    var d = x.split(':'), k = d[0], v = parseInt(d[1], 10);
+    AJ_RUTA = { p: 'a medida', s: AJ_RUTA.s, m: AJ_RUTA.m, prec: AJ_RUTA.prec };
+    AJ_RUTA[k] = Math.max(k === 's' ? 2 : 1, Math.min(k === 's' ? 60 : 50, AJ_RUTA[k] + v));
+    guardarAj();
+  };
+  ACC.vaciar = function () {
+    var sin = pendientes();
+    if (!window.confirm('Se borrará TODO lo de este móvil: alumnos, clases, ruta, checkpoints. ¿Ya guardaste la copia?' + (sin ? '\n\nOJO: hay ' + sin + ' datos que NO están en ninguna copia.' : ''))) return;
+    var t = tx(NOMBRES_ST.concat(['puntos']), 'readwrite');
+    NOMBRES_ST.concat(['puntos']).forEach(function (n) { t.objectStore(n).clear(); });
+    finTx(t).then(cargarTodo).then(cargarHoy).then(function () { avisoLleno = false; pintarJornada(); pintarClasesHoy(); pintar(); pintarRuta(); pintarCopia(); toast('Todo vaciado.'); pantCopias(); });
+  };
+  ACC.csv = function () {
+    puntosTodos().then(function (pts) {
+      pts.sort(function (a, b) { return a.t - b.t; });
+      var rr = pts.map(function (p) { return [p.t, p.la, p.lo, p.a, p.v]; });
+      if (!entradas.length && !rr.length && !marcas.length) { toast('No hay nada que exportar.', true); return; }
+      var d = new Date(), nombre = 'anotaciones-' + d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate()) + '-' + dos(d.getHours()) + dos(d.getMinutes()) + '.csv';
+      var csv = construirCsv(rr);
+      if (NATIVO && Ficheros && Compartir) {
+        return Ficheros.writeFile({ path: nombre, data: csv, directory: 'CACHE', encoding: 'utf8' }).then(function (r) {
+          return Compartir.share({ title: 'AUTO ' + nombre, files: [r.uri], dialogTitle: 'Guardar o enviar el CSV' });
+        }).then(function () { toast('CSV «' + nombre + '» compartido.'); });
+      }
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = nombre; document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+      toast('Archivo «' + nombre + '» descargado.');
+    })['catch'](function (err) { var t = String(err && err.message ? err.message : err); toast(/cancel/i.test(t) ? 'Has cancelado.' : 'No se pudo preparar el CSV (' + t + ').', true); });
+  };
   /* ---------- exportar para Excel ---------- */
   function celda(s) {
     s = String(s).replace(/[\r\n]+/g, ' ');
@@ -773,7 +1526,7 @@
   function coma(n) { return n.toFixed(6).replace('.', ','); }
   function comaV(v) { return (v === null || v === undefined) ? '' : v.toFixed(1).replace('.', ','); }
 
-  function construirCsv() {
+  function construirCsv(ruta) {
     var filas = ['Tipo;Fecha;Hora;Latitud;Longitud;Precisión (m);Velocidad (km/h);Texto;Mapa;Posición;Fase'];
     var todos = [], i, ord = marcasOrdenadas();
     for (i = 0; i < entradas.length; i++) {
@@ -804,7 +1557,7 @@
         x.pos, NOMBRE_FASE[x.fase] || ''
       ].join(';'));
     }
-    var dias = kmPorDia(), claves = Object.keys(dias).sort();
+    var dias = kmPorDia(ruta), claves = Object.keys(dias).sort();
     for (i = 0; i < claves.length; i++) {
       var k = dias[claves[i]], p = claves[i].split('-');
       filas.push(['resumen', p[2] + '/' + p[1] + '/' + p[0], '', '', '', '', '',
@@ -813,46 +1566,6 @@
     }
     return '\ufeff' + filas.join('\r\n') + '\r\n';
   }
-  function copiaHecha() { ultimaCopia = Date.now(); guardarClave(CLAVE_COPIA, ultimaCopia, 'la fecha de la copia'); pintarCopia(); }
-
-  $('exportar').addEventListener('click', function () {
-    if (!entradas.length && !ruta.length && !marcas.length) { mensaje('No hay nada que guardar todavía.', true); return; }
-    var d = new Date();
-    var nombre = 'anotaciones-' + d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate()) + '-' + dos(d.getHours()) + dos(d.getMinutes()) + '.csv';
-    var csv = construirCsv();
-    var resumen = entradas.length + ' checkpoints, ' + marcas.length + ' marcas de jornada y ' + ruta.length + ' puntos de ruta.';
-    if (NATIVO && Ficheros && Compartir) {
-      Ficheros.writeFile({ path: nombre, data: csv, directory: 'CACHE', encoding: 'utf8' }).then(function (r) {
-        return Compartir.share({ title: 'AUTO ' + nombre, files: [r.uri], dialogTitle: 'Guardar o enviar la copia' });
-      }).then(function () {
-        copiaHecha();
-        mensaje('Copia «' + nombre + '» compartida: ' + resumen);
-      }).catch(function (err) {
-        var t = String(err && err.message ? err.message : err);
-        if (/cancel/i.test(t)) mensaje('Has cancelado: la copia NO se ha guardado.', true);
-        else mensaje('No se pudo preparar la copia (' + t + ').', true);
-      });
-      return;
-    }
-    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = nombre;
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
-    copiaHecha();
-    mensaje('Archivo «' + nombre + '» descargado (mira en Descargas): ' + resumen);
-  });
-
-  $('vaciar').addEventListener('click', function () {
-    if (!entradas.length && !ruta.length && !marcas.length) return;
-    var sin = pendientes();
-    var aviso = sin ? '\n\nOJO: hay ' + sin + ' datos que NO están en ninguna copia.' : '';
-    if (window.confirm('Se borrarán los ' + entradas.length + ' checkpoints, las ' + marcas.length + ' marcas y los ' + ruta.length + ' puntos de ruta de este móvil. ¿Ya guardaste la copia?' + aviso)) {
-      entradas = []; ruta = []; marcas = []; ultimoReg = null; avisoLleno = false;
-      persistir(); persistirRuta(); persistirMarcas(); pintar(); pintarRuta(); pintarJornada(); mensaje('Todo vaciado.');
-    }
-  });
 
   /* ---------- mapa ---------- */
   var mapa = null, capa = null, capaBase = null, tilesMal = 0;
@@ -875,14 +1588,14 @@
       capa = L.layerGroup().addTo(mapa);
       mapa.setView([43.18, -2.47], 11);
     }
-    setTimeout(function () { mapa.invalidateSize(); pintarMapa(); }, 150);
+    setTimeout(function () { mapa.invalidateSize(); cargarMapa(); }, 150);
   }
   var textoInfo = '';
   function pintarInfoMapa() { var i = $('mapaInfo'); if (!tilesMal) { i.className = ''; i.textContent = textoInfo; } }
-  function pintarMapa() {
+  function pintarMapa(ruta) {
     if (!mapa) return;
     capa.clearLayers();
-    var desde = $('periodo').value === 'hoy' ? inicioDia(Date.now()) : 0;
+    var desde = $('periodo').value === 'hoy' ? inicioDia(Date.now()) : inicioDia(Date.now()) - 6 * 86400000;
     var ord = marcasOrdenadas(), todos = [], i;
     var seg = null, prev = null;
     function cerrarTramo() {
@@ -930,21 +1643,42 @@
     if (!todos.length) { $('mapaInfo').className = ''; $('mapaInfo').textContent = 'Todavía no hay ruta en este periodo.'; }
   }
   $('mapaBox').addEventListener('toggle', function () { if ($('mapaBox').open) abrirMapa(); });
-  $('periodo').addEventListener('change', pintarMapa);
+  $('periodo').addEventListener('change', cargarMapa);
+
+  function cargarMapa() {
+    var desde = $('periodo').value === 'hoy' ? inicioDia(Date.now()) : inicioDia(Date.now()) - 6 * 86400000;
+    puntosRango(desde, Date.now() + 86400000).then(pintarMapa);
+  }
 
   /* ---------- arranque ---------- */
-  cargar();
-  pintar();
-  pintarBoton();
-  pintarRuta();
-  pintarJornada();
-  pintarCopia();
-  pintarPantalla();
-  pintarFondo();
-  pedirAvisos().then(arrancarGps);   // primero el permiso del aviso, después el de la ubicación
-  mantenerPantalla();
-  if (!NATIVO && !SR) mensaje('Este navegador no dicta por voz. Abre la página en Chrome.', true);
-  if (!almacenOk) mensaje('Ojo: este navegador no deja guardar datos. Guarda la copia cuanto antes.', true);
+  $('clasesHoy').addEventListener('click', function (ev) {
+    var b = ev.target;
+    while (b && b !== this && !(b.getAttribute && b.getAttribute('data-a'))) b = b.parentNode;
+    if (b && b.getAttribute && ACC[b.getAttribute('data-a')]) ACC[b.getAttribute('data-a')](b.getAttribute('data-x'), b);
+  });
+  function iniciar() {
+    pintar();
+    pintarBoton();
+    pintarRuta();
+    pintarJornada();
+    pintarClasesHoy();
+    pintarCopia();
+    pintarPantalla();
+    pintarFondo();
+    render();
+    pedirAvisos().then(arrancarGps);   // primero el permiso del aviso, después el de la ubicación
+    mantenerPantalla();
+    if (!NATIVO && !SR) mensaje('Este navegador no dicta por voz. Abre la página en Chrome.', true);
+  }
+  window.__auto = { ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
+    puntosTodos: puntosTodos, alLeer: alLeer, abrirDB: abrirDB };
+  if (!window.indexedDB) {
+    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v5.</div>');
+  } else {
+    abrirDB().then(cargarTodo).then(migrar).then(cargarHoy).then(iniciar)['catch'](function (e) {
+      document.body.insertAdjacentHTML('afterbegin', '<div class="aviso-b">No se pudo abrir el guardado del móvil: ' + esc(String(e && e.message ? e.message : e)) + '</div>');
+    });
+  }
 })();
 </script>
 </body>
