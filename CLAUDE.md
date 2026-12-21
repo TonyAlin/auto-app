@@ -1,0 +1,83 @@
+# AUTO: reglas y decisiones
+
+App de Android para dar clases de conducir: graba la ruta y anota zonas, puntos y ejercicios por alumno.
+Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
+
+## Cómo trabajamos
+- Español de España, de tú, frases cortas y sin jerga.
+- Nada se ejecuta sin el «adelante» de Tony. Con el «adelante» dado, se sube a GitHub sin volver a preguntar.
+- Cada entrega lleva: qué cambia y qué no se toca, qué queda fuera, y el estado de cada cosa (probado en el móvil real / solo en ordenador / sin probar).
+- Lo que propone Claude y Tony no ha aprobado se dice como tal.
+- Juntar los cambios en una sola versión: cada subida a `main` que toque la app fabrica una nueva.
+- Nombres de alumnos y copias de datos, nunca en GitHub. Pruebas con alumnos ficticios.
+- La clave de firma no se cambia: obligaría a desinstalar y se perderían los datos.
+- «si la diseña un tuercebotas como yo, no puede ser compleja»
+
+## Dónde está cada cosa
+- `www/index.html`: la app entera.
+- `.github/workflows/fabricar.yml`: fabrica y publica el archivo de instalación.
+- `LEEME.txt`: guía de instalación.
+
+## Decisiones
+**Datos y alumnos**
+- Los datos viven en el móvil. El Excel, la agenda y la ficha DGT siguen en paralelo hasta probar la app.
+- Situaciones: no empezado, 3 fases, pendiente de resultado, apto, parado, baja.
+- Clases de lunes a sábado.
+
+**Horas**
+- Solo cuenta la hora facturada, en medias horas. Clase normal, 2 h; si se alarga, la ajusta Tony.
+- Examen: 1 h por alumno. Mínimo, 140 h al mes.
+
+**Jornada y km**
+- Botones: iniciar jornada, inicio de clase, fin de clase, fin de jornada.
+- La ruta solo se graba con la jornada abierta. «Fin de jornada deja de grabar la ruta.»
+- «Los km aparecen de la última anotacion que se tenga y se pueden corregir.» Se piden al iniciar y al terminar la jornada.
+
+**Fases y exámenes**
+- Manejo, circulación (al superar 13 h) y examen (al poner fecha o si ya hizo uno). Siempre se pueden fijar a mano.
+- «Comienza examen» y «Final de examen»: recorrido en morado, no va a los alumnos.
+- No apto: borra la fecha y suma un examen. Si no se hizo, no cuenta.
+
+**Estacionamientos**
+- Botón en la pantalla del alumno; se elige el tipo y de ahí salta al cronómetro.
+- Batería, línea, diagonal, parada y jaula. Parada, sin cronómetro.
+- Objetivos en examen: línea 1:30, batería 1:10, jaula 1:00, diagonal 0:50. En circulación, un tercio más. Manejo no se evalúa. Mal desde 2:00.
+- Guía interna por tipo: 50 % buenos en circulación, 80 % en examen.
+
+**Mapa**
+- Sin pasar, muy oscuro; pasado, en gris; fase examen, despejado. Colores de fase: rojo, naranja, verde.
+- Zonas y puntos editables; radio de 20 a 50 m.
+- Puntos: stop simple y doble (izquierda o derecha), ceda, ceda difícil, glorieta, paso de peatones, semáforo, estrechamiento, cruce, otro. Tramos: carril de aceleración y de deceleración, con inicio y fin.
+- Mapa del IGN por internet, de momento.
+
+## Puesto por Claude, sin revisar por Tony
+- El fin de jornada no para el servicio de ubicación ni quita el aviso «grabando».
+- No se cierra la jornada con una clase abierta.
+- El cronómetro arranca al tocar el tipo.
+- «No se hizo» quita la hora de examen.
+- Los km de cada clase se calculan solos.
+- v8: tamaños de nombres y puntos en cada zoom.
+
+## Descartado
+- «Paseo a pie»: la app es para el coche, y parado marcaba muchos puntos.
+- «Últimos 7 días»: se quieren ver las clases acumuladas de cada alumno.
+- Botón «Descanso»: entre clases suman km y no tiempo.
+- Entregar una versión por partes.
+- Sonido o vibración al acercarse a un punto: de momento.
+- Un solo tiempo de 1:15 y «3 seguidos en 2 días»: el dominio va por tipo.
+- Google Drive: poco espacio.
+
+## Pendiente
+- **Mapa:** señal de stop con sentido; colores por tipo; zona que cambia de gris con su ejercicio pendiente; espejos y entrada/salida de glorieta; limpiar glorietas; mapa sin internet.
+- **Clase y alumno:** aviso de cercanía para validar; ejercicios acumulados (1 vez al día); comprobaciones con coche parado; pantalla sin bajar; clases específicas; plantillas de curso; estimación de horas; borrar alumno sin clases.
+- **Jornada y examen:** repartir la diferencia de km; aviso de jornada abierta; quitar «grabando»; alarma de GPS perdido; «No molestar» en examen; total de estacionamientos del día.
+- **Informes:** semanal de oficina; ficha DGT con km (3 o 6 cifras); propuestos a examen en el orden de Tony; horas por mes y año; bolsa de horas; medias y nota de examen.
+- **Copias:** autoguardado, notificación, envío automático a correo y WhatsApp.
+- Revisar y simplificar botones y pantallas.
+- **Sin decidir:** agenda con WhatsApp, cancelaciones, ejercicios clave por alumno.
+- **Por comprobar:** AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung.
+- **Por hablar:** el porcentaje de cada zona se mide sobre toda su superficie, no solo sobre las calles; en zonas grandes apenas sube.
+
+## Versiones
+- **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
+- **v7 (21/12/2026):** primera con la clave de firma fija. Las anteriores salían cada una con una clave distinta, y por eso no se instalaban encima.

@@ -3,6 +3,7 @@ name: Fabricar AUTO
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'LEEME.txt']
   workflow_dispatch:
 
 permissions:
@@ -84,6 +85,13 @@ jobs:
           }
           EOF
 
+      - name: Poner el número de versión
+        run: |
+          G=android/app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"8.${{ github.run_number }}\"/" $G
+          grep -q "versionCode ${{ github.run_number }}" $G
+          grep -n "version" $G
+
       - name: Aceptar licencias de Android
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
@@ -97,5 +105,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v7.apk
-          gh release create "v7-${{ github.run_number }}" AUTO-v7.apk --title "AUTO v7 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v7.apk en el móvil."
+          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v8.apk
+          gh release create "v8-${{ github.run_number }}" AUTO-v8.apk --title "AUTO v8 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v8.apk en el móvil."
