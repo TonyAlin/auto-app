@@ -77,27 +77,40 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 - **Copias:** autoguardado, notificación, envío automático a correo y WhatsApp.
 - Revisar y simplificar botones y pantallas.
 - **Sin decidir:** agenda con WhatsApp, cancelaciones, ejercicios clave por alumno.
-- **Por comprobar:** AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung.
+- **Por comprobar:** AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung. Uso comercial y geolocalización de trabajadores.
+- **Riesgo sin resolver:** la clave de firma está dentro del repositorio público.
 - **Por decidir:** repositorio público o privado; tamaños de nombres y puntos del mapa, tras verlos en el móvil.
 - **Después de probar la ruta en el móvil:** parar el servicio de ubicación y quitar «grabando» al terminar la jornada.
 - **Por hablar:** el porcentaje de cada zona se mide sobre toda su superficie, no solo sobre las calles; en zonas grandes apenas sube.
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 04:10.
+Actualizado: 22/12/2026, 04:50.
+
+**Probado en el móvil real (v8):**
+- [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
+- Sin confirmar: si se instaló encima de la v7 o desinstalando antes, y si los datos siguen.
 
 **Probado en ordenador, con alumnos ficticios (39 comprobaciones, todas bien):** jornada y km, inicio y fin de clase, deshacer, examen y recorrido en morado, resultado «no apto», fases, cronómetro, zonas y puntos, porcentaje de zona, copia e importación, descuento de 1 examen a los 6 propuestos (una sola vez), datos intactos al reabrir. La barra del reloj, simulada aparte.
 
 **Comprobado en el archivo publicado:** misma firma que la v7 y número de versión mayor (8 frente a 1).
 
 **Sin probar en el móvil real:**
-- [ ] Instalar la v8 encima de la v7 sin perder datos (antes, guardar copia; si no deja, no desinstalar)
+- [ ] Confirmar si la v8 se instaló encima de la v7 y si los datos siguen
 - [ ] El título se ve entero bajo la barra del reloj
 - [ ] Ruta con la pantalla apagada, sin huecos
 - [ ] Dictado
 - [ ] Compartir la copia al terminar la jornada, y que llegue
 - [ ] Fondo del mapa, y tamaño de nombres y puntos
 - [ ] Carga del archivo de zonas y puntos
-- [ ] Uso real de jornada, clase, examen y cronómetro
+- [ ] Uso real de jornada y km, clase, examen y recorrido en morado, y cronómetro
+- [ ] Fases, resultado de examen y pantalla del alumno
+- [ ] Descuento de 1 examen a los 6 propuestos
+- [ ] Tipos de punto, carriles, grises, «Zona delicada» (desplegable de Copias) y botones «en construcción»
+- [ ] Porcentaje de zona aclarada por alumno
+
+**Sin probar en ningún sitio:** resultado «apto», «el examen no se hizo», cargar lista de alumnos, exportar a Excel, unir y dividir zonas.
+
+**Heredado de la v7 (según el traspaso del 21/12):** fabricada e instalada desinstalando antes, abre, muestra la pantalla de importar copia y batería «No restringido». Última copia que consta: 21/12, 19:39.
 
 ## Diario
 Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
@@ -111,11 +124,16 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Repositorio privado: propuesto por Claude. Tony: «De momento, no pasa nada». Sigue público, sin decidir.
 - Tony pide una versión para instalar y probar «sin necesidad de probar la v7». Se hace la v8 con todo lo de la v7.
 - Tony da el «Adelante» a la v8 y a este archivo.
-- 00:06: v8 subida, fabricada y publicada (v8-8).
+- 00:06: v8 subida; publicada unos minutos después (v8-8).
 
 **22/12/2026, 04:10**
 - Decidido: la regla de apuntar en el momento (ver «Cómo trabajamos»).
 
+**22/12/2026, 04:28 a 04:50**
+- 04:28: datos entregados para el acta AUT0004, sin cambiar nada.
+- Probado en el móvil: v8 instalada; a las 04:39, ruta parada con 0 puntos por no haber jornada abierta.
+- Decidido: cerrar AUT0004-Code y seguir en AUT0005-CODE. En ella, probar la v8 y anotar mejoras para la v9, sin versión nueva ni tocar el programa.
+
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
-- **v7 (21/12/2026):** primera con la clave de firma fija. Las anteriores salían cada una con una clave distinta, y por eso no se instalaban encima.
+- **v7 (21/12/2026):** primera con la clave de firma fija. Las dos anteriores que se compararon (v4-5 y v4-6) llevaban claves distintas, y por eso no se instalaban encima.
