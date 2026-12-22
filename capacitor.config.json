@@ -2,6 +2,11 @@
   "appId": "es.tonyalin.auto",
   "appName": "AUTO",
   "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  },
   "android": {
     "useLegacyBridge": true
   }

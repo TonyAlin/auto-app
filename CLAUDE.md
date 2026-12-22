@@ -47,7 +47,7 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 - Guía interna por tipo: 50 % buenos en circulación, 80 % en examen.
 
 **Mapa**
-- Sin pasar, oscuro pero menos que en la v8 (cambiado por Tony el 22/12/2026, 05:17; antes, «muy oscuro»); pasado, en gris; fase examen, despejado. Colores de fase: rojo, naranja, verde.
+- Desde la v9: sin pasar, niebla blanca densidad media; pasado, niebla ligera; fase examen, despejado. Antes: sin pasar, oscuro pero menos que en la v8 (cambiado por Tony el 22/12/2026, 05:17; antes, «muy oscuro»); pasado, en gris; fase examen, despejado. Colores de fase: rojo, naranja, verde.
 - Zonas y puntos editables; radio de 20 a 50 m.
 - Puntos: stop simple y doble (izquierda o derecha), ceda, ceda difícil, glorieta, paso de peatones, semáforo, estrechamiento, cruce, otro. Tramos: carril de aceleración y de deceleración, con inicio y fin.
 - Mapa del IGN por internet, de momento.
@@ -220,9 +220,10 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - v10: niveles con su lista de pendientes y las zonas que se destapan; clases extra, zonas críticas, valoración con horas previstas y aviso de glorietas; lo que sigue sin decidir.
 - Orden: Claude hace la v9 y la prueba en ordenador sin subirla; Tony elige el tono de la niebla entre 3; después se publica.
 
-**Niebla (22/12/2026, 22:16):** Tony manda una foto de niebla real y pide «imitar algo asi para la pantalla todo niebla». Pasa a ser blanca, con textura de nube y bordes difuminados. Claude le envía 3 muestras (suave, media y densa); falta que elija.
+**Niebla (22/12/2026, 22:16):** Tony manda una foto de niebla real y pide «imitar algo asi para la pantalla todo niebla». Pasa a ser blanca, con textura de nube y bordes difuminados. Claude le envía 3 muestras (suave, media y densa); elige la **media** (22:31): «Empecemos por la media y dejamos anotadas las otras dos para poder modificarla si fuera necesario».
+- Valores en `www/index.html` (`DENSIDAD` y `QUITA_PASADO`): suave, .50 y .75; **media, .72 y .80**; densa, .90 y .85.
 
-**Estado de la v9 (22:16):** hecha y probada en ordenador, sin subir. 73 comprobaciones con alumnos ficticios y 22 con un móvil simulado, todas bien. Se publica cuando Tony elija la niebla.
+**Estado de la v9 (22:31):** publicada. Probada en ordenador: 73 comprobaciones con alumnos ficticios y 22 con un móvil simulado, todas bien. Falta el móvil real.
 
 **Planes de Tony (22:00):** el 23/12 prueba la v9 y se valora en otro chat o sesión. De vacaciones hasta el 4 (enero): las pantallas que faltan (informes, agendas «y lo que surja»). Las pruebas de circulación, con su coche, «sin computar km», porque el de la autoescuela va al taller.
 
@@ -315,7 +316,25 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 21:56: Tony cierra los estacionamientos: 2 minutos para todos, botón «Con ayuda» y pantalla aprobada de momento.
 - 22/12/2026, 22:00: Tony aprueba el reparto y da paso a hacer la v9 hoy.
 - 22/12/2026, 22:16: v9 hecha y probada en ordenador, sin subir. Enviadas las 3 muestras de niebla.
+- 22/12/2026, 22:31: Tony elige la niebla media. Se publica la v9.
+
+**Para probar en el móvil (v9), 23/12:**
+- [ ] Se instala encima de la v8 y los datos siguen
+- [ ] Se ven la hora y los iconos de arriba
+- [ ] El GPS y el aviso «grabando» arrancan al iniciar la jornada y desaparecen al terminarla
+- [ ] Al iniciar la jornada propone los km de la última (206.472, si no se ha apuntado otra)
+- [ ] Ruta con la pantalla apagada, igual que en la v8
+- [ ] Puntos descartados por mala señal: cuántos salen
+- [ ] Clase: puntos del GPS, mapa en desplegable y «Volver a la clase»
+- [ ] Estacionamientos: PARAR, fallos, BIEN o MAL
+- [ ] Mapa del alumno: niebla, puntos al acercarse y nombres sin pisarse
+- [ ] Checkpoints: salen de Hoy tras la copia; corregir, mover y borrar en el mapa
+- [ ] Alumnos: nombre delante, selector con números, sin «parado»
+- [ ] Examen: «No apto» con lo que falló; quien no se examina
+
+**Puesto por Claude en la v9, sin revisar por Tony:** jornada empezada sin km (otro coche) no propone km al terminar; borde naranja en las zonas sin pisar; mala señal es peor de ±50 m; los puntos salen desde el zoom 13; si una ruta se sale de la cuadrícula, ese mapa se abre entero; sin jornada, lo dictado queda sin sitio.
 
 ## Versiones
+- **v9 (22/12/2026):** GPS solo con jornada abierta; niebla blanca; mapa solo con la cuadrícula y puntos al acercarse; checkpoints en el mapa; nombre delante y selector de alumnos con números; «parado» fuera; pantalla de clase con datos del GPS y «Volver a la clase»; estacionamientos con PARAR y fallos; observaciones al dar «No apto»; botones que dicen lo que hacen; puntos con mala señal descartados y contados. Probada en ordenador; falta el móvil.
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
 - **v7 (21/12/2026):** primera con la clave de firma fija. Las dos anteriores que se compararon (v4-5 y v4-6) llevaban claves distintas, y por eso no se instalaban encima.

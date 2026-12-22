@@ -1,7 +1,7 @@
-AUTO-v8 (app de Android) - GUIA PARA TONY
+AUTO-v9 (app de Android) - GUIA PARA TONY
 
 QUE ES
-La pagina AUTO-v8 metida dentro de una app. Graba la ruta aunque apagues la pantalla.
+La pagina AUTO-v9 metida dentro de una app. Graba la ruta aunque apagues la pantalla.
 La app solo se puede fabricar en GitHub (aqui no hay Android).
 
 COMO SE FABRICA
@@ -10,14 +10,14 @@ Se ve en la pestana "Actions": amarillo = en marcha, verde = hecha, rojo = fallo
 
 PASO 1 - Bajarla e instalarla en el movil
 1. En el movil, en Chrome: github.com/TonyAlin/auto-app/releases
-2. Baja AUTO-v8.apk.
+2. Baja AUTO-v9.apk.
 3. Abrelo. Android pedira permitir instalar apps de Chrome: permitelo. Si Google Play Protect avisa, "Instalar de todos modos".
 
 PASO 2 - Primer arranque
 1. Al abrir AUTO pide permiso de avisos: Permitir.
-2. Pide la ubicacion: elige "Mientras se usa la app" (o "Solo esta vez" NO).
+2. Al tocar "Iniciar jornada" por primera vez pide la ubicacion: elige "Mientras se usa la app" (o "Solo esta vez" NO).
 3. Pide el microfono la primera vez que dictas: Permitir.
-4. Arriba debe poner "Segundo plano: el servicio recibe posiciones" y en la barra del movil sale un aviso fijo "AUTO grabando la ruta".
+4. Con la jornada abierta, arriba debe poner "Segundo plano: el servicio recibe posiciones" y en la barra del movil sale un aviso fijo "AUTO grabando la ruta". Al terminar la jornada, el GPS se para y el aviso desaparece.
 
 PASO 3 - Ajustes del movil (una sola vez, imprescindible en Samsung)
 (Los nombres exactos pueden cambiar un poco en One UI 9.)
@@ -26,7 +26,7 @@ PASO 3 - Ajustes del movil (una sola vez, imprescindible en Samsung)
 3. Ajustes > Bateria > Limites de uso en segundo plano > "Apps que nunca se suspenden" > anadir AUTO.
 
 PASO 4 - Prueba de la ruta
-1. Abre AUTO, espera "GPS bien". Toca "Iniciar jornada".
+1. Abre AUTO, toca "Iniciar jornada" y espera "GPS bien".
 2. Apaga la pantalla con el boton lateral y haz un trayecto de unos 15 minutos.
 3. Al volver, enciende, abre AUTO y mira en "Mapa de la ruta" si la linea sale entera o con huecos.
 4. Si hay huecos, no toques nada: anota a que hora y pasamelo.
