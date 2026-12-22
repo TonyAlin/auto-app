@@ -326,6 +326,9 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Tony confirma: v9 instalada encima de la v8 y los datos siguen.
 - 22/12/2026, 23:03: Tony, tras mirar la v9: «Se lee hora y todo, nombres bien, y niebla correcta hasta que decida como hacer esa parte». La niebla vale de momento; cómo quedará, sin decidir.
 
+- 22/12/2026, 23:18: Tony aclara que «nombres bien» era la pantalla Alumnos.
+- 22/12/2026, 23:18: Tony ve que en las glorietas la línea de la ruta corta por el centro y pregunta (solo contestar, sin tocar código ni versión). Mirado en el programa: se guarda un punto cada 7 s como poco y con 5 m de avance; a 25 km/h son unos 50 m, de ahí el corte (deducido, sin comprobar con su ruta). El GPS ya lee cada segundo. Claude propone guardar más puntos solo en los giros y flechas de sentido; sin decidir.
+
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
