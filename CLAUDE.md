@@ -97,17 +97,17 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Fondo sin pasar: aclararlo. «El fondo es muy oscuro. Ahora por donde paso se ve como una linea sobre un lienzo negro».
 - Checkpoints: se conservan y solo se quitan de la lista de Hoy. En el mapa se podrán modificar, eliminar y mover, para ajustar la posición si se dictó tarde.
 
-**Por aclarar con Tony:**
-- Desde qué cercanía salen los puntos, y qué se ve de lejos. Propuesta de Claude: de lejos, solo los nombres de zona que quepan sin pisarse; los puntos, al acercarse a un pueblo.
-- Cuánto aclarar el fondo.
-- Checkpoints sin posición GPS: no pueden salir en el mapa. Propuesta de Claude: dejarlos en la lista de debajo, con corregir, borrar y colocar.
+**Propuesto por Claude y aprobado por Tony (22/12/2026, 05:21), sin ejecutar todavía:**
+- De lejos, solo los nombres de zona que quepan sin pisarse; los puntos aparecen al acercarse a un pueblo.
+- Fondo sin pasar: Claude prepara una imagen con 3 tonos y Tony elige. Tampoco se hace aún.
+- Checkpoints sin posición GPS: siguen en la lista de debajo del mapa, con corregir, borrar y colocar.
+- Errata del mapa del alumno: «1 clase de práctica», no «1 clases».
+- Al escribir en la ficha de un punto, el mapa no se queda fijo arriba, para que no tape la casilla. Tony lo confirma en el móvil: «no puedo escribir porque me lo tapa el mapa».
 
-**Visto por Claude, sin aprobar:**
-- El mapa del alumno dice «1 clases de práctica»; debería decir «1 clase de práctica».
-- Al escribir el nombre de un punto, el mapa fijo y el teclado tapan la casilla: no se ve lo que se escribe (captura de las 05:09).
+**Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 05:17.
+Actualizado: 22/12/2026, 05:21.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -164,6 +164,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 04:55: Tony confirma: «La instalé encima de la v7 y los datos siguen».
 - 22/12/2026, 05:04: primeras observaciones de Tony sobre la v8, con 4 capturas (ver «Para la v9»).
 - 22/12/2026, 05:17: Tony aclara puntos, fondo del mapa y checkpoints (ver «Para la v9»).
+- 22/12/2026, 05:21: Tony aprueba las propuestas para la v9 y pide no ejecutar nada hasta terminar las pruebas.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
