@@ -126,13 +126,14 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 
 **Nota del examen (22/12/2026, 17:08):**
 - Tony pregunta si la nota del examen va en la casilla «Nota» de la clase de examen. En la v8 no hay casilla propia: esa es de texto libre, sirve para apuntarla, pero la app no hace nada con ella.
-- Propuesta de Claude, sin aprobar: casilla propia al poner el resultado (apto o no apto), y que «Nota» de las clases pase a llamarse «Observaciones», para no confundirlas.
-- Por aclarar: qué se anota (número, faltas o las dos cosas). Va con lo pendiente de «medias y nota de examen».
+- Decidido por Tony (17:13), sin ejecutar: «Nota» de las clases pasa a llamarse «Observaciones».
+- Decidido por Tony (17:13), sin ejecutar: al marcar «No apto» sale una pantalla para escribir lo que él ha observado. «De momento por escrito. 3 o 4 palabras por examen que recoja lo mas grave como orientación». Ejemplos suyos: distancias laterales, acumulación de leves. Sirve para saber qué practicar más.
+- Propuesta de Claude, sin aprobar: que lo escrito se vea, con la fecha de cada examen, en la ficha del alumno y en su pantalla durante la clase.
 
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 17:08.
+Actualizado: 22/12/2026, 17:13.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -200,6 +201,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 08:09: primera clase real con la v8 en marcha. Tony pide el mapa en un desplegable y poder volver a la clase con seguridad.
 - 22/12/2026, 08:17: Tony aprueba el botón «Volver a la clase» y pide ver en la clase los puntos que va cogiendo el GPS.
 - 22/12/2026, 17:08: Tony pregunta dónde va la nota del examen (ver «Para la v9»).
+- 22/12/2026, 17:13: Tony aprueba «Observaciones» y pide una pantalla al dar «No apto» para escribir lo más grave.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
