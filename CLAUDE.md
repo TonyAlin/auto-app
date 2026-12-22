@@ -140,13 +140,14 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Propuesto por Claude y aprobado por Tony «de momento» (17:26), sin ejecutar: lo mismo en toda la app: sin preguntas en negativo y con botones que digan lo que hacen, no «sí» y «no».
 - Fecha de los exámenes hechos: ya queda guardada en la v8, en la ficha del alumno → «Clases», como «examen». Tony iba a mirarlo; no hace falta añadir nada.
 
-**Visto por Claude en la captura de la ficha, sin aprobar:**
-- La casilla «Móvil» sale blanca y pequeña, distinta de las demás; el icono del calendario sale negro sobre oscuro y apenas se ve.
+**Aspecto de la ficha del alumno (22/12/2026, 20:37):**
+- Aprobado por Tony, sin ejecutar: el icono del calendario, en claro. Ahora sale negro sobre oscuro y apenas se ve.
+- Casilla «Móvil» (sale blanca y pequeña): se deja como está. «de momento lo dejamos asi hasta que veamos si lo conecto con el wassp o no».
 
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 20:35.
+Actualizado: 22/12/2026, 20:37.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -220,6 +221,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 17:25: Tony descarta la pregunta «¿No se presenta?» porque se puede entender al revés.
 - 22/12/2026, 17:26: Tony aprueba de momento los botones sin negaciones y fija el criterio de simplificar.
 - 22/12/2026, 20:35: Tony aprueba ver en la clase la señal del GPS y hace cuánto se cogió el último punto.
+- 22/12/2026, 20:37: Tony aprueba aclarar el icono del calendario y deja la casilla «Móvil» como está, hasta decidir lo de WhatsApp.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
