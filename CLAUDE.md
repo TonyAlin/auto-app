@@ -115,7 +115,7 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 
 **Orden de los listados, pedido por Tony (22/12/2026, 06:56):**
 - Todos los listados de alumnos, por orden alfabético del nombre, no del apellido. «Yo, en mi dia a dia, les reconozco por el nombre».
-- Por aclarar: si también se escribe el nombre delante («Nombre Apellidos»). Propuesta de Claude: sí.
+- Decidido (06:56): «Sí, el nombre delante en toda la app». Se escribe «Nombre Apellidos»; a igual nombre, por apellido; el buscador sigue encontrando por los dos. Sin ejecutar.
 
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
@@ -183,6 +183,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 06:54: Tony quita «Parados» del selector de alumnos; en su hueco, «Solo de prueba».
 - 22/12/2026, 06:54: Tony decide quitar «parado» del todo: «Sí, quítalo del todo, también de la ficha».
 - 22/12/2026, 06:56: Tony pide ordenar los listados por el nombre.
+- 22/12/2026, 06:56: Tony decide el nombre delante del apellido en toda la app.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
