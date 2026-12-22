@@ -321,8 +321,12 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 22:55: v9 publicada (v9-9), con la misma firma que la v8 y número de versión 9. Enviada a Tony la guía de instalación; sin confirmar que la haya instalado.
 - 22/12/2026, 22:55: Tony pide el resumen para AUT0005-A y la introducción de AUT0006-CODE. Reparto: en AUT0006-CODE, «todas las pruebas de v9 y preparar la v10»; en el chat, «pensar y valorar».
 
+**22/12/2026, 23:01 (AUT0006-CODE)**
+- Empieza la sesión: Tony prueba la v9 en el móvil y aquí se anota y se prepara la v10. Lo de pensar y valorar va en el chat del proyecto. Sin versión nueva ni tocar el programa hasta su «adelante».
+- Tony confirma: v9 instalada encima de la v8 y los datos siguen.
+
 **Para probar en el móvil (v9), 23/12:**
-- [ ] Se instala encima de la v8 y los datos siguen
+- [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [ ] Se ven la hora y los iconos de arriba
 - [ ] El GPS y el aviso «grabando» arrancan al iniciar la jornada y desaparecen al terminarla
 - [ ] Al iniciar la jornada propone los km de la última (206.472, si no se ha apuntado otra)
