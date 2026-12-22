@@ -43,7 +43,7 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 **Estacionamientos**
 - Botón en la pantalla del alumno; se elige el tipo y de ahí salta al cronómetro.
 - Batería, línea, diagonal, parada y jaula. Parada, sin cronómetro.
-- Objetivos en examen: línea 1:30, batería 1:10, jaula 1:00, diagonal 0:50. En circulación, un tercio más. En manejo no hay objetivo de tiempo, pero sí «bien» o «mal» según pulse Tony, y sin tope de 2:00 (cambiado el 22/12/2026, 21:15; antes, «Manejo no se evalúa»). En las otras fases, mal desde 2:00.
+- (Tony, 22/12/2026, 21:53: en la v9 se quitan los objetivos por tipo; manda lo que él califica y más de 2:00 es mal. Lo que sigue es lo de la v8.) Objetivos en examen: línea 1:30, batería 1:10, jaula 1:00, diagonal 0:50. En circulación, un tercio más. En manejo no hay objetivo de tiempo, pero sí «bien» o «mal» según pulse Tony, y sin tope de 2:00 (cambiado el 22/12/2026, 21:15; antes, «Manejo no se evalúa»). En las otras fases, mal desde 2:00.
 - Guía interna por tipo: 50 % buenos en circulación, 80 % en examen.
 
 **Mapa**
@@ -200,7 +200,13 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
   | Parada | sin tiempo | sin tiempo |
 
   A los 2:00 se corta y pone «mal» solo. Porcentaje de buenos que se pide: 50 % en circulación, 80 % en examen.
-- Propuesta de Claude, sin aprobar: que en todas las fases mande lo que pulsa Tony, sin corte a los 2:00; el objetivo se queda a la vista solo como orientación.
+- ✅ Decidido por Tony (21:53), sin ejecutar. Sustituye a los objetivos de la tabla: «el tiempo es quizas lo de menos».
+  - Más de 2:00 es mal en todos los tipos. El tiempo sigue corriendo, pero a los 2:00 el botón se pone rojo. (En fase 1 consta que no hay tope.)
+  - Antes de los 2:00 lo decide Tony, por la ejecución: torcido, fuera de las líneas o si tiene que dar indicaciones.
+  - Botones para apuntar qué falla, según la normativa: bordillo (subirse a la acera), ejecución (mal colocado), señalización (falta el intermitente) y lugar inapropiado. Sin tabla de puntos: «Es mejor que yo pulse el boton correspondiente y luego califique el ejercicio como bien o mal. De esta forma queda anotado lo que falla y donde reforzar».
+- 🔆 Por aclarar: si el tope de 2:00 vale también en circulación; si dar indicaciones lleva su propio botón.
+- Propuesta de Claude, sin aprobar: tipo → PARAR → fallos (si los hay) → BIEN o MAL, que ya guarda, sin «Finalizar ejercicio»; y en el resumen del alumno, cuántas veces sale cada fallo en la fase actual.
+- Dato: los «bien» ya guardados que no contaban por pasarse del objetivo pasarán a contar. Los que la v8 cortó a los 2:00 seguirán como «mal».
 
 **Para revisar, comprobado por Claude con el Excel de la ruta (20:57):**
 - «Los km salen unos 20 por debajo del cuentakilómetros»: la diferencia fue de 14. Causa, vista por Tony y comprobada en el Excel (21:15): es el trayecto del final de la última clase al fin de jornada del 21/12 (19:16 a 19:39, 13,8 km). Ese día el fin de jornada no llevaba km apuntados, y la app propuso los del final de la última clase (206.279); el coche marcaba 206.293. El 22/12 el fin de jornada sí los lleva (206.472): al iniciar la siguiente jornada debe proponer esa cifra. Vigilar.
@@ -215,7 +221,7 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - v10: puntos 4 a 11 y ver el nivel, porque dependen de lo que está sin decidir.
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 21:19.
+Actualizado: 22/12/2026, 21:53.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -299,6 +305,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 20:57: Tony trae lo hablado en el chat del proyecto (11 decisiones y 8 asuntos sin decidir) y el Excel de la ruta. Anotado, con choques y reparto propuesto entre v9 y v10.
 - 22/12/2026, 21:15: Tony repasa los choques: 3 vuelven a AUT0005-A y el resto queda resuelto. Aclarados los 14 km.
 - 22/12/2026, 21:19: Tony resuelve los 3 choques del mapa y pide la tabla de estacionamientos para hacerla menos estricta.
+- 22/12/2026, 21:53: Tony cambia cómo se califican los estacionamientos: manda la ejecución, tope de 2:00 y botones de fallo.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
