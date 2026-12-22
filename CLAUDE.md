@@ -144,10 +144,15 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Aprobado por Tony, sin ejecutar: el icono del calendario, en claro. Ahora sale negro sobre oscuro y apenas se ve.
 - Casilla «Móvil» (sale blanca y pequeña): se deja como está. «de momento lo dejamos asi hasta que veamos si lo conecto con el wassp o no».
 
-**Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
+**Pruebas acabadas (Tony, 22/12/2026, 20:42): «He acabado las pruebas».** Falta su «adelante» para hacer la v9. Antes quedan por decidir:
+- Tono del fondo del mapa: Claude prepara la imagen con 3 tonos y Tony elige.
+- Ver lo escrito de cada «No apto» en la ficha y en la pantalla de la clase (propuesta de Claude).
+- Parar el servicio de ubicación y quitar «grabando» al terminar la jornada: esperaba a probar la ruta, y ya está probada (propuesta de Claude: incluirlo).
+
+**Cuándo (dicho a las 05:21):** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 20:37.
+Actualizado: 22/12/2026, 20:42.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -157,13 +162,15 @@ Actualizado: 22/12/2026, 20:37.
 - 22/12: tamaño de nombres y puntos, visto con el mapa alejado: a Tony le parece que siguen igual que en la v7. Sin dar por bueno.
 - [x] 22/12: clase empezada a las 08:00 en uso real; sale la pantalla del alumno con sus horas, la fase y la hora prevista de fin (captura de las 08:05).
 - [x] 22/12: examen real. Los aptos quedan como aptos y a los no aptos se les borra la fecha (lo dice Tony). Falla: al que no se presenta le sigue la fecha.
+- [x] 22/12: jornada completa con km, terminada a las 14:57. 2344 puntos y 178,1 km según la app; 179 km según el coche (1 km de diferencia). Reparto: clase 55,0; examen 30,2; resto 92,9.
+- [x] 22/12: la copia de las 14:57 consta como hecha en la app. Sin confirmar que haya llegado fuera del móvil.
 
 **Probado en ordenador, con alumnos ficticios (39 comprobaciones, todas bien):** jornada y km, inicio y fin de clase, deshacer, examen y recorrido en morado, resultado «no apto», fases, cronómetro, zonas y puntos, porcentaje de zona, copia e importación, descuento de 1 examen a los 6 propuestos (una sola vez), datos intactos al reabrir. La barra del reloj, simulada aparte.
 
 **Comprobado en el archivo publicado:** misma firma que la v7 y número de versión mayor (8 frente a 1).
 
 **Sin probar en el móvil real:**
-- [ ] Ruta con la pantalla apagada, sin huecos
+- [ ] Ruta con la pantalla apagada, sin huecos (por los km no parece haber huecos grandes; Tony no ha dicho si la apagó)
 - [ ] Dictado
 - [ ] Compartir la copia al terminar la jornada, y que llegue
 - [ ] Tamaño de nombres y puntos con el mapa cerca (visto en captura; sin opinión de Tony)
@@ -222,6 +229,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 17:26: Tony aprueba de momento los botones sin negaciones y fija el criterio de simplificar.
 - 22/12/2026, 20:35: Tony aprueba ver en la clase la señal del GPS y hace cuánto se cogió el último punto.
 - 22/12/2026, 20:37: Tony aprueba aclarar el icono del calendario y deja la casilla «Móvil» como está, hasta decidir lo de WhatsApp.
+- 22/12/2026, 20:42: Tony termina las pruebas de la v8. Ruta del día: 178,1 km en la app y 179 en el coche.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
