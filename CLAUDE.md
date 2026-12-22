@@ -152,8 +152,52 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 
 **Cuándo (dicho a las 05:21):** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
+## Hablado en el chat del proyecto (22/12/2026), traído por Tony a las 20:57
+«no ejecutes nada. Primero valoramos lo que tiene cabida en la v9 y el resto lo dejamos para la v10».
+
+**Decidido por Tony:**
+1. Mapa: que se vea solo la cuadrícula marcada, no toda Euskadi.
+2. Mapa del alumno: niebla densa (no negra) en lo no hecho. Ver de un vistazo su nivel y las zonas que faltan. Con zoom, ver los stops pasados (puede ir por fases).
+3. Pantalla del alumno: que se vea fácil lo que NO se ha hecho.
+4. Las clases con nivel se llaman «clases prácticas» y se dan en fase 1 y 2. Cada ejercicio, con su pantalla, y la ruta sigue grabando.
+5. Al terminar una clase práctica se destapa toda su zona, aunque quede a medias, y se sigue viendo el recorrido.
+6. Nivel superado: pasar a menos de 50 m del 50 % de los puntos del recorrido y que Tony marque «bien». Con «mal», no se supera y se repite.
+7. Quien está en un nivel superior da por sabidos los anteriores; se destapan sin recorrido pintado.
+8. Orden: 1, primera clase; 2, glorietas (recorrido tipo: el del 21/12); 3, valoración en Azkoitia y Azpeitia, con pantalla para apuntar las horas previstas; 4 a 6, estacionamientos (incluido diagonal), que no destapan mapa.
+9. «Clases extra» (puerto y autovía por Elgeta; Eibar-Arrate-Markina): destapan niebla, no suben nivel, no las hacen todos.
+10. Zonas críticas: paso obligado y cuentan como nivel.
+11. Glorietas: avisar «mejorar entradas en glorietas» con motivo: entra rápido sin observar, o frena desde demasiado lejos.
+
+**Sin decidir (no darlo por cerrado):**
+- Cómo casar la niebla con el nivel superado.
+- Niebla en la clase de valoración (sin destapar toda Azkoitia y Azpeitia).
+- Repetir un ejercicio en otra zona: qué cuenta.
+- En qué nivel van las zonas críticas y listado completo de niveles (unos 12 a 15).
+- Si la pista suma nivel.
+- Texto de los botones de glorietas.
+- Definición del resto de ejercicios.
+- Previsión del tiempo de Durango y Azpeitia en la app (sin prisa).
+
+**Choques avisados por Claude, sin resolver (decide Tony):**
+- Puntos 5 y 7 con «Mapa»: consta que lo pasado va en gris y solo se despeja en fase examen, y que el porcentaje de zona sale de la ruta hecha.
+- Punto 5 con los puntos 3 y 6: si se destapa la zona aunque quede a medias o con «mal», deja de verse que falta.
+- Punto 6 con «Mapa»: consta un radio de 20 a 50 m propio de cada punto; aquí, 50 m para todos.
+- Puntos 6 y 8 con «Estacionamientos»: consta «Manejo no se evalúa»; aquí se marca «bien» o «mal» también en fase 1.
+- Punto 4: la app ya llama «Práctica» a toda clase que no es examen, y «Clases específicas» al botón en construcción.
+- Punto 3 con el mapa en un desplegable (22/12, 08:09): si lo que falta solo se ve en el mapa, quedaría escondido.
+
+**Para revisar, comprobado por Claude con el Excel de la ruta (20:57):**
+- «Los km salen unos 20 por debajo del cuentakilómetros»: la diferencia fue de 14. La app propuso 206.279 (última anotación) y el coche marcaba 206.293. No es un fallo al medir: propone la última anotación y no cuenta lo andado sin jornada. Durante la jornada, 179 km del coche y 178 de la app. El «72» que recuerda Tony puede ser el 206.472 del final (deducción).
+- «270 puntos antes de la primera clase»: correcto, son 271 en el archivo.
+- Ruta del 22/12: ningún hueco con el coche en marcha, tampoco en el examen en modo avión. Los 29 parones de más de 1 minuto son con el coche quieto.
+- Un punto falso a las 10:12, con precisión de ±100 m, a unos 450 m de los de al lado. Propuesta de Claude, sin aprobar: no guardar puntos con tan mala señal.
+
+**Reparto propuesto por Claude, sin aprobar:**
+- v9: puntos 1 y 2 (niebla, zonas que faltan y stops con zoom; sin el nivel) y el 3 con lo que la app ya sabe (zonas y puntos pendientes).
+- v10: puntos 4 a 11 y ver el nivel, porque dependen de lo que está sin decidir.
+
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 20:48.
+Actualizado: 22/12/2026, 20:57.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -165,8 +209,9 @@ Actualizado: 22/12/2026, 20:48.
 - [x] 22/12: examen real. Los aptos quedan como aptos y a los no aptos se les borra la fecha (lo dice Tony). Falla: al que no se presenta le sigue la fecha.
 - [x] 22/12: jornada completa con km, terminada a las 14:57. 2344 puntos y 178,1 km según la app; 179 km según el coche (1 km de diferencia). Reparto: clase 55,0; examen 30,2; resto 92,9.
 - [x] 22/12: la copia de las 14:57 consta como hecha en la app. Sin confirmar que haya llegado fuera del móvil.
-- [x] 22/12: ruta con la pantalla apagada casi todo el tiempo, y en modo avión durante el examen (lo dice Tony, 20:48). Los km cuadran; no se han buscado huecos punto por punto.
+- [x] 22/12: ruta con la pantalla apagada casi todo el tiempo, y en modo avión durante el examen (lo dice Tony, 20:48). Los km cuadran; comprobado en el Excel: sin huecos con el coche en marcha.
 - [x] 22/12: copia hecha y enviada por la noche (lo dice Tony, 20:48).
+- [x] 22/12: exportar la ruta y los checkpoints a Excel. El archivo llega y se lee bien.
 
 **Probado en ordenador, con alumnos ficticios (39 comprobaciones, todas bien):** jornada y km, inicio y fin de clase, deshacer, examen y recorrido en morado, resultado «no apto», fases, cronómetro, zonas y puntos, porcentaje de zona, copia e importación, descuento de 1 examen a los 6 propuestos (una sola vez), datos intactos al reabrir. La barra del reloj, simulada aparte.
 
@@ -183,7 +228,7 @@ Actualizado: 22/12/2026, 20:48.
 - [ ] Tipos de punto, carriles, grises, «Zona delicada» (desplegable de Copias) y botones «en construcción»
 - [ ] Porcentaje de zona aclarada por alumno
 
-**Sin probar en ningún sitio:** «el examen no se hizo», cargar lista de alumnos, exportar a Excel, unir y dividir zonas.
+**Sin probar en ningún sitio:** «el examen no se hizo», cargar lista de alumnos, unir y dividir zonas.
 
 **Heredado de la v7 (según el traspaso del 21/12):** fabricada e instalada desinstalando antes, abre, muestra la pantalla de importar copia y batería «No restringido». Última copia que consta: 21/12, 19:39.
 
@@ -233,6 +278,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 20:37: Tony aprueba aclarar el icono del calendario y deja la casilla «Móvil» como está, hasta decidir lo de WhatsApp.
 - 22/12/2026, 20:42: Tony termina las pruebas de la v8. Ruta del día: 178,1 km en la app y 179 en el coche.
 - 22/12/2026, 20:48: Tony confirma la ruta con pantalla apagada y modo avión, y aprueba parar el GPS sin jornada. Antes de la v9 se revisan sus propuestas del chat.
+- 22/12/2026, 20:57: Tony trae lo hablado en el chat del proyecto (11 decisiones y 8 asuntos sin decidir) y el Excel de la ruta. Anotado, con choques y reparto propuesto entre v9 y v10.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
