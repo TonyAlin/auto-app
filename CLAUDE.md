@@ -228,7 +228,7 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 **Planes de Tony (22:00):** el 23/12 prueba la v9 y se valora en otro chat o sesión. De vacaciones hasta el 4 (enero): las pantallas que faltan (informes, agendas «y lo que surja»). Las pruebas de circulación, con su coche, «sin computar km», porque el de la autoescuela va al taller.
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 22:16.
+Actualizado: 22/12/2026, 22:55.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -317,6 +317,9 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 22:00: Tony aprueba el reparto y da paso a hacer la v9 hoy.
 - 22/12/2026, 22:16: v9 hecha y probada en ordenador, sin subir. Enviadas las 3 muestras de niebla.
 - 22/12/2026, 22:31: Tony elige la niebla media. Se publica la v9.
+
+- 22/12/2026, 22:55: v9 publicada (v9-9), con la misma firma que la v8 y número de versión 9. Enviada a Tony la guía de instalación; sin confirmar que la haya instalado.
+- 22/12/2026, 22:55: Tony pide el resumen para AUT0005-A y la introducción de AUT0006-CODE. Reparto: en AUT0006-CODE, «todas las pruebas de v9 y preparar la v10»; en el chat, «pensar y valorar».
 
 **Para probar en el móvil (v9), 23/12:**
 - [ ] Se instala encima de la v8 y los datos siguen
