@@ -134,6 +134,10 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Probado en el móvil: v8 instalada; a las 04:39, ruta parada con 0 puntos por no haber jornada abierta.
 - Decidido: cerrar AUT0004-Code y seguir en AUT0005-CODE. En ella, probar la v8 y anotar mejoras para la v9, sin versión nueva ni tocar el programa.
 
+**22/12/2026, 04:53 (AUT0005-CODE)**
+- Empieza la sesión: Tony prueba la v8 y aquí se anotan las mejoras y cambios para la v9. Sin versión nueva ni tocar el programa.
+- Preguntado a Tony, a la espera de respuesta: si la v8 se instaló encima de la v7 y si los datos siguen.
+
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
 - **v7 (21/12/2026):** primera con la clave de firma fija. Las dos anteriores que se compararon (v4-5 y v4-6) llevaban claves distintas, y por eso no se instalaban encima.
