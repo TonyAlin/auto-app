@@ -120,12 +120,14 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 **Pantalla del alumno durante la clase, pedido por Tony (22/12/2026, 08:09, en clase):**
 - «el mapa deberia de estar dentro de un desplegable».
 - Volver a la clase no se ve claro: «no me atrevo a salir de esa pantalla para hacer consultas porque no se si puedo volver». En la v8 se vuelve por Hoy → «Clases de hoy» → la clase «en curso», pero está abajo y no se nota.
-- Propuesta de Claude, sin aprobar: con una clase abierta, un botón «Volver a la clase» siempre visible en todas las pantallas.
+- Propuesto por Claude y aprobado por Tony (08:17), sin ejecutar: con una clase abierta, un botón «Volver a la clase» siempre visible en todas las pantallas. «Me vale ese botón».
+- Tony (08:17): ver estadísticas de la clase en esa pantalla. Para empezar, el número de puntos de ruta que va cogiendo, «que es la forma de saber si el GPS está funcionando».
+- Propuesta de Claude, sin aprobar: junto al número, hace cuánto se cogió el último punto y la precisión del GPS.
 
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 08:09.
+Actualizado: 22/12/2026, 08:17.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -191,6 +193,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 06:56: Tony pide ordenar los listados por el nombre.
 - 22/12/2026, 06:56: Tony decide el nombre delante del apellido en toda la app.
 - 22/12/2026, 08:09: primera clase real con la v8 en marcha. Tony pide el mapa en un desplegable y poder volver a la clase con seguridad.
+- 22/12/2026, 08:17: Tony aprueba el botón «Volver a la clase» y pide ver en la clase los puntos que va cogiendo el GPS.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
