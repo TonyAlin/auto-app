@@ -130,10 +130,19 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Decidido por Tony (17:13), sin ejecutar: al marcar «No apto» sale una pantalla para escribir lo que él ha observado. «De momento por escrito. 3 o 4 palabras por examen que recoja lo mas grave como orientación». Ejemplos suyos: distancias laterales, acumulación de leves. Sirve para saber qué practicar más.
 - Propuesta de Claude, sin aprobar: que lo escrito se vea, con la fecha de cada examen, en la ficha del alumno y en su pantalla durante la clase.
 
+**Alumno propuesto que no se presenta (22/12/2026, 17:22, visto por Tony en un examen real):**
+- Qué pasa en la v8: al comenzar el examen salen marcados los que tienen fecha de hoy. Tony desmarcó a uno que no podía presentarse; no se le contó examen, pero en su ficha sigue la fecha del día. «hay que darle una vuelta porque ahí hay algo que no hemos hecho bien».
+- Arreglo en la v8, a mano: ficha del alumno → «El examen no se hizo» (debajo de sus horas). Quita la fecha, sigue en fase examen y no suma examen ni hora.
+- Propuesta de Claude, sin aprobar: al comenzar el examen, si hay desmarcado alguien con fecha de hoy, la app pregunta «¿No se presenta?». Si es que sí, le quita la fecha sola. Si no, la deja (por si va en otro turno del mismo día).
+- Fecha de los exámenes hechos: ya queda guardada en la v8, en la ficha del alumno → «Clases», como «examen». Tony iba a mirarlo; no hace falta añadir nada.
+
+**Visto por Claude en la captura de la ficha, sin aprobar:**
+- La casilla «Móvil» sale blanca y pequeña, distinta de las demás; el icono del calendario sale negro sobre oscuro y apenas se ve.
+
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 17:13.
+Actualizado: 22/12/2026, 17:22.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -142,6 +151,7 @@ Actualizado: 22/12/2026, 17:13.
 - [x] 22/12: el fondo del mapa (IGN) carga.
 - 22/12: tamaño de nombres y puntos, visto con el mapa alejado: a Tony le parece que siguen igual que en la v7. Sin dar por bueno.
 - [x] 22/12: clase empezada a las 08:00 en uso real; sale la pantalla del alumno con sus horas, la fase y la hora prevista de fin (captura de las 08:05).
+- [x] 22/12: examen real. Los aptos quedan como aptos y a los no aptos se les borra la fecha (lo dice Tony). Falla: al que no se presenta le sigue la fecha.
 
 **Probado en ordenador, con alumnos ficticios (39 comprobaciones, todas bien):** jornada y km, inicio y fin de clase, deshacer, examen y recorrido en morado, resultado «no apto», fases, cronómetro, zonas y puntos, porcentaje de zona, copia e importación, descuento de 1 examen a los 6 propuestos (una sola vez), datos intactos al reabrir. La barra del reloj, simulada aparte.
 
@@ -159,7 +169,7 @@ Actualizado: 22/12/2026, 17:13.
 - [ ] Tipos de punto, carriles, grises, «Zona delicada» (desplegable de Copias) y botones «en construcción»
 - [ ] Porcentaje de zona aclarada por alumno
 
-**Sin probar en ningún sitio:** resultado «apto», «el examen no se hizo», cargar lista de alumnos, exportar a Excel, unir y dividir zonas.
+**Sin probar en ningún sitio:** «el examen no se hizo», cargar lista de alumnos, exportar a Excel, unir y dividir zonas.
 
 **Heredado de la v7 (según el traspaso del 21/12):** fabricada e instalada desinstalando antes, abre, muestra la pantalla de importar copia y batería «No restringido». Última copia que consta: 21/12, 19:39.
 
@@ -202,6 +212,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 08:17: Tony aprueba el botón «Volver a la clase» y pide ver en la clase los puntos que va cogiendo el GPS.
 - 22/12/2026, 17:08: Tony pregunta dónde va la nota del examen (ver «Para la v9»).
 - 22/12/2026, 17:13: Tony aprueba «Observaciones» y pide una pantalla al dar «No apto» para escribir lo más grave.
+- 22/12/2026, 17:22: Tony prueba un examen real: aptos y no aptos, bien; el que no se presentó conserva la fecha (ver «Para la v9»).
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
