@@ -324,10 +324,11 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 **22/12/2026, 23:01 (AUT0006-CODE)**
 - Empieza la sesión: Tony prueba la v9 en el móvil y aquí se anota y se prepara la v10. Lo de pensar y valorar va en el chat del proyecto. Sin versión nueva ni tocar el programa hasta su «adelante».
 - Tony confirma: v9 instalada encima de la v8 y los datos siguen.
+- 22/12/2026, 23:03: Tony, tras mirar la v9: «Se lee hora y todo, nombres bien, y niebla correcta hasta que decida como hacer esa parte». La niebla vale de momento; cómo quedará, sin decidir.
 
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
-- [ ] Se ven la hora y los iconos de arriba
+- [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
 - [ ] El GPS y el aviso «grabando» arrancan al iniciar la jornada y desaparecen al terminarla
 - [ ] Al iniciar la jornada propone los km de la última (206.472, si no se ha apuntado otra)
 - [ ] Ruta con la pantalla apagada, igual que en la v8
