@@ -113,10 +113,14 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Decidido (06:54): «parado» se quita del todo, también de la ficha. Los que ahora estén parados vuelven a la fase en la que estaban; si no consta, a la que les toque por horas y exámenes. Su historial no se toca. Sin ejecutar.
 - Fase examen, 3 opciones: todos, con fecha y sin fecha. Tony: «También examen todos juntos».
 
+**Orden de los listados, pedido por Tony (22/12/2026, 06:56):**
+- Todos los listados de alumnos, por orden alfabético del nombre, no del apellido. «Yo, en mi dia a dia, les reconozco por el nombre».
+- Por aclarar: si también se escribe el nombre delante («Nombre Apellidos»). Propuesta de Claude: sí.
+
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 06:54.
+Actualizado: 22/12/2026, 06:56.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -178,6 +182,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 06:07: Tony aprueba el selector de alumnos en 2 columnas y añade «examen, todos».
 - 22/12/2026, 06:54: Tony quita «Parados» del selector de alumnos; en su hueco, «Solo de prueba».
 - 22/12/2026, 06:54: Tony decide quitar «parado» del todo: «Sí, quítalo del todo, también de la ficha».
+- 22/12/2026, 06:56: Tony pide ordenar los listados por el nombre.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
