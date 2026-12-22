@@ -47,7 +47,7 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 - Guía interna por tipo: 50 % buenos en circulación, 80 % en examen.
 
 **Mapa**
-- Sin pasar, muy oscuro; pasado, en gris; fase examen, despejado. Colores de fase: rojo, naranja, verde.
+- Sin pasar, oscuro pero menos que en la v8 (cambiado por Tony el 22/12/2026, 05:17; antes, «muy oscuro»); pasado, en gris; fase examen, despejado. Colores de fase: rojo, naranja, verde.
 - Zonas y puntos editables; radio de 20 a 50 m.
 - Puntos: stop simple y doble (izquierda o derecha), ceda, ceda difícil, glorieta, paso de peatones, semáforo, estrechamiento, cruce, otro. Tramos: carril de aceleración y de deceleración, con inicio y fin.
 - Mapa del IGN por internet, de momento.
@@ -92,16 +92,22 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Gris: «El gris del mapa es demasiado oscuro».
 - Tamaños: «A mi me parece que los puntos y nombres de zonas siguen igual».
 
+**Aclarado por Tony (22/12/2026, 05:17):**
+- Puntos: que no se amontonen de lejos y vayan apareciendo al acercar el mapa. «Me molesta que de lejos se amontona. Se suponia que los puntos iban siendo visuales a medida que hago zoom».
+- Fondo sin pasar: aclararlo. «El fondo es muy oscuro. Ahora por donde paso se ve como una linea sobre un lienzo negro».
+- Checkpoints: se conservan y solo se quitan de la lista de Hoy. En el mapa se podrán modificar, eliminar y mover, para ajustar la posición si se dictó tarde.
+
 **Por aclarar con Tony:**
-- Gris: ¿el de lo ya pasado o el fondo sin pasar? Si es el fondo, cambia lo decidido («Sin pasar, muy oscuro»).
-- Tamaños: el cambio de la v8 sí actúa, pero con el mapa alejado ya está en el mínimo y los puntos se amontonan. Falta saber qué quiere Tony.
-- Checkpoints: en el mapa de «Zonas y puntos» no salen los dictados que no se han pasado a punto; están en una lista debajo, y ahí no se pueden corregir ni borrar. Si se quitan de Hoy, hay que darles otro sitio.
+- Desde qué cercanía salen los puntos, y qué se ve de lejos. Propuesta de Claude: de lejos, solo los nombres de zona que quepan sin pisarse; los puntos, al acercarse a un pueblo.
+- Cuánto aclarar el fondo.
+- Checkpoints sin posición GPS: no pueden salir en el mapa. Propuesta de Claude: dejarlos en la lista de debajo, con corregir, borrar y colocar.
 
 **Visto por Claude, sin aprobar:**
-- El mapa del alumno dice «1 clases de práctica».
+- El mapa del alumno dice «1 clases de práctica»; debería decir «1 clase de práctica».
+- Al escribir el nombre de un punto, el mapa fijo y el teclado tapan la casilla: no se ve lo que se escribe (captura de las 05:09).
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 05:04.
+Actualizado: 22/12/2026, 05:17.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -118,7 +124,7 @@ Actualizado: 22/12/2026, 05:04.
 - [ ] Ruta con la pantalla apagada, sin huecos
 - [ ] Dictado
 - [ ] Compartir la copia al terminar la jornada, y que llegue
-- [ ] Tamaño de nombres y puntos con el mapa cerca
+- [ ] Tamaño de nombres y puntos con el mapa cerca (visto en captura; sin opinión de Tony)
 - [ ] Carga del archivo de zonas y puntos
 - [ ] Uso real de jornada y km, clase, examen y recorrido en morado, y cronómetro
 - [ ] Fases, resultado de examen y pantalla del alumno
@@ -157,6 +163,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Preguntado a Tony, a la espera de respuesta: si la v8 se instaló encima de la v7 y si los datos siguen.
 - 22/12/2026, 04:55: Tony confirma: «La instalé encima de la v7 y los datos siguen».
 - 22/12/2026, 05:04: primeras observaciones de Tony sobre la v8, con 4 capturas (ver «Para la v9»).
+- 22/12/2026, 05:17: Tony aclara puntos, fondo del mapa y checkpoints (ver «Para la v9»).
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
