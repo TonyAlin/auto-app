@@ -13,6 +13,8 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 - La clave de firma no se cambia: obligaría a desinstalar y se perderían los datos.
 - «si la diseña un tuercebotas como yo, no puede ser compleja»
 
+- **Apuntar en el momento (regla de Tony, 22/12/2026, 04:10):** cada vez que se decida, se haga, se pruebe o quede algo pendiente, se apunta en este archivo en el momento, sin esperar a que Tony lo pida ni al final, «por si cambio de sesión o se compacta». Sus frases, literales cuando importen, con fecha y hora. Sin nombres ni datos de alumnos. Y se sube a GitHub: subir solo este archivo no fabrica una versión nueva.
+
 ## Dónde está cada cosa
 - `www/index.html`: la app entera.
 - `.github/workflows/fabricar.yml`: fabrica y publica el archivo de instalación.
@@ -76,7 +78,43 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 - Revisar y simplificar botones y pantallas.
 - **Sin decidir:** agenda con WhatsApp, cancelaciones, ejercicios clave por alumno.
 - **Por comprobar:** AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung.
+- **Por decidir:** repositorio público o privado; tamaños de nombres y puntos del mapa, tras verlos en el móvil.
+- **Después de probar la ruta en el móvil:** parar el servicio de ubicación y quitar «grabando» al terminar la jornada.
 - **Por hablar:** el porcentaje de cada zona se mide sobre toda su superficie, no solo sobre las calles; en zonas grandes apenas sube.
+
+## Estado de las pruebas de la v8
+Actualizado: 22/12/2026, 04:10.
+
+**Probado en ordenador, con alumnos ficticios (39 comprobaciones, todas bien):** jornada y km, inicio y fin de clase, deshacer, examen y recorrido en morado, resultado «no apto», fases, cronómetro, zonas y puntos, porcentaje de zona, copia e importación, descuento de 1 examen a los 6 propuestos (una sola vez), datos intactos al reabrir. La barra del reloj, simulada aparte.
+
+**Comprobado en el archivo publicado:** misma firma que la v7 y número de versión mayor (8 frente a 1).
+
+**Sin probar en el móvil real:**
+- [ ] Instalar la v8 encima de la v7 sin perder datos (antes, guardar copia; si no deja, no desinstalar)
+- [ ] El título se ve entero bajo la barra del reloj
+- [ ] Ruta con la pantalla apagada, sin huecos
+- [ ] Dictado
+- [ ] Compartir la copia al terminar la jornada, y que llegue
+- [ ] Fondo del mapa, y tamaño de nombres y puntos
+- [ ] Carga del archivo de zonas y puntos
+- [ ] Uso real de jornada, clase, examen y cronómetro
+
+## Diario
+Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
+
+**21/12/2026, 23:34 a 23:50 aprox.**
+- Decidido: seguir AUTO en Claude Code, conectado a GitHub. Tony ya no sube archivos a mano.
+- Decidido: Claude tiene permiso en todos los repositorios. «No voy a hacer nada sin ti».
+- Hecho: GitHub conectado y permiso de subida comprobado.
+
+**22/12/2026, hacia las 00:00 aprox.**
+- Repositorio privado: propuesto por Claude. Tony: «De momento, no pasa nada». Sigue público, sin decidir.
+- Tony pide una versión para instalar y probar «sin necesidad de probar la v7». Se hace la v8 con todo lo de la v7.
+- Tony da el «Adelante» a la v8 y a este archivo.
+- 00:06: v8 subida, fabricada y publicada (v8-8).
+
+**22/12/2026, 04:10**
+- Decidido: la regla de apuntar en el momento (ver «Cómo trabajamos»).
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
