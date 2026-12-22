@@ -124,10 +124,15 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Tony (08:17): ver estadísticas de la clase en esa pantalla. Para empezar, el número de puntos de ruta que va cogiendo, «que es la forma de saber si el GPS está funcionando».
 - Propuesta de Claude, sin aprobar: junto al número, hace cuánto se cogió el último punto y la precisión del GPS.
 
+**Nota del examen (22/12/2026, 17:08):**
+- Tony pregunta si la nota del examen va en la casilla «Nota» de la clase de examen. En la v8 no hay casilla propia: esa es de texto libre, sirve para apuntarla, pero la app no hace nada con ella.
+- Propuesta de Claude, sin aprobar: casilla propia al poner el resultado (apto o no apto), y que «Nota» de las clases pase a llamarse «Observaciones», para no confundirlas.
+- Por aclarar: qué se anota (número, faltas o las dos cosas). Va con lo pendiente de «medias y nota de examen».
+
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 08:17.
+Actualizado: 22/12/2026, 17:08.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -194,6 +199,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 06:56: Tony decide el nombre delante del apellido en toda la app.
 - 22/12/2026, 08:09: primera clase real con la v8 en marcha. Tony pide el mapa en un desplegable y poder volver a la clase con seguridad.
 - 22/12/2026, 08:17: Tony aprueba el botón «Volver a la clase» y pide ver en la clase los puntos que va cogiendo el GPS.
+- 22/12/2026, 17:08: Tony pregunta dónde va la nota del examen (ver «Para la v9»).
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
