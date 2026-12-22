@@ -117,10 +117,15 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Todos los listados de alumnos, por orden alfabético del nombre, no del apellido. «Yo, en mi dia a dia, les reconozco por el nombre».
 - Decidido (06:56): «Sí, el nombre delante en toda la app». Se escribe «Nombre Apellidos»; a igual nombre, por apellido; el buscador sigue encontrando por los dos. Sin ejecutar.
 
+**Pantalla del alumno durante la clase, pedido por Tony (22/12/2026, 08:09, en clase):**
+- «el mapa deberia de estar dentro de un desplegable».
+- Volver a la clase no se ve claro: «no me atrevo a salir de esa pantalla para hacer consultas porque no se si puedo volver». En la v8 se vuelve por Hoy → «Clases de hoy» → la clase «en curso», pero está abajo y no se nota.
+- Propuesta de Claude, sin aprobar: con una clase abierta, un botón «Volver a la clase» siempre visible en todas las pantallas.
+
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 06:56.
+Actualizado: 22/12/2026, 08:09.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -128,6 +133,7 @@ Actualizado: 22/12/2026, 06:56.
 - [x] 22/12: el título se ve entero bajo la barra del reloj. Pero la hora y los iconos salen oscuros sobre fondo oscuro y apenas se ven.
 - [x] 22/12: el fondo del mapa (IGN) carga.
 - 22/12: tamaño de nombres y puntos, visto con el mapa alejado: a Tony le parece que siguen igual que en la v7. Sin dar por bueno.
+- [x] 22/12: clase empezada a las 08:00 en uso real; sale la pantalla del alumno con sus horas, la fase y la hora prevista de fin (captura de las 08:05).
 
 **Probado en ordenador, con alumnos ficticios (39 comprobaciones, todas bien):** jornada y km, inicio y fin de clase, deshacer, examen y recorrido en morado, resultado «no apto», fases, cronómetro, zonas y puntos, porcentaje de zona, copia e importación, descuento de 1 examen a los 6 propuestos (una sola vez), datos intactos al reabrir. La barra del reloj, simulada aparte.
 
@@ -184,6 +190,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 06:54: Tony decide quitar «parado» del todo: «Sí, quítalo del todo, también de la ficha».
 - 22/12/2026, 06:56: Tony pide ordenar los listados por el nombre.
 - 22/12/2026, 06:56: Tony decide el nombre delante del apellido en toda la app.
+- 22/12/2026, 08:09: primera clase real con la v8 en marcha. Tony pide el mapa en un desplegable y poder volver a la clase con seguridad.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
