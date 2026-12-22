@@ -215,13 +215,15 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Ruta del 22/12: ningún hueco con el coche en marcha, tampoco en el examen en modo avión. Los 29 parones de más de 1 minuto son con el coche quieto.
 - Un punto falso a las 10:12, con precisión de ±100 m, a unos 450 m de los de al lado. Propuesta de Claude: no guardar puntos con tan mala señal. Tony: «que no se guarden: vigilaremos si se repiten o son anecdoticos».
 
-**Reparto propuesto por Claude, sin aprobar:**
-- Tony quiere repasar los choques antes de decidir el reparto.
-- v9: puntos 1 y 2 (niebla, zonas que faltan y stops con zoom; sin el nivel), el 3 al desplegar el mapa, y los estacionamientos de fase 1.
-- v10: puntos 4 a 11 y ver el nivel, porque dependen de lo que está sin decidir.
+**Reparto aprobado por Tony (22/12/2026, 22:00): «me vale. hoy hacemos la v9».**
+- v9: todo lo aprobado durante las pruebas; estacionamientos nuevos; mapa solo con la cuadrícula, con niebla y stops al acercarse; puntos falsos fuera (contando cuántos se descartan); GPS parado al terminar la jornada.
+- v10: niveles con su lista de pendientes y las zonas que se destapan; clases extra, zonas críticas, valoración con horas previstas y aviso de glorietas; lo que sigue sin decidir.
+- Orden: Claude hace la v9 y la prueba en ordenador sin subirla; Tony elige el tono de la niebla entre 3; después se publica.
+
+**Planes de Tony (22:00):** el 23/12 prueba la v9 y se valora en otro chat o sesión. De vacaciones hasta el 4 (enero): las pantallas que faltan (informes, agendas «y lo que surja»). Las pruebas de circulación, con su coche, «sin computar km», porque el de la autoescuela va al taller.
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 21:56.
+Actualizado: 22/12/2026, 22:00.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -307,6 +309,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 21:19: Tony resuelve los 3 choques del mapa y pide la tabla de estacionamientos para hacerla menos estricta.
 - 22/12/2026, 21:53: Tony cambia cómo se califican los estacionamientos: manda la ejecución, tope de 2:00 y botones de fallo.
 - 22/12/2026, 21:56: Tony cierra los estacionamientos: 2 minutos para todos, botón «Con ayuda» y pantalla aprobada de momento.
+- 22/12/2026, 22:00: Tony aprueba el reparto y da paso a hacer la v9 hoy.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
