@@ -180,11 +180,27 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 
 **Choques avisados por Claude, respuesta de Tony (22/12/2026, 21:15):**
 - ⭕ Se devuelven a AUT0005-A «para analizarlo mejor»: (a) destapar toda la zona (puntos 5 y 7), porque consta que lo pasado va en gris y solo se despeja en fase examen; (b) destaparla aunque quede a medias o «mal» (puntos 5 y 6), porque deja de verse lo que falta (punto 3); (c) 50 m para todos (punto 6), porque consta un radio de 20 a 50 m propio de cada punto.
+- ✅ Resueltos los 3 por Tony (21:19), sin ejecutar:
+  1. La zona que se destapa (por práctica o por nivel superior) pasa a niebla ligera, no a despejada. Despejar sigue siendo solo de fase examen.
+  2. A medias o con «mal» se destapa igual a niebla ligera, pero el nivel queda pendiente y aparece en la lista de lo que falta por hacer en la pantalla del alumno.
+  3. Para medir el 50 % se usa el radio propio de cada punto (20 a 50 m); 50 m solo si un punto no tiene radio.
+- 🔆 Queda abierto, avisado por Claude: si el porcentaje de cada zona sigue saliendo solo de la ruta hecha o sube también al destaparla.
 - ✅ «Práctica» se queda como está; no hace falta diferenciar. Solo se distinguen las «clases extra»: destapan niebla y no suben nivel. Las demás prácticas cuentan para nivel cuando Tony las dé por superadas. La pista sigue sin decidir.
-- ✅ Mapa en un desplegable: se mantiene. «Escondido es porque no necesito verlo todo el rato, pero cuando lo despliego entonces se ve facil». No hace falta una lista aparte de pendientes.
+- ✅ Mapa en un desplegable: se mantiene. «Escondido es porque no necesito verlo todo el rato, pero cuando lo despliego entonces se ve facil». No hace falta una lista aparte de zonas y puntos pendientes. (A las 21:19 Tony sí pide una lista de niveles pendientes: ver el choque 2.)
 - ✅ Estacionamientos, fase 1: se marca «bien» o «mal» (cambia «Manejo no se evalúa»). «tiene mas valor lo que yo pulso que el tiempo en sí». El tiempo corre más allá de los 2 minutos hasta que Tony lo pare. En la v8 se corta a los 2:00, pone «mal» solo y no deja pulsar «bien», en todas las fases.
 - ✅ Estacionamientos, estadísticas: el contador suma todos los del curso; el porcentaje es solo el de la fase actual, y al cambiar de fase empieza de cero. La v8 ya lo hace así.
-- 🔆 Por aclarar: en fase 2 y 3, si manda también lo que pulsa Tony o sigue mandando el tiempo. En la v8, un «bien» que pasa del objetivo no cuenta como bueno.
+- 🔆 Estacionamientos en circulación y examen: Tony pide la tabla de cómo se valora ahora, «porque en las pruebas de hoy me he pasado de estricto» (21:19). En la v8, para ser bueno hace falta «bien» y menos del objetivo:
+
+  | Tipo | Circulación | Examen |
+  |---|---|---|
+  | Línea | 2:00 | 1:30 |
+  | Batería | 1:33 | 1:10 |
+  | Jaula | 1:20 | 1:00 |
+  | Diagonal | 1:07 | 0:50 |
+  | Parada | sin tiempo | sin tiempo |
+
+  A los 2:00 se corta y pone «mal» solo. Porcentaje de buenos que se pide: 50 % en circulación, 80 % en examen.
+- Propuesta de Claude, sin aprobar: que en todas las fases mande lo que pulsa Tony, sin corte a los 2:00; el objetivo se queda a la vista solo como orientación.
 
 **Para revisar, comprobado por Claude con el Excel de la ruta (20:57):**
 - «Los km salen unos 20 por debajo del cuentakilómetros»: la diferencia fue de 14. Causa, vista por Tony y comprobada en el Excel (21:15): es el trayecto del final de la última clase al fin de jornada del 21/12 (19:16 a 19:39, 13,8 km). Ese día el fin de jornada no llevaba km apuntados, y la app propuso los del final de la última clase (206.279); el coche marcaba 206.293. El 22/12 el fin de jornada sí los lleva (206.472): al iniciar la siguiente jornada debe proponer esa cifra. Vigilar.
@@ -199,7 +215,7 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - v10: puntos 4 a 11 y ver el nivel, porque dependen de lo que está sin decidir.
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 21:15.
+Actualizado: 22/12/2026, 21:19.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -282,6 +298,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 20:48: Tony confirma la ruta con pantalla apagada y modo avión, y aprueba parar el GPS sin jornada. Antes de la v9 se revisan sus propuestas del chat.
 - 22/12/2026, 20:57: Tony trae lo hablado en el chat del proyecto (11 decisiones y 8 asuntos sin decidir) y el Excel de la ruta. Anotado, con choques y reparto propuesto entre v9 y v10.
 - 22/12/2026, 21:15: Tony repasa los choques: 3 vuelven a AUT0005-A y el resto queda resuelto. Aclarados los 14 km.
+- 22/12/2026, 21:19: Tony resuelve los 3 choques del mapa y pide la tabla de estacionamientos para hacerla menos estricta.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
