@@ -83,23 +83,42 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 - **Después de probar la ruta en el móvil:** parar el servicio de ubicación y quitar «grabando» al terminar la jornada.
 - **Por hablar:** el porcentaje de cada zona se mide sobre toda su superficie, no solo sobre las calles; en zonas grandes apenas sube.
 
+## Para la v9
+Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
+
+**Pedido por Tony (22/12/2026, 05:04):**
+- Barra del reloj: que se vean la hora y los iconos. «como la pantalla es oscura, apenas se aprecia la hora».
+- Checkpoints: «después de finalizar una jornada y guardar la copia, ya no deberían aparecer los checkpoint en Hoy. Lo que haya que modificar se puede hacer pinchando en los puntos del mapa».
+- Gris: «El gris del mapa es demasiado oscuro».
+- Tamaños: «A mi me parece que los puntos y nombres de zonas siguen igual».
+
+**Por aclarar con Tony:**
+- Gris: ¿el de lo ya pasado o el fondo sin pasar? Si es el fondo, cambia lo decidido («Sin pasar, muy oscuro»).
+- Tamaños: el cambio de la v8 sí actúa, pero con el mapa alejado ya está en el mínimo y los puntos se amontonan. Falta saber qué quiere Tony.
+- Checkpoints: en el mapa de «Zonas y puntos» no salen los dictados que no se han pasado a punto; están en una lista debajo, y ahí no se pueden corregir ni borrar. Si se quitan de Hoy, hay que darles otro sitio.
+
+**Visto por Claude, sin aprobar:**
+- El mapa del alumno dice «1 clases de práctica».
+
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 04:55.
+Actualizado: 22/12/2026, 05:04.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
 - [x] 22/12: instalada encima de la v7, sin desinstalar, y los datos siguen (confirmado por Tony).
+- [x] 22/12: el título se ve entero bajo la barra del reloj. Pero la hora y los iconos salen oscuros sobre fondo oscuro y apenas se ven.
+- [x] 22/12: el fondo del mapa (IGN) carga.
+- 22/12: tamaño de nombres y puntos, visto con el mapa alejado: a Tony le parece que siguen igual que en la v7. Sin dar por bueno.
 
 **Probado en ordenador, con alumnos ficticios (39 comprobaciones, todas bien):** jornada y km, inicio y fin de clase, deshacer, examen y recorrido en morado, resultado «no apto», fases, cronómetro, zonas y puntos, porcentaje de zona, copia e importación, descuento de 1 examen a los 6 propuestos (una sola vez), datos intactos al reabrir. La barra del reloj, simulada aparte.
 
 **Comprobado en el archivo publicado:** misma firma que la v7 y número de versión mayor (8 frente a 1).
 
 **Sin probar en el móvil real:**
-- [ ] El título se ve entero bajo la barra del reloj
 - [ ] Ruta con la pantalla apagada, sin huecos
 - [ ] Dictado
 - [ ] Compartir la copia al terminar la jornada, y que llegue
-- [ ] Fondo del mapa, y tamaño de nombres y puntos
+- [ ] Tamaño de nombres y puntos con el mapa cerca
 - [ ] Carga del archivo de zonas y puntos
 - [ ] Uso real de jornada y km, clase, examen y recorrido en morado, y cronómetro
 - [ ] Fases, resultado de examen y pantalla del alumno
@@ -137,6 +156,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Empieza la sesión: Tony prueba la v8 y aquí se anotan las mejoras y cambios para la v9. Sin versión nueva ni tocar el programa.
 - Preguntado a Tony, a la espera de respuesta: si la v8 se instaló encima de la v7 y si los datos siguen.
 - 22/12/2026, 04:55: Tony confirma: «La instalé encima de la v7 y los datos siguen».
+- 22/12/2026, 05:04: primeras observaciones de Tony sobre la v8, con 4 capturas (ver «Para la v9»).
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
