@@ -133,7 +133,9 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 **Alumno propuesto que no se presenta (22/12/2026, 17:22, visto por Tony en un examen real):**
 - Qué pasa en la v8: al comenzar el examen salen marcados los que tienen fecha de hoy. Tony desmarcó a uno que no podía presentarse; no se le contó examen, pero en su ficha sigue la fecha del día. «hay que darle una vuelta porque ahí hay algo que no hemos hecho bien».
 - Arreglo en la v8, a mano: ficha del alumno → «El examen no se hizo» (debajo de sus horas). Quita la fecha, sigue en fase examen y no suma examen ni hora.
-- Propuesta de Claude, sin aprobar: al comenzar el examen, si hay desmarcado alguien con fecha de hoy, la app pregunta «¿No se presenta?». Si es que sí, le quita la fecha sola. Si no, la deja (por si va en otro turno del mismo día).
+- Aviso de Tony (17:25): la pregunta «¿No se presenta?» con sí o no «da lugar a error de interpretación». Se descarta.
+- Propuesta de Claude, sin aprobar: al comenzar el examen, si hay desmarcado alguien con fecha de hoy, sale su nombre con 2 botones que dicen lo que hacen: «Hoy no se examina: quitar la fecha» y «Se examina hoy más tarde: dejar la fecha».
+- Propuesta de Claude, sin aprobar: lo mismo en toda la app: sin preguntas en negativo y con botones que digan lo que hacen, no «sí» y «no».
 - Fecha de los exámenes hechos: ya queda guardada en la v8, en la ficha del alumno → «Clases», como «examen». Tony iba a mirarlo; no hace falta añadir nada.
 
 **Visto por Claude en la captura de la ficha, sin aprobar:**
@@ -142,7 +144,7 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 17:22.
+Actualizado: 22/12/2026, 17:25.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -213,6 +215,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 17:08: Tony pregunta dónde va la nota del examen (ver «Para la v9»).
 - 22/12/2026, 17:13: Tony aprueba «Observaciones» y pide una pantalla al dar «No apto» para escribir lo más grave.
 - 22/12/2026, 17:22: Tony prueba un examen real: aptos y no aptos, bien; el que no se presentó conserva la fecha (ver «Para la v9»).
+- 22/12/2026, 17:25: Tony descarta la pregunta «¿No se presenta?» porque se puede entender al revés.
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
