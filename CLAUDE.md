@@ -108,13 +108,15 @@ Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
 - Ver el total de alumnos y, además, cuántos hay en la selección. En la v8 solo sale el total (con aptos y bajas incluidos).
 - En la selección, separar los de fase examen: con fecha y sin fecha.
 - «Hazlo de forma que se vea todas las opciones en una pantalla». Se puede: el desplegable del móvil ya ocupa toda la pantalla con 11 opciones, así que hay que cambiarlo por uno propio, más compacto.
-- Propuesto por Claude y aprobado por Tony (22/12/2026, 06:07), sin ejecutar: opciones en 2 columnas, cada una con su número; «Solo de prueba» sale solo si hay alumnos ficticios.
+- Propuesto por Claude y aprobado por Tony (22/12/2026, 06:07), sin ejecutar: opciones en 2 columnas, cada una con su número.
+- Tony (06:54): quitar «Parados» del selector y poner en su hueco «Solo de prueba», siempre a la vista. «Parados ahora no tiene sentido. Lo tenía cuando yo lo necesitaba en mis excell».
+- Por aclarar: si «parado» desaparece también como situación del alumno (está en «Decisiones», Situaciones) y a cuál pasan los que ahora estén parados.
 - Fase examen, 3 opciones: todos, con fecha y sin fecha. Tony: «También examen todos juntos».
 
 **Cuándo:** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
 
 ## Estado de las pruebas de la v8
-Actualizado: 22/12/2026, 06:07.
+Actualizado: 22/12/2026, 06:54.
 
 **Probado en el móvil real (v8):**
 - [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
@@ -174,6 +176,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 05:21: Tony aprueba las propuestas para la v9 y pide no ejecutar nada hasta terminar las pruebas.
 - 22/12/2026, 06:06: Tony pide cambios en la pantalla Alumnos: total, número de la selección y fase examen con y sin fecha.
 - 22/12/2026, 06:07: Tony aprueba el selector de alumnos en 2 columnas y añade «examen, todos».
+- 22/12/2026, 06:54: Tony quita «Parados» del selector de alumnos; en su hueco, «Solo de prueba».
 
 ## Versiones
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
