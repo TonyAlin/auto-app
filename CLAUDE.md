@@ -439,6 +439,11 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **Ficha DGT:** «lo dejamos pendiente para una próxima actualización».
 
+**23/12/2026, 21:31: servicio del tiempo, propuesto por Claude, sin aprobar.**
+- MET Noruega (api.met.no): gratis también para uso comercial, sin clave, por coordenadas. Pide citar la fuente, identificar la app y que una persona acepte sus condiciones. Alternativa: AEMET (clave gratuita con un correo, por municipios). Open-Meteo descartado: el uso comercial es de pago.
+- Visto solo con el buscador: la red del entorno no deja abrir las condiciones. Antes de montarlo, leerlas.
+- Enviadas a Tony las últimas dudas. Sigue sin «adelante».
+
 **Para probar en el móvil (v10), 23/12:**
 - [x] 23/12: copia hecha y enviada antes de instalar (confirmado por Tony, 06:43)
 - [x] 23/12: se instala encima, sin desinstalar, y los datos siguen (confirmado por Tony, 06:43)
