@@ -381,6 +381,8 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 
 - 23/12/2026, 05:51: Tony aprueba v10 con esos 3 puntos («el resto para la v11») y añade la ficha DGT: sin DNI y sin firmas (casillas vacías, no se guarda ninguno), el resto lo rellena la app, sin sello, salida en PDF. La copia cifrada, cuando se guarden DNI o firmas. «La imagen de la ficha es el modelo. Mis datos y los de alumnos no van al repositorio.» Da el «Adelante», pero antes de construir pide saber qué falta de él. Claude todavía no ha construido nada.
 
+- 23/12/2026, 05:54: Tony responde y da el «Adelante». Ficha sin logos (la web de la DGT no deja bajarla). Pie: Eibar y la fecha del día en que se saca. Todas las observaciones ya escritas en clases pasan a «Nota privada». El horario disponible entra en la v10. Conforme con: datos de la autoescuela y su nombre se escriben 1 vez en la app; en las clases de examen, «Ejercicio» pone «Examen»; observaciones del pie y firmas en blanco; apellidos separados solos sin perder lo que había. Claude empieza a construir la v10.
+
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
