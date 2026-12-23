@@ -308,7 +308,7 @@
     var s = sitios(), lista = [['c', '✥', '#ffd24a', 34], ['g', '⟳', '#9fd0ff', 34]];
     for (var k = 0; k < 8; k++) lista.push(['p' + k, '', '#fff', 26]);
     lista.forEach(function (d) {
-      var m = asas[d[0]] = L.marker(s[d[0]], { draggable: true, icon: icono('asa', d[2], d[3], d[1]), zIndexOffset: 1000 }).addTo(cAsas);
+      var m = asas[d[0]] = L.marker(s[d[0]], { draggable: true, autoPan: true, autoPanPadding: [34, 34], icon: icono('asa', d[2], d[3], d[1]), zIndexOffset: 1000 }).addTo(cAsas);
       m.on('dragstart', anotar);
       m.on('drag', function () {
         var p = XY(m.getLatLng().lat, m.getLatLng().lng), o = ovalo(z), dx = p[0] - o.cx, dy = p[1] - o.cy;
@@ -317,7 +317,7 @@
         else {
           var u = (dx * o.cos + dy * o.sin) / o.a, v = (-dx * o.sin + dy * o.cos) / o.b;
           if (!z.f) z.f = [1, 1, 1, 1, 1, 1, 1, 1];
-          z.f[+d[0].slice(1)] = Math.max(.25, Math.min(6, Math.hypot(u, v)));
+          z.f[+d[0].slice(1)] = Math.max(.15, Math.min(60, Math.hypot(u, v)));
         }
         guia.setLatLngs(contornoOvalo(z));
         var n = sitios();
