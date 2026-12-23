@@ -387,6 +387,11 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 
 - 23/12/2026, 06:37: Tony tiene la v10 cargada: «ya está todo ahí listo para probar». Va a probarla durante el día. Se cierra AUT0006-CODE; las pruebas siguen en AUT0007-CODE y el chat pasa a AUT0007-A. Las listas de pruebas de la v10 y lo que quede de la v9 siguen abiertas.
 
+**23/12/2026, 06:42 (AUT0007-CODE)**
+- Empieza la sesión: Tony prueba la v10, que ya tiene cargada en el móvil, y aquí se marcan las pruebas. Sin versión nueva ni tocar el programa hasta su «adelante».
+- No se vuelve a instalar la v9: obligaría a desinstalar y se perderían los datos. Cualquier arreglo sale como v11.
+- Preguntado a Tony, a la espera de respuesta: si hizo y envió la copia antes de instalar, y si la v10 se instaló encima con los datos intactos.
+
 **Para probar en el móvil (v10), 23/12:**
 - [ ] Copia hecha y enviada antes de instalar
 - [ ] Se instala encima, sin desinstalar, y los datos siguen
