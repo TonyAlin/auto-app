@@ -393,6 +393,44 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Preguntado a Tony: si hizo y envió la copia antes de instalar, y si la v10 se instaló encima con los datos intactos.
 - 23/12/2026, 06:43: Tony: «Si a las 2 preguntas».
 
+- 23/12/2026, 18:33: Tony: «Ya he hecho las pruebas, ya he finalizado la jornada». Coche en el taller, de mantenimiento. Trae las conclusiones del chat con 2 encargos (abajo). Resultados de cada prueba, sin recibir: las casillas no se marcan.
+- 23/12/2026, 18:33: Claude apunta los encargos y le manda las dudas. Nada construido.
+
+## Encargos de AUT0007-CODE (23/12/2026), sin ejecutar
+En este orden. «Lo que falte o choque, pregúntamelo. Lo sin decidir no lo inventes.» Sin datos ni nombres de alumnos en el repositorio.
+
+**1. Página para dibujar zonas (publicada en GitHub Pages)**
+- Para PC y móvil (ratón y dedo), con el mapa OpenStreetMap.
+- Una zona por círculo: crear, arrastrar, agrandar, encoger y borrar.
+- Donde se solapan se reparten el terreno; bordes irregulares, tipo nube; los huecos pequeños se reparten solos.
+- Fuera de las zonas: niebla densa que no se abre nunca.
+- Numeración automática y listado donde Tony escribe el nombre de cada zona. Identidad fija: al quitar o crear zonas, los números de las demás no cambian.
+- Guardar y abrir archivo (para pasar de PC a móvil).
+- Exportar las zonas en un formato que AUTO importe.
+- Cargar los checkpoints desde una exportación de AUTO; si pasa uno a otra zona, el borde se adapta para abarcarlo.
+
+**2. AUTO v11**
+- «Toca y habla»: a la mitad.
+- Resultados de estacionamientos y demás prácticas: en desplegable.
+- Al pulsar «Estacionamiento», guardar la ubicación.
+- Pantalla de glorietas con 3 botones: Muy despacio, Muy deprisa, Sin ceder el paso. Se abre desde la página del alumno (Claude propone cómo). Otra parecida para intersecciones.
+- Importar las zonas de la página. Las actuales son de prueba y se pueden borrar (copia antes).
+- Niveles: 1, primera clase (Ermua-Eibar); 2, glorietas (Durango); 3, valoración en Azkoitia-Azpeitia hasta Zestoa, con horas previstas.
+- El nivel 3 se supera completando el recorrido en coche.
+- Estacionamientos: fuera de los niveles y no quitan niebla.
+- Niebla: lo no hecho, densa; zona 3, media; niveles 1 y 2, sin niebla. Un nivel superior da por sabidos los anteriores. Lo no pisado no se despeja, tampoco en fase examen.
+- Clases extra (Elgeta; Eibar-Arrate-Markina): destapan, no suben nivel.
+- Zonas críticas: paso obligado y cuentan como nivel.
+- Nivel a medias o con «mal»: queda pendiente, en una lista en la pantalla del alumno.
+- Antes de instalarla: copia, e instalar encima, sin desinstalar.
+
+**Sin decidir (no implementar)**
+- Si la niebla media pasa sola a ligera en fase 2.
+- Subzonas del nivel 3: ejercicios, pantalla y validación.
+- Niveles 4 en adelante y en cuál van las zonas críticas.
+- Si el «bien» cuenta para superar el nivel 3.
+- Estacionamientos en el mapa del día.
+
 **Para probar en el móvil (v10), 23/12:**
 - [x] 23/12: copia hecha y enviada antes de instalar (confirmado por Tony, 06:43)
 - [x] 23/12: se instala encima, sin desinstalar, y los datos siguen (confirmado por Tony, 06:43)
