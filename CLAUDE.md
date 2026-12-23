@@ -483,6 +483,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 - 23/12/2026, 23:50: Tony: «A las notas de toca y habla le denominaremos puntos de referencias». Las notas dictadas pasan a llamarse «puntos de referencia»; «CheckPoint» queda para el paso obligado. Sin cambiar aún en la página ni en AUTO.
 
+- 23/12/2026, 23:51: Tony: «Sí, cambia «nota» por «punto de referencia» en la página». Publicado. En AUTO, con la v11.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
