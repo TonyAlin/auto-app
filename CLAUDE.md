@@ -329,6 +329,13 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 22/12/2026, 23:18: Tony aclara que «nombres bien» era la pantalla Alumnos.
 - 22/12/2026, 23:18: Tony ve que en las glorietas la línea de la ruta corta por el centro y pregunta (solo contestar, sin tocar código ni versión). Mirado en el programa: se guarda un punto cada 7 s como poco y con 5 m de avance; a 25 km/h son unos 50 m, de ahí el corte (deducido, sin comprobar con su ruta). El GPS ya lee cada segundo. Claude propone guardar más puntos solo en los giros y flechas de sentido; sin decidir.
 
+**Datos que deberíamos recoger (lista de Tony, 23/12/2026, 04:05).** (F) = está en sus fichas y la app aún no lo tiene. Sin decidir en qué versión; sin ejecutar.
+- Alumno: nombre; primer apellido; segundo apellido (la app junta los dos); DNI o NIE (F); móvil; dirección (F); código postal (F); población (F); horario disponible (F); permiso que solicita (F); situación o fase; horas anteriores a la app; exámenes anteriores; fecha de examen; resultado y motivo del «no apto»; nota; observaciones finales y conductas de riesgo (F).
+- Clase: fecha; hora de inicio y fin; duración prevista y facturada; tipo (clase o examen); fase ese día; destreza o circulación (F); ejercicio o zona (F); km inicial y final; estacionamientos; nota u observaciones; firmas de alumno y profesor (F).
+- Autoescuela y profesor: número, sección y dígito de control (F); denominación (F); dirección, código postal y población (F); nombre y DNI de Tony (F).
+- Ruta y mapa: puntos (hora, posición, precisión, velocidad, código); botones pulsados (cuál, hora, sitio); checkpoints (hora, sitio, velocidad, texto); km de la jornada; zonas (nombre, contorno); puntos de interés (nombre, tipo, nota, sitio, radio).
+- Visto por Claude en el programa: horas anteriores, exámenes anteriores y la nota del alumno se guardan, pero solo entran al cargar una lista; en la ficha no se pueden escribir (la nota ni se ve). La copia va comprimida, sin contraseña.
+
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
