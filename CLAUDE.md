@@ -403,40 +403,38 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Comprobado por Claude en el programa: los anchos de columna son fijos, pero la fila crece si el texto es largo, y salen 12 filas vacías. Para clavar las medidas hace falta el PDF oficial en blanco o una foto bien de frente.
 - Las dudas de la página y la v11 las lleva Tony al chat.
 
-## Encargos de AUT0007-CODE (23/12/2026), sin ejecutar
-En este orden. «Lo que falte o choque, pregúntamelo. Lo sin decidir no lo inventes.» Sin datos ni nombres de alumnos en el repositorio.
+## Encargo AUT0007 (23/12/2026, 19:53), sin ejecutar
+Sustituye al anterior (queda en el historial de GitHub). «Lo que falte o choque, pregúntamelo. Lo sin decidir no lo inventes.» Sin datos ni nombres de alumnos en el repositorio. Claude no empieza sin el «adelante».
 
-**1. Página para dibujar zonas (publicada en GitHub Pages)**
-- Para PC y móvil (ratón y dedo), con el mapa OpenStreetMap.
-- Una zona por círculo: crear, arrastrar, agrandar, encoger y borrar.
-- Donde se solapan se reparten el terreno; bordes irregulares, tipo nube; los huecos pequeños se reparten solos.
-- Fuera de las zonas: niebla densa que no se abre nunca.
-- Numeración automática y listado donde Tony escribe el nombre de cada zona. Identidad fija: al quitar o crear zonas, los números de las demás no cambian.
-- Guardar y abrir archivo (para pasar de PC a móvil).
-- Exportar las zonas en un formato que AUTO importe.
-- Cargar los checkpoints desde una exportación de AUTO; si pasa uno a otra zona, el borde se adapta para abarcarlo.
+**1. Página para dibujar zonas y poner checkpoints (primero)**
+- Web pública en GitHub, aparte de AUTO, en otra rama que no genere versión. Claude le guía para activarla.
+- PC y móvil (ratón y dedo). Mapa OpenStreetMap.
+- Zonas como óvalos: crear, mover, alargar, estirar, cambiar de tamaño y borrar.
+- Primero la «zona de exámenes» (grande) y encima sus «subzonas». Si una subzona sobresale, la zona de exámenes se estira. «Su borde es el de las subzonas.»
+- Sin solapes en el mapa final (salvo las subzonas dentro de la de exámenes). El reparto lo hace la página, con bordes irregulares, como nubes.
+- Fuera de las zonas, niebla densa.
+- Zonas previstas: exámenes; Ermua-Eibar, glorietas de Durango y alto de Azkarate-Puerto Viejo-Elgoibar (clase normal); de Eibar al alto de Azkarate (trayecto); Elgeta, Markina y Mendaro-Deba (extra). Las críticas las dibuja él como subzonas.
+- Cada zona: número, nombre y tipo, editables. Los números se ponen cuando él diga que están todas (ej.: exámenes 3; subzonas 3.1, 3.2...).
+- Zona borrada: su número queda vacío y no se reutiliza. Las nuevas siguen la numeración. Los documentos antiguos conservan el nombre de entonces.
+- Checkpoints: cargar los de AUTO para moverlos, modificarlos o eliminarlos, y añadir nuevos. Si mover uno de zona exige cambiar el borde, que se adapte.
+- Guardar y abrir archivo (PC y móvil no se sincronizan).
+- Exportar zonas y checkpoints para importarlos en AUTO.
+- Si hace falta la copia de AUTO, se lee en el navegador, sin subir nada.
 
-**2. AUTO v11**
-- «Toca y habla»: a la mitad.
-- Resultados de estacionamientos y demás prácticas: en desplegable.
+**2. AUTO v11 (después)**
+- «Toca y habla», a la mitad.
+- Resultados de estacionamiento y demás prácticas, en desplegable.
 - Al pulsar «Estacionamiento», guardar la ubicación.
-- Pantalla de glorietas con 3 botones: Muy despacio, Muy deprisa, Sin ceder el paso. Se abre desde la página del alumno (Claude propone cómo). Otra parecida para intersecciones.
-- Importar las zonas de la página. Las actuales son de prueba y se pueden borrar (copia antes).
-- Niveles: 1, primera clase (Ermua-Eibar); 2, glorietas (Durango); 3, valoración en Azkoitia-Azpeitia hasta Zestoa, con horas previstas.
-- El nivel 3 se supera completando el recorrido en coche.
-- Estacionamientos: fuera de los niveles y no quitan niebla.
-- Niebla: lo no hecho, densa; zona 3, media; niveles 1 y 2, sin niebla. Un nivel superior da por sabidos los anteriores. Lo no pisado no se despeja, tampoco en fase examen.
-- Clases extra (Elgeta; Eibar-Arrate-Markina): destapan, no suben nivel.
-- Zonas críticas: paso obligado y cuentan como nivel.
-- Nivel a medias o con «mal»: queda pendiente, en una lista en la pantalla del alumno.
-- Antes de instalarla: copia, e instalar encima, sin desinstalar.
+- En la pantalla de la clase, botones «Glorieta» e «Intersección». En los dos: Muy despacio, Muy deprisa, Sin ceder el paso. Sin botón de «bien». Guardar hora y sitio.
+- Importar zonas y checkpoints de la página. Las zonas actuales desaparecen; los checkpoints quedan como vengan de la página. Antes, copia.
+- Alumnos aptos: conservan sus zonas como estaban (guardadas como coordenadas). Alumnos en curso: se adaptan a las nuevas.
+- Tras la clase de valoración, poder anotar su pronóstico de horas. Preguntarle cómo lo quiere.
+- Tiempo meteorológico: preguntarle si entra en la v11.
+- Antes de instalar: copia, e instalar encima, sin desinstalar.
 
-**Sin decidir (no implementar)**
-- Si la niebla media pasa sola a ligera en fase 2.
-- Subzonas del nivel 3: ejercicios, pantalla y validación.
-- Niveles 4 en adelante y en cuál van las zonas críticas.
-- Si el «bien» cuenta para superar el nivel 3.
-- Estacionamientos en el mapa del día.
+**Para más adelante, no ahora:** niveles, apertura de niebla por zonas, validación de subzonas y sus ejercicios. No se abre ninguna zona hasta tener todos los checkpoints.
+
+**Ficha DGT:** «lo dejamos pendiente para una próxima actualización».
 
 **Para probar en el móvil (v10), 23/12:**
 - [x] 23/12: copia hecha y enviada antes de instalar (confirmado por Tony, 06:43)
