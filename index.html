@@ -38,7 +38,7 @@
   .asa { border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 5px #0008; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #111; }
   .pt { border-radius: 50%; border: 2px solid #111; box-shadow: 0 0 0 2px #fff; }
   .pt.nota { border-radius: 3px; }
-  .pt.paso { border: 3px solid #d0101c; box-shadow: 0 0 0 3px #ffd24a; }
+  .pt.paso { border: 3px solid #fff; box-shadow: 0 0 0 2px #4a1470; }
   .pt.sel { outline: 4px solid #1f6feb; outline-offset: 3px; }
 </style>
 </head>
@@ -65,7 +65,7 @@
   // las zonas que Tony ha dicho; el orden es el de la numeración (exámenes, la 3)
   var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Exámenes', 'examen'], ['Azkarate-Puerto Viejo-Elgoibar', 'normal'],
     ['Eibar-alto de Azkarate', 'trayecto'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra']];
-  var TIPOS_PUNTO = ['sin clasificar', 'stop simple izquierda', 'stop simple derecha', 'stop doble izquierda', 'stop doble derecha', 'ceda', 'ceda difícil', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
+  var TIPOS_PUNTO = ['sin clasificar', 'CheckPoint', 'stop simple izquierda', 'stop simple derecha', 'stop doble izquierda', 'stop doble derecha', 'ceda', 'ceda difícil', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
   var CLAVE = 'auto-zonas-v1';
 
   function vacio() { return { zonas: [], puntos: [], numerado: false, sig: 0, sigSub: 0, retirados: [], falta: {}, borrados: { pois: [], notas: [] } }; }
@@ -339,13 +339,13 @@
   }
 
   /* ---------- puntos ---------- */
-  function colorPunto(p) { return p.clase === 'nota' ? '#ffd24a' : (p.clase === 'nuevo' ? '#4fd1c5' : '#ffffff'); }
+  function colorPunto(p) { if (p.paso) return '#8e2fd0'; return p.clase === 'nota' ? '#ffd24a' : (p.clase === 'nuevo' ? '#4fd1c5' : '#ffffff'); }
   function pintarPuntos() {
     cPuntos.clearLayers();
     E.puntos.forEach(function (p) {
       if (p.lat == null) return;
       var sel = p.id === selP;
-      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: icono('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : 15), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
+      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: icono('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : (p.paso ? 20 : 15)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
       m.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
       m.on('dragend', function () { moverPunto(p, m.getLatLng()); });
       if (p.lat2 != null) {
@@ -366,8 +366,9 @@
     if (!ahora && antes && zona(antes)) p.ancla = antes;   // en la niebla: sigue en su zona y el borde se estira
     else if (antes && ahora && ahora !== antes && p.paso) {
       p.paso = false;
+      if (p.tipo === 'CheckPoint') p.tipo = 'sin clasificar';
       var z = zona(antes);
-      if (z) { E.falta[antes] = true; aviso('<b>«' + esc(nombreZ(z)) + '» se ha quedado sin ese paso obligado.</b><br>Tienes que crear uno nuevo. El punto entra en la otra zona como normal.'); }
+      if (z) { E.falta[antes] = true; aviso('<b>«' + esc(nombreZ(z)) + '» se ha quedado sin ese CheckPoint.</b><br>Tienes que crear uno nuevo. El punto entra en la otra zona como normal.'); }
     }
     cambio();
   }
@@ -464,7 +465,7 @@
     h += '<div class="nota">Mueve el mapa hasta el sitio y toca la zona: aparece en el centro.</div>';
     h += faltan.map(function (p) { return boton('prevista', '+ ' + esc(p[0]) + ' <small>(' + TIPOS[p[1]] + ')</small>', PREVISTAS.indexOf(p), 'li'); }).join('');
     h += '<div class="fila">' + boton('sub', '+ Subzona') + boton('critica', '+ Crítica') + boton('otra', '+ Otra zona') + '</div>';
-    Object.keys(E.falta).forEach(function (k) { var w = zona(k); if (w) h += '<div class="aviso">⚠ «' + esc(nombreZ(w)) + '» se quedó sin un paso obligado. Marca uno nuevo.</div>'; });
+    Object.keys(E.falta).forEach(function (k) { var w = zona(k); if (w) h += '<div class="aviso">⚠ «' + esc(nombreZ(w)) + '» se quedó sin un CheckPoint. Marca uno nuevo.</div>'; });
     if (E.zonas.length) {
       h += '<h3>Zonas (' + E.zonas.length + ')</h3>' + E.zonas.slice().sort(function (a, b) { return a.num.localeCompare(b.num, 'es', { numeric: true }); }).map(function (w) {
         return boton('selZ', esc(nombreZ(w)) + ' <small>' + TIPOS[w.tipo] + '</small>', w.id, 'li');
@@ -486,13 +487,13 @@
           '<label>Observaciones</label><textarea id="pNota">' + esc(p.nota) + '</textarea>';
       }
       if (p.lat == null) h += boton('colocar', 'Ponerlo en el centro del mapa', p.id, 'li ok');
-      else h += boton('paso', p.paso ? '★ Es paso obligado · tocar para quitarlo' : '☆ Marcar como paso obligado', p.id, 'li' + (p.paso ? ' ok' : ''));
+      else if (p.tipo !== 'CheckPoint') h += boton('paso', p.paso ? '★ Es CheckPoint · tocar para quitarlo' : '☆ Marcar como CheckPoint (paso obligado)', p.id, 'li' + (p.paso ? ' ok' : ''));
       if (/^carril/.test(p.tipo || '') && p.lat2 == null && p.lat != null) h += boton('fin', 'Poner el final del carril', p.id, 'li');
       h += boton('borrarP', 'Borrar', p.id, 'li rojo');
       return h;
     }
     h += boton('poner', poniendo ? 'Toca el mapa donde va el punto…' : '+ Punto nuevo', '', 'li ok');
-    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Cuadrado amarillo: nota. Con borde rojo: paso obligado.</div>';
+    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Cuadrado amarillo: nota. Morado: CheckPoint (paso obligado).</div>';
     if (!E.puntos.length) return h + '<div class="nota">Para traer los de AUTO: Archivo → Abrir archivo → tu copia.</div>';
     var sin = E.puntos.filter(function (w) { return w.lat == null; });
     if (sin.length) h += '<h3>Sin sitio (' + sin.length + ')</h3>' + sin.map(filaPunto).join('');
@@ -547,7 +548,11 @@
       if (z.tipo === 'examen') subzonas().forEach(function (s) { s.num = s.num.replace(z.num + '.', v + '.'); });
       z.num = v; cambio();
     }
-    else if (p && (k === 'pNombre' || k === 'pNota' || k === 'pTipo')) { anotar(); p[k === 'pNombre' ? 'nombre' : (k === 'pNota' ? 'nota' : 'tipo')] = v; guardarLocal(); pintarPuntos(); }
+    else if (p && (k === 'pNombre' || k === 'pNota' || k === 'pTipo')) { anotar(); if (k === 'pTipo' && (v === 'CheckPoint' || p.tipo === 'CheckPoint')) {   // ese tipo es paso obligado
+        p.paso = v === 'CheckPoint';
+        if (p.paso && p.lat != null) delete E.falta[p.ancla || duenoEn(p.lat, p.lng)];
+      }
+      p[k === 'pNombre' ? 'nombre' : (k === 'pNota' ? 'nota' : 'tipo')] = v; guardarLocal(); pintarPuntos(); if (k === 'pTipo') panel(); }
   });
   $('tZonas').onclick = function () { pulsarPestana('zonas'); };
   $('tPuntos').onclick = function () { pulsarPestana('puntos'); };
@@ -587,7 +592,7 @@
       pois.push(o);
     });
     bajar('AUTO mapa ' + hoy() + '.automapa', { app: 'AUTO', tipo: 'mapa', v: 1, fecha: new Date().toISOString(), numerado: E.numerado, zonas: zonas, pois: pois, notas: notas, borrados: E.borrados });
-    var mas = (E.numerado ? '' : ' Van sin números.') + (vacias.length ? ' Sin terreno, no van: ' + vacias.join(', ') + '.' : '') + (Object.keys(E.falta).length ? ' Ojo: hay zonas sin paso obligado.' : '');
+    var mas = (E.numerado ? '' : ' Van sin números.') + (vacias.length ? ' Sin terreno, no van: ' + vacias.join(', ') + '.' : '') + (Object.keys(E.falta).length ? ' Ojo: hay zonas sin CheckPoint.' : '');
     if (mas) $('msg').firstChild.textContent += mas;
   }
   // de AUTO solo se cogen los puntos y las notas; los alumnos ni se miran
