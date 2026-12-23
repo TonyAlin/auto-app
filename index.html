@@ -69,7 +69,7 @@
   var CLAVE = 'auto-zonas-v1';
 
   function vacio() { return { zonas: [], puntos: [], numerado: false, sig: 0, sigSub: 0, retirados: [], falta: {}, borrados: { pois: [], notas: [] } }; }
-  var E = vacio(), historia = [], pest = 'zonas', selZ = null, selP = null, poniendo = false;
+  var E = vacio(), historia = [], pest = 'zonas', selZ = null, selP = null, poniendo = false, niebla = false;
   try { var g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.zonas) E = g; } catch (e) {}
 
   function id(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -258,13 +258,13 @@
   function pintar() {
     cZonas.clearLayers();
     var todo = G ? contornos(function (d) { return d > 0; }) : [];
-    L.polygon([MUNDO].concat(todo), { renderer: lienzo, stroke: true, color: '#ffffff', weight: 8, opacity: .7, fillColor: '#c9d3db', fillOpacity: .86, interactive: false }).addTo(cZonas);
+    if (niebla) L.polygon([MUNDO].concat(todo), { renderer: lienzo, stroke: true, color: '#ffffff', weight: 8, opacity: .7, fillColor: '#c9d3db', fillOpacity: .86, interactive: false }).addTo(cZonas);
     var orden = E.zonas.slice().sort(function (a, b) { return (a.tipo === 'examen' ? 0 : 1) - (b.tipo === 'examen' ? 0 : 1); });
     orden.forEach(function (z) {
       var an = anillosDe(z);
       if (!an.length) return;
       var ex = z.tipo === 'examen', sel = z.id === selZ;
-      var pg = L.polygon(an, { renderer: lienzo, bubblingMouseEvents: false, color: sel ? '#ffd24a' : COLOR[z.tipo], weight: sel ? 5 : (ex ? 4 : 2), dashArray: ex && !sel ? '10 6' : null, fillColor: COLOR[z.tipo], fillOpacity: ex && subzonas().length ? 0 : .2, interactive: !(ex && subzonas().length) });
+      var pg = L.polygon(an, { renderer: lienzo, bubblingMouseEvents: false, color: sel ? '#ffd24a' : COLOR[z.tipo], weight: sel ? 5 : (ex ? 4 : 2), dashArray: ex && !sel ? '10 6' : null, fillColor: COLOR[z.tipo], fillOpacity: ex && subzonas().length ? 0 : (niebla ? .2 : .14), interactive: !(ex && subzonas().length) });
       pg.on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } selZ = z.id; selP = null; irA('zonas'); });
       pg.addTo(cZonas);
       var mayor = an.reduce(function (a, b) { return b.length > a.length ? b : a; });
@@ -411,6 +411,7 @@
       boton('guardar', 'Guardar archivo (para seguir en otro aparato)', '', 'li ok') +
       boton('exportar', 'Exportar para AUTO', '', 'li') +
       '<div class="nota">AUTO podrá importarlo a partir de la v11.</div>' +
+      boton('niebla', niebla ? 'Quitar la niebla' : 'Ver con niebla', '', 'li') +
       boton('nuevo', 'Empezar de cero', '', 'li rojo') +
       '<div class="nota">Lo que haces se va guardando solo en este navegador.</div>';
     $('panel').innerHTML = h;
@@ -498,6 +499,7 @@
     abrir: function () { $('fichero').value = ''; $('fichero').click(); },
     guardar: function () { bajar('zonas-AUTO ' + hoy() + '.json', { app: 'AUTO', tipo: 'pagina-zonas', v: 1, estado: E }); },
     exportar: exportar,
+    niebla: function () { niebla = !niebla; pintar(); panel(); },
     nuevo: function () { preguntar('Se borran todas las zonas y puntos de esta página. En AUTO no cambia nada.', 'Empezar de cero', function () { anotar(); E = vacio(); selZ = selP = null; cambio(); }); }
   };
   document.addEventListener('click', function (e) {
