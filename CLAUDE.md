@@ -19,6 +19,7 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 - `www/index.html`: la app entera.
 - `.github/workflows/fabricar.yml`: fabrica y publica el archivo de instalación.
 - `LEEME.txt`: guía de instalación.
+- Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. Dirección: https://tonyalin.github.io/auto-app/
 
 ## Decisiones
 **Datos y alumnos**
@@ -450,6 +451,20 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 3. «Simulacro de examen»: en la pantalla de la clase. «Ahí tienen que estar todos los ejercicios; cómo organizarlos (desplegable u otra forma) ya lo veremos. La ficha del alumno es para sus datos.»
 4. Previsión de examen: la del próximo examen con fecha; si queda lejos, «aún no hay previsión».
 5. Tiempo: MET Norway (api.met.no), citando la fuente. La hora en que se hace de noche la calcula el móvil. «Sus condiciones de uso las tengo que aceptar yo: enséñamelas antes.» Pendiente de enseñárselas y de que las acepte.
+
+**23/12/2026, 21:55: página de zonas publicada.** Tony: «Adelante con la página; no toques AUTO».
+- AUTO sin tocar: sigue la v10-10. GitHub Pages se activó solo al subir la rama.
+- Probada en ordenador (pantalla de PC y de móvil simulado) con datos ficticios: 44 comprobaciones. Sin probar en el móvil real ni con sus datos, ni con el fondo de OpenStreetMap (la red del entorno lo bloquea).
+- Exporta un archivo `.automapa` (zonas con su contorno, puntos, notas, paso obligado y borrados). La v10 no lo puede importar: es cosa de la v11.
+- Puesto por Claude, sin revisar: botones de zona ya preparados con su nombre; la numeración sigue ese orden (exámenes, la 3); botón «Deshacer»; se guarda solo en el navegador; asa para girar los óvalos; las zonas críticas, como subzonas de la de exámenes; una zona pequeña metida en otra se queda entera; se rellenan huecos de unos 300 m o de menos de 0,5 km²; un punto soltado en la niebla estira su zona con un brazo estrecho.
+
+**Para probar (página de zonas):**
+- [ ] Se abre en el PC y en el móvil, con el mapa
+- [ ] Dibujar, estirar, girar y borrar zonas con el dedo
+- [ ] Abrir la copia de AUTO y ver puntos y notas
+- [ ] Mover puntos y marcar paso obligado
+- [ ] Guardar en un aparato y abrir en el otro
+- [ ] Bordes y reparto entre zonas, a su gusto
 
 **Para probar en el móvil (v10), 23/12:**
 - [x] 23/12: copia hecha y enviada antes de instalar (confirmado por Tony, 06:43)
