@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zonas de AUTO</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #0e1116; color: #eef2f6; }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  #barra { display: flex; gap: 6px; padding: 6px; background: #161b22; }
+  #barra button { flex: 1; }
+  button, select, input, textarea { font: inherit; font-size: 16px; border-radius: 8px; border: 1px solid #3a4452; background: #222a35; color: #eef2f6; padding: 9px 10px; }
+  button { cursor: pointer; }
+  button.on { background: #1f6feb; border-color: #1f6feb; }
+  button.rojo { background: #8e2b2b; border-color: #8e2b2b; }
+  button.ok { background: #1f7a45; border-color: #1f7a45; }
+  button:disabled { opacity: .4; }
+  #centro { flex: 1; display: flex; min-height: 0; flex-direction: column; }
+  #mapa { flex: 1; min-height: 0; background: #dfe5ea; }
+  #panel { height: 42%; overflow: auto; padding: 8px 10px 20px; background: #161b22; }
+  #panel.cerrado { display: none; }
+  @media (min-width: 800px) { #centro { flex-direction: row; } #panel { width: 360px; height: auto; } }
+  input[type=text], select, textarea { width: 100%; margin: 3px 0 8px; }
+  textarea { min-height: 64px; }
+  label { font-size: 13px; color: #9aa7b5; }
+  .fila { display: flex; gap: 6px; margin: 4px 0; } .fila > * { flex: 1; }
+  .li { display: block; width: 100%; text-align: left; margin: 4px 0; }
+  .li.sel { border-color: #ffd24a; border-width: 2px; }
+  .li small { color: #9aa7b5; }
+  .aviso { background: #5c4310; border-radius: 8px; padding: 9px; margin: 6px 0; }
+  .nota { color: #9aa7b5; font-size: 13px; line-height: 1.4; }
+  h3 { margin: 10px 0 4px; font-size: 15px; }
+  #msg { position: fixed; left: 8px; right: 8px; top: 62px; z-index: 2000; background: #222a35; border: 2px solid #ffd24a; border-radius: 10px; padding: 12px; display: none; max-width: 520px; margin: auto; }
+  .ti { background: #161b22cc; color: #fff; border: 0; box-shadow: none; font-weight: 600; padding: 2px 6px; text-align: center; }
+  .ti::before { display: none; }
+  .asa { border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 5px #0008; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #111; }
+  .pt { border-radius: 50%; border: 2px solid #111; box-shadow: 0 0 0 2px #fff; }
+  .pt.nota { border-radius: 3px; }
+  .pt.paso { border: 3px solid #d0101c; box-shadow: 0 0 0 3px #ffd24a; }
+  .pt.sel { outline: 4px solid #1f6feb; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div id="barra">
+  <button type="button" id="tZonas" class="on">Zonas</button>
+  <button type="button" id="tPuntos">Puntos</button>
+  <button type="button" id="tArchivo">Archivo</button>
+  <button type="button" id="bDeshacer" disabled>Deshacer</button>
+</div>
+<div id="centro">
+  <div id="mapa"></div>
+  <div id="panel"></div>
+</div>
+<div id="msg"></div>
+<input type="file" id="fichero" style="display:none">
+<script src="leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  var TIPOS = { examen: 'Zona de exámenes', sub: 'Subzona', critica: 'Zona crítica', normal: 'Clase normal', trayecto: 'Trayecto', extra: 'Extra' };
+  var COLOR = { examen: '#d0342c', sub: '#e8833a', critica: '#b0126b', normal: '#1f7a45', trayecto: '#1f6feb', extra: '#7a4fc9' };
+  // las zonas que Tony ha dicho; el orden es el de la numeración (exámenes, la 3)
+  var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Exámenes', 'examen'], ['Azkarate-Puerto Viejo-Elgoibar', 'normal'],
+    ['Eibar-alto de Azkarate', 'trayecto'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra']];
+  var TIPOS_PUNTO = ['sin clasificar', 'stop simple izquierda', 'stop simple derecha', 'stop doble izquierda', 'stop doble derecha', 'ceda', 'ceda difícil', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
+  var CLAVE = 'auto-zonas-v1';
+
+  function vacio() { return { zonas: [], puntos: [], numerado: false, sig: 0, sigSub: 0, retirados: [], falta: {}, borrados: { pois: [], notas: [] } }; }
+  var E = vacio(), historia = [], pest = 'zonas', selZ = null, selP = null, poniendo = false;
+  try { var g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.zonas) E = g; } catch (e) {}
+
+  function id(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function zona(i) { return E.zonas.filter(function (z) { return z.id === i; })[0] || null; }
+  function punto(i) { return E.puntos.filter(function (p) { return p.id === i; })[0] || null; }
+  function subzonas() { return E.zonas.filter(function (z) { return z.tipo === 'sub' || z.tipo === 'critica'; }); }
+  function examen() { return E.zonas.filter(function (z) { return z.tipo === 'examen'; })[0] || null; }
+  function nombreZ(z) { return (z.num ? z.num + ' · ' : '') + z.nombre; }
+  function aviso(h) { $('msg').innerHTML = h + '<div class="fila"><button type="button" data-a="cerrar">Entendido</button></div>'; $('msg').style.display = 'block'; }
+  function preguntar(txt, boton, si) {
+    $('msg').innerHTML = esc(txt) + '<div class="fila"><button type="button" class="rojo" id="mSi">' + esc(boton) + '</button><button type="button" data-a="cerrar">Volver sin borrar</button></div>';
+    $('msg').style.display = 'block';
+    $('mSi').onclick = function () { $('msg').style.display = 'none'; si(); };
+  }
+  function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { aviso('Este navegador no puede guardar solo. Usa «Guardar archivo».'); } }
+  function anotar() { historia.push(JSON.stringify(E)); if (historia.length > 30) historia.shift(); $('bDeshacer').disabled = false; }
+  function cambio() { guardarLocal(); calcular(); pintar(); panel(); }
+
+  /* ---------- geometría (metros sobre la proyección del mapa) ---------- */
+  var R = 6378137, K = Math.cos(43.2 * Math.PI / 180), RAD = Math.PI / 180;
+  function XY(lat, lng) { return [R * lng * RAD * K, R * Math.log(Math.tan(Math.PI / 4 + lat * RAD / 2)) * K]; }
+  function LL(x, y) { return [(2 * Math.atan(Math.exp(y / K / R)) - Math.PI / 2) / RAD, x / K / R / RAD]; }
+  // ruido suave y fijo: da los bordes de nube, siempre iguales en el mismo sitio
+  function azar(i, j, s) { var n = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(s, 1442695041); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295 * 2 - 1; }
+  function ruido(x, y, s, paso) {
+    var fx = x / paso, fy = y / paso, i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j;
+    u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+    var a = azar(i, j, s), b = azar(i + 1, j, s), c = azar(i, j + 1, s), d = azar(i + 1, j + 1, s);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function deforma(x, y, s) { return ruido(x, y, s, 520) * .7 + ruido(x, y, s + 7, 170) * .3; }
+  function radioEn(o, x, y) { var dx = x - o.cx, dy = y - o.cy, u = dx * o.cos + dy * o.sin, v = -dx * o.sin + dy * o.cos; return Math.sqrt(u * u / (o.a * o.a) + v * v / (o.b * o.b)); }
+  function ovalo(z) { var c = XY(z.lat, z.lng); return { z: z, cx: c[0], cy: c[1], a: z.a, b: z.b, cos: Math.cos(z.ang), sin: Math.sin(z.ang), area: z.a * z.b }; }
+  function puntoOvalo(o, t, r) { var u = o.a * r * Math.cos(t), v = o.b * r * Math.sin(t); return [o.cx + u * o.cos - v * o.sin, o.cy + u * o.sin + v * o.cos]; }
+
+  var G = null; // rejilla: de quién es cada trozo
+  function calcular() {
+    var ex = examen(), haySub = subzonas().length > 0;
+    var hojas = E.zonas.filter(function (z) { return !(z.tipo === 'examen' && haySub); }).map(ovalo);
+    if (!hojas.length) { G = null; return; }
+    // una zona pequeña metida dentro de otra mayor se queda entera
+    hojas.forEach(function (o) {
+      o.nivel = 0;
+      hojas.forEach(function (w) {
+        if (w === o || w.area <= o.area) return;
+        var d = 0, n = 0;
+        for (var t = 0; t < 12; t++) [.35, .75].forEach(function (r) { var p = puntoOvalo(o, t * Math.PI / 6, r); n++; if (radioEn(w, p[0], p[1]) <= 1) d++; });
+        if (d / n >= .75) o.nivel++;
+      });
+    });
+    var anclas = E.puntos.filter(function (p) { return p.ancla && zona(p.ancla); }).map(function (p) { var c = XY(p.lat, p.lng); return { x: c[0], y: c[1], zid: p.ancla }; });
+    var x0 = 1e12, y0 = 1e12, x1 = -1e12, y1 = -1e12;
+    function caja(x, y, m) { x0 = Math.min(x0, x - m); x1 = Math.max(x1, x + m); y0 = Math.min(y0, y - m); y1 = Math.max(y1, y + m); }
+    hojas.forEach(function (o) { caja(o.cx, o.cy, Math.max(o.a, o.b) * 1.3 + 500); });
+    anclas.forEach(function (a) { caja(a.x, a.y, 600); });
+    var cel = Math.max(20, Math.sqrt((x1 - x0) * (y1 - y0) / 1400000));
+    var nx = Math.ceil((x1 - x0) / cel), ny = Math.ceil((y1 - y0) / cel), N = nx * ny;
+    var due = new Int16Array(N), niv = new Int8Array(N), mej = new Float32Array(N);
+    var idz = [null];
+    hojas.forEach(function (o) {
+      var k = idz.push(o.z.id) - 1, amp = Math.min(220, .22 * Math.min(o.a, o.b)), m = Math.max(o.a, o.b) + amp + cel;
+      var i0 = Math.max(0, Math.floor((o.cx - m - x0) / cel)), i1 = Math.min(nx - 1, Math.ceil((o.cx + m - x0) / cel));
+      var j0 = Math.max(0, Math.floor((o.cy - m - y0) / cel)), j1 = Math.min(ny - 1, Math.ceil((o.cy + m - y0) / cel));
+      for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
+        var x = x0 + (i + .5) * cel, y = y0 + (j + .5) * cel;
+        var r = radioEn(o, x, y);
+        if (r > 1.6) continue;
+        r = radioEn(o, x + amp * deforma(x, y, 1), y + amp * deforma(x, y, 2));
+        if (r > 1) continue;
+        var c = j * nx + i;
+        if (!due[c] || o.nivel > niv[c] || (o.nivel === niv[c] && r < mej[c])) { due[c] = k; niv[c] = o.nivel; mej[c] = r; }
+      }
+    });
+    // puntos arrastrados a la niebla: su zona se estira hasta ellos
+    anclas.forEach(function (a) {
+      var z = zona(a.zid), c = XY(z.lat, z.lng), k = idz.indexOf(a.zid);
+      if (k < 0) { var s = subzonas()[0]; k = s ? idz.indexOf(s.id) : -1; c = s ? XY(s.lat, s.lng) : c; }
+      if (k < 0) return;
+      var dx = a.x - c[0], dy = a.y - c[1], L2 = dx * dx + dy * dy || 1, an = 110;
+      var i0 = Math.max(0, Math.floor((Math.min(c[0], a.x) - an - x0) / cel)), i1 = Math.min(nx - 1, Math.ceil((Math.max(c[0], a.x) + an - x0) / cel));
+      var j0 = Math.max(0, Math.floor((Math.min(c[1], a.y) - an - y0) / cel)), j1 = Math.min(ny - 1, Math.ceil((Math.max(c[1], a.y) + an - y0) / cel));
+      for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
+        var x = x0 + (i + .5) * cel, y = y0 + (j + .5) * cel;
+        var t = Math.max(0, Math.min(1, ((x - c[0]) * dx + (y - c[1]) * dy) / L2));
+        var d = Math.hypot(x - c[0] - t * dx, y - c[1] - t * dy), q = j * nx + i;
+        if (Math.hypot(x - a.x, y - a.y) <= an) due[q] = k; else if (d <= an && !due[q]) due[q] = k;
+      }
+    });
+    repartirHuecos(due, nx, ny, cel);
+    G = { x0: x0, y0: y0, cel: cel, nx: nx, ny: ny, due: due, idz: idz };
+  }
+  // los huecos estrechos o pequeños se reparten solos entre las zonas vecinas
+  function repartirHuecos(due, nx, ny, cel) {
+    var N = nx * ny, k = Math.max(1, Math.round(160 / cel));
+    function vecinos(c, f) { var i = c % nx, j = (c - i) / nx; if (i > 0) f(c - 1); if (i < nx - 1) f(c + 1); if (j > 0) f(c - nx); if (j < ny - 1) f(c + nx); }
+    function crecer(mapa, frente, pasos) {
+      for (var s = 0; s < pasos && frente.length; s++) {
+        var sig = [];
+        frente.forEach(function (c) { vecinos(c, function (v) { if (!mapa[v]) { mapa[v] = mapa[c]; sig.push(v); } }); });
+        frente = sig;
+      }
+    }
+    var d = Int16Array.from(due), f = [], c;
+    for (c = 0; c < N; c++) if (d[c]) f.push(c);
+    crecer(d, f, k);
+    var fuera = new Uint8Array(N), g = [];
+    for (c = 0; c < N; c++) if (!d[c]) { fuera[c] = 1; g.push(c); }
+    crecer(fuera, g, k);
+    for (c = 0; c < N; c++) if (!due[c] && d[c] && !fuera[c]) due[c] = d[c];
+    var visto = new Uint8Array(N), max = 500000 / (cel * cel);
+    for (c = 0; c < N; c++) {
+      if (due[c] || visto[c]) continue;
+      var comp = [c], toca = false; visto[c] = 1;
+      for (var q = 0; q < comp.length; q++) {
+        var a = comp[q], i = a % nx, j = (a - i) / nx;
+        if (i === 0 || j === 0 || i === nx - 1 || j === ny - 1) toca = true;
+        vecinos(a, function (v) { if (!due[v] && !visto[v]) { visto[v] = 1; comp.push(v); } });
+      }
+      if (toca || comp.length > max) continue;
+      var borde = [];
+      comp.forEach(function (a) { vecinos(a, function (v) { if (due[v]) borde.push(v); }); });
+      crecer(due, borde, comp.length);
+    }
+  }
+  function duenoEn(lat, lng) {
+    if (!G) return null;
+    var p = XY(lat, lng), i = Math.floor((p[0] - G.x0) / G.cel), j = Math.floor((p[1] - G.y0) / G.cel);
+    if (i < 0 || j < 0 || i >= G.nx || j >= G.ny) return null;
+    return G.idz[G.due[j * G.nx + i]] || null;
+  }
+  // contornos de los trozos que cumplen «dentro»
+  function contornos(dentro) {
+    var nx = G.nx, ny = G.ny, W = nx + 1, sal = new Map(), i, j;
+    function esta(i, j) { return i >= 0 && j >= 0 && i < nx && j < ny && dentro(G.due[j * nx + i]); }
+    function arista(a, b) { var l = sal.get(a); if (l) l.push(b); else sal.set(a, [b]); }
+    for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+      if (!esta(i, j)) continue;
+      if (!esta(i, j - 1)) arista(j * W + i, j * W + i + 1);
+      if (!esta(i + 1, j)) arista(j * W + i + 1, (j + 1) * W + i + 1);
+      if (!esta(i, j + 1)) arista((j + 1) * W + i + 1, (j + 1) * W + i);
+      if (!esta(i - 1, j)) arista((j + 1) * W + i, j * W + i);
+    }
+    var anillos = [];
+    sal.forEach(function (l, ini) {
+      while (l.length) {
+        var r = [ini], a = l.pop(), tope = 0;
+        while (a !== ini && tope++ < 4e6) { r.push(a); var s = sal.get(a); if (!s || !s.length) break; a = s.pop(); }
+        if (r.length < 4) continue;
+        var pts = r.map(function (v, k) { var w = r[(k + 1) % r.length]; return [((v % W) + (w % W)) / 2, (Math.floor(v / W) + Math.floor(w / W)) / 2]; });
+        var m = Math.floor(pts.length / 2);
+        var s2 = simplificar(pts.slice(0, m + 1), .8).concat(simplificar(pts.slice(m).concat([pts[0]]), .8).slice(1, -1));
+        if (s2.length > 2) anillos.push(s2.map(function (p) { var ll = LL(G.x0 + p[0] * G.cel, G.y0 + p[1] * G.cel); return [+ll[0].toFixed(6), +ll[1].toFixed(6)]; }));
+      }
+    });
+    return anillos;
+  }
+  function simplificar(p, tol) {
+    if (p.length < 3) return p;
+    var deja = new Uint8Array(p.length), pila = [[0, p.length - 1]];
+    deja[0] = deja[p.length - 1] = 1;
+    while (pila.length) {
+      var t = pila.pop(), a = p[t[0]], b = p[t[1]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, m = 0, mi = -1;
+      for (var i = t[0] + 1; i < t[1]; i++) { var d = Math.abs((p[i][0] - a[0]) * dy - (p[i][1] - a[1]) * dx) / L; if (d > m) { m = d; mi = i; } }
+      if (m > tol) { deja[mi] = 1; pila.push([t[0], mi], [mi, t[1]]); }
+    }
+    return p.filter(function (_, i) { return deja[i]; });
+  }
+  function anillosDe(z) {
+    if (!G) return [];
+    if (z.tipo === 'examen' && subzonas().length) {
+      var ks = subzonas().map(function (s) { return G.idz.indexOf(s.id); });
+      return contornos(function (d) { return ks.indexOf(d) >= 0; });
+    }
+    var k = G.idz.indexOf(z.id);
+    return k < 0 ? [] : contornos(function (d) { return d === k; });
+  }
+
+  /* ---------- mapa ---------- */
+  var mapa = L.map('mapa', { zoomControl: true }).setView([43.19, -2.48], 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
+  var lienzo = L.svg({ padding: .5 });
+  var cZonas = L.layerGroup().addTo(mapa), cAsas = L.layerGroup().addTo(mapa), cPuntos = L.layerGroup().addTo(mapa);
+  var MUNDO = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
+
+  function pintar() {
+    cZonas.clearLayers();
+    var todo = G ? contornos(function (d) { return d > 0; }) : [];
+    L.polygon([MUNDO].concat(todo), { renderer: lienzo, stroke: true, color: '#ffffff', weight: 8, opacity: .7, fillColor: '#c9d3db', fillOpacity: .86, interactive: false }).addTo(cZonas);
+    var orden = E.zonas.slice().sort(function (a, b) { return (a.tipo === 'examen' ? 0 : 1) - (b.tipo === 'examen' ? 0 : 1); });
+    orden.forEach(function (z) {
+      var an = anillosDe(z);
+      if (!an.length) return;
+      var ex = z.tipo === 'examen', sel = z.id === selZ;
+      var pg = L.polygon(an, { renderer: lienzo, bubblingMouseEvents: false, color: sel ? '#ffd24a' : COLOR[z.tipo], weight: sel ? 5 : (ex ? 4 : 2), dashArray: ex && !sel ? '10 6' : null, fillColor: COLOR[z.tipo], fillOpacity: ex && subzonas().length ? 0 : .2, interactive: !(ex && subzonas().length) });
+      pg.on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } selZ = z.id; selP = null; irA('zonas'); });
+      pg.addTo(cZonas);
+      var mayor = an.reduce(function (a, b) { return b.length > a.length ? b : a; });
+      var c = L.latLng(z.lat, z.lng), suma = ex && subzonas().length;
+      if (suma) c = L.latLng(L.latLngBounds(mayor).getNorth(), L.latLngBounds(mayor).getCenter().lng);
+      L.tooltip({ permanent: true, direction: suma ? 'top' : (z.tipo === 'critica' ? 'bottom' : 'center'), className: 'ti' }).setLatLng(c).setContent(esc(nombreZ(z))).addTo(cZonas);
+    });
+    pintarAsas();
+    pintarPuntos();
+  }
+
+  function icono(cls, color, tam, texto) { return L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto || '') + '</div>', iconSize: [tam, tam] }); }
+  function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 48; t++) { var p = puntoOvalo(o, t * Math.PI / 24, 1); l.push(LL(p[0], p[1])); } return l; }
+  function pintarAsas() {
+    cAsas.clearLayers();
+    var z = pest === 'zonas' ? zona(selZ) : null;
+    if (!z || poniendo) return;
+    // la de exámenes con subzonas no tiene asas: sale de la suma de ellas
+    if (z.tipo === 'examen' && subzonas().length) return;
+    var guia = L.polygon(contornoOvalo(z), { color: '#111', weight: 1.5, dashArray: '4 5', fill: false, interactive: false }).addTo(cAsas);
+    var asas = {};
+    function sitios() {
+      var o = ovalo(z);
+      return { c: LL(o.cx, o.cy), a: LL.apply(null, puntoOvalo(o, 0, 1)), b: LL.apply(null, puntoOvalo(o, Math.PI / 2, 1)), g: LL.apply(null, puntoOvalo(o, Math.PI, 1)) };
+    }
+    var s = sitios();
+    [['c', '✥', '#ffd24a'], ['a', '↔', '#fff'], ['b', '↕', '#fff'], ['g', '⟳', '#9fd0ff']].forEach(function (d) {
+      var m = asas[d[0]] = L.marker(s[d[0]], { draggable: true, icon: icono('asa', d[2], 34, d[1]), zIndexOffset: 1000 }).addTo(cAsas);
+      m.on('dragstart', anotar);
+      m.on('drag', function () {
+        var p = XY(m.getLatLng().lat, m.getLatLng().lng), o = ovalo(z), dx = p[0] - o.cx, dy = p[1] - o.cy;
+        if (d[0] === 'c') { z.lat = m.getLatLng().lat; z.lng = m.getLatLng().lng; }
+        else if (d[0] === 'a') z.a = Math.max(60, Math.hypot(dx, dy));
+        else if (d[0] === 'b') z.b = Math.max(60, Math.hypot(dx, dy));
+        else z.ang = Math.atan2(dy, dx) - Math.PI;
+        guia.setLatLngs(contornoOvalo(z));
+        var n = sitios();
+        for (var k in asas) if (k !== d[0]) asas[k].setLatLng(n[k]);
+      });
+      m.on('dragend', cambio);
+    });
+  }
+
+  /* ---------- puntos ---------- */
+  function colorPunto(p) { return p.clase === 'nota' ? '#ffd24a' : (p.clase === 'nuevo' ? '#4fd1c5' : '#ffffff'); }
+  function pintarPuntos() {
+    cPuntos.clearLayers();
+    E.puntos.forEach(function (p) {
+      if (p.lat == null) return;
+      var sel = p.id === selP;
+      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: icono('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : 15), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
+      m.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
+      m.on('dragend', function () { moverPunto(p, m.getLatLng()); });
+      if (p.lat2 != null) {
+        L.polyline([[p.lat, p.lng], [p.lat2, p.lng2]], { color: '#0aa', weight: 5, interactive: false }).addTo(cPuntos);
+        if (sel) {
+          var f = L.marker([p.lat2, p.lng2], { draggable: true, icon: icono('pt sel', '#38d6d6', 18) }).addTo(cPuntos);
+          f.on('dragend', function () { anotar(); p.lat2 = f.getLatLng().lat; p.lng2 = f.getLatLng().lng; cambio(); });
+        }
+      }
+    });
+  }
+  function moverPunto(p, ll) {
+    anotar();
+    var antes = p.lat == null ? null : (p.ancla || duenoEn(p.lat, p.lng));
+    p.lat = +ll.lat.toFixed(6); p.lng = +ll.lng.toFixed(6);
+    delete p.ancla;
+    var ahora = duenoEn(p.lat, p.lng);
+    if (!ahora && antes && zona(antes)) p.ancla = antes;   // en la niebla: sigue en su zona y el borde se estira
+    else if (antes && ahora && ahora !== antes && p.paso) {
+      p.paso = false;
+      var z = zona(antes);
+      if (z) { E.falta[antes] = true; aviso('<b>«' + esc(nombreZ(z)) + '» se ha quedado sin ese paso obligado.</b><br>Tienes que crear uno nuevo. El punto entra en la otra zona como normal.'); }
+    }
+    cambio();
+  }
+  function ponerPunto(ll) {
+    anotar();
+    var p = { id: id('p'), clase: 'nuevo', nombre: 'Punto nuevo', tipo: 'sin clasificar', nota: '', lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), radio: 30, paso: false, creado: Date.now() };
+    E.puntos.push(p); poniendo = false; selP = p.id; selZ = null; pest = 'puntos'; cambio();
+  }
+  mapa.on('click', function (e) {
+    if (poniendo) { ponerPunto(e.latlng); return; }
+    if (selP || selZ) { selP = selZ = null; pintar(); panel(); }
+  });
+
+  /* ---------- zonas ---------- */
+  function nuevaZona(nombre, tipo) {
+    var sub = tipo === 'sub' || tipo === 'critica';
+    if (sub && !examen()) { aviso('Primero dibuja la zona de exámenes.'); return; }
+    anotar();
+    var b = mapa.getBounds(), c = mapa.getCenter(), ancho = mapa.distance([c.lat, b.getWest()], [c.lat, b.getEast()]);
+    var a = Math.max(100, ancho * (tipo === 'examen' ? .3 : (sub ? .09 : .16)));
+    var z = { id: id('z'), num: '', nombre: nombre, tipo: tipo, lat: c.lat, lng: c.lng, a: a, b: a * .7, ang: 0 };
+    E.zonas.push(z);
+    if (E.numerado) z.num = siguienteNum(sub);
+    selZ = z.id; selP = null; cambio();
+  }
+  function usado(n, menos) { return E.retirados.indexOf(n) >= 0 || E.zonas.some(function (z) { return z !== menos && z.num === n; }); }
+  function siguienteNum(sub) {
+    var n;
+    if (sub) { var ex = examen(); do { n = (ex && ex.num || '0') + '.' + (++E.sigSub); } while (usado(n)); }
+    else do { n = String(++E.sig); } while (usado(n));
+    return n;
+  }
+  function numerar() {
+    anotar();
+    function orden(z) { for (var i = 0; i < PREVISTAS.length; i++) if (PREVISTAS[i][0] === z.nombre) return i; return PREVISTAS.length; }
+    E.zonas.filter(function (z) { return z.tipo !== 'sub' && z.tipo !== 'critica'; }).map(function (z, i) { return [z, i]; })
+      .sort(function (a, b) { return orden(a[0]) - orden(b[0]) || a[1] - b[1]; })
+      .forEach(function (p) { p[0].num = siguienteNum(false); });
+    subzonas().forEach(function (z) { z.num = siguienteNum(true); });
+    E.numerado = true; cambio();
+  }
+  function borrarZona(z) {
+    var caen = [z].concat(z.tipo === 'examen' ? subzonas() : []);
+    preguntar('Borrar «' + nombreZ(z) + '»' + (caen.length > 1 ? ' y sus ' + (caen.length - 1) + ' subzonas' : '') + '.', 'Borrar la zona', function () {
+      anotar();
+      caen.forEach(function (w) {
+        if (w.num) E.retirados.push(w.num);
+        delete E.falta[w.id];
+        E.puntos.forEach(function (p) { if (p.ancla === w.id) delete p.ancla; });
+        E.zonas.splice(E.zonas.indexOf(w), 1);
+      });
+      selZ = null; cambio();
+    });
+  }
+
+  /* ---------- panel ---------- */
+  function irA(p) {
+    pest = p; poniendo = poniendo && p === 'puntos';
+    ['Zonas', 'Puntos', 'Archivo'].forEach(function (n) { $('t' + n).className = p === n.toLowerCase() ? 'on' : ''; });
+    $('panel').className = ''; mapa.invalidateSize(); pintar(); panel();
+  }
+  function boton(a, t, x, cls) { return '<button type="button" class="' + (cls || '') + '" data-a="' + a + '" data-x="' + esc(x == null ? '' : x) + '">' + t + '</button>'; }
+  function opciones(l, v) { return l.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
+  function panel() {
+    var h = '';
+    if (pest === 'zonas') h = panelZonas();
+    else if (pest === 'puntos') h = panelPuntos();
+    else h = '<h3>Archivo</h3>' +
+      boton('abrir', 'Abrir archivo', '', 'li') +
+      '<div class="nota">Sirve para un archivo guardado aquí, una copia de AUTO (.autocopia) o el de zonas y puntos (.autozonas). De AUTO solo se leen los puntos y las notas. Nada sale de este aparato.</div>' +
+      boton('guardar', 'Guardar archivo (para seguir en otro aparato)', '', 'li ok') +
+      boton('exportar', 'Exportar para AUTO', '', 'li') +
+      '<div class="nota">AUTO podrá importarlo a partir de la v11.</div>' +
+      boton('nuevo', 'Empezar de cero', '', 'li rojo') +
+      '<div class="nota">Lo que haces se va guardando solo en este navegador.</div>';
+    $('panel').innerHTML = h;
+  }
+  function panelZonas() {
+    var z = zona(selZ), h = '';
+    if (z) {
+      var sub = z.tipo === 'sub' || z.tipo === 'critica';
+      h += boton('quitarSel', '← Todas las zonas') + '<h3>' + esc(nombreZ(z)) + '</h3>' +
+        '<label>Nombre</label><input type="text" id="zNombre" value="' + esc(z.nombre) + '">' +
+        '<label>Tipo</label><select id="zTipo">' + opciones(Object.keys(TIPOS).filter(function (k) { return sub ? (k === 'sub' || k === 'critica') : (k !== 'sub' && k !== 'critica' && (k !== 'examen' || z.tipo === 'examen' || !examen())); }).map(function (k) { return [k, TIPOS[k]]; }), z.tipo) + '</select>' +
+        (E.numerado ? '<label>Número</label><input type="text" id="zNum" inputmode="decimal" value="' + esc(z.num) + '">' : '');
+      if (z.tipo === 'examen' && subzonas().length) h += '<div class="nota">Esta zona es la suma de sus subzonas: para cambiarla, mueve o estira las subzonas.</div>';
+      else h += '<div class="fila">' + boton('escala', 'Más pequeña', '.85') + boton('escala', 'Más grande', '1.18') + '</div><div class="nota">En el mapa: ✥ mover · ↔ ↕ estirar · ⟳ girar.</div>';
+      if (z.tipo === 'examen') h += boton('sub', '+ Subzona', '', 'li ok') + boton('critica', '+ Zona crítica', '', 'li');
+      h += boton('borrarZ', 'Borrar zona', z.id, 'li rojo');
+      return h;
+    }
+    var faltan = PREVISTAS.filter(function (p) { return !E.zonas.some(function (w) { return w.nombre === p[0]; }) && !(p[1] === 'examen' && examen()); });
+    h += '<div class="nota">Mueve el mapa hasta el sitio y toca la zona: aparece en el centro.</div>';
+    h += faltan.map(function (p) { return boton('prevista', '+ ' + esc(p[0]) + ' <small>(' + TIPOS[p[1]] + ')</small>', PREVISTAS.indexOf(p), 'li'); }).join('');
+    h += '<div class="fila">' + boton('sub', '+ Subzona') + boton('critica', '+ Crítica') + boton('otra', '+ Otra zona') + '</div>';
+    Object.keys(E.falta).forEach(function (k) { var w = zona(k); if (w) h += '<div class="aviso">⚠ «' + esc(nombreZ(w)) + '» se quedó sin un paso obligado. Marca uno nuevo.</div>'; });
+    if (E.zonas.length) {
+      h += '<h3>Zonas (' + E.zonas.length + ')</h3>' + E.zonas.slice().sort(function (a, b) { return a.num.localeCompare(b.num, 'es', { numeric: true }); }).map(function (w) {
+        return boton('selZ', esc(nombreZ(w)) + ' <small>' + TIPOS[w.tipo] + '</small>', w.id, 'li');
+      }).join('');
+      if (!E.numerado) h += boton('numerar', 'Ya están todas: poner los números', '', 'li ok');
+    }
+    return h;
+  }
+  function panelPuntos() {
+    var p = punto(selP), h = '';
+    if (p) {
+      var z = p.lat == null ? null : zona(p.ancla || duenoEn(p.lat, p.lng));
+      h += boton('quitarSel', '← Todos los puntos') + '<h3>' + (p.clase === 'nota' ? 'Nota de «Toca y habla»' : 'Punto') + '</h3>' +
+        '<div class="nota">' + (z ? 'Zona: ' + esc(nombreZ(z)) : (p.lat == null ? 'Sin sitio.' : 'En la niebla.')) + (p.lat != null ? ' · Arrástralo en el mapa para moverlo.' : '') + '</div>';
+      if (p.clase === 'nota') h += '<label>Texto</label><textarea id="pNombre">' + esc(p.nombre) + '</textarea>';
+      else {
+        var tipos = TIPOS_PUNTO.indexOf(p.tipo) < 0 ? [p.tipo].concat(TIPOS_PUNTO) : TIPOS_PUNTO;
+        h += '<label>Nombre</label><input type="text" id="pNombre" value="' + esc(p.nombre) + '"><label>Tipo</label><select id="pTipo">' + opciones(tipos.map(function (t) { return [t, t]; }), p.tipo) + '</select>' +
+          '<label>Observaciones</label><textarea id="pNota">' + esc(p.nota) + '</textarea>';
+      }
+      if (p.lat == null) h += boton('colocar', 'Ponerlo en el centro del mapa', p.id, 'li ok');
+      else h += boton('paso', p.paso ? '★ Es paso obligado · tocar para quitarlo' : '☆ Marcar como paso obligado', p.id, 'li' + (p.paso ? ' ok' : ''));
+      if (/^carril/.test(p.tipo || '') && p.lat2 == null && p.lat != null) h += boton('fin', 'Poner el final del carril', p.id, 'li');
+      h += boton('borrarP', 'Borrar', p.id, 'li rojo');
+      return h;
+    }
+    h += boton('poner', poniendo ? 'Toca el mapa donde va el punto…' : '+ Punto nuevo', '', 'li ok');
+    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Cuadrado amarillo: nota. Con borde rojo: paso obligado.</div>';
+    if (!E.puntos.length) return h + '<div class="nota">Para traer los de AUTO: Archivo → Abrir archivo → tu copia.</div>';
+    var sin = E.puntos.filter(function (w) { return w.lat == null; });
+    if (sin.length) h += '<h3>Sin sitio (' + sin.length + ')</h3>' + sin.map(filaPunto).join('');
+    h += '<h3>Puntos y notas (' + (E.puntos.length - sin.length) + ')</h3>' + E.puntos.filter(function (w) { return w.lat != null; }).map(filaPunto).join('');
+    return h;
+  }
+  function filaPunto(p) { return boton('selP', (p.paso ? '★ ' : '') + esc(p.nombre || '(sin nombre)') + ' <small>' + (p.clase === 'nota' ? 'nota' : esc(p.tipo)) + '</small>', p.id, 'li'); }
+
+  var A = {
+    cerrar: function () { $('msg').style.display = 'none'; },
+    prevista: function (x) { nuevaZona(PREVISTAS[+x][0], PREVISTAS[+x][1]); },
+    sub: function () { nuevaZona('Subzona ' + (subzonas().length + 1), 'sub'); },
+    critica: function () { nuevaZona('Crítica ' + (subzonas().length + 1), 'critica'); },
+    otra: function () { nuevaZona('Zona nueva', 'normal'); },
+    selZ: function (x) { selZ = x; pintar(); panel(); var z = zona(x); mapa.panTo([z.lat, z.lng]); },
+    selP: function (x) { selP = x; pintar(); panel(); var p = punto(x); if (p.lat != null) mapa.setView([p.lat, p.lng], Math.max(mapa.getZoom(), 15)); },
+    quitarSel: function () { selZ = selP = null; pintar(); panel(); },
+    numerar: numerar,
+    escala: function (x) { var z = zona(selZ); anotar(); z.a = Math.max(60, z.a * +x); z.b = Math.max(60, z.b * +x); cambio(); },
+    borrarZ: function (x) { borrarZona(zona(x)); },
+    poner: function () { poniendo = !poniendo; panel(); pintarAsas(); },
+    colocar: function (x) { moverPunto(punto(x), mapa.getCenter()); },
+    paso: function (x) { var p = punto(x); anotar(); p.paso = !p.paso; if (p.paso) delete E.falta[p.ancla || duenoEn(p.lat, p.lng)]; cambio(); },
+    fin: function (x) { var p = punto(x); anotar(); p.lat2 = p.lat + .0008; p.lng2 = p.lng; cambio(); },
+    borrarP: function (x) {
+      var p = punto(x);
+      preguntar('Borrar «' + (p.nombre || 'punto') + '».', 'Borrar', function () {
+        anotar();
+        if (p.paso && p.lat != null) { var z = p.ancla || duenoEn(p.lat, p.lng); if (z) E.falta[z] = true; }
+        if (p.clase !== 'nuevo') E.borrados[p.clase === 'nota' ? 'notas' : 'pois'].push(p.id);
+        E.puntos.splice(E.puntos.indexOf(p), 1); selP = null; cambio();
+      });
+    },
+    abrir: function () { $('fichero').value = ''; $('fichero').click(); },
+    guardar: function () { bajar('zonas-AUTO ' + hoy() + '.json', { app: 'AUTO', tipo: 'pagina-zonas', v: 1, estado: E }); },
+    exportar: exportar,
+    nuevo: function () { preguntar('Se borran todas las zonas y puntos de esta página. En AUTO no cambia nada.', 'Empezar de cero', function () { anotar(); E = vacio(); selZ = selP = null; cambio(); }); }
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-a]');
+    if (b) A[b.getAttribute('data-a')](b.getAttribute('data-x'));
+  });
+  $('panel').addEventListener('change', function (e) {
+    var z = zona(selZ), p = punto(selP), v = e.target.value.trim(), k = e.target.id;
+    if (z && k === 'zNombre') { anotar(); z.nombre = v || z.nombre; cambio(); }
+    else if (z && k === 'zTipo') { anotar(); z.tipo = v; cambio(); }
+    else if (z && k === 'zNum') {
+      if (!v || v === z.num) return;
+      if (usado(v, z)) { aviso('El número ' + esc(v) + ' ya está usado o es de una zona borrada.'); panel(); return; }
+      anotar();
+      if (z.tipo === 'examen') subzonas().forEach(function (s) { s.num = s.num.replace(z.num + '.', v + '.'); });
+      z.num = v; cambio();
+    }
+    else if (p && (k === 'pNombre' || k === 'pNota' || k === 'pTipo')) { anotar(); p[k === 'pNombre' ? 'nombre' : (k === 'pNota' ? 'nota' : 'tipo')] = v; guardarLocal(); pintarPuntos(); }
+  });
+  $('tZonas').onclick = function () { pulsarPestana('zonas'); };
+  $('tPuntos').onclick = function () { pulsarPestana('puntos'); };
+  $('tArchivo').onclick = function () { pulsarPestana('archivo'); };
+  function pulsarPestana(n) { if (pest === n && $('panel').className !== 'cerrado') { $('panel').className = 'cerrado'; mapa.invalidateSize(); return; } irA(n); }
+  $('bDeshacer').onclick = function () {
+    if (!historia.length) return;
+    E = JSON.parse(historia.pop()); $('bDeshacer').disabled = !historia.length;
+    if (!zona(selZ)) selZ = null; if (!punto(selP)) selP = null;
+    $('msg').style.display = 'none'; cambio();
+  };
+
+  /* ---------- archivos ---------- */
+  function hoy() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function bajar(nombre, obj) {
+    var url = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = nombre; document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    aviso('Descargado «' + esc(nombre) + '». Está en Descargas.');
+  }
+  function exportar() {
+    if (!E.zonas.length) { aviso('Todavía no hay zonas.'); return; }
+    var zonas = [], vacias = [];
+    E.zonas.forEach(function (z) {
+      var v = anillosDe(z);
+      if (!v.length) { vacias.push(nombreZ(z)); return; }
+      var s = z.tipo === 'sub' || z.tipo === 'critica';
+      zonas.push({ id: z.id, numero: z.num, nombre: z.nombre, tipo: z.tipo, padre: s && examen() ? examen().id : null, anillos: v });
+    });
+    var pois = [], notas = [];
+    E.puntos.forEach(function (p) {
+      var zid = p.lat == null ? null : (p.ancla || duenoEn(p.lat, p.lng));
+      var o = Object.assign({}, p.orig || {}, { id: p.id, lat: p.lat, lng: p.lng, paso: !!p.paso, zona: zid });
+      if (p.clase === 'nota') { o.texto = p.nombre; notas.push(o); return; }
+      o.nombre = p.nombre; o.tipo = p.tipo; o.nota = p.nota; o.radio = p.radio || 30; o.creado = p.creado;
+      if (p.lat2 != null) { o.lat2 = p.lat2; o.lng2 = p.lng2; }
+      pois.push(o);
+    });
+    bajar('AUTO mapa ' + hoy() + '.automapa', { app: 'AUTO', tipo: 'mapa', v: 1, fecha: new Date().toISOString(), numerado: E.numerado, zonas: zonas, pois: pois, notas: notas, borrados: E.borrados });
+    var mas = (E.numerado ? '' : ' Van sin números.') + (vacias.length ? ' Sin terreno, no van: ' + vacias.join(', ') + '.' : '') + (Object.keys(E.falta).length ? ' Ojo: hay zonas sin paso obligado.' : '');
+    if (mas) $('msg').firstChild.textContent += mas;
+  }
+  // de AUTO solo se cogen los puntos y las notas; los alumnos ni se miran
+  function traerDeAuto(o) {
+    var ya = {}, np = 0, nn = 0, rep = 0;
+    E.puntos.forEach(function (p) { ya[p.id] = 1; });
+    E.borrados.pois.concat(E.borrados.notas).forEach(function (i) { ya[i] = 1; });
+    (o.pois || []).forEach(function (q) {
+      if (ya[q.id]) { rep++; return; }
+      E.puntos.push({ id: q.id, clase: 'punto', nombre: q.nombre || '', tipo: q.tipo || 'sin clasificar', nota: q.nota || '', lat: q.lat, lng: q.lng, lat2: q.lat2, lng2: q.lng2, radio: q.radio, paso: !!q.paso, creado: q.creado, orig: q });
+      ya[q.id] = 1; np++;
+    });
+    (o.checkpoints || []).forEach(function (n) {
+      var nid = n.id != null ? String(n.id) : 'n' + Date.parse(n.ts);
+      if (n.poi && ya[n.poi]) return;   // esa nota ya está como punto
+      if (ya[nid]) { rep++; return; }
+      E.puntos.push({ id: nid, clase: 'nota', nombre: n.texto || '', tipo: 'nota', nota: '', lat: n.lat, lng: n.lng, paso: false, orig: n });
+      ya[nid] = 1; nn++;
+    });
+    return 'De AUTO: ' + np + ' puntos y ' + nn + ' notas.' + (rep ? ' Ya estaban: ' + rep + '.' : '');
+  }
+  function leer(file) {
+    return file.arrayBuffer().then(function (buf) {
+      var u = new Uint8Array(buf);
+      if (u[0] === 0x1f && u[1] === 0x8b) {
+        if (!window.DecompressionStream) throw new Error('este navegador es antiguo y no abre la copia');
+        return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      }
+      return new TextDecoder().decode(u);
+    }).then(function (txt) {
+      var o = JSON.parse(txt.replace(/^\ufeff/, ''));
+      if (!o || o.app !== 'AUTO') throw new Error('no es un archivo de AUTO ni de esta página');
+      anotar();
+      var msg;
+      if (o.tipo === 'pagina-zonas') { E = Object.assign(vacio(), o.estado); msg = 'Abierto: ' + E.zonas.length + ' zonas y ' + E.puntos.length + ' puntos.'; }
+      else if (o.tipo === 'mapa') throw new Error('ese es el archivo para AUTO; para seguir aquí abre el de «Guardar archivo»');
+      else msg = traerDeAuto(o);
+      selZ = selP = null; cambio();
+      var con = E.puntos.filter(function (p) { return p.lat != null; });
+      if (con.length) mapa.fitBounds(L.latLngBounds(con.map(function (p) { return [p.lat, p.lng]; })).pad(.2), { maxZoom: 15 });
+      aviso(esc(msg));
+    })['catch'](function (e) { aviso('No se pudo abrir: ' + esc(e.message || e) + '.'); });
+  }
+  $('fichero').onchange = function () { if (this.files[0]) leer(this.files[0]); };
+
+  calcular(); pintar(); panel();
+  window.PRUEBA = { estado: function () { return E; }, dueno: duenoEn, mapa: mapa, mover: function (i, ll) { moverPunto(punto(i), L.latLng(ll[0], ll[1])); }, anillos: function (i) { return anillosDe(zona(i)); } };
+})();
+</script>
+</body>
+</html>
