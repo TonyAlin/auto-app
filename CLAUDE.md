@@ -460,8 +460,13 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 - 23/12/2026, 22:17: Tony, probando en el móvil: «me has dejado el mapa con niebla y es más fácil verlo sin niebla». La página sale ya sin niebla; en «Archivo» hay un botón «Ver con niebla».
 
+**23/12/2026, 22:38: 2 problemas de Tony, probando la página en el móvil** (con 2 capturas). Sin ejecutar.
+1. Niebla en AUTO: la clase de Elgeta va de Elorrio a Durango por autopista y comparte terreno con glorietas de Durango. «Solo debería de despejarse la zona por donde paso con el coche», también fuera de las zonas; «unos 200 metros alrededor del trazado», sin despejar la zona entera. Claude pregunta si son 200 m a cada lado o en total.
+2. Página: poder estirar o encoger el óvalo desde otro punto sin deformar el resto. Claude propone 8 puntos en el borde que solo tiran de su trozo. Sin aprobar.
+- Visto: se dibujan y reparten zonas en el móvil con el fondo del mapa.
+
 **Para probar (página de zonas):**
-- [ ] Se abre en el PC y en el móvil, con el mapa
+- [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo
 - [ ] Abrir la copia de AUTO y ver puntos y notas
 - [ ] Mover puntos y marcar paso obligado
