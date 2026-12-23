@@ -102,9 +102,23 @@
     return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
   }
   function deforma(x, y, s) { return ruido(x, y, s, 520) * .7 + ruido(x, y, s + 7, 170) * .3; }
-  function radioEn(o, x, y) { var dx = x - o.cx, dy = y - o.cy, u = dx * o.cos + dy * o.sin, v = -dx * o.sin + dy * o.cos; return Math.sqrt(u * u / (o.a * o.a) + v * v / (o.b * o.b)); }
-  function ovalo(z) { var c = XY(z.lat, z.lng); return { z: z, cx: c[0], cy: c[1], a: z.a, b: z.b, cos: Math.cos(z.ang), sin: Math.sin(z.ang), area: z.a * z.b }; }
-  function puntoOvalo(o, t, r) { var u = o.a * r * Math.cos(t), v = o.b * r * Math.sin(t); return [o.cx + u * o.cos - v * o.sin, o.cy + u * o.sin + v * o.cos]; }
+  // 8 puntos en el borde: cada uno solo tira de su trozo, hasta los dos vecinos
+  function tiron(f, t) {
+    if (!f) return 1;
+    var p = ((t / (Math.PI / 4)) % 8 + 8) % 8, i = Math.floor(p) % 8, s = p - Math.floor(p);
+    s = s * s * (3 - 2 * s);
+    return f[i] + (f[(i + 1) % 8] - f[i]) * s;
+  }
+  function radioEn(o, x, y) {
+    var dx = x - o.cx, dy = y - o.cy, u = (dx * o.cos + dy * o.sin) / o.a, v = (-dx * o.sin + dy * o.cos) / o.b;
+    return Math.sqrt(u * u + v * v) / (o.f ? tiron(o.f, Math.atan2(v, u)) : 1);
+  }
+  function ovalo(z) {
+    var c = XY(z.lat, z.lng), f = z.f || null, max = f ? Math.max.apply(null, f) : 1, min = f ? Math.min.apply(null, f) : 1;
+    var med = f ? f.reduce(function (s, v) { return s + v * v; }, 0) / 8 : 1;
+    return { z: z, cx: c[0], cy: c[1], a: z.a, b: z.b, f: f, cos: Math.cos(z.ang), sin: Math.sin(z.ang), area: z.a * z.b * med, lejos: Math.max(z.a, z.b) * max, corto: Math.min(z.a, z.b) * min };
+  }
+  function puntoOvalo(o, t, r) { r *= tiron(o.f, t); var u = o.a * r * Math.cos(t), v = o.b * r * Math.sin(t); return [o.cx + u * o.cos - v * o.sin, o.cy + u * o.sin + v * o.cos]; }
 
   var G = null; // rejilla: de quién es cada trozo
   function calcular() {
@@ -124,14 +138,14 @@
     var anclas = E.puntos.filter(function (p) { return p.ancla && zona(p.ancla); }).map(function (p) { var c = XY(p.lat, p.lng); return { x: c[0], y: c[1], zid: p.ancla }; });
     var x0 = 1e12, y0 = 1e12, x1 = -1e12, y1 = -1e12;
     function caja(x, y, m) { x0 = Math.min(x0, x - m); x1 = Math.max(x1, x + m); y0 = Math.min(y0, y - m); y1 = Math.max(y1, y + m); }
-    hojas.forEach(function (o) { caja(o.cx, o.cy, Math.max(o.a, o.b) * 1.3 + 500); });
+    hojas.forEach(function (o) { caja(o.cx, o.cy, o.lejos * 1.3 + 500); });
     anclas.forEach(function (a) { caja(a.x, a.y, 600); });
     var cel = Math.max(20, Math.sqrt((x1 - x0) * (y1 - y0) / 1400000));
     var nx = Math.ceil((x1 - x0) / cel), ny = Math.ceil((y1 - y0) / cel), N = nx * ny;
     var due = new Int16Array(N), niv = new Int8Array(N), mej = new Float32Array(N);
     var idz = [null];
     hojas.forEach(function (o) {
-      var k = idz.push(o.z.id) - 1, amp = Math.min(220, .22 * Math.min(o.a, o.b)), m = Math.max(o.a, o.b) + amp + cel;
+      var k = idz.push(o.z.id) - 1, amp = Math.min(220, .22 * o.corto), m = o.lejos + amp + cel;
       var i0 = Math.max(0, Math.floor((o.cx - m - x0) / cel)), i1 = Math.min(nx - 1, Math.ceil((o.cx + m - x0) / cel));
       var j0 = Math.max(0, Math.floor((o.cy - m - y0) / cel)), j1 = Math.min(ny - 1, Math.ceil((o.cy + m - y0) / cel));
       for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
@@ -270,14 +284,14 @@
       var mayor = an.reduce(function (a, b) { return b.length > a.length ? b : a; });
       var c = L.latLng(z.lat, z.lng), suma = ex && subzonas().length;
       if (suma) c = L.latLng(L.latLngBounds(mayor).getNorth(), L.latLngBounds(mayor).getCenter().lng);
-      L.tooltip({ permanent: true, direction: suma ? 'top' : (z.tipo === 'critica' ? 'bottom' : 'center'), className: 'ti' }).setLatLng(c).setContent(esc(nombreZ(z))).addTo(cZonas);
+      if (!sel || suma) L.tooltip({ permanent: true, direction: suma ? 'top' : (z.tipo === 'critica' ? 'bottom' : 'center'), className: 'ti' }).setLatLng(c).setContent(esc(nombreZ(z))).addTo(cZonas);
     });
     pintarAsas();
     pintarPuntos();
   }
 
   function icono(cls, color, tam, texto) { return L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto || '') + '</div>', iconSize: [tam, tam] }); }
-  function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 48; t++) { var p = puntoOvalo(o, t * Math.PI / 24, 1); l.push(LL(p[0], p[1])); } return l; }
+  function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 64; t++) { var p = puntoOvalo(o, t * Math.PI / 32, 1); l.push(LL(p[0], p[1])); } return l; }
   function pintarAsas() {
     cAsas.clearLayers();
     var z = pest === 'zonas' ? zona(selZ) : null;
@@ -287,19 +301,24 @@
     var guia = L.polygon(contornoOvalo(z), { color: '#111', weight: 1.5, dashArray: '4 5', fill: false, interactive: false }).addTo(cAsas);
     var asas = {};
     function sitios() {
-      var o = ovalo(z);
-      return { c: LL(o.cx, o.cy), a: LL.apply(null, puntoOvalo(o, 0, 1)), b: LL.apply(null, puntoOvalo(o, Math.PI / 2, 1)), g: LL.apply(null, puntoOvalo(o, Math.PI, 1)) };
+      var o = ovalo(z), l = { c: LL(o.cx, o.cy), g: LL.apply(null, puntoOvalo(o, 9 * Math.PI / 8, 1.45)) };
+      for (var k = 0; k < 8; k++) l['p' + k] = LL.apply(null, puntoOvalo(o, k * Math.PI / 4, 1));
+      return l;
     }
-    var s = sitios();
-    [['c', '✥', '#ffd24a'], ['a', '↔', '#fff'], ['b', '↕', '#fff'], ['g', '⟳', '#9fd0ff']].forEach(function (d) {
-      var m = asas[d[0]] = L.marker(s[d[0]], { draggable: true, icon: icono('asa', d[2], 34, d[1]), zIndexOffset: 1000 }).addTo(cAsas);
+    var s = sitios(), lista = [['c', '✥', '#ffd24a', 34], ['g', '⟳', '#9fd0ff', 34]];
+    for (var k = 0; k < 8; k++) lista.push(['p' + k, '', '#fff', 26]);
+    lista.forEach(function (d) {
+      var m = asas[d[0]] = L.marker(s[d[0]], { draggable: true, icon: icono('asa', d[2], d[3], d[1]), zIndexOffset: 1000 }).addTo(cAsas);
       m.on('dragstart', anotar);
       m.on('drag', function () {
         var p = XY(m.getLatLng().lat, m.getLatLng().lng), o = ovalo(z), dx = p[0] - o.cx, dy = p[1] - o.cy;
         if (d[0] === 'c') { z.lat = m.getLatLng().lat; z.lng = m.getLatLng().lng; }
-        else if (d[0] === 'a') z.a = Math.max(60, Math.hypot(dx, dy));
-        else if (d[0] === 'b') z.b = Math.max(60, Math.hypot(dx, dy));
-        else z.ang = Math.atan2(dy, dx) - Math.PI;
+        else if (d[0] === 'g') z.ang = Math.atan2(dy, dx) - Math.atan2(o.b * Math.sin(9 * Math.PI / 8), o.a * Math.cos(9 * Math.PI / 8));
+        else {
+          var u = (dx * o.cos + dy * o.sin) / o.a, v = (-dx * o.sin + dy * o.cos) / o.b;
+          if (!z.f) z.f = [1, 1, 1, 1, 1, 1, 1, 1];
+          z.f[+d[0].slice(1)] = Math.max(.25, Math.min(6, Math.hypot(u, v)));
+        }
         guia.setLatLngs(contornoOvalo(z));
         var n = sitios();
         for (var k in asas) if (k !== d[0]) asas[k].setLatLng(n[k]);
@@ -425,7 +444,7 @@
         '<label>Tipo</label><select id="zTipo">' + opciones(Object.keys(TIPOS).filter(function (k) { return sub ? (k === 'sub' || k === 'critica') : (k !== 'sub' && k !== 'critica' && (k !== 'examen' || z.tipo === 'examen' || !examen())); }).map(function (k) { return [k, TIPOS[k]]; }), z.tipo) + '</select>' +
         (E.numerado ? '<label>Número</label><input type="text" id="zNum" inputmode="decimal" value="' + esc(z.num) + '">' : '');
       if (z.tipo === 'examen' && subzonas().length) h += '<div class="nota">Esta zona es la suma de sus subzonas: para cambiarla, mueve o estira las subzonas.</div>';
-      else h += '<div class="fila">' + boton('escala', 'Más pequeña', '.85') + boton('escala', 'Más grande', '1.18') + '</div><div class="nota">En el mapa: ✥ mover · ↔ ↕ estirar · ⟳ girar.</div>';
+      else h += '<div class="fila">' + boton('escala', 'Más pequeña', '.85') + boton('escala', 'Más grande', '1.18') + '</div><div class="nota">En el mapa: ✥ mover · puntos blancos: estirar o encoger ese trozo · ⟳ girar.</div>';
       if (z.tipo === 'examen') h += boton('sub', '+ Subzona', '', 'li ok') + boton('critica', '+ Zona crítica', '', 'li');
       h += boton('borrarZ', 'Borrar zona', z.id, 'li rojo');
       return h;
