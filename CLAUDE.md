@@ -336,6 +336,23 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Ruta y mapa: puntos (hora, posición, precisión, velocidad, código); botones pulsados (cuál, hora, sitio); checkpoints (hora, sitio, velocidad, texto); km de la jornada; zonas (nombre, contorno); puntos de interés (nombre, tipo, nota, sitio, radio).
 - Visto por Claude en el programa: horas anteriores, exámenes anteriores y la nota del alumno se guardan, pero solo entran al cargar una lista; en la ficha no se pueden escribir (la nota ni se ve). La copia va comprimida, sin contraseña.
 
+**Decisiones de Tony traídas de AUT0006-A (apuntado el 23/12/2026, 04:55).** Sin ejecutar: ni código ni versión hasta que él lo diga.
+- Para la v10: en las glorietas, grabar más puntos en los giros y dibujar flechas de sentido. Se suma a lo que ya había para la v10.
+- Decidido, versión sin fijar:
+  - Añadir los datos de la ficha DGT que faltan, y el horario disponible.
+  - Primer y segundo apellido, en 2 casillas.
+  - La nota del alumno y las observaciones finales van separadas. La nota se escribe y se lee en la app; no sale en la ficha DGT impresa.
+  - Firma con el dedo, guardando solo el dibujo. Se firma al principio de la clase. Dejarlo preparado; no se firmará hasta que la app esté terminada.
+  - La firma del director va solo en el papel impreso.
+  - La ficha se tiene que poder imprimir; vale en PDF. Ficha: DGT, Mod. 12.
+  - El sello se incluye en la ficha: Tony pasará la imagen. **No subirla al repositorio ni poner en él su DNI**: se cargan en la app, en el móvil.
+  - Copia cifrada, con la contraseña aparte: se pone una vez en la app y solo se pide al recuperar. Antes de guardar DNI o firmas.
+- Para más adelante:
+  - De momento todo se queda en el móvil. Con todas las pantallas hechas, valorar qué es imprescindible para estadísticas y qué se pasa al PC, siempre localizado en copias y recuperable.
+  - Copia de novedades (completa de vez en cuando y entre medias solo lo nuevo): cuando la copia pese.
+  - Consulta escrita a Tráfico sobre la firma en pantalla: cuando la app esté operativa. Tony tiene autorización del director.
+- Sin decidir: guardar la firma de Tony una sola vez.
+
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
