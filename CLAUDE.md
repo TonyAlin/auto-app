@@ -396,6 +396,13 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 23/12/2026, 18:33: Tony: «Ya he hecho las pruebas, ya he finalizado la jornada». Coche en el taller, de mantenimiento. Trae las conclusiones del chat con 2 encargos (abajo). Resultados de cada prueba, sin recibir: las casillas no se marcan.
 - 23/12/2026, 18:33: Claude apunta los encargos y le manda las dudas. Nada construido.
 
+**23/12/2026, 18:38: pruebas y ficha DGT (Tony). «Seguimos sin ejecutar nada.»**
+- No lo ha probado todo. La ficha DGT, sin mirar bien: no quería meter aún los datos de la autoescuela. Propone poner datos ficticios para probar y cambiarlos después.
+- Pedido: la ficha, exactamente igual que el modelo oficial. Mismas columnas y líneas (cree que son 11), tamaños trabados; el texto se adapta a la casilla y no al revés. Versión sin fijar.
+- Km con 6 cifras: probado por él, «ha valido».
+- Comprobado por Claude en el programa: los anchos de columna son fijos, pero la fila crece si el texto es largo, y salen 12 filas vacías. Para clavar las medidas hace falta el PDF oficial en blanco o una foto bien de frente.
+- Las dudas de la página y la v11 las lleva Tony al chat.
+
 ## Encargos de AUT0007-CODE (23/12/2026), sin ejecutar
 En este orden. «Lo que falte o choque, pregúntamelo. Lo sin decidir no lo inventes.» Sin datos ni nombres de alumnos en el repositorio.
 
