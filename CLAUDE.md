@@ -444,6 +444,13 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - Visto solo con el buscador: la red del entorno no deja abrir las condiciones. Antes de montarlo, leerlas.
 - Enviadas a Tony las últimas dudas. Sigue sin «adelante».
 
+**23/12/2026, 21:46: respuestas de Tony a la última ronda.** Sin ejecutar.
+1. Página, mover un punto de una subzona a otra: pasa a la nueva, sin preguntar. Si era de paso obligado, deja de serlo, entra como normal y la página avisa de que la de origen se ha quedado sin ese paso obligado y que tiene que crear otro.
+2. v11, paso obligado: solo se marca y se ve distinto en el mapa.
+3. «Simulacro de examen»: en la pantalla de la clase. «Ahí tienen que estar todos los ejercicios; cómo organizarlos (desplegable u otra forma) ya lo veremos. La ficha del alumno es para sus datos.»
+4. Previsión de examen: la del próximo examen con fecha; si queda lejos, «aún no hay previsión».
+5. Tiempo: MET Norway (api.met.no), citando la fuente. La hora en que se hace de noche la calcula el móvil. «Sus condiciones de uso las tengo que aceptar yo: enséñamelas antes.» Pendiente de enseñárselas y de que las acepte.
+
 **Para probar en el móvil (v10), 23/12:**
 - [x] 23/12: copia hecha y enviada antes de instalar (confirmado por Tony, 06:43)
 - [x] 23/12: se instala encima, sin desinstalar, y los datos siguen (confirmado por Tony, 06:43)
