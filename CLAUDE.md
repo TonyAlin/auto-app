@@ -352,6 +352,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
   - Copia de novedades (completa de vez en cuando y entre medias solo lo nuevo): cuando la copia pese.
   - Consulta escrita a Tráfico sobre la firma en pantalla: cuando la app esté operativa. Tony tiene autorización del director.
 - Sin decidir: guardar la firma de Tony una sola vez.
+- 23/12/2026, 04:57: Claude no ha podido descargar la ficha en blanco (con permiso de Tony se abrió la web de la DGT en el entorno, pero la conexión se corta). Falta que Tony adjunte el PDF; después, las aclaraciones pendientes.
 
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
