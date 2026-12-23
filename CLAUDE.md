@@ -379,6 +379,8 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 **v10 para hoy (23/12/2026, 05:45).** Tony: «Quiero cargar hoy la v10 y probarla en clase. Aún no construyas». El sello queda para otra versión. Prioridad: que no se pierdan datos y que las clases se puedan registrar.
 - Propuesto por Claude, sin aprobar: entran glorietas (más puntos en giros y flechas), las 2 casillas de observaciones con el motivo del «no apto» a la nota privada, y la nota del alumno en la app. El resto, fuera.
 
+- 23/12/2026, 05:51: Tony aprueba v10 con esos 3 puntos («el resto para la v11») y añade la ficha DGT: sin DNI y sin firmas (casillas vacías, no se guarda ninguno), el resto lo rellena la app, sin sello, salida en PDF. La copia cifrada, cuando se guarden DNI o firmas. «La imagen de la ficha es el modelo. Mis datos y los de alumnos no van al repositorio.» Da el «Adelante», pero antes de construir pide saber qué falta de él. Claude todavía no ha construido nada.
+
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
