@@ -485,6 +485,9 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 - 23/12/2026, 23:51: Tony: «Sí, cambia «nota» por «punto de referencia» en la página». Publicado. En AUTO, con la v11.
 
+- 24/12/2026, 00:02: Tony (con 2 capturas): «Con zoom máximo los puntos están bien de tamaño. Pero al alejarnos, el punto crece (o más bien permanece al mismo tamaño) y se van a ver amontonados. Lo mismo para los letreros.» Publicado: puntos y letreros encogen al alejar. Falta que lo pruebe.
+- Visto en sus capturas: ya tiene subzonas de examen y CheckPoints puestos.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
