@@ -470,9 +470,11 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - Para cuando haya niveles: «se destapa la zona, pero no la zona invadida, sino solo el trazo invadido». La zona de la práctica se destapa entera; en las demás, solo por donde se pasa. No choca con lo del 22/12.
 - Los 8 puntos en el borde del óvalo, sin «adelante» todavía.
 
+- 23/12/2026, 22:42: Tony: «Adelante, pon los 8 puntos en la página». Publicado. Cada punto blanco tira solo de su trozo (hasta los 2 vecinos); se quitan las flechas ↔ ↕; quedan ✥, ⟳ y «Más grande/pequeña». Probado en ordenador (50 comprobaciones); falta el móvil. AUTO sin tocar.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
-- [ ] Dibujar, estirar, girar y borrar zonas con el dedo
+- [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
 - [ ] Abrir la copia de AUTO y ver puntos y notas
 - [ ] Mover puntos y marcar paso obligado
 - [ ] Guardar en un aparato y abrir en el otro
