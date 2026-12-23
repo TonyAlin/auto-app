@@ -403,36 +403,39 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Comprobado por Claude en el programa: los anchos de columna son fijos, pero la fila crece si el texto es largo, y salen 12 filas vacías. Para clavar las medidas hace falta el PDF oficial en blanco o una foto bien de frente.
 - Las dudas de la página y la v11 las lleva Tony al chat.
 
-## Encargo AUT0007 (23/12/2026, 19:53), sin ejecutar
-Sustituye al anterior (queda en el historial de GitHub). «Lo que falte o choque, pregúntamelo. Lo sin decidir no lo inventes.» Sin datos ni nombres de alumnos en el repositorio. Claude no empieza sin el «adelante».
+## Encargo AUT0007 (23/12/2026, 21:30), sin ejecutar
+Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 rondas de dudas. «Lo que falte o choque, pregúntamelo. Lo sin decidir no lo inventes.» Sin datos ni nombres de alumnos en el repositorio. Claude no empieza sin el «adelante».
 
 **1. Página para dibujar zonas y poner checkpoints (primero)**
 - Web pública en GitHub, aparte de AUTO, en otra rama que no genere versión. Claude le guía para activarla.
-- PC y móvil (ratón y dedo). Mapa OpenStreetMap.
-- Zonas como óvalos: crear, mover, alargar, estirar, cambiar de tamaño y borrar.
-- Primero la «zona de exámenes» (grande) y encima sus «subzonas». Si una subzona sobresale, la zona de exámenes se estira. «Su borde es el de las subzonas.»
-- Sin solapes en el mapa final (salvo las subzonas dentro de la de exámenes). El reparto lo hace la página, con bordes irregulares, como nubes.
+- PC y móvil. Mapa OpenStreetMap.
+- Zonas como óvalos: crear, mover, alargar, estirar y borrar.
+- Primero la «zona de exámenes» (óvalo grande) y encima las «subzonas». La de exámenes es la suma de sus subzonas: se estira y se encoge con ellas.
+- Sin solapes (salvo subzonas dentro de la de exámenes): la página reparte cada trozo, también si una normal o extra pisa la de exámenes. Bordes como nubes.
 - Fuera de las zonas, niebla densa.
-- Zonas previstas: exámenes; Ermua-Eibar, glorietas de Durango y alto de Azkarate-Puerto Viejo-Elgoibar (clase normal); de Eibar al alto de Azkarate (trayecto); Elgeta, Markina y Mendaro-Deba (extra). Las críticas las dibuja él como subzonas.
-- Cada zona: número, nombre y tipo, editables. Los números se ponen cuando él diga que están todas (ej.: exámenes 3; subzonas 3.1, 3.2...).
-- Zona borrada: su número queda vacío y no se reutiliza. Las nuevas siguen la numeración. Los documentos antiguos conservan el nombre de entonces.
-- Checkpoints: cargar los de AUTO para moverlos, modificarlos o eliminarlos, y añadir nuevos. Si mover uno de zona exige cambiar el borde, que se adapte.
-- Guardar y abrir archivo (PC y móvil no se sincronizan).
-- Exportar zonas y checkpoints para importarlos en AUTO.
+- Zonas: exámenes (incluye Azkoitia, Azpeitia y Zestoa); clase normal: Ermua-Eibar, glorietas de Durango, Azkarate-Puerto Viejo-Elgoibar; trayecto de Eibar al alto de Azkarate; extra: Elgeta, Markina, Mendaro-Deba. Las críticas las dibuja él como subzonas.
+- Cada zona: número, nombre y tipo, editables. Se numera cuando él diga que están todas (exámenes 3; subzonas 3.1, 3.2...).
+- Zona borrada: su número no se reutiliza. Los documentos antiguos conservan el nombre.
+- Checkpoints: los puntos del mapa de AUTO, las notas de «Toca y habla» y los nuevos. Mover, modificar, borrar y marcar como paso obligado. Si al mover uno hay que cambiar un borde, que se adapte.
+- Guardar y abrir archivo. Exportar para importar en AUTO.
 - Si hace falta la copia de AUTO, se lee en el navegador, sin subir nada.
 
 **2. AUTO v11 (después)**
 - «Toca y habla», a la mitad.
-- Resultados de estacionamiento y demás prácticas, en desplegable.
-- Al pulsar «Estacionamiento», guardar la ubicación.
-- En la pantalla de la clase, botones «Glorieta» e «Intersección». En los dos: Muy despacio, Muy deprisa, Sin ceder el paso. Sin botón de «bien». Guardar hora y sitio.
-- Importar zonas y checkpoints de la página. Las zonas actuales desaparecen; los checkpoints quedan como vengan de la página. Antes, copia.
-- Alumnos aptos: conservan sus zonas como estaban (guardadas como coordenadas). Alumnos en curso: se adaptan a las nuevas.
-- Tras la clase de valoración, poder anotar su pronóstico de horas. Preguntarle cómo lo quiere.
-- Tiempo meteorológico: preguntarle si entra en la v11.
+- Estacionamientos y demás prácticas, en desplegable.
+- Al pulsar «Estacionamiento», guardar la ubicación. A los 11 ya registrados, ponérsela desde el recorrido según la hora.
+- En la clase, botones «Glorieta» e «Intersección»: Muy despacio, Muy deprisa, Sin ceder el paso. Sin botón de «bien». Guardar hora y sitio.
+- Importar zonas y checkpoints de la página. Las zonas actuales desaparecen. Antes, copia.
+- Niebla: como en la v10, sobre las zonas nuevas.
+- Alumnos ya aptos: sus datos, como están. No guardar sus zonas ni reconstruir nada.
+- «Clase de valoración»: poder marcar como tal cualquier clase.
+- Pronóstico: una cifra de horas totales, en la ficha del alumno; se ve allí y en la clase. Confirmación antes de guardar («¿Guardar 30 horas? Ya no se podrá cambiar»). No se modifica. Sin estadísticas ni cálculos.
+- Botón «Simulacro de examen»: página en construcción.
+- Botón «Agenda» en «Hoy»: página en construcción.
+- Tiempo: una línea con la hora en que se hace de noche (crepúsculo civil), posibilidad de nieve y previsión de lluvia; en un desplegable, mínima y máxima de 8 a 20 h, amanecer y previsión para la fecha de examen. Zonas: Azkoitia-Azpeitia, Durango-Eibar y puertos de Azkarate y Areitio; sin la costa. No decide qué clases dar. Claude propone el servicio antes de montarlo.
 - Antes de instalar: copia, e instalar encima, sin desinstalar.
 
-**Para más adelante, no ahora:** niveles, apertura de niebla por zonas, validación de subzonas y sus ejercicios. No se abre ninguna zona hasta tener todos los checkpoints.
+**Para más adelante, no ahora:** niveles y apertura de niebla por zonas; conservar las zonas de quien sea apto cuando cambie zonas; simulacro completo (criterios DGT con faltas E, D y L; horas que faltan según cada simulacro, que sustituyen a las del anterior); la agenda.
 
 **Ficha DGT:** «lo dejamos pendiente para una próxima actualización».
 
