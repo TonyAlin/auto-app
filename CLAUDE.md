@@ -374,7 +374,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Si no caben las clases: segunda hoja con la misma cabecera.
 - 23/12/2026, 05:37: los números de «Ejercicio» son las zonas actuales de Tony. «Las cambiaremos cuando lleguemos a esa parte».
 - 23/12/2026, 05:37: en cada clase, 2 casillas: «Observaciones (salen en la ficha)» y «Nota privada (no sale en la ficha)».
-- Por preguntar a Tony: el motivo del «no apto» se guarda hoy en las observaciones de la clase de examen; si se queda así, saldría impreso en la ficha.
+- 23/12/2026, 05:38: el motivo del «no apto» va en la nota privada (no sale en la ficha). Hoy la app lo guarda en las observaciones de la clase de examen: hay que moverlo al hacer las 2 casillas, también lo ya escrito.
 
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
