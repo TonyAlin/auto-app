@@ -1,8 +1,8 @@
 {
   "name": "auto-app",
-  "version": "9.0.0",
+  "version": "10.0.0",
   "private": true,
-  "description": "AUTO-v9 - ruta y checkpoints de clase",
+  "description": "AUTO-v10 - ruta y checkpoints de clase",
   "dependencies": {
     "@capacitor-community/background-geolocation": "^2.0.0",
     "@capacitor-community/keep-awake": "^9.0.0",

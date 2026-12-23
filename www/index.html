@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
-<title>AUTO-v9</title>
+<title>AUTO-v10</title>
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -165,13 +165,19 @@
   .fallos button:last-child { grid-column: 1 / -1; }
   .fallos button.on { background: #b35c00; outline: 3px solid #fff; }
   #bParar { font-size: 28px; padding: 22px 8px; text-align: center; }
+  /* ---------- v10 ---------- */
+  .horario { display: grid; grid-template-columns: 64px repeat(6, 1fr); gap: 6px; align-items: center; text-align: center; margin-top: 8px; font-size: 16px; }
+  .horario span:nth-child(7n+1) { text-align: left; }
+  .horario button { border: 0; border-radius: 10px; background: #2a3441; color: #8a97a6; min-height: 44px; font-size: 18px; }
+  .horario button.on { background: #1e7f4f; color: #fff; font-weight: 700; }
+  .flecha svg { display: block; }
   .b.bm { opacity: 1; }
   .b.bm:disabled { opacity: .4; }
 </style>
 </head>
 <body>
 
-<h1 id="h1">AUTO-v9 · Mapa, zonas y alumnos</h1>
+<h1 id="h1">AUTO-v10 · Mapa, zonas y alumnos</h1>
 
 <div id="hoy">
 <div id="gps" class="bad"><span class="dot"></span><span id="gpsTxt">Buscando el GPS…</span></div>
@@ -244,6 +250,8 @@
   var INTERVALO_MS = 7000;                // un punto automático como mínimo cada 7 s...
   var DIST_MIN_M = 5;                     // ...y solo si te has movido al menos unos 5 m
   var PREC_MAX_M = 50;                    // v9: se ignoran (y se cuentan) las lecturas peores de ±50 m
+  var GIRO_M = 4;                         // v10: en un giro se guarda un punto más si la línea recta se apartaría más de 4 m
+  var GIRO_PREC_M = 20;                   // ...y solo con señal buena
   var SALTO_MAX_MS = 180000;              // para los km: no se une un punto con otro si pasaron más de 3 min
   var ATRAS_MS = 4000;                    // el checkpoint coge la posición de unos 4 s antes del toque
   var CERCA_M = 50;                       // aviso si ya hay un checkpoint a menos de 50 m
@@ -530,21 +538,51 @@
   }
 
   /* ---------- ruta automática (v5: ajustable y ligada a la clase) ---------- */
-  function registrarRuta(f) {
-    if (!jornadaAbierta()) return;
-    var t = f.t, P = AJ_RUTA;
-    if (!(f.acc <= PREC_MAX_M)) { contarDescartado(t, P.s * 1000); return; }
-    if (ultimoReg) {
-      if (t - ultimoReg[0] < P.s * 1000) return;
-      var d = distM(ultimoReg[1], ultimoReg[2], f.lat, f.lng);
-      if (d < Math.max(P.m, P.prec ? f.acc / 2 : 0)) return;
-    }
-    var r = [t, +f.lat.toFixed(6), +f.lng.toFixed(6), Math.round(f.acc), f.v, claseAct];
+  // v10: lecturas desde el último punto guardado, por si hay que rescatar la de una curva
+  var pend = [];
+  function guardarPunto(p) {
+    var r = [p.t, +p.lat.toFixed(6), +p.lng.toFixed(6), Math.round(p.acc), p.v, p.c];
     ruta.push(r);
     ultimoReg = r;
-    ptAdd(r, claseAct);
+    ptAdd(r, p.c);
     nPend++;
     pintarRuta();
+  }
+  // la lectura pendiente que más se aparta de la recta entre el último punto y la de ahora
+  function esquina(f) {
+    var k = -1, max = GIRO_M;
+    for (var i = 0; i < pend.length; i++) {
+      var p = pend[i];
+      if (p.t <= ultimoReg[0] || p.t >= f.t) continue;
+      var d = distSeg(p.lat, p.lng, ultimoReg[1], ultimoReg[2], f.lat, f.lng);
+      if (d > max) { max = d; k = i; }
+    }
+    return k;
+  }
+  function registrarRuta(f) {
+    if (!jornadaAbierta()) { pend = []; return; }
+    var t = f.t, P = AJ_RUTA;
+    if (!(f.acc <= PREC_MAX_M)) { contarDescartado(t, P.s * 1000); return; }
+    var p = { t: t, lat: f.lat, lng: f.lng, acc: f.acc, v: f.v, c: claseAct };
+    if (ultimoReg) {
+      if (t - ultimoReg[0] > 60000) pend = [];
+      var d = distM(ultimoReg[1], ultimoReg[2], f.lat, f.lng);
+      var giro = f.acc <= GIRO_PREC_M && d >= P.m;
+      if (giro) {
+        var k = esquina(f);
+        if (k >= 0) {
+          guardarPunto(pend[k]); pend = pend.slice(k + 1);
+          d = distM(ultimoReg[1], ultimoReg[2], f.lat, f.lng);
+        }
+      }
+      // la regla de siempre: cada 7 s y con 5 m de avance
+      if (t - ultimoReg[0] < P.s * 1000 || d < Math.max(P.m, P.prec ? f.acc / 2 : 0)) {
+        if (f.acc <= GIRO_PREC_M && d >= P.m && t - ultimoReg[0] >= 1000) { pend.push(p); if (pend.length > 30) pend.shift(); }
+        return;
+      }
+    }
+    pend = [];
+    guardarPunto(p);
   }
   // v9: cuántos puntos se habrían guardado con mala señal (como mucho uno por intervalo)
   var ultDesc = 0;
@@ -761,6 +799,37 @@
   function clasePorId(id) { for (var i = 0; i < ST.clases.length; i++) if (ST.clases[i].id === id) return ST.clases[i]; return null; }
   function claseAbierta() { for (var i = 0; i < ST.clases.length; i++) if (ST.clases[i].abierta) return ST.clases[i]; return null; }
   function nombreAl(a) { return a ? (a.apellidos ? a.nombre + ' ' + a.apellidos : a.nombre) : '(alumno borrado)'; }
+  // v10: primer y segundo apellido. Los ya cargados se separan solos («de la Cruz» va junto)
+  function partirApellidos(s) {
+    var w = String(s || '').trim().split(/\s+/).filter(Boolean), num = '', i = 0;
+    if (w.length && /^\d+$/.test(w[w.length - 1])) num = w.pop();
+    while (i < w.length - 1 && /^(de|del|la|las|los|san|santa|da|do|van|von)$/i.test(w[i])) i++;
+    var a1 = w.slice(0, i + 1).join(' '), a2 = w.slice(i + 1).join(' ');
+    if (num) { if (a2) a2 += ' ' + num; else a1 = (a1 + ' ' + num).trim(); }
+    return [a1, a2];
+  }
+  function dosApellidos(a) {
+    if (a.ap1 != null && [a.ap1, a.ap2].filter(Boolean).join(' ') === a.apellidos) return [a.ap1, a.ap2 || ''];
+    return partirApellidos(a.apellidos);
+  }
+  // v10, una sola vez: lo ya escrito en las clases pasa a «Nota privada». Todo en la misma operación: o se hace entero o nada
+  function migrarV10() {
+    if (META.v10) return Promise.resolve();
+    var t = tx(['clases', 'meta'], 'readwrite'), s = t.objectStore('clases'), n = 0;
+    var cambiadas = [];
+    ST.clases.forEach(function (c) {
+      if (!String(c.nota || '').trim()) return;
+      var o = JSON.parse(JSON.stringify(c));
+      o.priv = o.priv ? o.priv + ' · ' + o.nota : o.nota; o.nota = '';
+      s.put(o); cambiadas.push([c, o]); n++;
+    });
+    var marca = { fecha: Date.now(), movidas: n };
+    t.objectStore('meta').put({ k: 'v10', v: marca });
+    return finTx(t).then(function () {
+      cambiadas.forEach(function (x) { x[0].priv = x[1].priv; x[0].nota = ''; SNAP.clases[x[0].id] = JSON.stringify(x[0]); });
+      META.v10 = marca;
+    })['catch'](errAlm);
+  }
   function faseNum(a) { return a.estado === 'fase1' ? 1 : (a.estado === 'fase2' ? 2 : (a.estado === 'fase3' ? 3 : 0)); }
   function horasDe(a) {
     var m = 0;
@@ -879,6 +948,7 @@
     if (ab && TERMINAN[tipo]) {
       ab.abierta = false; ab.fin = ms;
       ab.min = (fl && fl.cierre) ? fl.cierre.min : ab.prevMin;
+      if (fl && fl.cierre && fl.cierre.ejer != null) ab.ejer = fl.cierre.ejer.trim();
       m.cerrada = ab.id; claseAct = null;
       if (ab.kmIni != null) puntosDeClase(ab.id).then(function (pts) { ab.kmFin = Math.round(ab.kmIni + kmLista(pts)); sync('clases'); });
       var alc = alumnoPorId(ab.alumnoId);
@@ -1357,7 +1427,13 @@
   function leerFicha() {
     if (!fa || !$('fNombre')) return;
     fa.nombre = $('fNombre').value.trim() || fa.nombre;
-    fa.apellidos = $('fApel').value.trim();
+    fa.ap1 = $('fAp1').value.trim(); fa.ap2 = $('fAp2').value.trim();
+    fa.apellidos = [fa.ap1, fa.ap2].filter(Boolean).join(' ');
+    fa.nota = $('fNota').value.trim();
+    fa.dir = $('fDir').value.trim(); fa.cp = $('fCp').value.trim(); fa.pob = $('fPob').value.trim();
+    var dias = {};
+    [].forEach.call(document.querySelectorAll('.horario button.on'), function (b) { var x = b.getAttribute('data-x'); dias[x[0]] = (dias[x[0]] || '') + x[1]; });
+    fa.horario = { dias: dias, txt: $('fHorTxt').value.trim() };
     var nuevoEst = $('fEstado').value, fechaNueva = $('fFecha').value || null, cambiaEst = nuevoEst !== fa.estado;
     if (cambiaEst && /^fase/.test(nuevoEst)) fa.faseManual = true;                 // lo puesto a mano manda
     else if (fechaNueva && fechaNueva !== fa.fechaExamen) fa.faseManual = false;   // poner fecha pasa a fase examen
@@ -1379,12 +1455,19 @@
     if (!fa) { raiz(pantAlumnos); return; }
     var h = '<div class="pant">' + atras() + '<h2>' + (nuevo ? 'Alta de alumno' : esc(nombreAl(fa))) + '</h2>' +
       '<label>Nombre</label><input type="text" id="fNombre" value="' + esc(fa.nombre) + '">' +
-      '<label>Apellidos (si son hermanos, añade 1 o 2 al apellido)</label><input type="text" id="fApel" value="' + esc(fa.apellidos) + '">' +
+      '<label>Primer apellido</label><input type="text" id="fAp1" value="' + esc(dosApellidos(fa)[0]) + '">' +
+      '<label>Segundo apellido (si son hermanos, añade 1 o 2)</label><input type="text" id="fAp2" value="' + esc(dosApellidos(fa)[1]) + '">' +
       '<label>Estado</label><select id="fEstado">' + ORDEN_ESTADOS.map(function (e) { return '<option value="' + e + '"' + (e === fa.estado ? ' selected' : '') + '>' + ESTADOS[e] + '</option>'; }).join('') + '</select>' +
       '<label class="check"><input type="checkbox" id="fAuto"' + (fa.faseManual ? '' : ' checked') + '> Fase automática (13 h = circulación; fecha o examen hecho = examen)</label>' +
       '<label>Móvil (opcional)</label><input type="tel" id="fMovil" value="' + esc(fa.movil || '') + '" placeholder="Por ejemplo 612345678">' +
       (waLink(fa.movil) ? '<a class="b azul centro" href="' + waLink(fa.movil) + '">Abrir WhatsApp con ' + esc(fa.nombre) + '</a>' : '') +
       '<label>Próximo examen (fecha, en blanco si no hay)</label><input type="date" id="fFecha" value="' + (fa.fechaExamen || '') + '">' +
+      '<label>Nota del alumno (no sale en la ficha)</label><textarea id="fNota">' + esc(fa.nota || '') + '</textarea>' +
+      '<details><summary>Horario disponible</summary>' + horarioHtml(fa.horario) + '</details>' +
+      '<details><summary>Dirección (para la ficha DGT)</summary>' +
+      '<label>Dirección</label><input type="text" id="fDir" value="' + esc(fa.dir || '') + '">' +
+      '<label>Código postal</label><input type="text" inputmode="numeric" id="fCp" value="' + esc(fa.cp || '') + '">' +
+      '<label>Población</label><input type="text" id="fPob" value="' + esc(fa.pob || '') + '"></details>' +
       '<label class="check"><input type="checkbox" id="fRev"' + (fa.revisar ? ' checked' : '') + '> Revisar el nombre (dudoso)</label>' +
       '<label class="check"><input type="checkbox" id="fPrueba"' + (fa.prueba ? ' checked' : '') + '> Alumno de prueba</label>';
     if (!nuevo) {
@@ -1398,6 +1481,7 @@
     h += '<button class="b ok" type="button" data-a="guardarFicha">Guardar</button>';
     if (!nuevo) {
       h += '<button class="b azul" type="button" data-a="verAlumno" data-x="' + fa.id + '">Ver el mapa de este alumno (todas sus clases)</button>';
+      h += '<button class="b azul" type="button" data-a="fichaPdf" data-x="' + fa.id + '">Ficha DGT en PDF</button>';
       h += noAptosTxt(fa, true);
       h += '<h2>Clases</h2>';
       var cl = clasesDe(fa.id);
@@ -1412,6 +1496,16 @@
     }
     O().innerHTML = h + '</div>';
   }
+  var DIAS = [['L', 'Lun'], ['M', 'Mar'], ['X', 'Mié'], ['J', 'Jue'], ['V', 'Vie'], ['S', 'Sáb']];
+  function horarioHtml(hor) {
+    var d = (hor && hor.dias) || {};
+    function fila(k, nombre) {
+      return '<span>' + nombre + '</span>' + DIAS.map(function (x) { return '<button type="button" data-a="hor" data-x="' + x[0] + k + '" class="' + ((d[x[0]] || '').indexOf(k) >= 0 ? 'on' : '') + '">' + x[0] + '</button>'; }).join('');
+    }
+    return '<div class="horario">' + fila('m', 'Mañana') + fila('t', 'Tarde') + '</div>' +
+      '<label>Además, por escrito</label><input type="text" id="fHorTxt" value="' + esc((hor && hor.txt) || '') + '">';
+  }
+  ACC.hor = function (x, b) { b.classList.toggle('on'); };
   function guardarFichaSilencioso() {
     leerFicha();
     if (fa && fa.id === null) return false;
@@ -1443,7 +1537,7 @@
     if (actual !== pantAlumnos) leerFicha();
     var a = alumnoPorId(id);
     if (!a) return;
-    if (tipo === 'noapto') { na = { id: id, txt: '' }; var ce = claseExamen(a); if (ce && a.estado === 'pendiente') na.txt = ce.nota || ''; abrir(pantNoApto); return; }
+    if (tipo === 'noapto') { na = { id: id, txt: '' }; var ce = claseExamen(a); if (ce && a.estado === 'pendiente') na.txt = ce.priv || ''; abrir(pantNoApto); return; }
     if (tipo === 'apto') {
       preguntar({ txt: nombreAl(a) + ': APTO.', si: 'Guardar APTO', fn: function () {
         var c = a.estado === 'pendiente' ? claseExamen(a) : null;
@@ -1479,7 +1573,7 @@
     var a = na && alumnoPorId(na.id);
     if (!a) return;
     var t = na.txt.trim(), c = a.estado === 'pendiente' ? claseExamen(a) : null;
-    if (c) { c.nota = t; c.resultado = 'noapto'; sync('clases'); }
+    if (c) { c.priv = t; c.resultado = 'noapto'; sync('clases'); }
     else (a.noAptos || (a.noAptos = [])).push({ f: a.fechaExamen || claveDia(Date.now()), t: t });
     a.estado = 'fase3'; a.histExamenes = (a.histExamenes || 0) + 1; a.fechaExamen = null; a.faseManual = false;
     na = null; sync('alumnos'); toast('Guardado: NO apto · ' + nombreAl(a)); volver();
@@ -1489,7 +1583,7 @@
     var l = clasesDe(a.id).filter(function (c) { return c.tipo === 'examen' && c.estado === 'hecha'; }), out = [];
     l.forEach(function (c, i) {
       var res = c.resultado || (i === 0 && a.estado === 'apto' ? 'apto' : (i === 0 && a.estado === 'pendiente' ? '' : 'noapto'));
-      if (res === 'noapto') out.push({ f: c.fecha, t: (c.nota || '').trim(), c: c.id });
+      if (res === 'noapto') out.push({ f: c.fecha, t: (c.priv || '').trim(), c: c.id });
     });
     (a.noAptos || []).forEach(function (x) { out.push({ f: x.f, t: x.t, c: null }); });
     return out.sort(function (x, y) { return x.f < y.f ? 1 : -1; });
@@ -1533,7 +1627,7 @@
     if (!cd || !$('cFecha')) return;
     if (!cd.informeId) cd.fecha = $('cFecha').value || cd.fecha;
     cd.estado = $('cEstado').value; cd.tipo = $('cTipo').value;
-    cd.fase = parseInt($('cFase').value, 10) || 0; cd.nota = $('cNota').value;
+    cd.fase = parseInt($('cFase').value, 10) || 0; cd.nota = $('cNota').value; cd.priv = $('cPriv').value; cd.ejer = $('cEjer').value;
     cd.kmIni = parseKm($('cKmIni').value); cd.kmFin = parseKm($('cKmFin').value);
   }
   function pantClase(c, nueva) {
@@ -1551,7 +1645,9 @@
       '<label>Fase del alumno al dar la clase</label><select id="cFase">' + [0, 1, 2, 3].map(function (n) { return '<option value="' + n + '"' + (n === c.fase ? ' selected' : '') + '>' + nomFase(n) + '</option>'; }).join('') + '</select>' +
       '<label>Km del coche al empezar</label><input type="text" inputmode="numeric" id="cKmIni" value="' + (c.kmIni != null ? c.kmIni : '') + '">' +
       '<label>Km del coche al terminar</label><input type="text" inputmode="numeric" id="cKmFin" value="' + (c.kmFin != null ? c.kmFin : '') + '">' +
-      '<label>Observaciones</label><input type="text" id="cNota" value="' + esc(c.nota || '') + '">' +
+      '<label>Ejercicio (sale en la ficha)</label><input type="text" id="cEjer" value="' + esc(c.ejer || '') + '"' + (c.tipo === 'examen' ? ' placeholder="Examen"' : '') + '>' +
+      '<label>Observaciones (salen en la ficha)</label><input type="text" id="cNota" value="' + esc(c.nota || '') + '">' +
+      '<label>Nota privada (no sale en la ficha)</label><input type="text" id="cPriv" value="' + esc(c.priv || '') + '">' +
       '<div class="sub" id="cPuntos"></div>' +
       (nueva ? '' : '<button class="b azul" type="button" data-a="verClase" data-x="' + c.id + '">Ver la ruta de esta clase en el mapa</button>') +
       '<button class="b ok" type="button" data-a="guardarClase">' + (nueva ? 'Guardar clase' : 'Guardar cambios') + '</button>' +
@@ -1698,7 +1794,9 @@
     O().innerHTML = '<div class="pant">' + atras() + '<h2>Fin de clase</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' +
       '<div class="li">Real: ' + hmTxt(new Date(ab.ini)) + ' → ' + hmTxt(new Date(ahora)) + ' = <b>' + minTxt(ahora - ab.ini) + '</b></div>' +
       '<label>Tiempo que cuenta</label><div class="paso"><button type="button" data-a="fmin" data-x="-30">−</button><div class="v">' + durTxt(flujo.cierre.min) + '</div><button type="button" data-a="fmin" data-x="30">+</button></div>' +
+      '<label>Ejercicio (sale en la ficha; se puede dejar para luego)</label><input type="text" id="finEjer" value="' + esc(flujo.cierre.ejer != null ? flujo.cierre.ejer : (ab.ejer || '')) + '">' +
       '<button class="b ok" type="button" data-a="finSeguir">Terminar la clase</button></div>';
+    $('finEjer').addEventListener('input', function () { flujo.cierre.ejer = this.value; });
   }
   ACC.fmin = function (d) { flujo.cierre.min = Math.max(0, Math.min(600, flujo.cierre.min + parseInt(d, 10))); pantFin(); };
   ACC.finSeguir = function () {
@@ -2022,6 +2120,40 @@
     return m;
   }
 
+  // v10: flechas de sentido sobre la ruta, cada cierto trecho de pantalla y solo al acercar el mapa
+  var ZOOM_FLECHAS = 14, PASO_FLECHA_PX = 80;
+  function flechas(m, lineas) {
+    if (!m._flechas) {
+      var pane = m.createPane('flechas'); pane.style.zIndex = 410; pane.style.pointerEvents = 'none';
+      m._flechas = L.layerGroup().addTo(m);
+      m.on('moveend', function () { pintarFlechas(m); });
+    }
+    m._lineas = lineas;
+    if (m._loaded) pintarFlechas(m);
+  }
+  function pintarFlechas(m) {
+    var g = m._flechas, n = 0;
+    g.clearLayers();
+    if (m.getZoom() < ZOOM_FLECHAS) return;
+    var caja = m.getBounds();
+    (m._lineas || []).forEach(function (l) {
+      var falta = PASO_FLECHA_PX / 2, z = m.getZoom();
+      for (var i = 1; i < l.length && n < 300; i++) {
+        var a = m.project(l[i - 1], z), b = m.project(l[i], z), dx = b.x - a.x, dy = b.y - a.y, largo = Math.sqrt(dx * dx + dy * dy);
+        while (largo > 0 && falta <= largo && n < 300) {
+          var p = m.unproject(L.point(a.x + dx * falta / largo, a.y + dy * falta / largo), z);
+          if (caja.contains(p)) {
+            L.marker(p, { pane: 'flechas', interactive: false, keyboard: false, icon: L.divIcon({ className: 'flecha', iconSize: [18, 18],
+              html: '<svg width="18" height="18" viewBox="-9 -9 18 18"><path d="M7,0 L-5,-6 L-2,0 L-5,6 Z" fill="#fff" stroke="#0e1116" stroke-width="1.5" transform="rotate(' + Math.round(Math.atan2(dy, dx) * 180 / Math.PI) + ')"/></svg>' }) }).addTo(g);
+            n++;
+          }
+          falta += PASO_FLECHA_PX;
+        }
+        falta -= largo;
+      }
+    });
+  }
+
   /* ---- geometría ---- */
   function distSeg(la, lo, la1, lo1, la2, lo2) {
     var kx = 111320 * Math.cos(la * Math.PI / 180), ky = 110574;
@@ -2167,6 +2299,7 @@
       if (mp2 !== m) return;
       var tr = tramos(pts), todos = [];
       tr.forEach(function (t) { L.polyline(t, { color: '#2ecc71', weight: 5, opacity: .9 }).addTo(m); todos = todos.concat(t); });
+      flechas(m, tr);
       if (pts.length) {
         L.circleMarker([pts[0].la, pts[0].lo], { radius: 8, color: '#0e1116', weight: 3, fillColor: '#fff', fillOpacity: 1 }).bindPopup('Salida de la clase').addTo(m);
         var u = pts[pts.length - 1];
@@ -2770,9 +2903,9 @@
   }
   function construirCopia(pts) {
     return {
-      app: 'AUTO', v: 7, fecha: new Date().toISOString(),
+      app: 'AUTO', v: 8, fecha: new Date().toISOString(),
       alumnos: ST.alumnos, clases: ST.clases, checkpoints: entradas, marcas: marcas, zonas: ST.zonas, pois: ST.pois, informes: ST.informes,
-      meta: { anchoFranja: META.anchoFranja || null },
+      meta: { anchoFranja: META.anchoFranja || null, escuela: META.escuela || null },
       puntos: codificarPuntos(pts, ST.clases)
     };
   }
@@ -2846,8 +2979,10 @@
     t.objectStore('meta').put({ k: 'migrado', v: { fecha: Date.now(), e: 0, r: 0, m: 0 } });
     t.objectStore('meta').put({ k: 'copia', v: Date.parse(o.fecha) || Date.now() });
     if (o.v >= 7) t.objectStore('meta').put({ k: 'v7', v: { fecha: Date.now(), descontados: 0 } });
+    if (o.v >= 8) t.objectStore('meta').put({ k: 'v10', v: { fecha: Date.now(), movidas: 0 } });
     if (o.meta && o.meta.anchoFranja) t.objectStore('meta').put({ k: 'anchoFranja', v: o.meta.anchoFranja });
-    finTx(t).then(cargarTodo).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
+    if (o.meta && o.meta.escuela) t.objectStore('meta').put({ k: 'escuela', v: o.meta.escuela });
+    finTx(t).then(cargarTodo).then(migrarV10).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
       copiaLeida = null; pintarJornada(); pintarClasesHoy(); pintar(); pintarCopia(); pintarRuta();
       toast('Copia importada: ' + ST.alumnos.length + ' alumnos y ' + ST.clases.length + ' clases.');
       raiz(pantCopias);
@@ -2902,6 +3037,7 @@
       (ultimaCopia ? 'Última copia: ' + fechaTxt(new Date(ultimaCopia)) + ' ' + hmTxt(new Date(ultimaCopia)) : 'Todavía no hay ninguna copia') + '</div>' +
       '<button class="b ok" type="button" data-a="copiaYa">Guardar copia ahora</button>' +
       '<div class="sub">Se abre el menú de compartir con el archivo ya puesto: elige tu correo o el WhatsApp del trabajo. Esto mismo se abre solo al terminar la jornada.</div>' +
+      '<button class="b" type="button" data-a="escuela">Datos de la autoescuela (para la ficha)</button>' +
       '<button class="b" type="button" data-a="csv">Exportar la ruta y los checkpoints a Excel (CSV)</button>' +
       '<button class="b" type="button" data-a="importarAlumnos">Cargar lista de alumnos (CSV)</button>' +
       '<details style="margin-top:48px"><summary>Zona delicada</summary><button class="b" type="button" data-a="importarCopia">Importar copia (reemplaza todo)</button>' +
@@ -2912,7 +3048,7 @@
     preguntar({ txt: 'Se borra TODO lo de este móvil: alumnos, clases, ruta y checkpoints.' + (sin ? '\n\nOJO: hay ' + plural(sin, 'dato que NO está', 'datos que NO están') + ' en ninguna copia.' : ''), si: 'Vaciar todo el móvil', no: 'Volver sin borrar nada', rojo: true, fn: function () {
       var t = tx(NOMBRES_ST.concat(['puntos']), 'readwrite');
       NOMBRES_ST.concat(['puntos']).forEach(function (n) { t.objectStore(n).clear(); });
-      finTx(t).then(cargarTodo).then(cargarHoy).then(function () { avisoLleno = false; pintarJornada(); pintarClasesHoy(); pintar(); pintarRuta(); pintarCopia(); toast('Todo vaciado.'); render(); });
+      finTx(t).then(function () { return metaSet('escuela', null); }).then(cargarTodo).then(cargarHoy).then(function () { avisoLleno = false; pintarJornada(); pintarClasesHoy(); pintar(); pintarRuta(); pintarCopia(); toast('Todo vaciado.'); render(); });
     } });
   };
   ACC.csv = function () {
@@ -2933,6 +3069,179 @@
       toast('Archivo «' + nombre + '» descargado.');
     })['catch'](function (err) { var t = String(err && err.message ? err.message : err); toast(/cancel/i.test(t) ? 'Has cancelado.' : 'No se pudo preparar el CSV (' + t + ').', true); });
   };
+  /* ---------- v10: ficha DGT (Mod. 12) en PDF, sin logos, sin DNI y sin firmas ---------- */
+  var ESCUELA = [['num', 'Número'], ['sec', 'Sección'], ['dc', 'Dígito de control'], ['den', 'Denominación'], ['dir', 'Dirección'], ['cp', 'Código postal'], ['pob', 'Población'], ['prof', 'Profesor (nombre y apellidos)']];
+  function pantEscuela() {
+    var e = META.escuela || {};
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Datos de la autoescuela</h2><div class="sub">Se escriben una vez y salen en todas las fichas. No se pide ningún DNI.</div>' +
+      ESCUELA.map(function (c) { return '<label>' + c[1] + '</label><input type="text" id="es_' + c[0] + '" value="' + esc(e[c[0]] || '') + '">'; }).join('') +
+      '<button class="b ok" type="button" data-a="guardarEscuela">Guardar</button></div>';
+  }
+  ACC.escuela = function () { abrir(pantEscuela); };
+  ACC.guardarEscuela = function () {
+    var e = {};
+    ESCUELA.forEach(function (c) { e[c[0]] = $('es_' + c[0]).value.trim(); });
+    metaSet('escuela', e).then(function () { tocar(); pintarCopia(); toast('Guardado.'); volver(); });
+  };
+
+  // anchos de la letra Helvetica (milésimas), del espacio a «~»
+  var ANCHOS = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+  function anchoTxt(s, t, neg) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) {
+      var k = s[i].normalize('NFD').charCodeAt(0) - 32;
+      w += ANCHOS[k] || 556;
+    }
+    return w * t / 1000 * (neg ? 1.08 : 1);
+  }
+  function partirLineas(s, t, max) {
+    var out = [], l = '';
+    String(s || '').split(/\s+/).filter(Boolean).forEach(function (p) {
+      while (anchoTxt(p, t) > max) {           // una palabra más ancha que la casilla se trocea
+        var n = p.length - 1; while (n > 1 && anchoTxt(p.slice(0, n), t) > max) n--;
+        if (l) { out.push(l); l = ''; }
+        out.push(p.slice(0, n)); p = p.slice(n);
+      }
+      var j = l ? l + ' ' + p : p;
+      if (anchoTxt(j, t) > max && l) { out.push(l); l = p; } else l = j;
+    });
+    if (l) out.push(l);
+    return out;
+  }
+  // texto del PDF en codificación de Windows (con tildes y ñ)
+  function pdfCadena(s) {
+    var esp = { '€': 128, '‚': 130, '…': 133, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151 }, o = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = esp[s[i]] || s.charCodeAt(i);
+      if (c === 40 || c === 41 || c === 92) o += '\\' + s[i];
+      else if (c >= 32 && c < 256) o += String.fromCharCode(c);
+      else if (c === 10 || c === 13 || c === 9) o += ' ';
+      else if (!(c >= 0xD800 && c <= 0xDFFF)) o += '?';
+    }
+    return o;
+  }
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function km6(n) { return n == null ? '' : (n < 1000000 ? ('00000' + n).slice(-6) : String(n)); }
+  function clasesDeFicha(a) { return clasesDe(a.id).filter(function (c) { return c.estado === 'hecha' && !c.abierta; }).reverse(); }
+
+  // devuelve el PDF como cadena de bytes
+  function pdfFicha(a) {
+    var E = META.escuela || {}, H = 842, X = 30, W = 535, paginas = [], ops;
+    function n(v) { return Math.round(v * 100) / 100; }
+    function linea(x1, y1, x2, y2) { ops.push(n(x1) + ' ' + n(H - y1) + ' m ' + n(x2) + ' ' + n(H - y2) + ' l S'); }
+    function caja(x, y, w, h) { ops.push(n(x) + ' ' + n(H - y - h) + ' ' + n(w) + ' ' + n(h) + ' re S'); }
+    function txt(x, y, t, s, neg) { s = String(s == null ? '' : s); if (s) ops.push('BT /' + (neg ? 'F2' : 'F1') + ' ' + t + ' Tf ' + n(x) + ' ' + n(H - y) + ' Td (' + pdfCadena(s) + ') Tj ET'); }
+    // una línea que, si no cabe, se hace más pequeña
+    function ajusta(x, y, w, t, s, neg) { s = String(s || ''); while (t > 5 && anchoTxt(s, t, neg) > w) t -= .5; txt(x, y, t, s, neg); }
+    function centro(x, w, y, t, s, neg) { txt(x + (w - anchoTxt(s, t, neg)) / 2, y, t, s, neg); }
+    function casillas(y, l) {
+      var x = X;
+      l.forEach(function (c) { caja(x, y, c[0], 27); txt(x + 3, y + 8, 6.5, c[1]); ajusta(x + 5, y + 22, c[0] - 9, 11, c[2]); x += c[0]; });
+    }
+    var ap = dosApellidos(a).map(function (s) { return s.replace(/\s*\b\d+$/, ''); });   // sin el 1 o 2 de los hermanos
+    var COLS = [[50, 'Fecha:'], [30, 'Hora:'], [137, 'Ejercicio:'], [44, 'KM inicial:'], [44, 'KM final:'], [130, 'Observaciones:'], [50, 'Firma alumno:'], [50, 'Firma profesor:']];
+    var Y_TABLA = 306, Y_FIN = 570, ALTO = 20, y, hoy = new Date();
+    function pie() {
+      // huecos hasta completar la tabla
+      while (y + ALTO <= Y_FIN) fila(ALTO, []);
+      caja(X, 578, W, 62);
+      partirLineas('Observaciones (además de otras apreciaciones, caso de detectarse, se incluirán conductas de riesgo observadas en el alumno e instrumento de evaluación utilizado para evaluar dicha conducta):', 6.5, W - 8).forEach(function (l, i) { txt(X + 4, 588 + i * 8, 6.5, l); });
+      partirLineas('El Director certifica que el alumno referenciado ha recibido la formación necesaria para ser presentado a examen de las pruebas de control de aptitudes y comportamientos para obtener el permiso de conducción.', 8.5, W).forEach(function (l, i) { txt(X, 655 + i * 11, 8.5, l); });
+      centro(X, W, 686, 9, 'En Eibar, a ' + hoy.getDate() + ' de ' + MESES[hoy.getMonth()] + ' de ' + hoy.getFullYear());
+      txt(X + 40, 705, 8.5, 'Firma del Director'); txt(X + 390, 705, 8.5, 'Firma del profesor');
+      partirLineas('Le informamos que los datos de carácter personal recogidos en este formulario serán tratados exclusivamente para la finalidad de prestar el servicio solicitado en la DGT, aplicando la normativa vigente de protección de datos y legitimados por la Ley 6/2015 de 30 de octubre. El responsable del tratamiento es la Dirección General de Tráfico. Podrá ejercer sus derechos dirigiendo formulario a: DGT, calle Josefa Valcárcel 44, 28071 Madrid; o bien: protecciondedatos@dgt.es. No están previstas trasferencias internacionales y la conservación de los datos será por el tiempo necesario para cumplir con la finalidad del tratamiento.', 6, W).forEach(function (l, i) { txt(X, 787 + i * 7.5, 6, l); });
+      txt(X, 818, 6, 'https://sede.dgt.gob.es/es/contenidos/proteccion-de-datos.shtml');
+    }
+    function cabecera() {
+      ops = ['0.6 w'];
+      ops.push('BT /F1 6.5 Tf 0 1 -1 0 ' + 22 + ' ' + n(H - 190) + ' Tm (MOD. 12/2018-03-ES) Tj ET');
+      caja(150, 28, 295, 24); centro(150, 295, 44, 12, 'FICHA ALUMNO – FORMACIÓN PRÁCTICA', true);
+      caja(X, 60, W, 22); caja(170, 65, 11, 11); txt(186, 75, 9, 'DESTREZA');
+      caja(385, 65, 11, 11); linea(385, 65, 396, 76); linea(396, 65, 385, 76); txt(401, 75, 9, 'CIRCULACIÓN');
+      caja(X, 89, W, 14); txt(X + 3, 99, 8.5, 'DATOS DE LA ESCUELA/SECCIÓN');
+      casillas(103, [[80, 'Número:', E.num], [80, 'Sección:', E.sec], [75, 'Dígito de control:', E.dc], [300, 'Denominación:', E.den]]);
+      casillas(130, [[335, 'Dirección:', E.dir], [90, 'Código postal:', E.cp], [110, 'Población:', E.pob]]);
+      casillas(157, [[425, 'Profesor:', E.prof], [110, 'DNI/NIE:', '']]);
+      caja(X, 191, W, 14); txt(X + 3, 201, 8.5, 'DATOS DEL ALUMNO');
+      casillas(205, [[160, 'DNI/NIE:', ''], [145, 'Permiso/licencia que solicita:', 'B'], [230, 'Nombre:', a.nombre]]);
+      casillas(232, [[305, 'Primer apellido:', ap[0]], [230, 'Segundo apellido:', ap[1]]]);
+      casillas(259, [[335, 'Dirección:', a.dir], [90, 'Código postal:', a.cp], [110, 'Población:', a.pob]]);
+      y = Y_TABLA - 14; caja(X, y - 2, W, 13); txt(X + 3, y + 7, 8.5, 'CLASES');
+      y = Y_TABLA - 3; var x = X;
+      COLS.forEach(function (c) { caja(x, y, c[0], 14); centro(x, c[0], y + 9.5, 6, c[1]); x += c[0]; });
+      y += 14;
+    }
+    function fila(alto, celdas) {
+      var x = X;
+      COLS.forEach(function (c, i) {
+        caja(x, y, c[0], alto);
+        (celdas[i] || []).forEach(function (l, j) { ajusta(x + 3, y + 13 + j * 9.5, c[0] - 5, 8, l); });
+        x += c[0];
+      });
+      y += alto;
+    }
+    cabecera();
+    clasesDeFicha(a).forEach(function (c) {
+      var f = c.fecha.split('-');
+      var celdas = [[f[2] + '/' + f[1] + '/' + f[0].slice(2)], [String(Math.round(c.min / 6) / 10).replace('.', ',')],
+        partirLineas(c.ejer || (c.tipo === 'examen' ? 'Examen' : ''), 8, COLS[2][0] - 6), [km6(c.kmIni)], [km6(c.kmFin)],
+        partirLineas(c.nota, 8, COLS[5][0] - 6), [], []];
+      var lineas = Math.max(1, celdas[2].length, celdas[5].length);
+      // una observación muy larga no puede ser más alta que la tabla
+      var caben = Math.floor((Y_FIN - Y_TABLA - 20) / 9.5);
+      if (lineas > caben) { celdas[2] = celdas[2].slice(0, caben); celdas[5] = celdas[5].slice(0, caben); lineas = caben; }
+      var alto = Math.max(ALTO, lineas * 9.5 + 8);
+      if (y + alto > Y_FIN) { pie(); paginas.push(ops); cabecera(); }
+      fila(alto, celdas);
+    });
+    pie(); paginas.push(ops);
+
+    var objs = ['<< /Type /Catalog /Pages 2 0 R >>', null,
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids = [];
+    paginas.forEach(function (p) {
+      var cuerpo = p.join('\n'), id = objs.length + 1;
+      objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (id + 1) + ' 0 R >>');
+      objs.push('<< /Length ' + cuerpo.length + ' >>\nstream\n' + cuerpo + '\nendstream');
+      kids.push(id + ' 0 R');
+    });
+    objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+    var out = '%PDF-1.4\n', pos = [];
+    objs.forEach(function (o, i) { pos.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+    var xref = out.length;
+    out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + pos.map(function (p) { return ('000000000' + p).slice(-10) + ' 00000 n \n'; }).join('') +
+      'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+    return out;
+  }
+  var ultimaFicha = null;
+  function borrarFichasViejas() {
+    if (!Ficheros || !Ficheros.readdir) return Promise.resolve();
+    return Ficheros.readdir({ path: '', directory: 'CACHE' }).then(function (r) {
+      var l = (r && r.files || []).map(function (f) { return typeof f === 'string' ? f : f.name; }).filter(function (n) { return /^Ficha .*\.pdf$/.test(n); });
+      return Promise.all(l.map(function (n) { return Ficheros.deleteFile({ path: n, directory: 'CACHE' })['catch'](function () {}); }));
+    })['catch'](function () {});
+  }
+  ACC.fichaPdf = function (id) {
+    if (!guardarFichaSilencioso()) { toast('Guarda primero el alumno.', true); return; }
+    var a = alumnoPorId(id);
+    if (!a) return;
+    if (!META.escuela) { toast('Antes, una vez: los datos de la autoescuela. Después vuelve a pedir la ficha.'); abrir(pantEscuela); return; }
+    var bytes, nombre = 'Ficha ' + nombreAl(a).replace(/[\\\/:*?"<>|]+/g, ' ').trim() + '.pdf';
+    try { bytes = pdfFicha(a); } catch (e) { toast('No se pudo preparar la ficha (' + e.message + ').', true); return; }
+    ultimaFicha = { nombre: nombre, bytes: bytes };
+    function fallo(err) { var t = String(err && err.message ? err.message : err); toast(/cancel/i.test(t) ? 'Has cancelado.' : 'No se pudo preparar la ficha (' + t + ').', true); }
+    if (NATIVO && Ficheros && Compartir) {
+      borrarFichasViejas().then(function () { return Ficheros.writeFile({ path: nombre, data: btoa(bytes), directory: 'CACHE' }); })
+        .then(function (f) { return Compartir.share({ title: nombre, files: [f.uri], dialogTitle: 'Guardar, enviar o imprimir la ficha' }); })['catch'](fallo);
+      return;
+    }
+    var u = new Uint8Array(bytes.length);
+    for (var i = 0; i < bytes.length; i++) u[i] = bytes.charCodeAt(i) & 255;
+    var url = URL.createObjectURL(new Blob([u], { type: 'application/pdf' })), l = document.createElement('a');
+    l.href = url; l.download = nombre; document.body.appendChild(l); l.click();
+    setTimeout(function () { document.body.removeChild(l); URL.revokeObjectURL(url); }, 1500);
+  };
+
   /* ---------- exportar para Excel ---------- */
   function celda(s) {
     s = String(s).replace(/[\r\n]+/g, ' ');
@@ -3015,8 +3324,9 @@
     capa.clearLayers();
     var desde = inicioDia(Date.now());
     var ord = marcasOrdenadas(), todos = [], i;
-    var seg = null, prev = null;
+    var seg = null, prev = null, lineas = [];
     function cerrarTramo() {
+      if (seg && seg.pts.length > 1) lineas.push(seg.pts);
       if (seg && seg.pts.length > 1) L.polyline(seg.pts, { color: COLOR_FASE[seg.fase] || '#3498db', weight: 5, opacity: .9 }).addTo(capa);
     }
     for (i = 0; i < ruta.length; i++) {
@@ -3035,6 +3345,7 @@
       todos.push([r[1], r[2]]);
     }
     cerrarTramo();
+    flechas(mapa, lineas);
     var nc = 0, nm = 0;
     for (i = 0; i < entradas.length; i++) {
       var e = entradas[i];
@@ -3090,12 +3401,12 @@
     mantenerPantalla();
     if (!NATIVO && !SR) mensaje('Este navegador no dicta por voz. Abre la página en Chrome.', true);
   }
-  window.__auto = { recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
+  window.__auto = { pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
     puntosTodos: puntosTodos, alLeer: alLeer, abrirDB: abrirDB, poiPasado: poiPasado, poiCerca: poiCerca, porcZona: porcZona, unirVerts: unirVerts, waLink: waLink, kmLista: kmLista, parseKm: parseKm, importarZonasTxt: importarZonasTxt, get mp2() { return mp2; }, get va() { return va; }, pantZonas: pantZonas, pantVistaAlumno: pantVistaAlumno, pantVistaClase: pantVistaClase, mv: mv, zs: zs, raiz: raiz, cargarListaAlumnos: cargarListaAlumnos };
   if (!window.indexedDB) {
-    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v9.</div>');
+    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v10.</div>');
   } else {
-    abrirDB().then(cargarTodo).then(migrar).then(cargarHoy).then(iniciar)['catch'](function (e) {
+    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(cargarHoy).then(iniciar)['catch'](function (e) {
       document.body.insertAdjacentHTML('afterbegin', '<div class="aviso-b">No se pudo abrir el guardado del móvil: ' + esc(String(e && e.message ? e.message : e)) + '</div>');
     });
   }

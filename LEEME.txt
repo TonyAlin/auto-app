@@ -1,7 +1,7 @@
-AUTO-v9 (app de Android) - GUIA PARA TONY
+AUTO-v10 (app de Android) - GUIA PARA TONY
 
 QUE ES
-La pagina AUTO-v9 metida dentro de una app. Graba la ruta aunque apagues la pantalla.
+La pagina AUTO-v10 metida dentro de una app. Graba la ruta aunque apagues la pantalla.
 La app solo se puede fabricar en GitHub (aqui no hay Android).
 
 COMO SE FABRICA
@@ -10,7 +10,7 @@ Se ve en la pestana "Actions": amarillo = en marcha, verde = hecha, rojo = fallo
 
 PASO 1 - Bajarla e instalarla en el movil
 1. En el movil, en Chrome: github.com/TonyAlin/auto-app/releases
-2. Baja AUTO-v9.apk.
+2. Baja AUTO-v10.apk.
 3. Abrelo. Android pedira permitir instalar apps de Chrome: permitelo. Si Google Play Protect avisa, "Instalar de todos modos".
 
 PASO 2 - Primer arranque

@@ -383,6 +383,19 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 
 - 23/12/2026, 05:54: Tony responde y da el «Adelante». Ficha sin logos (la web de la DGT no deja bajarla). Pie: Eibar y la fecha del día en que se saca. Todas las observaciones ya escritas en clases pasan a «Nota privada». El horario disponible entra en la v10. Conforme con: datos de la autoescuela y su nombre se escriben 1 vez en la app; en las clases de examen, «Ejercicio» pone «Examen»; observaciones del pie y firmas en blanco; apellidos separados solos sin perder lo que había. Claude empieza a construir la v10.
 
+**Para probar en el móvil (v10), 23/12:**
+- [ ] Copia hecha y enviada antes de instalar
+- [ ] Se instala encima, sin desinstalar, y los datos siguen
+- [ ] Jornada, clase y fin de clase se registran
+- [ ] En una clase antigua, lo que había en observaciones está en «Nota privada»
+- [ ] Glorietas: la línea ya no corta por el centro; se ven las flechas al acercar
+- [ ] Ficha del alumno: nota, horario, 2 apellidos y dirección se guardan
+- [ ] Datos de la autoescuela (Copias), 1 vez
+- [ ] Ficha DGT en PDF: se abre, se comparte y se imprime
+- [ ] Revisar contra el impreso el texto de protección de datos (copiado de la foto)
+
+**Puesto por Claude en la v10, sin revisar por Tony:** punto extra en un giro si la línea se apartaría más de 4 m y la señal es de ±20 m o mejor; flechas desde el zoom 14; «Ejercicio» también en la pantalla de fin de clase; la ficha saca solo clases terminadas, con el pie entero en cada hoja; el botón «Datos de la autoescuela» está en Copias; «Vaciar todo» borra también esos datos.
+
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
@@ -400,6 +413,7 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 **Puesto por Claude en la v9, sin revisar por Tony:** jornada empezada sin km (otro coche) no propone km al terminar; borde naranja en las zonas sin pisar; mala señal es peor de ±50 m; los puntos salen desde el zoom 13; si una ruta se sale de la cuadrícula, ese mapa se abre entero; sin jornada, lo dictado queda sin sitio.
 
 ## Versiones
+- **v10 (23/12/2026):** glorietas con más puntos en los giros y flechas de sentido; «Ejercicio», «Observaciones» y «Nota privada» en cada clase (lo ya escrito pasa a la privada); nota del alumno y horario disponible; 2 apellidos; ficha DGT en PDF sin DNI, firmas, sello ni logos. Probada en ordenador con datos ficticios; falta el móvil.
 - **v9 (22/12/2026):** GPS solo con jornada abierta; niebla blanca; mapa solo con la cuadrícula y puntos al acercarse; checkpoints en el mapa; nombre delante y selector de alumnos con números; «parado» fuera; pantalla de clase con datos del GPS y «Volver a la clase»; estacionamientos con PARAR y fallos; observaciones al dar «No apto»; botones que dicen lo que hacen; puntos con mala señal descartados y contados. Probada en ordenador; falta el móvil.
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
 - **v7 (21/12/2026):** primera con la clave de firma fija. Las dos anteriores que se compararon (v4-5 y v4-6) llevaban claves distintas, y por eso no se instalaban encima.
