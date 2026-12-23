@@ -458,6 +458,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - Exporta un archivo `.automapa` (zonas con su contorno, puntos, notas, paso obligado y borrados). La v10 no lo puede importar: es cosa de la v11.
 - Puesto por Claude, sin revisar: botones de zona ya preparados con su nombre; la numeración sigue ese orden (exámenes, la 3); botón «Deshacer»; se guarda solo en el navegador; asa para girar los óvalos; las zonas críticas, como subzonas de la de exámenes; una zona pequeña metida en otra se queda entera; se rellenan huecos de unos 300 m o de menos de 0,5 km²; un punto soltado en la niebla estira su zona con un brazo estrecho.
 
+- 23/12/2026, 22:17: Tony, probando en el móvil: «me has dejado el mapa con niebla y es más fácil verlo sin niebla». La página sale ya sin niebla; en «Archivo» hay un botón «Ver con niebla».
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo
