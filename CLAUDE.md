@@ -465,6 +465,11 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 2. Página: poder estirar o encoger el óvalo desde otro punto sin deformar el resto. Claude propone 8 puntos en el borde que solo tiran de su trozo. Sin aprobar.
 - Visto: se dibujan y reparten zonas en el móvil con el fondo del mapa.
 
+**23/12/2026, 22:41: niebla por el trazado, decidido por Tony.** Sin ejecutar (AUTO, v11).
+- Franja que se aclara: 150 m a cada lado del recorrido (300 en total). Hoy son 20 m en total, ajustable de 10 a 50.
+- Para cuando haya niveles: «se destapa la zona, pero no la zona invadida, sino solo el trazo invadido». La zona de la práctica se destapa entera; en las demás, solo por donde se pasa. No choca con lo del 22/12.
+- Los 8 puntos en el borde del óvalo, sin «adelante» todavía.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo
