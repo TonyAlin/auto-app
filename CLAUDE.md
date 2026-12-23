@@ -472,6 +472,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 - 23/12/2026, 22:42: Tony: «Adelante, pon los 8 puntos en la página». Publicado. Cada punto blanco tira solo de su trozo (hasta los 2 vecinos); se quitan las flechas ↔ ↕; quedan ✥, ⟳ y «Más grande/pequeña». Probado en ordenador (50 comprobaciones); falta el móvil. AUTO sin tocar.
 
+- 23/12/2026, 23:00: Tony (con captura): «no puedo estirarla lo suficiente hasta más allá de Zestoa. El resto está bien». Causa (deducida de la captura): el tope de 6 veces por punto que puso Claude. Quitado, y el mapa acompaña al arrastrar hasta el borde. Publicado; falta que Tony lo pruebe.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
