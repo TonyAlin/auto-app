@@ -474,6 +474,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 - 23/12/2026, 23:00: Tony (con captura): «no puedo estirarla lo suficiente hasta más allá de Zestoa. El resto está bien». Causa (deducida de la captura): el tope de 6 veces por punto que puso Claude. Quitado, y el mapa acompaña al arrastrar hasta el borde. Publicado; falta que Tony lo pruebe.
 
+- 23/12/2026, 23:31: Tony: «Voy a empezar con las subzonas de examen. Necesito poder mover el letrero porque cae justo encima de donde voy a dibujar». Los letreros se arrastran; la zona no se mueve. Publicado; falta que lo pruebe. En su captura, la zona de exámenes ya llega bastante más arriba de Azpeitia.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
