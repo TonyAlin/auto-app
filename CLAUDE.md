@@ -478,6 +478,9 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 - 23/12/2026, 23:33: Tony: «Sí, pon el contorno fino de puntos». Con subzonas, se ve en puntos el óvalo de exámenes dibujado. De paso (puesto por Claude): las subzonas nacen más grandes. Publicado.
 
+- 23/12/2026, 23:45: Tony (con captura): «En los puntos necesito que clasifiquemos uno como CheckPoint: punto de referencia o de paso obligado para completar la zona o subir el nivel. De color morado.» Publicado: tipo «CheckPoint» en la lista, morado, cuenta como paso obligado. Puesto por Claude, sin revisar: un punto de otro tipo (un stop, por ejemplo) se puede marcar además como CheckPoint con el botón, sin perder su tipo; también sale morado.
+- Ojo para la v11: en AUTO se llama «checkpoint» a las notas de «Toca y habla». Hay que dar otro nombre a las notas o a esto. Sin decidir.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
