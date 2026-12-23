@@ -376,6 +376,9 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - 23/12/2026, 05:37: en cada clase, 2 casillas: «Observaciones (salen en la ficha)» y «Nota privada (no sale en la ficha)».
 - 23/12/2026, 05:38: el motivo del «no apto» va en la nota privada (no sale en la ficha). Hoy la app lo guarda en las observaciones de la clase de examen: hay que moverlo al hacer las 2 casillas. También se pasan a la nota privada los motivos ya escritos (propuesto por Claude y aprobado por Tony, 23/12/2026, 05:39).
 
+**v10 para hoy (23/12/2026, 05:45).** Tony: «Quiero cargar hoy la v10 y probarla en clase. Aún no construyas». El sello queda para otra versión. Prioridad: que no se pierdan datos y que las clases se puedan registrar.
+- Propuesto por Claude, sin aprobar: entran glorietas (más puntos en giros y flechas), las 2 casillas de observaciones con el motivo del «no apto» a la nota privada, y la nota del alumno en la app. El resto, fuera.
+
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
