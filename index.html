@@ -286,6 +286,9 @@
       if (suma) c = L.latLng(L.latLngBounds(mayor).getNorth(), L.latLngBounds(mayor).getCenter().lng);
       if (!sel || suma) letrero(z, c, suma);
     });
+    // referencia: el óvalo de exámenes que se dibujó, aunque la zona ya sea la suma de sus subzonas
+    var ex = examen();
+    if (ex && subzonas().length) L.polygon(contornoOvalo(ex), { renderer: lienzo, color: '#8e1c16', weight: 2, dashArray: '2 6', fill: false, interactive: false, className: 'guia' }).addTo(cZonas);
     pintarAsas();
     pintarPuntos();
   }
@@ -384,7 +387,7 @@
     if (sub && !examen()) { aviso('Primero dibuja la zona de exámenes.'); return; }
     anotar();
     var b = mapa.getBounds(), c = mapa.getCenter(), ancho = mapa.distance([c.lat, b.getWest()], [c.lat, b.getEast()]);
-    var a = Math.max(100, ancho * (tipo === 'examen' ? .3 : (sub ? .09 : .16)));
+    var a = Math.max(100, ancho * (tipo === 'examen' ? .3 : (sub ? .2 : .16)));
     var z = { id: id('z'), num: '', nombre: nombre, tipo: tipo, lat: c.lat, lng: c.lng, a: a, b: a * .7, ang: 0 };
     E.zonas.push(z);
     if (E.numerado) z.num = siguienteNum(sub);
