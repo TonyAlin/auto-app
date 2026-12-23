@@ -365,6 +365,14 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 - Km con 6 cifras.
 - Claude ha visto la foto de una ficha rellena (Mod. 12/2018-03-ES). No se guarda en el repositorio: lleva datos personales. Apartados: casillas destreza o circulación; escuela (número, sección, dígito de control, denominación, dirección, código postal, población, profesor y DNI); alumno (DNI, permiso, nombre, 2 apellidos, dirección, código postal, población); tabla de clases (fecha, hora, ejercicio, km inicial, km final, observaciones, firma del alumno, firma del profesor), unas 11 filas; observaciones; certificado del director (lugar, fecha, firma del director y del profesor); texto de protección de datos. En «Hora», Tony escribe las horas de la clase (2), no la hora de reloj.
 
+**Ficha DGT, más respuestas (23/12/2026, 05:33).** Sin ejecutar. Tony avisa de que sigue.
+- Ejercicio: «De momento lo relleno yo. La idea es que se autocomplete con los ejercicios que hago durante la clase. Por ejemplo si hago estacionamientos, señalarlo. Pero necesito completar las pantallas de ejercicios para poder incluir en esos campos.»
+- Hora: las horas que dura la clase.
+- Observaciones de cada clase: sale lo que él escriba.
+- Las clases de examen sí se apuntan.
+- Al pie: la firma guardada de Tony, con lugar y fecha rellenos.
+- Si no caben las clases: segunda hoja con la misma cabecera.
+
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
 - [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
