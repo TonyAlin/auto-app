@@ -383,6 +383,8 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 
 - 23/12/2026, 05:54: Tony responde y da el «Adelante». Ficha sin logos (la web de la DGT no deja bajarla). Pie: Eibar y la fecha del día en que se saca. Todas las observaciones ya escritas en clases pasan a «Nota privada». El horario disponible entra en la v10. Conforme con: datos de la autoescuela y su nombre se escriben 1 vez en la app; en las clases de examen, «Ejercicio» pone «Examen»; observaciones del pie y firmas en blanco; apellidos separados solos sin perder lo que había. Claude empieza a construir la v10.
 
+- 23/12/2026, 06:04: v10 publicada (v10-10), con la misma firma que la v9 y número de versión 10. En ordenador: paso de v9 a v10 sin perder nada (también restaurando una copia de la v9), glorieta simulada (la línea se aparta 2 m; con la v9, 11 m), clase, examen, «No apto», estacionamiento y ficha PDF. Sin probar en el móvil.
+
 **Para probar en el móvil (v10), 23/12:**
 - [ ] Copia hecha y enviada antes de instalar
 - [ ] Se instala encima, sin desinstalar, y los datos siguen
