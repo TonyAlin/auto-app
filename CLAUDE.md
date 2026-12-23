@@ -390,11 +390,12 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 **23/12/2026, 06:42 (AUT0007-CODE)**
 - Empieza la sesión: Tony prueba la v10, que ya tiene cargada en el móvil, y aquí se marcan las pruebas. Sin versión nueva ni tocar el programa hasta su «adelante».
 - No se vuelve a instalar la v9: obligaría a desinstalar y se perderían los datos. Cualquier arreglo sale como v11.
-- Preguntado a Tony, a la espera de respuesta: si hizo y envió la copia antes de instalar, y si la v10 se instaló encima con los datos intactos.
+- Preguntado a Tony: si hizo y envió la copia antes de instalar, y si la v10 se instaló encima con los datos intactos.
+- 23/12/2026, 06:43: Tony: «Si a las 2 preguntas».
 
 **Para probar en el móvil (v10), 23/12:**
-- [ ] Copia hecha y enviada antes de instalar
-- [ ] Se instala encima, sin desinstalar, y los datos siguen
+- [x] 23/12: copia hecha y enviada antes de instalar (confirmado por Tony, 06:43)
+- [x] 23/12: se instala encima, sin desinstalar, y los datos siguen (confirmado por Tony, 06:43)
 - [ ] Jornada, clase y fin de clase se registran
 - [ ] En una clase antigua, lo que había en observaciones está en «Nota privada»
 - [ ] Glorietas: la línea ya no corta por el centro; se ven las flechas al acercar
