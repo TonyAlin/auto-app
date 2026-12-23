@@ -385,6 +385,8 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
 
 - 23/12/2026, 06:04: v10 publicada (v10-10), con la misma firma que la v9 y número de versión 10. En ordenador: paso de v9 a v10 sin perder nada (también restaurando una copia de la v9), glorieta simulada (la línea se aparta 2 m; con la v9, 11 m), clase, examen, «No apto», estacionamiento y ficha PDF. Sin probar en el móvil.
 
+- 23/12/2026, 06:37: Tony tiene la v10 cargada: «ya está todo ahí listo para probar». Va a probarla durante el día. Se cierra AUT0006-CODE; las pruebas siguen en AUT0007-CODE y el chat pasa a AUT0007-A. Las listas de pruebas de la v10 y lo que quede de la v9 siguen abiertas.
+
 **Para probar en el móvil (v10), 23/12:**
 - [ ] Copia hecha y enviada antes de instalar
 - [ ] Se instala encima, sin desinstalar, y los datos siguen
