@@ -438,7 +438,7 @@
     else if (pest === 'puntos') h = panelPuntos();
     else h = '<h3>Archivo</h3>' +
       boton('abrir', 'Abrir archivo', '', 'li') +
-      '<div class="nota">Sirve para un archivo guardado aquí, una copia de AUTO (.autocopia) o el de zonas y puntos (.autozonas). De AUTO solo se leen los puntos y las notas. Nada sale de este aparato.</div>' +
+      '<div class="nota">Sirve para un archivo guardado aquí, una copia de AUTO (.autocopia) o el de zonas y puntos (.autozonas). De AUTO solo se leen los puntos y los puntos de referencia. Nada sale de este aparato.</div>' +
       boton('guardar', 'Guardar archivo (para seguir en otro aparato)', '', 'li ok') +
       boton('exportar', 'Exportar para AUTO', '', 'li') +
       '<div class="nota">AUTO podrá importarlo a partir de la v11.</div>' +
@@ -478,7 +478,7 @@
     var p = punto(selP), h = '';
     if (p) {
       var z = p.lat == null ? null : zona(p.ancla || duenoEn(p.lat, p.lng));
-      h += boton('quitarSel', '← Todos los puntos') + '<h3>' + (p.clase === 'nota' ? 'Nota de «Toca y habla»' : 'Punto') + '</h3>' +
+      h += boton('quitarSel', '← Todos los puntos') + '<h3>' + (p.clase === 'nota' ? 'Punto de referencia («Toca y habla»)' : 'Punto') + '</h3>' +
         '<div class="nota">' + (z ? 'Zona: ' + esc(nombreZ(z)) : (p.lat == null ? 'Sin sitio.' : 'En la niebla.')) + (p.lat != null ? ' · Arrástralo en el mapa para moverlo.' : '') + '</div>';
       if (p.clase === 'nota') h += '<label>Texto</label><textarea id="pNombre">' + esc(p.nombre) + '</textarea>';
       else {
@@ -493,14 +493,14 @@
       return h;
     }
     h += boton('poner', poniendo ? 'Toca el mapa donde va el punto…' : '+ Punto nuevo', '', 'li ok');
-    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Cuadrado amarillo: nota. Morado: CheckPoint (paso obligado).</div>';
+    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Cuadrado amarillo: punto de referencia. Morado: CheckPoint (paso obligado).</div>';
     if (!E.puntos.length) return h + '<div class="nota">Para traer los de AUTO: Archivo → Abrir archivo → tu copia.</div>';
     var sin = E.puntos.filter(function (w) { return w.lat == null; });
     if (sin.length) h += '<h3>Sin sitio (' + sin.length + ')</h3>' + sin.map(filaPunto).join('');
-    h += '<h3>Puntos y notas (' + (E.puntos.length - sin.length) + ')</h3>' + E.puntos.filter(function (w) { return w.lat != null; }).map(filaPunto).join('');
+    h += '<h3>Puntos (' + (E.puntos.length - sin.length) + ')</h3>' + E.puntos.filter(function (w) { return w.lat != null; }).map(filaPunto).join('');
     return h;
   }
-  function filaPunto(p) { return boton('selP', (p.paso ? '★ ' : '') + esc(p.nombre || '(sin nombre)') + ' <small>' + (p.clase === 'nota' ? 'nota' : esc(p.tipo)) + '</small>', p.id, 'li'); }
+  function filaPunto(p) { return boton('selP', (p.paso ? '★ ' : '') + esc(p.nombre || '(sin nombre)') + ' <small>' + (p.clase === 'nota' ? 'punto de referencia' : esc(p.tipo)) + '</small>', p.id, 'li'); }
 
   var A = {
     cerrar: function () { $('msg').style.display = 'none'; },
@@ -612,7 +612,7 @@
       E.puntos.push({ id: nid, clase: 'nota', nombre: n.texto || '', tipo: 'nota', nota: '', lat: n.lat, lng: n.lng, paso: false, orig: n });
       ya[nid] = 1; nn++;
     });
-    return 'De AUTO: ' + np + ' puntos y ' + nn + ' notas.' + (rep ? ' Ya estaban: ' + rep + '.' : '');
+    return 'De AUTO: ' + np + ' puntos y ' + nn + ' puntos de referencia.' + (rep ? ' Ya estaban: ' + rep + '.' : '');
   }
   function leer(file) {
     return file.arrayBuffer().then(function (buf) {
