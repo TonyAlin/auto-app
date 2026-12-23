@@ -351,8 +351,19 @@ Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
   - De momento todo se queda en el móvil. Con todas las pantallas hechas, valorar qué es imprescindible para estadísticas y qué se pasa al PC, siempre localizado en copias y recuperable.
   - Copia de novedades (completa de vez en cuando y entre medias solo lo nuevo): cuando la copia pese.
   - Consulta escrita a Tráfico sobre la firma en pantalla: cuando la app esté operativa. Tony tiene autorización del director.
-- Sin decidir: guardar la firma de Tony una sola vez.
+- Guardar la firma de Tony una sola vez: decidido después (ver abajo).
 - 23/12/2026, 04:57: Claude no ha podido descargar la ficha en blanco (con permiso de Tony se abrió la web de la DGT en el entorno, pero la conexión se corta). Falta que Tony adjunte el PDF; después, las aclaraciones pendientes.
+
+**Ficha DGT: respuestas de Tony (23/12/2026, 05:27).** Sin ejecutar.
+- Al empezar la clase firma solo el alumno. La firma de Tony se guarda 1 vez y se pone sola.
+- Apellidos ya cargados: separarlos solos, sin marcar dudosos. En las altas nuevas los separa él.
+- Siempre circulación. Literal: «es siempre circulación y ejercicio».
+- Observaciones finales y conductas de riesgo: «nunca las escribo. Siempre en blanco».
+- Horario disponible: marcar días y mañana o tarde, y además poder escribir.
+- Permiso: siempre B.
+- Los alumnos a medias siguen en papel.
+- Km con 6 cifras.
+- Claude ha visto la foto de una ficha rellena (Mod. 12/2018-03-ES). No se guarda en el repositorio: lleva datos personales. Apartados: casillas destreza o circulación; escuela (número, sección, dígito de control, denominación, dirección, código postal, población, profesor y DNI); alumno (DNI, permiso, nombre, 2 apellidos, dirección, código postal, población); tabla de clases (fecha, hora, ejercicio, km inicial, km final, observaciones, firma del alumno, firma del profesor), unas 11 filas; observaciones; certificado del director (lugar, fecha, firma del director y del profesor); texto de protección de datos. En «Hora», Tony escribe las horas de la clase (2), no la hora de reloj.
 
 **Para probar en el móvil (v9), 23/12:**
 - [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
