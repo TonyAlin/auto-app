@@ -530,6 +530,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - Publicado en la página: tipos «stop doble», «ceda» y «rampa»; fuera «ceda difícil» (lo ya puesto se convierte solo); señal de ceda el paso.
 - Para AUTO (sin hacer): la misma pantalla para todos los stop, aunque sean ejercicios distintos; para dar bien o mal hay que tener elegido de qué stop se habla. La lista de tipos de AUTO tendrá que cambiar igual.
 
+**24/12/2026, 11:29: giros (Tony).** «Necesito hacer un punto de ejercicio de giro a la izquierda o derecha, diferenciarlos con el mismo punto. Y que sea la señal de giro obligatorio.» Publicado en la página: tipos «giro izquierda» y «giro derecha», con señal azul y flecha. Entendido por Claude como 2 tipos con la misma señal y la flecha a cada lado; sin confirmar. En AUTO, sin hacer (v11).
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
