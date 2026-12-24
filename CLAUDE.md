@@ -536,6 +536,9 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 - 24/12/2026, 11:37: Tony (con captura): «No está funcionando» (el giro sigue sin orientarse). El cambio está publicado (11:33). Posible causa, sin confirmar: el móvil aún mostraba la página anterior. Se le pide abrir con `?v=2`.
 
+**24/12/2026, 12:03: jaula (Tony).** «Me falta punto jaula con señal de cambio de sentido obligatorio.» Publicado: tipo «jaula», señal azul de cambio de sentido, gira con la flecha de sentido. Para AUTO, con la v11.
+- Avisado por Claude, sin decidir: la jaula ya es un tipo de estacionamiento, y consta que los estacionamientos no cuentan para niveles ni quitan niebla. ¿Este punto cuenta como ejercicio para validar su zona?
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
