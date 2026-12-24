@@ -545,6 +545,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **24/12/2026, 16:22: glorieta (Tony).** «Señal R-402 de glorieta para punto.» Publicado: el tipo «glorieta» sale con la R-402. Para AUTO, con la v11.
 
+**24/12/2026, 16:42: zoom (Tony).** Cuenta clics desde el máximo (0) hasta el mínimo (19): los puntos no deben verse a los 5; los letreros de subzonas desaparecen a los 7; los de zonas, a los 10 (así ya estaba, «está bien»). Publicado. El punto que se esté tocando se ve siempre.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
