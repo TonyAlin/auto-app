@@ -360,7 +360,7 @@
     }
     var w = doble ? 34 : 24, alto = doble ? 32 : 24;
     var h = '<div class="senal' + (p.paso ? ' paso' : '') + (sel ? ' sel' : '') + '"><svg width="' + (t * w / 24) + '" height="' + (t * alto / 24) + '" viewBox="-1 -1 ' + (w + 2) + ' ' + (alto + 2) + '">' +
-      (doble ? oct(10, 0) + oct(0, 8) : oct(0, 0)) + (lado && t >= 18 ? '<text x="' + (doble ? 12 : 12) + '" y="' + (alto + 9) + '" font-size="10" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="2.5" paint-order="stroke">' + lado + '</text>' : '') + '</svg>' +
+      (doble ? oct(10, 0) + oct(0, 8) : oct(0, 0)) + (lado && t >= 18 ? '<text x="12" y="' + (alto + 9) + '" transform="rotate(' + (p.sentido || 0) + ' 12 ' + (alto + 5.5) + ')" font-size="10" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="2.5" paint-order="stroke">' + lado + '</text>' : '') + '</svg>' +
       (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
     var c = Math.max(Math.round(t * w / 24), 26);
     return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
@@ -372,9 +372,9 @@
     var lejos = Math.max(Math.round(tam * .9) + 4, fuera || 0);
     return L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="flecha" style="transform: rotate(' + p.sentido + 'deg) translate(0, -' + lejos + 'px) scale(' + Math.max(.45, tam / 20) + ')"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 1L19 17L10 12L1 17Z" fill="#4a1470" stroke="#fff" stroke-width="2"/></svg></div>' });
   }
-  function pintarSentido(p, sel) {
+  function pintarSentido(p, sel, m) {
     var g = contrario(p), junto = !sel && g && g.id === selP;
-    var f = L.marker([p.lat, p.lng], { icon: iconoFlecha(p, sel ? 20 : medida(p.paso), sel || junto ? 27 : 0), zIndexOffset: sel || junto ? 950 : 480 }).addTo(cPuntos);
+    var f = L.marker([p.lat, p.lng], { icon: iconoFlecha(p, sel ? 20 : medida(p.paso), sel || junto ? 30 : 0), zIndexOffset: sel || junto ? 950 : 480 }).addTo(cPuntos);
     f.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
     if (!sel) return;
     var asa = L.marker(alLado(p, 70), { draggable: true, icon: icono('asa', '#9fd0ff', 34, '⟳'), zIndexOffset: 1100 }).addTo(cPuntos);
@@ -382,7 +382,8 @@
     asa.on('drag', function () {
       var c = mapa.latLngToLayerPoint([p.lat, p.lng]), h = mapa.latLngToLayerPoint(asa.getLatLng());
       p.sentido = (Math.round(Math.atan2(h.x - c.x, c.y - h.y) / RAD) + 360) % 360;
-      f.setIcon(iconoFlecha(p, 20, 27));
+      f.setIcon(iconoFlecha(p, 20, 30));
+      if (/^giro/.test(p.tipo)) m.setIcon(iconoGiro(p, true)); else if (/^stop/.test(p.tipo)) m.setIcon(iconoStop(p, true));
     });
     asa.on('dragend', cambio);
   }
@@ -402,7 +403,7 @@
     var t = Math.round((sel ? 22 : medida(false)) * 1.55), c = Math.max(t, 26);
     var h = '<div class="senal' + (p.paso ? ' paso' : '') + (sel ? ' sel' : '') + '" style="border-radius:50%"><svg width="' + t + '" height="' + t + '" viewBox="-1 -1 26 26">' +
       '<circle cx="12" cy="12" r="12" fill="#1455b8" stroke="#fff" stroke-width="1.5"/>' +
-      '<g' + (/derecha/.test(p.tipo) ? ' transform="translate(24,0) scale(-1,1)"' : '') + '><path d="M15.5 19.5V13Q15.5 10 12.5 10H9" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M3.8 10L10 4.8V15.2Z" fill="#fff"/></g></svg>' +
+      '<g transform="rotate(' + (p.sentido || 0) + ' 12 12)' + (/derecha/.test(p.tipo) ? ' translate(24,0) scale(-1,1)' : '') + '"><path d="M15.5 19.5V13Q15.5 10 12.5 10H9" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M3.8 10L10 4.8V15.2Z" fill="#fff"/></g></svg>' +
       (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
     return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
   }
@@ -455,7 +456,7 @@
       var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : p.clase !== 'nota' && p.tipo === 'ceda' ? iconoCeda(p, sel) : p.clase !== 'nota' && /^giro/.test(p.tipo) ? iconoGiro(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
       m.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
       m.on('dragend', function () { moverPunto(p, m.getLatLng()); });
-      if (p.sentido != null) pintarSentido(p, sel);
+      if (p.sentido != null) pintarSentido(p, sel, m);
       if (p.lat2 != null) {
         L.polyline([[p.lat, p.lng], [p.lat2, p.lng2]], { color: '#0aa', weight: 5, interactive: false }).addTo(cPuntos);
         if (sel) {
