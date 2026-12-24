@@ -526,6 +526,10 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - **Sin decidir:** cuántos ejercicios hay que validar para que la zona se despeje.
 - Dudas de Claude, para más adelante: (a) con varios CheckPoints en una zona, ¿basta 1 o hacen falta todos?; (b) si pasar por 1 CheckPoint despeja la zona, choca con «solo el trazo invadido» (caso Elgeta por autopista); (c) ¿qué puntos son «ejercicio»?
 
+**24/12/2026, 11:14: ejercicios y señales (Tony).** «Hay que poner ejercicio rampa.» Los dobles stop, izquierda o derecha, son el mismo ejercicio; los simples sí se diferencian. «Quita ceda difícil porque los que señale serán todos difíciles.» Señales reglamentarias, como el stop; de momento stop y ceda, quizá otras.
+- Publicado en la página: tipos «stop doble», «ceda» y «rampa»; fuera «ceda difícil» (lo ya puesto se convierte solo); señal de ceda el paso.
+- Para AUTO (sin hacer): la misma pantalla para todos los stop, aunque sean ejercicios distintos; para dar bien o mal hay que tener elegido de qué stop se habla. La lista de tipos de AUTO tendrá que cambiar igual.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
