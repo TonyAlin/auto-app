@@ -501,6 +501,9 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - Preguntado a Tony: si las notas de «Toca y habla» ya guardadas (puntos de referencia) se conservan.
 - 24/12/2026, 07:36: Tony: «No». Las notas antiguas no se conservan: en la v11 se borran con los puntos antiguos (antes, copia). «Toca y habla» sigue para las nuevas.
 
+**24/12/2026, 07:54: señal de stop (Tony, con captura).** «Los Stop habíamos hablado de dibujar la señal de Stop y si era doble dos señales, una delante de la otra.» Publicado en la página. Puesto por Claude, sin revisar: una flecha pequeña debajo dice si es a izquierda o derecha; el stop que además es CheckPoint lleva un halo morado. En AUTO, sin hacer (v11).
+- Visto en su captura: el stop que estaba tocando figura «En la niebla» (fuera de toda zona). Avisado.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
