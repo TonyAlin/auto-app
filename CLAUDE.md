@@ -532,6 +532,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **24/12/2026, 11:29: giros (Tony).** «Necesito hacer un punto de ejercicio de giro a la izquierda o derecha, diferenciarlos con el mismo punto. Y que sea la señal de giro obligatorio.» Publicado en la página: tipos «giro izquierda» y «giro derecha», con señal azul y flecha. Entendido por Claude como 2 tipos con la misma señal y la flecha a cada lado; sin confirmar. En AUTO, sin hacer (v11).
 
+**24/12/2026, 11:33: la señal de giro, según la marcha (Tony, con captura).** «La señal debería de coincidir en la dirección en la que yo voy.» Publicado: el disco de giro (y la flechita de los stop simples) gira con la flecha de sentido. Para AUTO (v11), igual.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
