@@ -82,7 +82,7 @@
   // las zonas que Tony ha dicho; el orden es el de la numeración (exámenes, la 5)
   var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Eibar-alto de Azkarate', 'trayecto'], ['Azkarate-Puerto Viejo-Elgoibar', 'normal'],
     ['Exámenes', 'examen'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra']];
-  var TIPOS_PUNTO = ['sin clasificar', 'CheckPoint', 'stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'giro izquierda', 'giro derecha', 'jaula', 'rampa', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
+  var TIPOS_PUNTO = ['sin clasificar', 'CheckPoint', 'stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'giro izquierda', 'giro derecha', 'jaula', 'rampa', 'doble sentido', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
   var CLAVE = 'auto-zonas-v1';
 
   function vacio() { return { zonas: [], puntos: [], numerado: false, sig: 0, sigSub: 0, retirados: [], falta: {}, borrados: { pois: [], notas: [] } }; }
@@ -410,6 +410,15 @@
       (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
     return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
   }
+  // P-25, circulación en los dos sentidos: triángulo con borde rojo y 2 flechas
+  function iconoP25(p, sel) {
+    var t = Math.round((sel ? 22 : medida(false)) * 1.75), c = Math.max(t, 26);
+    var h = '<div class="senal' + (p.paso ? ' paso' : '') + (sel ? ' sel' : '') + '"><svg width="' + t + '" height="' + Math.round(t * .9) + '" viewBox="-1 -1 28 25">' +
+      '<path d="M11.5 2Q13 0 14.5 2L25.5 21Q26.5 23 24.5 23H1.5Q-.5 23 .5 21Z" fill="#cc1018" stroke="#fff" stroke-width="1.2"/><path d="M13 5.6L22.2 20.4H3.8Z" fill="#fff"/>' +
+      '<g fill="#111"><path d="M15.7 9.6L18 13.2H16.5V19H14.9V13.2H13.4Z"/><path d="M10.3 19.2L8 15.6H9.5V11H11.1V15.6H12.6Z"/></g></svg>' +
+      (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
+    return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
+  }
   function tamanos() { var z = mapa.getZoom(), c = mapa.getContainer().classList; c.toggle('medio', z >= 12 && z < 14); c.toggle('lejos', z < 12); c.toggle('nada', z < 10); }
   function icono(cls, color, tam, texto) { return L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto || '') + '</div>', iconSize: [tam, tam] }); }
   function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 64; t++) { var p = puntoOvalo(o, t * Math.PI / 32, 1); l.push(LL(p[0], p[1])); } return l; }
@@ -456,7 +465,7 @@
       if (p.lat == null) return;
       var sel = p.id === selP;
       if (!sel && mapa.getZoom() < 11) return;
-      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : p.clase !== 'nota' && p.tipo === 'ceda' ? iconoCeda(p, sel) : p.clase !== 'nota' && /^(giro|jaula)/.test(p.tipo) ? iconoGiro(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
+      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : p.clase !== 'nota' && p.tipo === 'ceda' ? iconoCeda(p, sel) : p.clase !== 'nota' && p.tipo === 'doble sentido' ? iconoP25(p, sel) : p.clase !== 'nota' && /^(giro|jaula)/.test(p.tipo) ? iconoGiro(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
       m.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
       m.on('dragend', function () { moverPunto(p, m.getLatLng()); });
       if (p.sentido != null) pintarSentido(p, sel, m);
