@@ -504,6 +504,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **24/12/2026, 07:54: señal de stop (Tony, con captura).** «Los Stop habíamos hablado de dibujar la señal de Stop y si era doble dos señales, una delante de la otra.» Publicado en la página. Puesto por Claude, sin revisar: una flecha pequeña debajo dice si es a izquierda o derecha; el stop que además es CheckPoint lleva un halo morado. En AUTO, sin hacer (v11).
 - Visto en su captura: el stop que estaba tocando figura «En la niebla» (fuera de toda zona). Avisado.
 
+**24/12/2026, 08:01: subzonas independientes (Tony, con captura de 3 subzonas en Azkoitia).** «Parecen 1. Pero entiendo que si doy por buena solo 1 de ellas, las otras permanecerán bajo la niebla.» Confirmado: cada subzona es una zona aparte. Dar por buena una subzona es de los niveles («para más adelante»). Hasta entonces, en la v11 la niebla solo se abre por el trazo.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
