@@ -543,6 +543,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **24/12/2026, 15:39: doble sentido (Tony).** «Necesito un punto con P-25 (de advertencia de peligro de doble sentido).» Publicado: tipo «doble sentido», con la señal P-25. No gira con la flecha. Para AUTO, con la v11.
 
+**24/12/2026, 16:22: glorieta (Tony).** «Señal R-402 de glorieta para punto.» Publicado: el tipo «glorieta» sale con la R-402. Para AUTO, con la v11.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
