@@ -82,7 +82,7 @@
   // las zonas que Tony ha dicho; el orden es el de la numeración (exámenes, la 5)
   var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Eibar-alto de Azkarate', 'trayecto'], ['Azkarate-Puerto Viejo-Elgoibar', 'normal'],
     ['Exámenes', 'examen'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra']];
-  var TIPOS_PUNTO = ['sin clasificar', 'CheckPoint', 'stop simple izquierda', 'stop simple derecha', 'stop doble izquierda', 'stop doble derecha', 'ceda', 'ceda difícil', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
+  var TIPOS_PUNTO = ['sin clasificar', 'CheckPoint', 'stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'rampa', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
   var CLAVE = 'auto-zonas-v1';
 
   function vacio() { return { zonas: [], puntos: [], numerado: false, sig: 0, sigSub: 0, retirados: [], falta: {}, borrados: { pois: [], notas: [] } }; }
@@ -131,7 +131,10 @@
     });
   }
   function nombreP(p) { return (p.num ? p.num + ' · ' : '') + (p.nombre || '(sin nombre)') + (p.sentido != null ? ' ' + flechaTxt(p.sentido) : ''); }
-  function cambio() { calcular(); if (E.numerado) numerarPuntos(); guardarLocal(); pintar(); panel(); }
+  function normaliza() {
+    E.puntos.forEach(function (p) { if (/^stop doble/.test(p.tipo)) p.tipo = 'stop doble'; else if (p.tipo === 'ceda difícil') p.tipo = 'ceda'; });
+  }
+  function cambio() { normaliza(); calcular(); if (E.numerado) numerarPuntos(); guardarLocal(); pintar(); panel(); }
 
   /* ---------- geometría (metros sobre la proyección del mapa) ---------- */
   var R = 6378137, K = Math.cos(43.2 * Math.PI / 180), RAD = Math.PI / 180;
@@ -386,6 +389,14 @@
   function contrario(p) {
     return E.puntos.filter(function (q) { return q !== p && q.sentido != null && q.lat === p.lat && q.lng === p.lng && Math.abs(((q.sentido - p.sentido + 360) % 360) - 180) < 45; })[0];
   }
+  // ceda el paso: triángulo boca abajo, blanco con borde rojo
+  function iconoCeda(p, sel) {
+    var t = Math.round((sel ? 22 : medida(false)) * 1.6), c = Math.max(t, 26);
+    var h = '<div class="senal' + (p.paso ? ' paso' : '') + (sel ? ' sel' : '') + '"><svg width="' + t + '" height="' + Math.round(t * .9) + '" viewBox="-1 -1 28 25">' +
+      '<path d="M1.5 1H24.5Q26.5 1 25.5 3L14.5 22Q13 24 11.5 22L.5 3Q-.5 1 1.5 1Z" fill="#cc1018" stroke="#fff" stroke-width="1.5"/><path d="M6.2 4.6H19.8L13 16.6Z" fill="#fff"/></svg>' +
+      (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
+    return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
+  }
   function tamanos() { var z = mapa.getZoom(), c = mapa.getContainer().classList; c.toggle('medio', z >= 12 && z < 14); c.toggle('lejos', z < 12); c.toggle('nada', z < 10); }
   function icono(cls, color, tam, texto) { return L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto || '') + '</div>', iconSize: [tam, tam] }); }
   function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 64; t++) { var p = puntoOvalo(o, t * Math.PI / 32, 1); l.push(LL(p[0], p[1])); } return l; }
@@ -432,7 +443,7 @@
       if (p.lat == null) return;
       var sel = p.id === selP;
       if (!sel && mapa.getZoom() < 11) return;
-      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
+      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : p.clase !== 'nota' && p.tipo === 'ceda' ? iconoCeda(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
       m.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
       m.on('dragend', function () { moverPunto(p, m.getLatLng()); });
       if (p.sentido != null) pintarSentido(p, sel);
@@ -745,7 +756,7 @@
     E.zonas.concat(E.puntos).forEach(function (x) { x.num = ''; });
     E.numerado = false; E.sig = E.sigSub = E.sigP = 0; E.retirados = []; guardarLocal();
   }
-  tamanos(); calcular(); pintar(); panel();
+  normaliza(); tamanos(); calcular(); pintar(); panel();
   window.PRUEBA = { estado: function () { return E; }, dueno: duenoEn, mapa: mapa, mover: function (i, ll) { moverPunto(punto(i), L.latLng(ll[0], ll[1])); }, anillos: function (i) { return anillosDe(zona(i)); } };
 })();
 </script>
