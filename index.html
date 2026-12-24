@@ -41,6 +41,8 @@
   #mapa.nada .rot { display: none; }
   .pt { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; line-height: 1; color: #111; }
   .pt.paso { color: #fff; }
+  .flecha { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; cursor: pointer; }
+  .flecha svg { display: block; overflow: visible; }
   .senal { position: relative; flex: none; }
   .senal svg { display: block; overflow: visible; }
   .senal.paso svg { filter: drop-shadow(0 0 2px #8e2fd0) drop-shadow(0 0 2px #8e2fd0); }
@@ -128,7 +130,7 @@
       }
     });
   }
-  function nombreP(p) { return (p.num ? p.num + ' · ' : '') + (p.nombre || '(sin nombre)'); }
+  function nombreP(p) { return (p.num ? p.num + ' · ' : '') + (p.nombre || '(sin nombre)') + (p.sentido != null ? ' ' + flechaTxt(p.sentido) : ''); }
   function cambio() { calcular(); if (E.numerado) numerarPuntos(); guardarLocal(); pintar(); panel(); }
 
   /* ---------- geometría (metros sobre la proyección del mapa) ---------- */
@@ -360,6 +362,30 @@
     var c = Math.max(Math.round(t * w / 24), 26);
     return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
   }
+  // sentido de marcha: grados desde el norte, hacia la derecha. Sin él, el punto vale en cualquier sentido
+  function flechaTxt(g) { return ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'][Math.round(((g % 360) + 360) % 360 / 45) % 8]; }
+  function alLado(p, dist) { var c = mapa.latLngToLayerPoint([p.lat, p.lng]), g = p.sentido * RAD; return mapa.layerPointToLatLng(L.point(c.x + dist * Math.sin(g), c.y - dist * Math.cos(g))); }
+  function iconoFlecha(p, tam, fuera) {
+    var lejos = Math.max(Math.round(tam * .9) + 4, fuera || 0);
+    return L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="flecha" style="transform: rotate(' + p.sentido + 'deg) translate(0, -' + lejos + 'px) scale(' + Math.max(.45, tam / 20) + ')"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 1L19 17L10 12L1 17Z" fill="#4a1470" stroke="#fff" stroke-width="2"/></svg></div>' });
+  }
+  function pintarSentido(p, sel) {
+    var g = contrario(p), junto = !sel && g && g.id === selP;
+    var f = L.marker([p.lat, p.lng], { icon: iconoFlecha(p, sel ? 20 : medida(p.paso), sel || junto ? 27 : 0), zIndexOffset: sel || junto ? 950 : 480 }).addTo(cPuntos);
+    f.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
+    if (!sel) return;
+    var asa = L.marker(alLado(p, 70), { draggable: true, icon: icono('asa', '#9fd0ff', 34, '⟳'), zIndexOffset: 1100 }).addTo(cPuntos);
+    asa.on('dragstart', anotar);
+    asa.on('drag', function () {
+      var c = mapa.latLngToLayerPoint([p.lat, p.lng]), h = mapa.latLngToLayerPoint(asa.getLatLng());
+      p.sentido = (Math.round(Math.atan2(h.x - c.x, c.y - h.y) / RAD) + 360) % 360;
+      f.setIcon(iconoFlecha(p, 20, 27));
+    });
+    asa.on('dragend', cambio);
+  }
+  function contrario(p) {
+    return E.puntos.filter(function (q) { return q !== p && q.sentido != null && q.lat === p.lat && q.lng === p.lng && Math.abs(((q.sentido - p.sentido + 360) % 360) - 180) < 45; })[0];
+  }
   function tamanos() { var z = mapa.getZoom(), c = mapa.getContainer().classList; c.toggle('medio', z >= 12 && z < 14); c.toggle('lejos', z < 12); c.toggle('nada', z < 10); }
   function icono(cls, color, tam, texto) { return L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto || '') + '</div>', iconSize: [tam, tam] }); }
   function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 64; t++) { var p = puntoOvalo(o, t * Math.PI / 32, 1); l.push(LL(p[0], p[1])); } return l; }
@@ -409,6 +435,7 @@
       var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
       m.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
       m.on('dragend', function () { moverPunto(p, m.getLatLng()); });
+      if (p.sentido != null) pintarSentido(p, sel);
       if (p.lat2 != null) {
         L.polyline([[p.lat, p.lng], [p.lat2, p.lng2]], { color: '#0aa', weight: 5, interactive: false }).addTo(cPuntos);
         if (sel) {
@@ -550,6 +577,12 @@
       }
       if (p.lat == null) h += boton('colocar', 'Ponerlo en el centro del mapa', p.id, 'li ok');
       else if (p.tipo !== 'CheckPoint') h += boton('paso', p.paso ? '★ Es CheckPoint · tocar para quitarlo' : '☆ Marcar como CheckPoint (paso obligado)', p.id, 'li' + (p.paso ? ' ok' : ''));
+      if (p.clase !== 'nota' && p.lat != null) {
+        if (p.sentido == null) h += boton('sentido', 'Marcar sentido', p.id, 'li');
+        else h += '<div class="nota">Sentido ' + flechaTxt(p.sentido) + ': gira la flecha arrastrando ⟳. Solo vale yendo hacia ahí.</div>' +
+          (contrario(p) ? boton('selP', 'Ver el del sentido contrario', contrario(p).id, 'li') : boton('contrario', 'Crear el contrario', p.id, 'li ok')) +
+          boton('sinSentido', 'Quitar la flecha (vale en cualquier sentido)', p.id, 'li');
+      }
       if (/^carril/.test(p.tipo || '') && p.lat2 == null && p.lat != null) h += boton('fin', 'Poner el final del carril', p.id, 'li');
       h += boton('borrarP', 'Borrar', p.id, 'li rojo');
       return h;
@@ -579,6 +612,14 @@
     poner: function () { poniendo = !poniendo; panel(); pintarAsas(); },
     colocar: function (x) { moverPunto(punto(x), mapa.getCenter()); },
     paso: function (x) { var p = punto(x); anotar(); p.paso = !p.paso; if (p.paso) delete E.falta[p.ancla || duenoEn(p.lat, p.lng)]; cambio(); },
+    sentido: function (x) { var p = punto(x); anotar(); p.sentido = 0; cambio(); mapa.setView([p.lat, p.lng], Math.max(mapa.getZoom(), 17)); },
+    sinSentido: function (x) { anotar(); delete punto(x).sentido; cambio(); },
+    contrario: function (x) {
+      var p = punto(x); anotar();
+      var q = { id: id('p'), clase: 'nuevo', nombre: p.nombre, tipo: p.tipo, nota: '', lat: p.lat, lng: p.lng, radio: p.radio || 30, paso: p.paso, sentido: (p.sentido + 180) % 360, creado: Date.now() };
+      if (p.ancla) q.ancla = p.ancla;
+      E.puntos.push(q); selP = q.id; cambio();
+    },
     fin: function (x) { var p = punto(x); anotar(); p.lat2 = p.lat + .0008; p.lng2 = p.lng; cambio(); },
     borrarP: function (x) {
       var p = punto(x);
@@ -649,7 +690,7 @@
       var zid = p.lat == null ? null : (p.ancla || duenoEn(p.lat, p.lng));
       var o = Object.assign({}, p.orig || {}, { id: p.id, lat: p.lat, lng: p.lng, paso: !!p.paso, zona: zid });
       if (p.clase === 'nota') { o.texto = p.nombre; notas.push(o); return; }
-      o.numero = p.num || ''; o.nombre = p.nombre; o.tipo = p.tipo; o.nota = p.nota; o.radio = p.radio || 30; o.creado = p.creado;
+      o.numero = p.num || ''; if (p.sentido != null) o.sentido = p.sentido; else delete o.sentido; o.nombre = p.nombre; o.tipo = p.tipo; o.nota = p.nota; o.radio = p.radio || 30; o.creado = p.creado;
       if (p.lat2 != null) { o.lat2 = p.lat2; o.lng2 = p.lng2; }
       pois.push(o);
     });
@@ -664,7 +705,7 @@
     E.borrados.pois.concat(E.borrados.notas).forEach(function (i) { ya[i] = 1; });
     (o.pois || []).forEach(function (q) {
       if (ya[q.id]) { rep++; return; }
-      E.puntos.push({ id: q.id, clase: 'punto', nombre: q.nombre || '', tipo: q.tipo || 'sin clasificar', nota: q.nota || '', lat: q.lat, lng: q.lng, lat2: q.lat2, lng2: q.lng2, radio: q.radio, paso: !!q.paso, creado: q.creado, orig: q });
+      E.puntos.push({ id: q.id, clase: 'punto', nombre: q.nombre || '', tipo: q.tipo || 'sin clasificar', nota: q.nota || '', lat: q.lat, lng: q.lng, lat2: q.lat2, lng2: q.lng2, radio: q.radio, sentido: q.sentido, paso: !!q.paso, creado: q.creado, orig: q });
       ya[q.id] = 1; np++;
     });
     (o.checkpoints || []).forEach(function (n) {
