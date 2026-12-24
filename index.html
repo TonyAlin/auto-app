@@ -72,9 +72,9 @@
   var $ = function (i) { return document.getElementById(i); };
   var TIPOS = { examen: 'Zona de exámenes', sub: 'Subzona', critica: 'Zona crítica', normal: 'Clase normal', trayecto: 'Trayecto', extra: 'Extra' };
   var COLOR = { examen: '#d0342c', sub: '#e8833a', critica: '#b0126b', normal: '#1f7a45', trayecto: '#1f6feb', extra: '#7a4fc9' };
-  // las zonas que Tony ha dicho; el orden es el de la numeración (exámenes, la 3)
-  var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Exámenes', 'examen'], ['Azkarate-Puerto Viejo-Elgoibar', 'normal'],
-    ['Eibar-alto de Azkarate', 'trayecto'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra']];
+  // las zonas que Tony ha dicho; el orden es el de la numeración (exámenes, la 5)
+  var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Eibar-alto de Azkarate', 'trayecto'], ['Azkarate-Puerto Viejo-Elgoibar', 'normal'],
+    ['Exámenes', 'examen'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra']];
   var TIPOS_PUNTO = ['sin clasificar', 'CheckPoint', 'stop simple izquierda', 'stop simple derecha', 'stop doble izquierda', 'stop doble derecha', 'ceda', 'ceda difícil', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
   var CLAVE = 'auto-zonas-v1';
 
@@ -97,14 +97,34 @@
   }
   function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { aviso('Este navegador no puede guardar solo. Usa «Guardar archivo».'); } }
   function anotar() { historia.push(JSON.stringify(E)); if (historia.length > 30) historia.shift(); $('bDeshacer').disabled = false; }
+  // zona por zona, por número; dentro de cada una, siempre el más cercano al último numerado. El 1 es Bossa.
   function numerarPuntos() {
     if (!E.sigP) E.sigP = 0;
     var sin = E.puntos.filter(function (p) { return !p.num && p.clase !== 'nota'; });
-    if (!E.sigP) sin.sort(function (a, b) { return (/^\s*bossa/i.test(b.nombre) ? 1 : 0) - (/^\s*bossa/i.test(a.nombre) ? 1 : 0); });
-    sin.forEach(function (p) { p.num = String(++E.sigP); });
+    if (!sin.length) return;
+    function orden(p) {
+      if (p.lat == null) return 1e9 + 1;
+      var z = zona(p.ancla || duenoEn(p.lat, p.lng));
+      if (z && (z.tipo === 'sub' || z.tipo === 'critica')) z = examen() || z;
+      return z && parseFloat(z.num) ? parseFloat(z.num) : 1e9;
+    }
+    function lejos(a, b) { if (a.lat == null || b.lat == null) return 0; var x = XY(a.lat, a.lng), y = XY(b.lat, b.lng); return Math.hypot(x[0] - y[0], x[1] - y[1]); }
+    var ultimo = E.puntos.filter(function (p) { return p.num === String(E.sigP); })[0] || null;
+    function poner(p) { p.num = String(++E.sigP); ultimo = p; sin.splice(sin.indexOf(p), 1); }
+    if (!E.sigP) { var bossa = sin.filter(function (p) { return /^\s*bossa/i.test(p.nombre); })[0]; if (bossa) poner(bossa); }
+    var grupos = sin.map(orden).filter(function (v, i, l) { return l.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    var deZona = sin.map(function (p) { return [p, orden(p)]; });
+    grupos.forEach(function (g) {
+      var quedan = deZona.filter(function (d) { return d[1] === g && !d[0].num; }).map(function (d) { return d[0]; });
+      while (quedan.length) {
+        var i = 0;
+        if (ultimo) for (var k = 1; k < quedan.length; k++) if (lejos(ultimo, quedan[k]) < lejos(ultimo, quedan[i])) i = k;
+        poner(quedan.splice(i, 1)[0]);
+      }
+    });
   }
   function nombreP(p) { return (p.num ? p.num + ' · ' : '') + (p.nombre || '(sin nombre)'); }
-  function cambio() { if (E.numerado) numerarPuntos(); guardarLocal(); calcular(); pintar(); panel(); }
+  function cambio() { calcular(); if (E.numerado) numerarPuntos(); guardarLocal(); pintar(); panel(); }
 
   /* ---------- geometría (metros sobre la proyección del mapa) ---------- */
   var R = 6378137, K = Math.cos(43.2 * Math.PI / 180), RAD = Math.PI / 180;
@@ -431,7 +451,7 @@
       .sort(function (a, b) { return orden(a[0]) - orden(b[0]) || a[1] - b[1]; })
       .forEach(function (p) { p[0].num = siguienteNum(false); });
     subzonas().forEach(function (z) { z.num = siguienteNum(true); });
-    E.numerado = true; cambio();
+    E.numerado = true; E.orden = 2; cambio();
   }
   function borrarZona(z) {
     var caen = [z].concat(z.tipo === 'examen' ? subzonas() : []);
@@ -493,7 +513,7 @@
       h += '<h3>Zonas (' + E.zonas.length + ')</h3>' + E.zonas.slice().sort(function (a, b) { return a.num.localeCompare(b.num, 'es', { numeric: true }); }).map(function (w) {
         return boton('selZ', esc(nombreZ(w)) + ' <small>' + TIPOS[w.tipo] + '</small>', w.id, 'li');
       }).join('');
-      if (!E.numerado) h += boton('numerar', 'Ya están todas: numerar zonas y puntos', '', 'li ok') + '<div class="nota">Bossa será el punto 1. Lo que añadas después sigue la cuenta; nada se renumera.</div>';
+      if (!E.numerado) h += boton('numerar', 'Ya están todas: numerar zonas y puntos', '', 'li ok') + '<div class="nota">Bossa será el punto 1; después, zona por zona, siempre el más cercano. Lo que añadas luego sigue la cuenta.</div>';
     }
     return h;
   }
@@ -661,6 +681,10 @@
   }
   $('fichero').onchange = function () { if (this.files[0]) leer(this.files[0]); };
 
+  if (E.numerado && E.orden !== 2) {
+    E.zonas.concat(E.puntos).forEach(function (x) { x.num = ''; });
+    E.numerado = false; E.sig = E.sigSub = E.sigP = 0; E.retirados = []; guardarLocal();
+  }
   tamanos(); calcular(); pintar(); panel();
   window.PRUEBA = { estado: function () { return E; }, dueno: duenoEn, mapa: mapa, mover: function (i, ll) { moverPunto(punto(i), L.latLng(ll[0], ll[1])); }, anillos: function (i) { return anillosDe(zona(i)); } };
 })();
