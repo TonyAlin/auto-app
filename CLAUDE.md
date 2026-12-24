@@ -513,6 +513,19 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 - 24/12/2026, 08:56: Tony: «Sí, pon la flecha de sentido en la página». Publicado: «Marcar sentido», girar con ⟳, «Crear el contrario» (2 puntos con su número) y quitar la flecha. El sentido va en el archivo para AUTO (`sentido`, grados desde el norte). Probado en ordenador; falta el móvil. Comprobarlo en clase, con los niveles.
 
+## Idea de Tony: contadores y validación de zonas (24/12/2026, 09:13, dictada). Pendiente, sin ejecutar
+«Que nos sirva esto como una idea general para anotarlo para las próximas actualizaciones.»
+**Contadores de pasadas por cada CheckPoint**, contando el sentido (cada sentido, aparte):
+- Por clase.
+- Por alumno, de todo el curso: ver por dónde menos ha pasado y en qué se insiste más.
+- Por día de Tony (todos los alumnos de la jornada). Sin contador anual: «es una tontería».
+**Validar zonas:**
+- Zona sin ejercicios: basta pasar por el CheckPoint; se despeja.
+- Zona con ejercicios (un doble stop, por ejemplo): haber pasado por el CheckPoint; haber pasado al menos 1 vez por el ejercicio (se lo explica); si el ejercicio lo requiere, al menos 2 veces, y validarlo «bien» en la segunda.
+- Un botón bien / mal en el punto del ejercicio. Sin pulsar nada = no se ha valorado. «Mal»: se repite, en esa clase o en otra; suma la pasada pero no valida.
+- **Sin decidir:** cuántos ejercicios hay que validar para que la zona se despeje.
+- Dudas de Claude, para más adelante: (a) con varios CheckPoints en una zona, ¿basta 1 o hacen falta todos?; (b) si pasar por 1 CheckPoint despeja la zona, choca con «solo el trazo invadido» (caso Elgeta por autopista); (c) ¿qué puntos son «ejercicio»?
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
