@@ -534,6 +534,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **24/12/2026, 11:33: la señal de giro, según la marcha (Tony, con captura).** «La señal debería de coincidir en la dirección en la que yo voy.» Publicado: el disco de giro (y la flechita de los stop simples) gira con la flecha de sentido. Para AUTO (v11), igual.
 
+- 24/12/2026, 11:37: Tony (con captura): «No está funcionando» (el giro sigue sin orientarse). El cambio está publicado (11:33). Posible causa, sin confirmar: el móvil aún mostraba la página anterior. Se le pide abrir con `?v=2`.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
