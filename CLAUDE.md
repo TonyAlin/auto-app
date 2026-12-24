@@ -508,6 +508,9 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **24/12/2026, 08:09: franja y tamaño de puntos (Tony, con captura).** A la regla en la página, «No»: «Si en las pruebas veo que se limpia mucho, rebajamos a 100 metros.» Y: «los puntos siguen siendo demasiado grandes en ese zoom» (intermedio). Publicado: más pequeños en los zooms intermedios; en el máximo, igual.
 
+**24/12/2026, 08:53: puntos con 2 sentidos (Tony, con captura).** «Este es el primer punto que se me da que para validarlo en clase tiene 2 sentidos de marcha. Hay que validarlos por separado.» Importa la dirección y el ejercicio cambia en la contraria.
+- Propuesto por Claude, sin aprobar: el punto puede llevar una flecha de sentido (se arrastra hasta apuntar); botón para crear el del sentido contrario; son 2 puntos, con su número y sus observaciones. Sin flecha, vale en cualquier sentido. La validación en clase va con los niveles.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
