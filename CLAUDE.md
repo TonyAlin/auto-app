@@ -488,9 +488,14 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - 24/12/2026, 00:02: Tony (con 2 capturas): «Con zoom máximo los puntos están bien de tamaño. Pero al alejarnos, el punto crece (o más bien permanece al mismo tamaño) y se van a ver amontonados. Lo mismo para los letreros.» Publicado: puntos y letreros encogen al alejar. Falta que lo pruebe.
 - Visto en sus capturas: ya tiene subzonas de examen y CheckPoints puestos.
 
+**24/12/2026, 07:12: tamaños y numeración (Tony, con 5 capturas).** «Mejor. Aún hay que hacerlos más pequeños al alejarnos, pero un poco. Con el zoom máximo están bien.» De muy lejos, sin nombres; a media distancia, tampoco puntos. «Los puntos también los vamos a numerar del 1 en adelante. El 1 será Bossa. A partir de ahí, correlativos. Y la zona 1 será Eibar-Ermua. Si después de numerar yo añado algo, continúa la numeración. Nunca se renumera.»
+- Publicado: nombres desde el zoom 10, puntos desde el 11 (el que se esté tocando se ve siempre); un botón numera zonas y puntos. Los números no se han puesto: el botón lo pulsa Tony. AUTO sin tocar.
+- Puesto por Claude, sin revisar: tras Bossa, los puntos siguen el orden en que se crearon; zonas: Ermua-Eibar 1, Durango 2, Exámenes 3 y el resto en el orden de los botones, luego las nuevas; los puntos de referencia (notas) no se numeran; el número se ve dentro del punto al acercarse.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
+- [ ] Numerar zonas y puntos, y que la cuenta siga al añadir
 - [ ] Abrir la copia de AUTO y ver puntos y notas
 - [ ] Mover puntos y marcar paso obligado
 - [ ] Guardar en un aparato y abrir en el otro
