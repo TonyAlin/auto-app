@@ -38,7 +38,7 @@
   .rot { font-size: 11px !important; }
   #mapa.medio .rot { font-size: 9px !important; padding: 3px 5px; }
   #mapa.lejos .rot { font-size: 7.5px !important; font-weight: 500; padding: 2px 3px; border-radius: 4px; }
-  #mapa.nada .rot { display: none; }
+  #mapa.nada .rot, #mapa.sinsub .rot.sub { display: none; }
   .pt { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; line-height: 1; color: #111; }
   .pt.paso { color: #fff; }
   .flecha { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; cursor: pointer; }
@@ -344,7 +344,7 @@
   function letrero(z, c, arriba) {
     var r = z.rot || [0, 0];
     var m = L.marker([c.lat + r[0], c.lng + r[1]], { draggable: true, autoPan: true, zIndexOffset: -100,
-      icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="rot' + (arriba ? ' arriba' : '') + '">' + esc(nombreZ(z)) + '</div>' }) }).addTo(cZonas);
+      icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="rot' + (arriba ? ' arriba' : '') + (z.tipo === 'sub' || z.tipo === 'critica' ? ' sub' : '') + '">' + esc(nombreZ(z)) + '</div>' }) }).addTo(cZonas);
     m.on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } selZ = z.id; selP = null; irA('zonas'); });
     m.on('dragend', function () { anotar(); var p = m.getLatLng(); z.rot = [p.lat - c.lat, p.lng - c.lng]; guardarLocal(); });
   }
@@ -427,7 +427,7 @@
       (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
     return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
   }
-  function tamanos() { var z = mapa.getZoom(), c = mapa.getContainer().classList; c.toggle('medio', z >= 12 && z < 14); c.toggle('lejos', z < 12); c.toggle('nada', z < 10); }
+  function tamanos() { var z = mapa.getZoom(), c = mapa.getContainer().classList; c.toggle('medio', z >= 12 && z < 14); c.toggle('lejos', z < 12); c.toggle('nada', z < 10); c.toggle('sinsub', z < 13); }
   function icono(cls, color, tam, texto) { return L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto || '') + '</div>', iconSize: [tam, tam] }); }
   function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 64; t++) { var p = puntoOvalo(o, t * Math.PI / 32, 1); l.push(LL(p[0], p[1])); } return l; }
   function pintarAsas() {
@@ -472,7 +472,7 @@
     E.puntos.forEach(function (p) {
       if (p.lat == null) return;
       var sel = p.id === selP;
-      if (!sel && mapa.getZoom() < 11) return;
+      if (!sel && mapa.getZoom() < 15) return;
       var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : p.clase !== 'nota' && p.tipo === 'ceda' ? iconoCeda(p, sel) : p.clase !== 'nota' && p.tipo === 'glorieta' ? iconoR402(p, sel) : p.clase !== 'nota' && p.tipo === 'doble sentido' ? iconoP25(p, sel) : p.clase !== 'nota' && /^(giro|jaula)/.test(p.tipo) ? iconoGiro(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
       m.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
       m.on('dragend', function () { moverPunto(p, m.getLatLng()); });
