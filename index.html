@@ -344,7 +344,7 @@
     m.on('dragend', function () { anotar(); var p = m.getLatLng(); z.rot = [p.lat - c.lat, p.lng - c.lng]; guardarLocal(); });
   }
   // de lejos, puntos y letreros pequeños para que no se amontonen; el sitio para el dedo no encoge
-  function medida(paso) { var z = mapa.getZoom(), m = z >= 17 ? 20 : (z >= 16 ? 17 : (z >= 15 ? 13 : (z >= 14 ? 11 : (z >= 13 ? 9 : (z >= 12 ? 8 : 7))))); return paso ? m : Math.max(5, Math.round(m * .75)); }
+  function medida(paso) { var z = mapa.getZoom(), m = z >= 19 ? 20 : (z >= 18 ? 17 : (z >= 17 ? 13 : (z >= 16 ? 10 : (z >= 15 ? 8 : (z >= 14 ? 7 : 6))))); return paso ? m : Math.max(5, Math.round(m * .75)); }
   function iconoPunto(cls, color, tam, texto) { var c = Math.max(tam, 26); return L.divIcon({ className: '', html: '<div class="toque"><div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto && tam >= 13 ? esc(texto) : '') + '</div></div>', iconSize: [c, c] }); }
   // stop: la señal; si es doble, dos, una delante de la otra; la flecha dice a qué lado
   function iconoStop(p, sel) {
