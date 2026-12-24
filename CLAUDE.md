@@ -492,6 +492,10 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - Publicado: nombres desde el zoom 10, puntos desde el 11 (el que se esté tocando se ve siempre); un botón numera zonas y puntos. Los números no se han puesto: el botón lo pulsa Tony. AUTO sin tocar.
 - Puesto por Claude, sin revisar: tras Bossa, los puntos siguen el orden en que se crearon; zonas: Ermua-Eibar 1, Durango 2, Exámenes 3 y el resto en el orden de los botones, luego las nuevas; los puntos de referencia (notas) no se numeran; el número se ve dentro del punto al acercarse.
 
+**24/12/2026, 07:31: orden de numeración (Tony).** «Por orden de creación no.» 1, Bossa; 2, el más cercano al 1 sin numerar; 3, el más cercano al 2; hasta acabar la zona 1; luego la zona 2, siguiendo la cuenta, igual. Zonas: 1 Ermua-Eibar, 3 Eibar-alto de Azkarate (es el «trayecto»), 4 Puerto Viejo, 5 exámenes; el resto, como sea (2 queda Glorietas de Durango).
+- Publicado. Si ya se había numerado con el orden anterior, la página quita los números para volver a ponerlos.
+- Puesto por Claude, sin revisar: la zona de exámenes cuenta como un solo grupo con sus subzonas; los puntos fuera de toda zona, al final; 6 Elgeta, 7 Markina, 8 Mendaro-Deba y después las nuevas.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
