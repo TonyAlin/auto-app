@@ -539,6 +539,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **24/12/2026, 12:03: jaula (Tony).** «Me falta punto jaula con señal de cambio de sentido obligatorio.» Publicado: tipo «jaula», señal azul de cambio de sentido, gira con la flecha de sentido. Para AUTO, con la v11.
 - Avisado por Claude, sin decidir: la jaula ya es un tipo de estacionamiento, y consta que los estacionamientos no cuentan para niveles ni quitan niebla. ¿Este punto cuenta como ejercicio para validar su zona?
 
+- 24/12/2026, 13:41: Tony: «Sí. Valdrá para validar zona. Los estacionamientos no. Esos aparte.» El punto «jaula» cuenta como ejercicio para validar su zona. Más adelante: «a ver cuántos ejercicios salen», y lo más fácil, una pantalla con todos los ejercicios. Sin ejecutar.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
