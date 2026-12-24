@@ -496,6 +496,10 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - Publicado. Si ya se había numerado con el orden anterior, la página quita los números para volver a ponerlos.
 - Puesto por Claude, sin revisar: la zona de exámenes cuenta como un solo grupo con sus subzonas; los puntos fuera de toda zona, al final; 6 Elgeta, 7 Markina, 8 Mendaro-Deba y después las nuevas.
 
+**24/12/2026, 07:35: los puntos, a mano (Tony).** «Estoy poniendo a mano todos. Me llevará un rato. Pero así eliminamos los antiguos y se sustituyen por los que estoy creando. Luego en las clases se irán añadiendo los puntos que considere que pueden faltar.»
+- Para la v11: al importar, los puntos antiguos de AUTO desaparecen y quedan los de la página. Los que añada luego en AUTO siguen la numeración, sin renumerar.
+- Preguntado a Tony: si las notas de «Toca y habla» ya guardadas (puntos de referencia) se conservan.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
