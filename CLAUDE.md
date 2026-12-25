@@ -24,7 +24,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido» y sin numerar.
-- **No numerar todavía en la página:** el orden busca los nombres de origen y Tony ha cambiado 2 («Eibar-Azkarate» y «Puerto Viejo»): no les daría el 3 y el 4, ni el 5 a Exámenes. Arreglo propuesto, falta el «adelante». Urretxu es zona nueva, sin número decidido.
+- **No numerar todavía en la página:** el orden busca los nombres de origen y Tony ha cambiado 2 («Eibar-Azkarate» y «Puerto Viejo»): no les daría el 3 y el 4, ni el 5 a Exámenes. Arreglo propuesto, falta el «adelante». Urretxu, la última zona (decidido).
+- **Exámenes, decidido y sin construir:** el terreno entre subzonas, dentro de los límites, cuenta como zona. Las subzonas no coinciden con el límite de la zona, salvo donde ese límite sea también el de otra zona.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
@@ -76,7 +77,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
-- Si el terreno entre subzonas, dentro de la línea de puntos, cuenta como Exámenes. Hoy queda en la niebla.
+- Cómo va la niebla en el terreno de Exámenes que queda entre subzonas.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
 - Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
 - Tiempo: fuera de momento. Era MET Norway, con condiciones sin aceptar (https://api.met.no/doc/TermsOfService), citando la fuente.
