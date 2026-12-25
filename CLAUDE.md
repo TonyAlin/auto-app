@@ -555,7 +555,9 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - Ficha DGT: como ejercicio, solo «Preguntas de examen», sin detallar. Propuesto por Claude, sin respuesta expresa: se añade sola a la clase en la que marque alguna, sin borrar lo escrito.
 - Al final de la lista, «Foto»: 1 vez o ninguna, no obligatoria. La foto no se guarda en la app.
 - El repaso lo hace tras pasar por el punto del motor. Ese punto no es paso obligado. Tipo propio «motor», con una M. Tony ya lo puso como CheckPoint y pregunta si Claude puede cambiarlo: sus puntos están solo en su móvil; propuesto añadir el tipo a la página y que él lo elija. Falta su «adelante».
-- Lista, en orden alfabético y con la ortografía corregida («P.» de «P.Chaleco» era «pregunta» y se quita): Ajuste cinturón, Bloqueo volante, Chaleco, Chaleco - V16, Claxon, Combustible, Cuadro A/C, Cuenta revoluciones, Distintivo ambiental, Documentación, ITV, Limpias, Luces, Motor – capó, Nube de distancia, P de freno de mano, Ruedas – presiones, SOS, Tapa combustible, Temperatura motor. Y «Foto».
+- Lista, en orden alfabético y con la ortografía corregida («P.» de «P.Chaleco» era «pregunta» y se quita): Ajuste cinturón, Bloqueo volante, Chaleco - V16, Claxon, Combustible, Cuadro A/C, Cuenta revoluciones, Distintivo ambiental, Documentación, ITV, Limpias, Luces, Motor – capó, Nube de distancia, P de freno de mano, Ruedas – presiones, SOS, Tapa combustible, Temperatura motor. Y «Foto».
+
+**25/12/2026, 09:32: punto del motor y Chaleco (Tony).** «Sí, añade el tipo «motor» con la M a la página. Chaleco una vez. Y seguramente me falten más preguntas que ya te iré dictando.» Publicado: tipo «motor», M sobre disco verde (color puesto por Claude); al elegirlo en un CheckPoint deja de ser paso obligado y conserva número y sitio. Chaleco queda 1 sola vez, como «Chaleco - V16» (nombre elegido por Claude): 19 preguntas y «Foto». La lista queda abierta: faltan preguntas por dictar.
 
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
