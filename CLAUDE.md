@@ -574,7 +574,7 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **Para probar en el móvil (v11):**
 - [x] 25/12: v11 instalada y los datos siguen (2 capturas de Tony, 10:11: 100 alumnos, 18 clases, 10 puntos de referencia; última copia 10:05). Sin confirmar que la copia haya llegado fuera del móvil
-- [ ] Página: «Exportar para AUTO»; en la app: Mapa → «Importar el mapa»
+- [x] 25/12: Página: «Exportar para AUTO»; en la app: Mapa → «Importar el mapa» (hecho por Tony)
 - [ ] Zonas, señales, números y niebla en el mapa del alumno (150 m a cada lado)
 - [ ] «Toca y habla» a la mitad
 - [ ] Glorieta e Intersección en clase
@@ -584,6 +584,10 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - [ ] Clase de valoración, pronóstico, simulacro y agenda
 
 **25/12/2026, 10:12:** Tony manda 2 capturas de la v11 en el móvil (Copias y Mapa). Sale el botón «Importar el mapa de la página de zonas»; aún sin importar.
+
+**25/12/2026, 10:19: mapa importado (Tony).** «Ya he importado el mapa, te mando captura de un alumno.» En la captura se ven las zonas sobre la niebla, sin números. Sin ver todavía: señales, puntos ni subzonas.
+
+**25/12/2026, 10:19: para la próxima versión (Tony), sin ejecutar.** «Anota que cuando toque el nombre de una zona haga directamente zoom a esa zona.»
 
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
