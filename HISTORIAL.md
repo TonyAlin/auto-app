@@ -666,3 +666,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **25/12/2026, 16:40:** Tony pide la lista de tipos sin señal: «te digo con que señal las asociamos y a partir de ahora las vamos añadiendo en proximas actualizaciones junto con las nuevas que vaya necesitando».
 
 **25/12/2026, 17:37:** Tony, sobre las señales: «sí, que la v12 lleve también todos los dibujos. Pero antes decidiremos todas». Rampa y paso de peatones, aceptadas («Acepto 1, y 2»): P-16b y P-16a; S-13 y P-20a. Cruce: P-1, P-1a, P-1b, P-1c, P-1d y P-2. Aceleración, deceleración y semáforo: 3 dibujos inventados por Tony, «que puedes adaptar en tamaño a las otras».
+
+**25/12/2026, 17:39:** publicadas en la página las señales de cruce, rampa y bajada, peatones, semáforo y carriles. Probado en ordenador; falta el móvil.
