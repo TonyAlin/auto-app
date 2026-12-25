@@ -177,16 +177,36 @@
     s = s * s * (3 - 2 * s);
     return f[i] + (f[(i + 1) % 8] - f[i]) * s;
   }
+  // línea de puntos: dentro, de 0 (lejos del borde) a 1 (en el borde); fuera, más de 1
+  function radioLinea(o, x, y) {
+    var v = o.v, n = v.length, dentro = false, d = 1e18;
+    for (var i = 0, j = n - 1; i < n; j = i++) {
+      var ax = v[j][0], ay = v[j][1], bx = v[i][0], by = v[i][1], dx = bx - ax, dy = by - ay;
+      if ((by > y) !== (ay > y) && x < ax + dx * (y - ay) / dy) dentro = !dentro;
+      var t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))), ex = x - ax - t * dx, ey = y - ay - t * dy;
+      d = Math.min(d, ex * ex + ey * ey);
+    }
+    return dentro ? Math.max(0, 1 - Math.sqrt(d) / o.corto) : 1.01;
+  }
   function radioEn(o, x, y) {
+    if (o.v) return radioLinea(o, x, y);
     var dx = x - o.cx, dy = y - o.cy, u = (dx * o.cos + dy * o.sin) / o.a, v = (-dx * o.sin + dy * o.cos) / o.b;
     return Math.sqrt(u * u + v * v) / (o.f ? tiron(o.f, Math.atan2(v, u)) : 1);
   }
   function ovalo(z) {
+    if (z.pts) {
+      var cen = XY(z.lat, z.lng), v = z.pts.map(function (p) { return XY(p[0], p[1]); }), area = 0, lejos = 0;
+      v.forEach(function (p, i) { var q = v[(i + 1) % v.length]; area += p[0] * q[1] - q[0] * p[1]; lejos = Math.max(lejos, Math.hypot(p[0] - cen[0], p[1] - cen[1])); });
+      area = Math.abs(area) / 2;
+      return { z: z, v: v, cx: cen[0], cy: cen[1], area: area / Math.PI, lejos: lejos, corto: Math.sqrt(area / Math.PI) };
+    }
     var c = XY(z.lat, z.lng), f = z.f || null, max = f ? Math.max.apply(null, f) : 1, min = f ? Math.min.apply(null, f) : 1;
     var med = f ? f.reduce(function (s, v) { return s + v * v; }, 0) / 8 : 1;
     return { z: z, cx: c[0], cy: c[1], a: z.a, b: z.b, f: f, cos: Math.cos(z.ang), sin: Math.sin(z.ang), area: z.a * z.b * med, lejos: Math.max(z.a, z.b) * max, corto: Math.min(z.a, z.b) * min };
   }
-  function puntoOvalo(o, t, r) { r *= tiron(o.f, t); var u = o.a * r * Math.cos(t), v = o.b * r * Math.sin(t); return [o.cx + u * o.cos - v * o.sin, o.cy + u * o.sin + v * o.cos]; }
+  function puntoOvalo(o, t, r) {
+    if (o.v) return [o.cx + o.corto * r * Math.cos(t), o.cy + o.corto * r * Math.sin(t)];
+    r *= tiron(o.f, t); var u = o.a * r * Math.cos(t), v = o.b * r * Math.sin(t); return [o.cx + u * o.cos - v * o.sin, o.cy + u * o.sin + v * o.cos]; }
 
   var G = null; // rejilla: de quién es cada trozo
   function calcular() {
@@ -215,7 +235,7 @@
     var due = new Int16Array(N), niv = new Int8Array(N), mej = new Float32Array(N);
     var idz = [null], sinTocar = {};
     function repartir(o) {
-      var k = idz.push(o.z.id) - 1, amp = Math.min(220, .22 * o.corto), m = o.lejos + amp + cel;
+      var k = idz.push(o.z.id) - 1, amp = o.v ? 0 : Math.min(220, .22 * o.corto), m = o.lejos + amp + cel;
       var i0 = Math.max(0, Math.floor((o.cx - m - x0) / cel)), i1 = Math.min(nx - 1, Math.ceil((o.cx + m - x0) / cel));
       var j0 = Math.max(0, Math.floor((o.cy - m - y0) / cel)), j1 = Math.min(ny - 1, Math.ceil((o.cy + m - y0) / cel));
       for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
@@ -358,7 +378,7 @@
       if (!an.length) return;
       var ex = z.tipo === 'examen', sel = z.id === selZ;
       var pg = L.polygon(an, { renderer: lienzo, bubblingMouseEvents: false, color: sel ? '#ffd24a' : COLOR[z.tipo], weight: sel ? 5 : (ex ? 4 : 2), dashArray: ex && !sel ? '10 6' : null, fillColor: COLOR[z.tipo], fillOpacity: ex && subzonas().length ? .07 : (niebla ? .2 : .14) });
-      pg.on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } selZ = z.id; selP = null; irA('zonas'); });
+      pg.on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } if (selZ !== z.id) selV = null; selZ = z.id; selP = null; irA('zonas'); });
       pg.addTo(cZonas);
       var c = L.latLng(z.lat, z.lng), suma = ex && subzonas().length;
       // el letrero de exámenes se coloca respecto a las subzonas, para que no se mueva de donde Tony lo puso
@@ -367,6 +387,11 @@
       if (suma) c = L.latLng(L.latLngBounds(mayor).getNorth(), L.latLngBounds(mayor).getCenter().lng);
       if (!sel || suma) letrero(z, c, suma);
     });
+    if (E.area) {
+      var la = E.area.pts.concat([E.area.pts[0]]), sa = selZ === 'area';
+      L.polyline(la, { renderer: lienzo, color: sa ? '#ffd24a' : '#111', weight: sa ? 5 : 3, interactive: false }).addTo(cZonas);
+      if (!sa) L.polyline(la, { renderer: lienzo, bubblingMouseEvents: false, weight: 26, opacity: 0, color: '#000' }).on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } selZ = 'area'; selP = null; selV = null; irA('zonas'); }).addTo(cZonas);
+    }
     pintarAsas();
     pintarPuntos();
   }
@@ -532,11 +557,71 @@
   }
   function tamanos() { var z = mapa.getZoom(), c = mapa.getContainer().classList; c.toggle('medio', z >= 12 && z < 14); c.toggle('lejos', z < 12); c.toggle('nada', z < 10); c.toggle('sinsub', z < 13); }
   function icono(cls, color, tam, texto) { return L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto || '') + '</div>', iconSize: [tam, tam] }); }
+  // la línea que se ve y se toca: los puntos de Tony o, mientras no los cambie, los que dibujan su forma de ahora
+  function lineaDe(z) {
+    if (z.pts) return z.pts.slice();
+    var c = contornoOvalo(z).map(function (p) { return XY(p[0], p[1]); }), m = c.length / 2, tol = ovalo(z).corto * .06;
+    return simplificar(c.slice(0, m + 1), tol).concat(simplificar(c.slice(m).concat([c[0]]), tol).slice(1, -1)).map(function (p) { return redondo(LL(p[0], p[1])); });
+  }
+  function redondo(p) { return [+(+p[0]).toFixed(6), +(+p[1]).toFixed(6)]; }
+  function porPuntos(z) { return z && (z === E.area || z.tipo === 'examen'); }
+  function elegida() { return selZ === 'area' ? E.area || null : zona(selZ); }
+  function centrar(z) { var b = L.latLngBounds(z.pts).getCenter(); z.lat = b.lat; z.lng = b.lng; }
+  var selV = null; // punto de la línea marcado
+  function meterPunto(z, ll) {
+    var l = lineaDe(z), t = mapa.latLngToLayerPoint(ll), mejor = 0, dm = 1e18;
+    l.forEach(function (a, i) {
+      var p = mapa.latLngToLayerPoint(a), q = mapa.latLngToLayerPoint(l[(i + 1) % l.length]), d = L.LineUtil.pointToSegmentDistance(t, p, q);
+      if (d < dm) { dm = d; mejor = i; }
+    });
+    anotar(); l.splice(mejor + 1, 0, redondo([ll.lat, ll.lng])); z.pts = l; selV = mejor + 1; cambio();
+  }
+  function asasLinea(z) {
+    var l = lineaDe(z);
+    var guia = L.polygon(l, { color: '#111', weight: 2, dashArray: '4 5', fill: false, interactive: false }).addTo(cAsas);
+    L.polyline(l.concat([l[0]]), { renderer: lienzo, bubblingMouseEvents: false, weight: 30, opacity: 0, color: '#000' }).on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } meterPunto(z, e.latlng); }).addTo(cAsas);
+    l.forEach(function (p, i) {
+      var m = L.marker(p, { draggable: true, autoPan: true, autoPanPadding: [34, 34], icon: icono('asa', i === selV ? '#ffd24a' : '#fff', 24, ''), zIndexOffset: 1000 }).addTo(cAsas);
+      m.on('click', function () { selV = selV === i ? null : i; pintarAsas(); panel(); });
+      m.on('dragstart', anotar);
+      m.on('drag', function () { l[i] = redondo([m.getLatLng().lat, m.getLatLng().lng]); guia.setLatLngs(l); });
+      m.on('dragend', function () { z.pts = l; selV = i; cambio(); });
+    });
+    var centro = L.latLngBounds(l).getCenter();
+    var mover = L.marker(centro, { draggable: true, autoPan: true, icon: icono('asa', '#ffd24a', 34, '✥'), zIndexOffset: 900 }).addTo(cAsas);
+    mover.on('dragstart', anotar);
+    mover.on('drag', function () {
+      var a = mover.getLatLng(), dy = a.lat - centro.lat, dx = a.lng - centro.lng;
+      guia.setLatLngs(l.map(function (p) { return [p[0] + dy, p[1] + dx]; }));
+    });
+    mover.on('dragend', function () {
+      var a = mover.getLatLng(), dy = a.lat - centro.lat, dx = a.lng - centro.lng;
+      z.pts = l.map(function (p) { return redondo([p[0] + dy, p[1] + dx]); }); centrar(z); cambio();
+    });
+  }
+  // el Área AUTO es solo un límite: ni zona, ni número, ni terreno. Sale rodeando todas las zonas
+  function crearArea() {
+    var t = [];
+    E.zonas.forEach(function (z) { anillosDe(z).forEach(function (a) { a.forEach(function (p) { t.push(XY(p[0], p[1])); }); }); });
+    if (!t.length) { var b = mapa.getBounds().pad(-.2); t = [b.getSouthWest(), b.getNorthWest(), b.getNorthEast(), b.getSouthEast()].map(function (p) { return XY(p.lat, p.lng); }); }
+    t.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    function medio(l) { var h = []; l.forEach(function (p) { while (h.length > 1) { var o = h[h.length - 2], a = h[h.length - 1]; if ((a[0] - o[0]) * (p[1] - o[1]) - (a[1] - o[1]) * (p[0] - o[0]) > 0) break; h.pop(); } h.push(p); }); h.pop(); return h; }
+    var h = medio(t).concat(medio(t.slice().reverse()));
+    var cx = h.reduce(function (s, p) { return s + p[0]; }, 0) / h.length, cy = h.reduce(function (s, p) { return s + p[1]; }, 0) / h.length;
+    h = h.map(function (p) { var d = Math.hypot(p[0] - cx, p[1] - cy) || 1; return [p[0] + (p[0] - cx) / d * 900, p[1] + (p[1] - cy) / d * 900]; });
+    var tol = 200, corto = h;
+    while (corto.length > 18 && tol < 3000) { var m = Math.floor(h.length / 2); corto = simplificar(h.slice(0, m + 1), tol).concat(simplificar(h.slice(m).concat([h[0]]), tol).slice(1, -1)); tol *= 1.4; }
+    // los que quedan muy juntos sobran
+    corto = corto.filter(function (p, i) { if (!i) return true; var a = corto[i - 1]; return Math.hypot(p[0] - a[0], p[1] - a[1]) > 1200; });
+    anotar(); E.area = { pts: corto.map(function (p) { return redondo(LL(p[0], p[1])); }) }; centrar(E.area); selZ = 'area'; selP = null; selV = null; cambio();
+    mapa.fitBounds(L.latLngBounds(E.area.pts).pad(.05));
+  }
   function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 64; t++) { var p = puntoOvalo(o, t * Math.PI / 32, 1); l.push(LL(p[0], p[1])); } return l; }
   function pintarAsas() {
     cAsas.clearLayers();
-    var z = pest === 'zonas' ? zona(selZ) : null;
+    var z = pest === 'zonas' ? elegida() : null;
     if (!z || poniendo) return;
+    if (porPuntos(z)) { asasLinea(z); return; }
     var guia = L.polygon(contornoOvalo(z), { color: '#111', weight: 1.5, dashArray: '4 5', fill: false, interactive: false }).addTo(cAsas);
     var asas = {};
     function sitios() {
@@ -680,6 +765,9 @@
   }
   function panelZonas() {
     var z = zona(selZ), h = '';
+    var quitar = selV == null ? '' : boton('quitarV', 'Quitar el punto marcado', '', 'li');
+    var ayuda = '<div class="nota">En el mapa: toca la línea y sale un punto nuevo · arrastra un punto blanco para mover solo ese trozo · ✥ mueve todo.</div>';
+    if (selZ === 'area' && E.area) return boton('quitarSel', '← Todas las zonas') + '<h3>Área AUTO</h3><div class="nota">Es el límite de las clases. No es una zona: no tiene número ni terreno.</div>' + ayuda + quitar + boton('borrarArea', 'Borrar el Área AUTO', '', 'li rojo');
     if (z) {
       var sub = z.tipo === 'sub' || z.tipo === 'critica';
       h += boton('quitarSel', '← Todas las zonas') + '<h3>' + esc(nombreZ(z)) + '</h3>' +
@@ -690,13 +778,16 @@
       h += '<div class="fila">' + boton('escala', 'Más pequeña', '.85') + boton('escala', 'Más grande', '1.18') + '</div><div class="nota">En el mapa: ✥ mover · puntos blancos: estirar o encoger ese trozo · ⟳ girar.</div>';
       if (z.tipo === 'examen') h += boton('sub', '+ Subzona', '', 'li ok') + boton('critica', '+ Zona crítica', '', 'li');
       h += boton('borrarZ', 'Borrar zona', z.id, 'li rojo');
+      if (porPuntos(z)) h = h.replace(/<div class="nota">En el mapa:[^<]*<\/div>/, ayuda + quitar);
       return h;
     }
     var faltan = PREVISTAS.filter(function (p, i) { return !E.zonas.some(function (w) { return cualPrevista(w) === i; }); });
     h += '<div class="nota">Mueve el mapa hasta el sitio y toca la zona: aparece en el centro.</div>';
+    if (!E.area) h += boton('area', '+ Área AUTO <small>(límite de las clases)</small>', '', 'li ok');
     h += faltan.map(function (p) { return boton('prevista', '+ ' + esc(p[0]) + ' <small>(' + TIPOS[p[1]] + ')</small>', PREVISTAS.indexOf(p), 'li'); }).join('');
     h += '<div class="fila">' + boton('sub', '+ Subzona') + boton('critica', '+ Crítica') + boton('otra', '+ Otra zona') + '</div>';
     Object.keys(E.falta).forEach(function (k) { var w = zona(k); if (w) h += '<div class="aviso">⚠ «' + esc(nombreZ(w)) + '» se quedó sin un CheckPoint. Marca uno nuevo.</div>'; });
+    if (E.area) h += boton('selZ', 'Área AUTO <small>límite de las clases</small>', 'area', 'li');
     if (E.zonas.length) {
       h += '<h3>Zonas (' + E.zonas.length + ')</h3>' + E.zonas.slice().sort(function (a, b) { return a.num.localeCompare(b.num, 'es', { numeric: true }); }).map(function (w) {
         return boton('selZ', esc(nombreZ(w)) + ' <small>' + TIPOS[w.tipo] + '</small>', w.id, 'li');
@@ -744,11 +835,19 @@
     sub: function () { nuevaZona('Subzona ' + (subzonas().length + 1), 'sub'); },
     critica: function () { nuevaZona('Crítica ' + (subzonas().length + 1), 'critica'); },
     otra: function () { nuevaZona('Zona nueva', 'normal'); },
-    selZ: function (x) { selZ = x; pintar(); panel(); var z = zona(x); mapa.panTo([z.lat, z.lng]); },
+    selZ: function (x) { selZ = x; selV = null; pintar(); panel(); var z = elegida(); mapa.panTo([z.lat, z.lng]); },
+    area: crearArea,
+    quitarV: function () {
+      var z = elegida(), l = z && lineaDe(z);
+      if (!l || selV == null) return;
+      if (l.length <= 3) { aviso('La línea necesita 3 puntos como mínimo.'); return; }
+      anotar(); l.splice(selV, 1); z.pts = l; selV = null; cambio();
+    },
+    borrarArea: function () { preguntar('Borrar el Área AUTO. Las zonas se quedan.', 'Borrar el Área', function () { anotar(); delete E.area; selZ = null; cambio(); }); },
     selP: function (x) { selP = x; pintar(); panel(); var p = punto(x); if (p.lat != null) mapa.setView([p.lat, p.lng], Math.max(mapa.getZoom(), 15)); },
     quitarSel: function () { selZ = selP = null; pintar(); panel(); },
     numerar: numerar,
-    escala: function (x) { var z = zona(selZ); anotar(); z.a = Math.max(60, z.a * +x); z.b = Math.max(60, z.b * +x); cambio(); },
+    escala: function (x) { var z = zona(selZ); anotar(); if (z.pts) z.pts = z.pts.map(function (p) { return redondo([z.lat + (p[0] - z.lat) * +x, z.lng + (p[1] - z.lng) * +x]); }); z.a = Math.max(60, z.a * +x); z.b = Math.max(60, z.b * +x); cambio(); },
     borrarZ: function (x) { borrarZona(zona(x)); },
     poner: function () { poniendo = !poniendo; panel(); pintarAsas(); },
     colocar: function (x) { moverPunto(punto(x), mapa.getCenter()); },
@@ -811,7 +910,7 @@
   $('bDeshacer').onclick = function () {
     if (!historia.length) return;
     E = JSON.parse(historia.pop()); $('bDeshacer').disabled = !historia.length;
-    if (!zona(selZ)) selZ = null; if (!punto(selP)) selP = null;
+    selV = null; if (!elegida()) selZ = null; if (!punto(selP)) selP = null;
     $('msg').style.display = 'none'; cambio();
   };
 
@@ -841,7 +940,7 @@
       if (p.lat2 != null) { o.lat2 = p.lat2; o.lng2 = p.lng2; }
       pois.push(o);
     });
-    bajar('AUTO mapa ' + hoy() + '.automapa', { app: 'AUTO', tipo: 'mapa', v: 1, fecha: new Date().toISOString(), numerado: E.numerado, zonas: zonas, pois: pois, notas: notas, borrados: E.borrados });
+    bajar('AUTO mapa ' + hoy() + '.automapa', { area: E.area ? E.area.pts : null, app: 'AUTO', tipo: 'mapa', v: 1, fecha: new Date().toISOString(), numerado: E.numerado, zonas: zonas, pois: pois, notas: notas, borrados: E.borrados });
     var mas = (E.numerado ? '' : ' Van sin números.') + (vacias.length ? ' Sin terreno, no van: ' + vacias.join(', ') + '.' : '') + (Object.keys(E.falta).length ? ' Ojo: hay zonas sin CheckPoint.' : '');
     if (mas) $('msg').firstChild.textContent += mas;
   }
