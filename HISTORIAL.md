@@ -672,3 +672,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **25/12/2026, 21:05:** Tony enseña 2 capturas de la página: «en principio ya tengo todo mas o menos definido». Sobre Exámenes: «no puedo seleccionar los limites para estirarlo o anotarlo». Hecho: la línea de puntos se toca y se estira; el terreno sigue siendo el de las subzonas. Probado en ordenador. Al probar sale que la numeración falla con las zonas a las que Tony ha cambiado el nombre; sin tocar.
 
 **25/12/2026, 21:14:** Tony: «El terreno entre subzonas, pero dentro de los limites de la zona, contará como zona. Todavia no tengo claro como lo voy a hacer lo de la niebla, pero por eso quiero que las suzonas no coincidan con limites de la zona salvo que ese límite coincida con otra zona». «Me vale urretxu como la última zona».
+
+**25/12/2026, 22:15:** Tony: «adelante con los 2 cambios en la página de zonas». «Aún me faltan check points por el resto de las zonas. Asi que seguro que surgen mas temas». Hechos: el terreno entre subzonas cuenta como Exámenes, y la numeración reconoce los nombres cambiados. Probado en ordenador con zonas inventadas.
