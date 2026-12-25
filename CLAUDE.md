@@ -27,8 +27,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
-- Propuesto por Claude, sin aprobar: que la app dibuje P-17, S-50c, S-50d y S-52a. En la v11 salen como punto redondo, con su nombre.
-- Señales: Tony dirá qué señal lleva cada tipo sin dibujo (rampa, paso de peatones, semáforo, cruce, carril de aceleración, carril de deceleración). Se juntan con las nuevas que pida y se añaden en las próximas actualizaciones.
+  3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). «Pero antes decidiremos todas»: la v12 espera a que la lista esté cerrada. En la v11, las señales nuevas salen como punto redondo, con su nombre.
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
