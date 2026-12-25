@@ -25,7 +25,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido» y sin numerar.
 - Tony sigue poniendo CheckPoints en las demás zonas. La página se numera cuando él diga que está todo.
-- **No importar en la app el mapa nuevo** hasta decidir la niebla de Exámenes: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
+- **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
@@ -65,7 +65,11 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Clases prácticas» en fase 1 y 2, cada ejercicio con su pantalla.
 - Superado: pasar por el 50 % de los puntos del recorrido (con el radio de cada punto; 50 m si no tiene) y «bien». Con «mal», no se supera y se repite.
 - La zona de la práctica, o la de niveles inferiores, pasa a niebla ligera aunque quede a medias; en las demás, solo el trazo por donde se pasa.
-- Orden: 1, primera clase; 2, glorietas; 3, valoración en Azkoitia y Azpeitia con horas previstas; 4 a 6, estacionamientos (no destapan mapa).
+- **Área AUTO:** un límite que envuelve todas las zonas; dentro se dan todas las clases. No es una zona (la que creó en la página, borrada). Dentro, tormenta muy densa con forma de nubes, también entre zonas; fuera, limpio. Todo limpio solo con todos los niveles y requisitos.
+- Nivel 1: cumplir Ermua-Eibar; despeja esa zona.
+- Nivel 2: cumplir Glorietas; despeja la 2 y la 1 aunque no se hubiera hecho.
+- Nivel 3: cumplir Eibar-Azkarate más los WPC (CheckPoints y ejercicios especiales, por determinar; al alcanzar el nivel pasan a ser normales). Despeja del todo solo las zonas 1, 2 y 3. Sirve para valorar el pronóstico de horas. En Exámenes, lo no recorrido sigue muy denso (subzonas incluidas) y lo recorrido, densidad media; no se dan por hechas esas clases.
+- Nivel 4 en adelante, sin decidir. Los estacionamientos no destapan mapa.
 - «Clases extra» (Elgeta; Eibar-Arrate-Markina): destapan, no suben nivel. Zonas críticas: paso obligado y cuentan como nivel. Glorietas: avisar «mejorar entradas» con el motivo.
 - La jaula como punto sirve para validar zona; los estacionamientos no.
 
@@ -77,9 +81,9 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
-- Cómo va la niebla en el terreno de Exámenes que queda entre subzonas.
+- Si en fase de examen el mapa sigue saliendo despejado, como hoy.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
-- Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
+- Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, qué CheckPoints y ejercicios son WPC, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
 - Tiempo: fuera de momento. Era MET Norway, con condiciones sin aceptar (https://api.met.no/doc/TermsOfService), citando la fuente.
 - Agenda con WhatsApp, cancelaciones, ejercicios clave por alumno.
 - Repositorio público o privado. **Riesgo sin resolver:** la clave de firma está en el repositorio público.
