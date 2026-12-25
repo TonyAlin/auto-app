@@ -21,6 +21,13 @@ Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
 - `LEEME.txt`: guía de instalación.
 - Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. Dirección: https://tonyalin.github.io/auto-app/
 
+## Dónde estamos (al cerrar AUT0007-CODE, 25/12/2026, 10:30)
+- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. La página de zonas, a medias de configurar y sin numerar.
+- Aprobado para la próxima versión, sin «adelante»: (1) al tocar el nombre de una zona, zoom a esa zona; (2) en el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
+- Sin decidir: numeración A1, A2 de los puntos puestos en la app; lo «Puesto por Claude en la v11»; el tiempo (condiciones de MET Norway sin aceptar); más preguntas de examen por dictar.
+- Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
+- Faltan pruebas en el móvil: ver «Para probar».
+
 ## Decisiones
 **Datos y alumnos**
 - Los datos viven en el móvil. El Excel, la agenda y la ficha DGT siguen en paralelo hasta probar la app.
@@ -592,6 +599,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **25/12/2026, 10:23:** 4 capturas de Tony del mapa de un alumno: se ven en el móvil las señales (stop doble y simple, doble sentido), los CheckPoint, los sentidos y el aviso al tocar un punto (pasado o pendiente). Pregunta por qué unas zonas tienen el borde azul y otras naranja (naranja: el alumno aún no la ha pisado; azul: ya ha pasado por alguna parte).
 
 **25/12/2026, 10:27: para la próxima versión (Tony), sin ejecutar.** «Lo no pasado debería ser desplegable en zonas y dentro de cada zona otro desplegable para los puntos.» Propuesto por Claude, sin aprobar: cada zona se abre y dentro salen sus puntos pendientes; Exámenes, con sus subzonas dentro; los puntos fuera de toda zona, en un grupo aparte; los pasados, en una lista cerrada al final. La franja (150 m) es un ajuste único para todos los mapas (así está en la v11).
+
+**25/12/2026, 10:30: cierre (Tony).** «Sí, me vale así» (los desplegables). «Voy a cerrar esta sesión. Me pasaré a AUT0008-CODE.» AUT0007 se cierra en el chat, y chat y Code redactan el inicio de AUT0008-A y AUT0008-CODE.
 
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
