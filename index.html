@@ -82,7 +82,7 @@
   // las zonas que Tony ha dicho; el orden es el de la numeración (exámenes, la 5)
   var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Eibar-alto de Azkarate', 'trayecto'], ['Azkarate-Puerto Viejo-Elgoibar', 'normal'],
     ['Exámenes', 'examen'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra']];
-  var TIPOS_PUNTO = ['sin clasificar', 'CheckPoint', 'stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'giro izquierda', 'giro derecha', 'jaula', 'rampa', 'doble sentido', 'glorieta', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
+  var TIPOS_PUNTO = ['sin clasificar', 'CheckPoint', 'stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'giro izquierda', 'giro derecha', 'jaula', 'rampa', 'doble sentido', 'glorieta', 'motor', 'paso de peatones', 'semáforo', 'estrechamiento', 'cruce', 'carril de aceleración', 'carril de deceleración', 'otro', 'dictado'];
   var CLAVE = 'auto-zonas-v1';
 
   function vacio() { return { zonas: [], puntos: [], numerado: false, sig: 0, sigSub: 0, retirados: [], falta: {}, borrados: { pois: [], notas: [] } }; }
@@ -427,6 +427,14 @@
       (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
     return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
   }
+  // punto del motor: una M. No es señal ni paso obligado
+  function iconoM(p, sel) {
+    var t = Math.round((sel ? 22 : medida(false)) * 1.6), c = Math.max(t, 26);
+    var h = '<div class="senal' + (p.paso ? ' paso' : '') + (sel ? ' sel' : '') + '" style="border-radius:50%"><svg width="' + t + '" height="' + t + '" viewBox="-1 -1 26 26">' +
+      '<circle cx="12" cy="12" r="12" fill="#0b6e4f" stroke="#fff" stroke-width="1.5"/><path d="M6 17.5V6.5H8.8L12 12L15.2 6.5H18V17.5H15.4V11.6L12.9 15.8H11.1L8.6 11.6V17.5Z" fill="#fff"/></svg>' +
+      (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
+    return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
+  }
   function tamanos() { var z = mapa.getZoom(), c = mapa.getContainer().classList; c.toggle('medio', z >= 12 && z < 14); c.toggle('lejos', z < 12); c.toggle('nada', z < 10); c.toggle('sinsub', z < 13); }
   function icono(cls, color, tam, texto) { return L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:' + tam + 'px;height:' + tam + 'px;background:' + color + '">' + (texto || '') + '</div>', iconSize: [tam, tam] }); }
   function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 64; t++) { var p = puntoOvalo(o, t * Math.PI / 32, 1); l.push(LL(p[0], p[1])); } return l; }
@@ -473,7 +481,7 @@
       if (p.lat == null) return;
       var sel = p.id === selP;
       if (!sel && mapa.getZoom() < 15) return;
-      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : p.clase !== 'nota' && p.tipo === 'ceda' ? iconoCeda(p, sel) : p.clase !== 'nota' && p.tipo === 'glorieta' ? iconoR402(p, sel) : p.clase !== 'nota' && p.tipo === 'doble sentido' ? iconoP25(p, sel) : p.clase !== 'nota' && /^(giro|jaula)/.test(p.tipo) ? iconoGiro(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
+      var m = L.marker([p.lat, p.lng], { draggable: sel, icon: (p.clase !== 'nota' && /^stop/.test(p.tipo) ? iconoStop(p, sel) : p.clase !== 'nota' && p.tipo === 'ceda' ? iconoCeda(p, sel) : p.clase !== 'nota' && p.tipo === 'glorieta' ? iconoR402(p, sel) : p.clase !== 'nota' && p.tipo === 'motor' ? iconoM(p, sel) : p.clase !== 'nota' && p.tipo === 'doble sentido' ? iconoP25(p, sel) : p.clase !== 'nota' && /^(giro|jaula)/.test(p.tipo) ? iconoGiro(p, sel) : iconoPunto('pt' + (p.clase === 'nota' ? ' nota' : '') + (p.paso ? ' paso' : '') + (sel ? ' sel' : ''), colorPunto(p), sel ? 22 : medida(p.paso), p.num)), zIndexOffset: sel ? 900 : 500 }).addTo(cPuntos);
       m.on('click', function () { selP = p.id; selZ = null; poniendo = false; irA('puntos'); });
       m.on('dragend', function () { moverPunto(p, m.getLatLng()); });
       if (p.sentido != null) pintarSentido(p, sel, m);
