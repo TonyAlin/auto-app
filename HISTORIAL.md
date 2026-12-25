@@ -658,3 +658,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 ## Diario desde la separación
 
 **25/12/2026, 10:33:** Tony: «Me vale lo de dejar solo lo vigente y la historia aparte». CLAUDE.md queda con lo vigente y lo anterior pasa a este archivo.
+
+**25/12/2026, 10:37:** empieza AUT0008-CODE: pruebas de la v11 y página de zonas. Permiso de Tony para esta sesión: «sí, sube las notas a main y la página a gh-pages». La app, solo con su «adelante».

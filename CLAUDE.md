@@ -22,7 +22,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `LEEME.txt`: guía de instalación.
 - Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
-## Dónde estamos (AUT0007-CODE cerrada, 25/12/2026; sigue AUT0008-CODE y AUT0008-A)
+## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, a medias y sin numerar.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
