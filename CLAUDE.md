@@ -568,6 +568,21 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **25/12/2026, 09:47: importar varias veces (pregunta de Tony).** Propuesto por Claude para la v11: cada importación sustituye lo que vino de la página (lo movido, cambiado o borrado allí queda igual en la app); los puntos añadidos en la app se conservan; lo que se cambie en la app a un punto de la página se pierde al importar, así que esos cambios se hacen en la página.
 
+**25/12/2026, 09:54: v11 (Tony).** «Adelante con la v11». Hecha y probada en ordenador con datos ficticios (30 comprobaciones, todas bien, incluido el paso de v10 a v11 sin perder nada). Se publica. Falta el móvil. El tiempo queda fuera.
+
+**Puesto por Claude en la v11, sin revisar por Tony:** los puntos puestos en la app se numeran A1, A2… (propuesto, sin respuesta); zonas y puntos de la página se ven pero no se editan en la app; tras importar desaparecen «+ Zona» y el archivo antiguo de zonas y puntos; en el mapa de la app, puntos y letreros se ven con las mismas distancias que en la página (antes, puntos desde más lejos) y los puntos quedan por encima de los letreros; la franja se puede ajustar de 50 a 200 m por lado, de 25 en 25; «Glorieta» e «Intersección», a la vista en la clase, y en el desplegable «Estacionamientos y prácticas»: estacionamiento, preguntas de examen y simulacro; «Clase de valoración» es una casilla en la clase y en sus datos; para contar un repaso hay que haberla explicado, y tras un examen ya hecho el repaso está siempre abierto; a los estacionamientos antiguos se les pone el punto del recorrido más cercano en la hora (hasta 10 min); lo dictado encima de un punto de la página se conserva al reimportar; el aviso de paso obligado es un halo morado.
+
+**Para probar en el móvil (v11):**
+- [ ] Copia hecha y enviada antes de instalar; se instala encima, sin desinstalar, y los datos siguen
+- [ ] Página: «Exportar para AUTO»; en la app: Mapa → «Importar el mapa»
+- [ ] Zonas, señales, números y niebla en el mapa del alumno (150 m a cada lado)
+- [ ] «Toca y habla» a la mitad
+- [ ] Glorieta e Intersección en clase
+- [ ] Estacionamientos en el desplegable
+- [ ] Preguntas de examen: contadores, deshacer, aviso a 5 días, Foto
+- [ ] Ficha DGT con «Preguntas de examen»
+- [ ] Clase de valoración, pronóstico, simulacro y agenda
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
@@ -607,6 +622,7 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **Puesto por Claude en la v9, sin revisar por Tony:** jornada empezada sin km (otro coche) no propone km al terminar; borde naranja en las zonas sin pisar; mala señal es peor de ±50 m; los puntos salen desde el zoom 13; si una ruta se sale de la cuadrícula, ese mapa se abre entero; sin jornada, lo dictado queda sin sitio.
 
 ## Versiones
+- **v11 (25/12/2026):** importar el mapa de la página (empieza limpio la primera vez, con copia); señales y números; franja de 150 m a cada lado; puntos de referencia; preguntas de examen; glorieta e intersección; prácticas en desplegable y sitio de los estacionamientos; clase de valoración; pronóstico de horas; simulacro y agenda en construcción; «Toca y habla» a la mitad. Probada en ordenador; falta el móvil.
 - **v10 (23/12/2026):** glorietas con más puntos en los giros y flechas de sentido; «Ejercicio», «Observaciones» y «Nota privada» en cada clase (lo ya escrito pasa a la privada); nota del alumno y horario disponible; 2 apellidos; ficha DGT en PDF sin DNI, firmas, sello ni logos. Probada en ordenador con datos ficticios; falta el móvil.
 - **v9 (22/12/2026):** GPS solo con jornada abierta; niebla blanca; mapa solo con la cuadrícula y puntos al acercarse; checkpoints en el mapa; nombre delante y selector de alumnos con números; «parado» fuera; pantalla de clase con datos del GPS y «Volver a la clase»; estacionamientos con PARAR y fallos; observaciones al dar «No apto»; botones que dicen lo que hacen; puntos con mala señal descartados y contados. Probada en ordenador; falta el móvil.
 - **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
