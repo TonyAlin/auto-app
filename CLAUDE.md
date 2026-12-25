@@ -547,6 +547,16 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **24/12/2026, 16:42: zoom (Tony).** Cuenta clics desde el máximo (0) hasta el mínimo (19): los puntos no deben verse a los 5; los letreros de subzonas desaparecen a los 7; los de zonas, a los 10 (así ya estaba, «está bien»). Publicado. El punto que se esté tocando se ve siempre.
 
+## Preguntas de examen, para la v11 (Tony; cerrado el 25/12/2026, 09:30). Sin ejecutar
+- Lista dentro de la app, por alumno, con clic en 2 casillas por pregunta: «Explicada» y «Repaso», cada una con su contador. Se pueden marcar las veces que se quiera; mínimo 1 y 1 en todas. «Deshacer» para un toque por error.
+- Aviso en la pantalla del alumno 5 días antes del examen. El repaso es posterior al aviso: «Repaso» se activa entonces, y solo en las ya explicadas. «Si después de ese aviso hay preguntas que no se han explicado, hay que explicarlas primero». Antes del aviso, todo suma como explicación.
+- Tras un «No apto», con la nueva fecha: «Que me salga un nuevo aviso y yo decido si repasar o no». Se pueden repasar preguntas sueltas.
+- La lista la abre él cuando quiera. Las explica durante las clases, en sitios distintos.
+- Ficha DGT: como ejercicio, solo «Preguntas de examen», sin detallar. Propuesto por Claude, sin respuesta expresa: se añade sola a la clase en la que marque alguna, sin borrar lo escrito.
+- Al final de la lista, «Foto»: 1 vez o ninguna, no obligatoria. La foto no se guarda en la app.
+- El repaso lo hace tras pasar por el punto del motor. Ese punto no es paso obligado. Tipo propio «motor», con una M. Tony ya lo puso como CheckPoint y pregunta si Claude puede cambiarlo: sus puntos están solo en su móvil; propuesto añadir el tipo a la página y que él lo elija. Falta su «adelante».
+- Lista, en orden alfabético y con la ortografía corregida («P.» de «P.Chaleco» era «pregunta» y se quita): Ajuste cinturón, Bloqueo volante, Chaleco, Chaleco - V16, Claxon, Combustible, Cuadro A/C, Cuenta revoluciones, Distintivo ambiental, Documentación, ITV, Limpias, Luces, Motor – capó, Nube de distancia, P de freno de mano, Ruedas – presiones, SOS, Tapa combustible, Temperatura motor. Y «Foto».
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
