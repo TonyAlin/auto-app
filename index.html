@@ -533,8 +533,24 @@
       (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
     return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, Math.max(al, 26)] });
   }
-  // la señal de cada tipo; null si es un punto redondo
+  // CheckPoint sin señal: heptágono morado con un check. WPC: heptágono amarillo con una W, tapando lo que haya
+  function iconoHep(p, sel, wpc) {
+    var t = Math.round((sel ? 24 : medida(true)) * (wpc ? 1.8 : 1.6)), c = Math.max(t, 26), l = [];
+    for (var k = 0; k < 7; k++) { var a = k * 2 * Math.PI / 7; l.push((12 + 12.4 * Math.sin(a)).toFixed(1) + ' ' + (12.6 - 12.4 * Math.cos(a)).toFixed(1)); }
+    var h = '<div class="senal' + (sel ? ' sel' : '') + '" style="border-radius:50%"><svg width="' + t + '" height="' + t + '" viewBox="-1 -1 26 26">' +
+      '<path d="M' + l.join('L') + 'Z" fill="' + (wpc ? '#ffd400' : '#8e2fd0') + '" stroke="' + (wpc ? '#111' : '#fff') + '" stroke-width="1.6" stroke-linejoin="round"/>' +
+      (wpc ? '<path d="M5.6 8L8.8 17.6L12 10.4L15.2 17.6L18.4 8" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+        : '<path d="M7 13L10.6 16.6L17.2 9.4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>') + '</svg>' +
+      (p.num && t >= 18 ? '<b>' + esc(p.num) + '</b>' : '') + '</div>';
+    return L.divIcon({ className: '', html: '<div class="toque">' + h + '</div>', iconSize: [c, c] });
+  }
+  // lo que se ve de cada punto; null si es un punto redondo (o el cuadrado de referencia)
   function iconoSenal(p, sel) {
+    if (p.wpc) return iconoHep(p, sel, true);
+    var s = iconoDeTipo(p, sel);
+    return s || (p.paso || p.tipo === 'CheckPoint' ? iconoHep(p, sel) : null);
+  }
+  function iconoDeTipo(p, sel) {
     if (p.clase === 'nota') return null;
     var t = p.tipo || '';
     return /^stop/.test(t) ? iconoStop(p, sel) : t === 'ceda' ? iconoCeda(p, sel) : t === 'glorieta' ? iconoR402(p, sel) : t === 'motor' ? iconoM(p, sel) :
@@ -809,6 +825,7 @@
       }
       if (p.lat == null) h += boton('colocar', 'Ponerlo en el centro del mapa', p.id, 'li ok');
       else if (p.tipo !== 'CheckPoint') h += boton('paso', p.paso ? '★ Es CheckPoint · tocar para quitarlo' : '☆ Marcar como CheckPoint (paso obligado)', p.id, 'li' + (p.paso ? ' ok' : ''));
+      if (p.lat != null) h += boton('wpc', p.wpc ? 'W · Es WPC · tocar para quitarlo' : 'W · Marcar como WPC', p.id, 'li' + (p.wpc ? ' ok' : ''));
       if (p.clase !== 'nota' && p.lat != null) {
         if (p.sentido == null) h += boton('sentido', 'Marcar sentido', p.id, 'li');
         else h += '<div class="nota">Sentido ' + flechaTxt(p.sentido) + ': gira la flecha arrastrando ⟳. Solo vale yendo hacia ahí.</div>' +
@@ -820,14 +837,14 @@
       return h;
     }
     h += boton('poner', poniendo ? 'Toca el mapa donde va el punto…' : '+ Punto nuevo', '', 'li ok');
-    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Cuadrado amarillo: punto de referencia. Morado: CheckPoint (paso obligado).</div>';
+    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Cuadrado amarillo: punto de referencia. Heptágono morado: CheckPoint (paso obligado). Heptágono amarillo con W: WPC.</div>';
     if (!E.puntos.length) return h + '<div class="nota">Para traer los de AUTO: Archivo → Abrir archivo → tu copia.</div>';
     var sin = E.puntos.filter(function (w) { return w.lat == null; });
     if (sin.length) h += '<h3>Sin sitio (' + sin.length + ')</h3>' + sin.map(filaPunto).join('');
     h += '<h3>Puntos (' + (E.puntos.length - sin.length) + ')</h3>' + E.puntos.filter(function (w) { return w.lat != null; }).map(filaPunto).join('');
     return h;
   }
-  function filaPunto(p) { return boton('selP', (p.paso ? '★ ' : '') + esc(nombreP(p)) + ' <small>' + (p.clase === 'nota' ? 'punto de referencia' : esc(p.tipo)) + '</small>', p.id, 'li'); }
+  function filaPunto(p) { return boton('selP', (p.wpc ? 'W · ' : '') + (p.paso ? '★ ' : '') + esc(nombreP(p)) + ' <small>' + (p.clase === 'nota' ? 'punto de referencia' : esc(p.tipo)) + '</small>', p.id, 'li'); }
 
   var A = {
     cerrar: function () { $('msg').style.display = 'none'; },
@@ -862,11 +879,12 @@
       p.tipo = x; guardarLocal(); pintarPuntos(); panel();
       var d = document.querySelector('.tipos'); if (d) d.open = false;
     },
+    wpc: function (x) { var p = punto(x); anotar(); if (p.wpc) delete p.wpc; else p.wpc = true; cambio(); },
     sentido: function (x) { var p = punto(x); anotar(); p.sentido = 0; cambio(); mapa.setView([p.lat, p.lng], Math.max(mapa.getZoom(), 17)); },
     sinSentido: function (x) { anotar(); delete punto(x).sentido; cambio(); },
     contrario: function (x) {
       var p = punto(x); anotar();
-      var q = { id: id('p'), clase: 'nuevo', nombre: p.nombre, tipo: p.tipo, nota: '', lat: p.lat, lng: p.lng, radio: p.radio || 30, paso: p.paso, sentido: (p.sentido + 180) % 360, creado: Date.now() };
+      var q = { id: id('p'), clase: 'nuevo', nombre: p.nombre, tipo: p.tipo, nota: '', lat: p.lat, lng: p.lng, radio: p.radio || 30, paso: p.paso, wpc: p.wpc, sentido: (p.sentido + 180) % 360, creado: Date.now() };
       if (p.ancla) q.ancla = p.ancla;
       E.puntos.push(q); selP = q.id; cambio();
     },
@@ -934,7 +952,7 @@
     var pois = [], notas = [];
     E.puntos.forEach(function (p) {
       var zid = p.lat == null ? null : (p.ancla || duenoEn(p.lat, p.lng));
-      var o = Object.assign({}, p.orig || {}, { id: p.id, lat: p.lat, lng: p.lng, paso: !!p.paso, zona: zid });
+      var o = Object.assign({}, p.orig || {}, { id: p.id, lat: p.lat, lng: p.lng, paso: !!p.paso, wpc: !!p.wpc, zona: zid });
       if (p.clase === 'nota') { o.texto = p.nombre; notas.push(o); return; }
       o.numero = p.num || ''; if (p.sentido != null) o.sentido = p.sentido; else delete o.sentido; o.nombre = p.nombre; o.tipo = p.tipo; o.nota = p.nota; o.radio = p.radio || 30; o.creado = p.creado;
       if (p.lat2 != null) { o.lat2 = p.lat2; o.lng2 = p.lng2; }
