@@ -30,6 +30,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
   1. Al tocar el nombre de una zona, zoom a esa zona.
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
   3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). «Pero antes decidiremos todas»: la v12 espera a que la lista esté cerrada. En la v11, las señales nuevas salen como punto redondo, con su nombre.
+  4. En fase de examen el mapa deja de salir despejado («Quitamos eso»). La v11 aún lo despeja.
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
@@ -44,7 +45,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **Estacionamientos:** batería, línea, diagonal, parada (sin cronómetro) y jaula. Tipo → PARAR → fallos (bordillo, ejecución, señalización, lugar inapropiado, con ayuda) → BIEN o MAL. Más de 2:00 es mal. Objetivo de buenos: 50 % en circulación, 80 % en examen.
 
 **Mapa**
-- Sin pasar, niebla blanca media; pasado, niebla ligera; fase examen, despejado. Franja de 150 m a cada lado, un único ajuste para todos («si se limpia mucho, rebajamos a 100»).
+- Sin pasar, niebla blanca media; pasado, niebla ligera. En la v11, en fase examen sale despejado (se va a quitar). Franja de 150 m a cada lado, un único ajuste para todos («si se limpia mucho, rebajamos a 100»).
 - Valores de la niebla (`DENSIDAD` y `QUITA_PASADO`): suave .50 y .75; **media .72 y .80**; densa .90 y .85.
 - Borde de zona: naranja, sin pisar; azul, ya pisada en parte.
 - Zoom, contando desde el máximo: los puntos desaparecen a los 5 clics; letreros de subzonas, a los 7; de zonas, a los 10.
@@ -52,7 +53,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Las dictadas con «Toca y habla» se llaman «puntos de referencia». «CheckPoint» es el paso obligado (morado).
 
 **Página de zonas**
-- Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite se toca y se estira. Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
+- Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
 - Numeración: el 1 es Bossa y sigue el más cercano, zona por zona (1 Ermua-Eibar, 2 Glorietas de Durango, 3 Eibar-Azkarate, 4 Puerto Viejo, 5 Exámenes, 6 Elgeta, 7 Markina, 8 Mendaro-Deba y Urretxu la última). Nunca se renumera; lo nuevo sigue la cuenta.
 - Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado.
 
@@ -81,7 +82,6 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
-- Si en fase de examen el mapa sigue saliendo despejado, como hoy.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
 - Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, qué CheckPoints y ejercicios son WPC, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
 - Tiempo: fuera de momento. Era MET Norway, con condiciones sin aceptar (https://api.met.no/doc/TermsOfService), citando la fuente.
@@ -122,5 +122,5 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 **Página de zonas**
 - [ ] Señales nuevas y desplegable con dibujos (probado solo en ordenador)
-- [ ] Exámenes: tocar y estirar el límite; punto entre subzonas (probado solo en ordenador)
+- [ ] Exámenes y Área AUTO: añadir, mover y quitar puntos de la línea; punto entre subzonas (probado solo en ordenador)
 - [ ] En el PC; borrar y girar zonas; guardar en un aparato y abrir en otro; numerar y que siga la cuenta; bordes a su gusto
