@@ -668,3 +668,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **25/12/2026, 17:37:** Tony, sobre las señales: «sí, que la v12 lleve también todos los dibujos. Pero antes decidiremos todas». Rampa y paso de peatones, aceptadas («Acepto 1, y 2»): P-16b y P-16a; S-13 y P-20a. Cruce: P-1, P-1a, P-1b, P-1c, P-1d y P-2. Aceleración, deceleración y semáforo: 3 dibujos inventados por Tony, «que puedes adaptar en tamaño a las otras».
 
 **25/12/2026, 17:39:** publicadas en la página las señales de cruce, rampa y bajada, peatones, semáforo y carriles. Probado en ordenador; falta el móvil.
+
+**25/12/2026, 21:05:** Tony enseña 2 capturas de la página: «en principio ya tengo todo mas o menos definido». Sobre Exámenes: «no puedo seleccionar los limites para estirarlo o anotarlo». Hecho: la línea de puntos se toca y se estira; el terreno sigue siendo el de las subzonas. Probado en ordenador. Al probar sale que la numeración falla con las zonas a las que Tony ha cambiado el nombre; sin tocar.

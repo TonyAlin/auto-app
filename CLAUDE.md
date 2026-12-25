@@ -23,7 +23,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
-- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, a medias y sin numerar.
+- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido» y sin numerar.
+- **No numerar todavía en la página:** el orden busca los nombres de origen y Tony ha cambiado 2 («Eibar-Azkarate» y «Puerto Viejo»): no les daría el 3 y el 4, ni el 5 a Exámenes. Arreglo propuesto, falta el «adelante». Urretxu es zona nueva, sin número decidido.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
@@ -50,7 +51,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Las dictadas con «Toca y habla» se llaman «puntos de referencia». «CheckPoint» es el paso obligado (morado).
 
 **Página de zonas**
-- Zonas como óvalos; exámenes es la suma de sus subzonas. Sin solapes.
+- Zonas como óvalos; exámenes es la suma de sus subzonas; su línea de puntos se toca y se estira, pero es solo el contorno. Sin solapes.
 - Numeración: el 1 es Bossa y sigue el más cercano, zona por zona (1 Ermua-Eibar, 3 Eibar-alto de Azkarate, 4 Puerto Viejo, 5 exámenes). Nunca se renumera; lo nuevo sigue la cuenta.
 - Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado.
 
@@ -75,6 +76,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
+- Si el terreno entre subzonas, dentro de la línea de puntos, cuenta como Exámenes. Hoy queda en la niebla.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
 - Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
 - Tiempo: fuera de momento. Era MET Norway, con condiciones sin aceptar (https://api.met.no/doc/TermsOfService), citando la fuente.
