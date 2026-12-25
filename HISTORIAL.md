@@ -1,0 +1,660 @@
+# AUTO: historial
+
+Copia íntegra de CLAUDE.md a 25/12/2026, 10:33, cuando Tony decidió separar lo vigente («Me vale lo de dejar solo lo vigente y la historia aparte»). No se lee al empezar: se consulta para buscar una fecha o una frase. Lo nuevo se añade al final.
+
+Si algo de aquí choca con CLAUDE.md, manda CLAUDE.md.
+
+---
+
+# AUTO: reglas y decisiones
+
+App de Android para dar clases de conducir: graba la ruta y anota zonas, puntos y ejercicios por alumno.
+Este archivo se lee al empezar cada sesión. Sale del traspaso del 21/12/2026.
+
+## Cómo trabajamos
+- Español de España, de tú, frases cortas y sin jerga.
+- Nada se ejecuta sin el «adelante» de Tony. Con el «adelante» dado, se sube a GitHub sin volver a preguntar.
+- Cada entrega lleva: qué cambia y qué no se toca, qué queda fuera, y el estado de cada cosa (probado en el móvil real / solo en ordenador / sin probar).
+- Lo que propone Claude y Tony no ha aprobado se dice como tal.
+- Juntar los cambios en una sola versión: cada subida a `main` que toque la app fabrica una nueva.
+- Nombres de alumnos y copias de datos, nunca en GitHub. Pruebas con alumnos ficticios.
+- La clave de firma no se cambia: obligaría a desinstalar y se perderían los datos.
+- «si la diseña un tuercebotas como yo, no puede ser compleja»
+
+- **Apuntar en el momento (regla de Tony, 22/12/2026, 04:10):** cada vez que se decida, se haga, se pruebe o quede algo pendiente, se apunta en este archivo en el momento, sin esperar a que Tony lo pida ni al final, «por si cambio de sesión o se compacta». Sus frases, literales cuando importen, con fecha y hora. Sin nombres ni datos de alumnos. Y se sube a GitHub: subir solo este archivo no fabrica una versión nueva.
+
+## Dónde está cada cosa
+- `www/index.html`: la app entera.
+- `.github/workflows/fabricar.yml`: fabrica y publica el archivo de instalación.
+- `LEEME.txt`: guía de instalación.
+- Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. Dirección: https://tonyalin.github.io/auto-app/
+
+## Dónde estamos (al cerrar AUT0007-CODE, 25/12/2026, 10:30)
+- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. La página de zonas, a medias de configurar y sin numerar.
+- Aprobado para la próxima versión, sin «adelante»: (1) al tocar el nombre de una zona, zoom a esa zona; (2) en el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
+- Sin decidir: numeración A1, A2 de los puntos puestos en la app; lo «Puesto por Claude en la v11»; el tiempo (condiciones de MET Norway sin aceptar); más preguntas de examen por dictar.
+- Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
+- Faltan pruebas en el móvil: ver «Para probar».
+
+## Decisiones
+**Datos y alumnos**
+- Los datos viven en el móvil. El Excel, la agenda y la ficha DGT siguen en paralelo hasta probar la app.
+- Situaciones: no empezado, 3 fases, pendiente de resultado, apto, baja. («Parado» se quita del todo en la v9: Tony, 22/12/2026, 06:54. En la v8 sigue.)
+- Clases de lunes a sábado.
+
+**Horas**
+- Solo cuenta la hora facturada, en medias horas. Clase normal, 2 h; si se alarga, la ajusta Tony.
+- Examen: 1 h por alumno. Mínimo, 140 h al mes.
+
+**Jornada y km**
+- Botones: iniciar jornada, inicio de clase, fin de clase, fin de jornada.
+- La ruta solo se graba con la jornada abierta. «Fin de jornada deja de grabar la ruta.»
+- «Los km aparecen de la última anotacion que se tenga y se pueden corregir.» Se piden al iniciar y al terminar la jornada.
+
+**Fases y exámenes**
+- Manejo, circulación (al superar 13 h) y examen (al poner fecha o si ya hizo uno). Siempre se pueden fijar a mano.
+- «Comienza examen» y «Final de examen»: recorrido en morado, no va a los alumnos.
+- No apto: borra la fecha y suma un examen. Si no se hizo, no cuenta.
+
+**Estacionamientos**
+- Botón en la pantalla del alumno; se elige el tipo y de ahí salta al cronómetro.
+- Batería, línea, diagonal, parada y jaula. Parada, sin cronómetro.
+- (Tony, 22/12/2026, 21:53: en la v9 se quitan los objetivos por tipo; manda lo que él califica y más de 2:00 es mal. Lo que sigue es lo de la v8.) Objetivos en examen: línea 1:30, batería 1:10, jaula 1:00, diagonal 0:50. En circulación, un tercio más. En manejo no hay objetivo de tiempo, pero sí «bien» o «mal» según pulse Tony, y más de 2:00 es mal, como en todas (cambiado el 22/12/2026, 21:15; antes, «Manejo no se evalúa»). En las otras fases, mal desde 2:00.
+- Guía interna por tipo: 50 % buenos en circulación, 80 % en examen.
+
+**Mapa**
+- Desde la v9: sin pasar, niebla blanca densidad media; pasado, niebla ligera; fase examen, despejado. Antes: sin pasar, oscuro pero menos que en la v8 (cambiado por Tony el 22/12/2026, 05:17; antes, «muy oscuro»); pasado, en gris; fase examen, despejado. Colores de fase: rojo, naranja, verde.
+- Zonas y puntos editables; radio de 20 a 50 m.
+- Puntos: stop simple y doble (izquierda o derecha), ceda, ceda difícil, glorieta, paso de peatones, semáforo, estrechamiento, cruce, otro. Tramos: carril de aceleración y de deceleración, con inicio y fin.
+- Mapa del IGN por internet, de momento.
+
+## Puesto por Claude, sin revisar por Tony
+- El fin de jornada no para el servicio de ubicación ni quita el aviso «grabando».
+- No se cierra la jornada con una clase abierta.
+- El cronómetro arranca al tocar el tipo.
+- «No se hizo» quita la hora de examen.
+- Los km de cada clase se calculan solos.
+- v8: tamaños de nombres y puntos en cada zoom.
+
+## Descartado
+- «Paseo a pie»: la app es para el coche, y parado marcaba muchos puntos.
+- «Últimos 7 días»: se quieren ver las clases acumuladas de cada alumno.
+- Botón «Descanso»: entre clases suman km y no tiempo.
+- Entregar una versión por partes.
+- Sonido o vibración al acercarse a un punto: de momento.
+- Un solo tiempo de 1:15 y «3 seguidos en 2 días»: el dominio va por tipo.
+- Google Drive: poco espacio.
+
+## Pendiente
+- **Mapa:** señal de stop con sentido; colores por tipo; zona que cambia de gris con su ejercicio pendiente; espejos y entrada/salida de glorieta; limpiar glorietas; mapa sin internet.
+- **Clase y alumno:** aviso de cercanía para validar; ejercicios acumulados (1 vez al día); comprobaciones con coche parado; pantalla sin bajar; clases específicas; plantillas de curso; estimación de horas; borrar alumno sin clases.
+- **Jornada y examen:** repartir la diferencia de km; aviso de jornada abierta; quitar «grabando»; alarma de GPS perdido; «No molestar» en examen; total de estacionamientos del día.
+- **Informes:** semanal de oficina; ficha DGT con km (3 o 6 cifras); propuestos a examen en el orden de Tony; horas por mes y año; bolsa de horas; medias y nota de examen.
+- **Copias:** autoguardado, notificación, envío automático a correo y WhatsApp.
+- Revisar y simplificar botones y pantallas.
+- **Sin decidir:** agenda con WhatsApp, cancelaciones, ejercicios clave por alumno.
+- **Por comprobar:** AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung. Uso comercial y geolocalización de trabajadores.
+- **Riesgo sin resolver:** la clave de firma está dentro del repositorio público.
+- **Por decidir:** repositorio público o privado; tamaños de nombres y puntos del mapa, tras verlos en el móvil.
+- **Después de probar la ruta en el móvil:** parar el servicio de ubicación y quitar «grabando» al terminar la jornada.
+- **Por hablar:** el porcentaje de cada zona se mide sobre toda su superficie, no solo sobre las calles; en zonas grandes apenas sube.
+
+## Para la v9
+Se anota en AUT0005-CODE. Nada se hace sin el «adelante» de Tony.
+
+**Criterio de Tony para todo (22/12/2026, 17:26):** simplificar. «Cuantos menos botones tenga que dar o cuanto menos tenga que escribir, más claro y más fácil de manejar». Lo aprobado puede cambiar mientras prueba: «tengo que ir jugando con el app antes de tenerlo claro del todo».
+
+**Pedido por Tony (22/12/2026, 05:04):**
+- Barra del reloj: que se vean la hora y los iconos. «como la pantalla es oscura, apenas se aprecia la hora».
+- Checkpoints: «después de finalizar una jornada y guardar la copia, ya no deberían aparecer los checkpoint en Hoy. Lo que haya que modificar se puede hacer pinchando en los puntos del mapa».
+- Gris: «El gris del mapa es demasiado oscuro».
+- Tamaños: «A mi me parece que los puntos y nombres de zonas siguen igual».
+
+**Aclarado por Tony (22/12/2026, 05:17):**
+- Puntos: que no se amontonen de lejos y vayan apareciendo al acercar el mapa. «Me molesta que de lejos se amontona. Se suponia que los puntos iban siendo visuales a medida que hago zoom».
+- Fondo sin pasar: aclararlo. «El fondo es muy oscuro. Ahora por donde paso se ve como una linea sobre un lienzo negro».
+- Checkpoints: se conservan y solo se quitan de la lista de Hoy. En el mapa se podrán modificar, eliminar y mover, para ajustar la posición si se dictó tarde.
+
+**Propuesto por Claude y aprobado por Tony (22/12/2026, 05:21), sin ejecutar todavía:**
+- De lejos, solo los nombres de zona que quepan sin pisarse; los puntos aparecen al acercarse a un pueblo.
+- Fondo sin pasar: Claude prepara una imagen con 3 tonos y Tony elige. Tampoco se hace aún.
+- Checkpoints sin posición GPS: siguen en la lista de debajo del mapa, con corregir, borrar y colocar.
+- Errata del mapa del alumno: «1 clase de práctica», no «1 clases».
+- Al escribir en la ficha de un punto, el mapa no se queda fijo arriba, para que no tape la casilla. Tony lo confirma en el móvil: «no puedo escribir porque me lo tapa el mapa».
+
+**Pantalla Alumnos, pedido por Tony (22/12/2026, 06:06):**
+- Ver el total de alumnos y, además, cuántos hay en la selección. En la v8 solo sale el total (con aptos y bajas incluidos).
+- En la selección, separar los de fase examen: con fecha y sin fecha.
+- «Hazlo de forma que se vea todas las opciones en una pantalla». Se puede: el desplegable del móvil ya ocupa toda la pantalla con 11 opciones, así que hay que cambiarlo por uno propio, más compacto.
+- Propuesto por Claude y aprobado por Tony (22/12/2026, 06:07), sin ejecutar: opciones en 2 columnas, cada una con su número.
+- Tony (06:54): quitar «Parados» del selector y poner en su hueco «Solo de prueba», siempre a la vista. «Parados ahora no tiene sentido. Lo tenía cuando yo lo necesitaba en mis excell».
+- Decidido (06:54): «parado» se quita del todo, también de la ficha. Los que ahora estén parados vuelven a la fase en la que estaban; si no consta, a la que les toque por horas y exámenes. Su historial no se toca. Sin ejecutar.
+- Fase examen, 3 opciones: todos, con fecha y sin fecha. Tony: «También examen todos juntos».
+
+**Orden de los listados, pedido por Tony (22/12/2026, 06:56):**
+- Todos los listados de alumnos, por orden alfabético del nombre, no del apellido. «Yo, en mi dia a dia, les reconozco por el nombre».
+- Decidido (06:56): «Sí, el nombre delante en toda la app». Se escribe «Nombre Apellidos»; a igual nombre, por apellido; el buscador sigue encontrando por los dos. Sin ejecutar.
+
+**Pantalla del alumno durante la clase, pedido por Tony (22/12/2026, 08:09, en clase):**
+- «el mapa deberia de estar dentro de un desplegable».
+- Volver a la clase no se ve claro: «no me atrevo a salir de esa pantalla para hacer consultas porque no se si puedo volver». En la v8 se vuelve por Hoy → «Clases de hoy» → la clase «en curso», pero está abajo y no se nota.
+- Propuesto por Claude y aprobado por Tony (08:17), sin ejecutar: con una clase abierta, un botón «Volver a la clase» siempre visible en todas las pantallas. «Me vale ese botón».
+- Tony (08:17): ver estadísticas de la clase en esa pantalla. Para empezar, el número de puntos de ruta que va cogiendo, «que es la forma de saber si el GPS está funcionando».
+- Propuesto por Claude y aprobado por Tony (20:35), sin ejecutar: junto al número, hace cuánto se cogió el último punto y la precisión del GPS.
+
+**Nota del examen (22/12/2026, 17:08):**
+- Tony pregunta si la nota del examen va en la casilla «Nota» de la clase de examen. En la v8 no hay casilla propia: esa es de texto libre, sirve para apuntarla, pero la app no hace nada con ella.
+- Decidido por Tony (17:13), sin ejecutar: «Nota» de las clases pasa a llamarse «Observaciones».
+- Decidido por Tony (17:13), sin ejecutar: al marcar «No apto» sale una pantalla para escribir lo que él ha observado. «De momento por escrito. 3 o 4 palabras por examen que recoja lo mas grave como orientación». Ejemplos suyos: distancias laterales, acumulación de leves. Sirve para saber qué practicar más.
+- Propuesto por Claude y aprobado por Tony (20:48), sin ejecutar: que lo escrito se vea, con la fecha de cada examen, en la ficha del alumno y en su pantalla durante la clase.
+
+**Alumno propuesto que no se presenta (22/12/2026, 17:22, visto por Tony en un examen real):**
+- Qué pasa en la v8: al comenzar el examen salen marcados los que tienen fecha de hoy. Tony desmarcó a uno que no podía presentarse; no se le contó examen, pero en su ficha sigue la fecha del día. «hay que darle una vuelta porque ahí hay algo que no hemos hecho bien».
+- Arreglo en la v8, a mano: ficha del alumno → «El examen no se hizo» (debajo de sus horas). Quita la fecha, sigue en fase examen y no suma examen ni hora.
+- Aviso de Tony (17:25): la pregunta «¿No se presenta?» con sí o no «da lugar a error de interpretación». Se descarta.
+- Propuesto por Claude y aprobado por Tony «de momento» (17:26), sin ejecutar: al comenzar el examen, si hay desmarcado alguien con fecha de hoy, sale su nombre con 2 botones que dicen lo que hacen: «Hoy no se examina: quitar la fecha» y «Se examina hoy más tarde: dejar la fecha».
+- Propuesto por Claude y aprobado por Tony «de momento» (17:26), sin ejecutar: lo mismo en toda la app: sin preguntas en negativo y con botones que digan lo que hacen, no «sí» y «no».
+- Fecha de los exámenes hechos: ya queda guardada en la v8, en la ficha del alumno → «Clases», como «examen». Tony iba a mirarlo; no hace falta añadir nada.
+
+**Aspecto de la ficha del alumno (22/12/2026, 20:37):**
+- Aprobado por Tony, sin ejecutar: el icono del calendario, en claro. Ahora sale negro sobre oscuro y apenas se ve.
+- Casilla «Móvil» (sale blanca y pequeña): se deja como está. «de momento lo dejamos asi hasta que veamos si lo conecto con el wassp o no».
+
+**Pruebas acabadas (Tony, 22/12/2026, 20:42): «He acabado las pruebas».** Falta su «adelante» para hacer la v9. Antes quedan por decidir:
+- Tono del fondo del mapa: Claude prepara la imagen con 3 tonos y Tony elige.
+- Tony tiene «un buen monton de propuestas» trabajadas en chat: se revisan antes de hacer la v9 (20:48).
+
+**Aprobado por Tony (20:48), sin ejecutar:** al terminar la jornada, parar el servicio de ubicación y quitar el aviso «grabando». «Lo metes en la v9».
+
+**Cuándo (dicho a las 05:21):** «no ejecutes nada de momento. Voy a seguir probando y hacemos todos los cambios a la vez».
+
+## Hablado en el chat del proyecto (22/12/2026), traído por Tony a las 20:57
+«no ejecutes nada. Primero valoramos lo que tiene cabida en la v9 y el resto lo dejamos para la v10».
+
+**Decidido por Tony:**
+1. Mapa: que se vea solo la cuadrícula marcada, no toda Euskadi.
+2. Mapa del alumno: niebla densa (no negra) en lo no hecho. Ver de un vistazo su nivel y las zonas que faltan. Con zoom, ver los stops pasados (puede ir por fases).
+3. Pantalla del alumno: que se vea fácil lo que NO se ha hecho.
+4. Las clases con nivel se llaman «clases prácticas» y se dan en fase 1 y 2. Cada ejercicio, con su pantalla, y la ruta sigue grabando.
+5. Al terminar una clase práctica se destapa toda su zona, aunque quede a medias, y se sigue viendo el recorrido.
+6. Nivel superado: pasar a menos de 50 m del 50 % de los puntos del recorrido y que Tony marque «bien». Con «mal», no se supera y se repite.
+7. Quien está en un nivel superior da por sabidos los anteriores; se destapan sin recorrido pintado.
+8. Orden: 1, primera clase; 2, glorietas (recorrido tipo: el del 21/12); 3, valoración en Azkoitia y Azpeitia, con pantalla para apuntar las horas previstas; 4 a 6, estacionamientos (incluido diagonal), que no destapan mapa.
+9. «Clases extra» (puerto y autovía por Elgeta; Eibar-Arrate-Markina): destapan niebla, no suben nivel, no las hacen todos.
+10. Zonas críticas: paso obligado y cuentan como nivel.
+11. Glorietas: avisar «mejorar entradas en glorietas» con motivo: entra rápido sin observar, o frena desde demasiado lejos.
+
+**Sin decidir (no darlo por cerrado):**
+- Cómo casar la niebla con el nivel superado.
+- Niebla en la clase de valoración (sin destapar toda Azkoitia y Azpeitia).
+- Repetir un ejercicio en otra zona: qué cuenta.
+- En qué nivel van las zonas críticas y listado completo de niveles (unos 12 a 15).
+- Si la pista suma nivel.
+- Texto de los botones de glorietas.
+- Definición del resto de ejercicios.
+- Previsión del tiempo de Durango y Azpeitia en la app (sin prisa).
+
+**Choques avisados por Claude, respuesta de Tony (22/12/2026, 21:15):**
+- ⭕ Se devuelven a AUT0005-A «para analizarlo mejor»: (a) destapar toda la zona (puntos 5 y 7), porque consta que lo pasado va en gris y solo se despeja en fase examen; (b) destaparla aunque quede a medias o «mal» (puntos 5 y 6), porque deja de verse lo que falta (punto 3); (c) 50 m para todos (punto 6), porque consta un radio de 20 a 50 m propio de cada punto.
+- ✅ Resueltos los 3 por Tony (21:19), sin ejecutar:
+  1. La zona que se destapa (por práctica o por nivel superior) pasa a niebla ligera, no a despejada. Despejar sigue siendo solo de fase examen.
+  2. A medias o con «mal» se destapa igual a niebla ligera, pero el nivel queda pendiente y aparece en la lista de lo que falta por hacer en la pantalla del alumno.
+  3. Para medir el 50 % se usa el radio propio de cada punto (20 a 50 m); 50 m solo si un punto no tiene radio.
+- 🔆 Queda abierto, avisado por Claude: si el porcentaje de cada zona sigue saliendo solo de la ruta hecha o sube también al destaparla.
+- ✅ «Práctica» se queda como está; no hace falta diferenciar. Solo se distinguen las «clases extra»: destapan niebla y no suben nivel. Las demás prácticas cuentan para nivel cuando Tony las dé por superadas. La pista sigue sin decidir.
+- ✅ Mapa en un desplegable: se mantiene. «Escondido es porque no necesito verlo todo el rato, pero cuando lo despliego entonces se ve facil». No hace falta una lista aparte de zonas y puntos pendientes. (A las 21:19 Tony sí pide una lista de niveles pendientes: ver el choque 2.)
+- ✅ Estacionamientos, fase 1: se marca «bien» o «mal» (cambia «Manejo no se evalúa»). «tiene mas valor lo que yo pulso que el tiempo en sí». El tiempo corre más allá de los 2 minutos hasta que Tony lo pare. En la v8 se corta a los 2:00, pone «mal» solo y no deja pulsar «bien», en todas las fases.
+- ✅ Estacionamientos, estadísticas: el contador suma todos los del curso; el porcentaje es solo el de la fase actual, y al cambiar de fase empieza de cero. La v8 ya lo hace así.
+- 🔆 Estacionamientos en circulación y examen: Tony pide la tabla de cómo se valora ahora, «porque en las pruebas de hoy me he pasado de estricto» (21:19). En la v8, para ser bueno hace falta «bien» y menos del objetivo:
+
+  | Tipo | Circulación | Examen |
+  |---|---|---|
+  | Línea | 2:00 | 1:30 |
+  | Batería | 1:33 | 1:10 |
+  | Jaula | 1:20 | 1:00 |
+  | Diagonal | 1:07 | 0:50 |
+  | Parada | sin tiempo | sin tiempo |
+
+  A los 2:00 se corta y pone «mal» solo. Porcentaje de buenos que se pide: 50 % en circulación, 80 % en examen.
+- ✅ Decidido por Tony (21:53), sin ejecutar. Sustituye a los objetivos de la tabla: «el tiempo es quizas lo de menos».
+  - Más de 2:00 es mal en todos los tipos. El tiempo sigue corriendo, pero a los 2:00 el botón se pone rojo. Vale para todas las fases: «2 minutos es para todos» (21:56). Cambia lo dicho antes para fase 1: el tiempo sigue corriendo, pero pasados los 2:00 es mal.
+  - Antes de los 2:00 lo decide Tony, por la ejecución: torcido, fuera de las líneas o si tiene que dar indicaciones.
+  - Botones para apuntar qué falla, según la normativa: bordillo (subirse a la acera), ejecución (mal colocado), señalización (falta el intermitente) y lugar inapropiado. Sin tabla de puntos: «Es mejor que yo pulse el boton correspondiente y luego califique el ejercicio como bien o mal. De esta forma queda anotado lo que falla y donde reforzar».
+  - Quinto botón: «Con ayuda», para cuando tiene que dar indicaciones (21:56).
+- Propuesto por Claude y aprobado por Tony «de momento» (21:56), sin ejecutar: tipo → PARAR → fallos (si los hay) → BIEN o MAL, que ya guarda, sin «Finalizar ejercicio»; y en el resumen del alumno, cuántas veces sale cada fallo en la fase actual.
+- Dato: los «bien» ya guardados que no contaban por pasarse del objetivo pasarán a contar. Los que la v8 cortó a los 2:00 seguirán como «mal».
+
+**Para revisar, comprobado por Claude con el Excel de la ruta (20:57):**
+- «Los km salen unos 20 por debajo del cuentakilómetros»: la diferencia fue de 14. Causa, vista por Tony y comprobada en el Excel (21:15): es el trayecto del final de la última clase al fin de jornada del 21/12 (19:16 a 19:39, 13,8 km). Ese día el fin de jornada no llevaba km apuntados, y la app propuso los del final de la última clase (206.279); el coche marcaba 206.293. El 22/12 el fin de jornada sí los lleva (206.472): al iniciar la siguiente jornada debe proponer esa cifra. Vigilar.
+- Durante la jornada del 22/12: 179 km del coche y 178 de la app.
+- «270 puntos antes de la primera clase»: correcto, son 271 en el archivo.
+- Ruta del 22/12: ningún hueco con el coche en marcha, tampoco en el examen en modo avión. Los 29 parones de más de 1 minuto son con el coche quieto.
+- Un punto falso a las 10:12, con precisión de ±100 m, a unos 450 m de los de al lado. Propuesta de Claude: no guardar puntos con tan mala señal. Tony: «que no se guarden: vigilaremos si se repiten o son anecdoticos».
+
+**Reparto aprobado por Tony (22/12/2026, 22:00): «me vale. hoy hacemos la v9».**
+- v9: todo lo aprobado durante las pruebas; estacionamientos nuevos; mapa solo con la cuadrícula, con niebla y stops al acercarse; puntos falsos fuera (contando cuántos se descartan); GPS parado al terminar la jornada.
+- v10: niveles con su lista de pendientes y las zonas que se destapan; clases extra, zonas críticas, valoración con horas previstas y aviso de glorietas; lo que sigue sin decidir.
+- Orden: Claude hace la v9 y la prueba en ordenador sin subirla; Tony elige el tono de la niebla entre 3; después se publica.
+
+**Niebla (22/12/2026, 22:16):** Tony manda una foto de niebla real y pide «imitar algo asi para la pantalla todo niebla». Pasa a ser blanca, con textura de nube y bordes difuminados. Claude le envía 3 muestras (suave, media y densa); elige la **media** (22:31): «Empecemos por la media y dejamos anotadas las otras dos para poder modificarla si fuera necesario».
+- Valores en `www/index.html` (`DENSIDAD` y `QUITA_PASADO`): suave, .50 y .75; **media, .72 y .80**; densa, .90 y .85.
+
+**Estado de la v9 (22:31):** publicada. Probada en ordenador: 73 comprobaciones con alumnos ficticios y 22 con un móvil simulado, todas bien. Falta el móvil real.
+
+**Planes de Tony (22:00):** el 23/12 prueba la v9 y se valora en otro chat o sesión. De vacaciones hasta el 4 (enero): las pantallas que faltan (informes, agendas «y lo que surja»). Las pruebas de circulación, con su coche, «sin computar km», porque el de la autoescuela va al taller.
+
+## Estado de las pruebas de la v8
+Actualizado: 22/12/2026, 22:55.
+
+**Probado en el móvil real (v8):**
+- [x] 22/12: v8 instalada. A las 04:39, ruta parada y 0 puntos porque no había jornada abierta (es lo previsto: solo graba con la jornada abierta).
+- [x] 22/12: instalada encima de la v7, sin desinstalar, y los datos siguen (confirmado por Tony).
+- [x] 22/12: el título se ve entero bajo la barra del reloj. Pero la hora y los iconos salen oscuros sobre fondo oscuro y apenas se ven.
+- [x] 22/12: el fondo del mapa (IGN) carga.
+- 22/12: tamaño de nombres y puntos, visto con el mapa alejado: a Tony le parece que siguen igual que en la v7. Sin dar por bueno.
+- [x] 22/12: clase empezada a las 08:00 en uso real; sale la pantalla del alumno con sus horas, la fase y la hora prevista de fin (captura de las 08:05).
+- [x] 22/12: examen real. Los aptos quedan como aptos y a los no aptos se les borra la fecha (lo dice Tony). Falla: al que no se presenta le sigue la fecha.
+- [x] 22/12: jornada completa con km, terminada a las 14:57. 2344 puntos y 178,1 km según la app; 179 km según el coche (1 km de diferencia). Reparto: clase 55,0; examen 30,2; resto 92,9.
+- [x] 22/12: la copia de las 14:57 consta como hecha en la app. Sin confirmar que haya llegado fuera del móvil.
+- [x] 22/12: ruta con la pantalla apagada casi todo el tiempo, y en modo avión durante el examen (lo dice Tony, 20:48). Los km cuadran; comprobado en el Excel: sin huecos con el coche en marcha.
+- [x] 22/12: copia hecha y enviada por la noche (lo dice Tony, 20:48).
+- [x] 22/12: exportar la ruta y los checkpoints a Excel. El archivo llega y se lee bien.
+
+**Probado en ordenador, con alumnos ficticios (39 comprobaciones, todas bien):** jornada y km, inicio y fin de clase, deshacer, examen y recorrido en morado, resultado «no apto», fases, cronómetro, zonas y puntos, porcentaje de zona, copia e importación, descuento de 1 examen a los 6 propuestos (una sola vez), datos intactos al reabrir. La barra del reloj, simulada aparte.
+
+**Comprobado en el archivo publicado:** misma firma que la v7 y número de versión mayor (8 frente a 1).
+
+**Sin probar en el móvil real:**
+- [ ] Dictado
+- [ ] Compartir la copia al terminar la jornada, y que llegue
+- [ ] Tamaño de nombres y puntos con el mapa cerca (visto en captura; sin opinión de Tony)
+- [ ] Carga del archivo de zonas y puntos
+- [ ] Uso real de jornada y km, clase, examen y recorrido en morado, y cronómetro
+- [ ] Fases, resultado de examen y pantalla del alumno
+- [ ] Descuento de 1 examen a los 6 propuestos
+- [ ] Tipos de punto, carriles, grises, «Zona delicada» (desplegable de Copias) y botones «en construcción»
+- [ ] Porcentaje de zona aclarada por alumno
+
+**Sin probar en ningún sitio:** «el examen no se hizo», cargar lista de alumnos, unir y dividir zonas.
+
+**Heredado de la v7 (según el traspaso del 21/12):** fabricada e instalada desinstalando antes, abre, muestra la pantalla de importar copia y batería «No restringido». Última copia que consta: 21/12, 19:39.
+
+## Diario
+Las horas con «aprox.» salen de las capturas o de la subida a GitHub.
+
+**21/12/2026, 23:34 a 23:50 aprox.**
+- Decidido: seguir AUTO en Claude Code, conectado a GitHub. Tony ya no sube archivos a mano.
+- Decidido: Claude tiene permiso en todos los repositorios. «No voy a hacer nada sin ti».
+- Hecho: GitHub conectado y permiso de subida comprobado.
+
+**22/12/2026, hacia las 00:00 aprox.**
+- Repositorio privado: propuesto por Claude. Tony: «De momento, no pasa nada». Sigue público, sin decidir.
+- Tony pide una versión para instalar y probar «sin necesidad de probar la v7». Se hace la v8 con todo lo de la v7.
+- Tony da el «Adelante» a la v8 y a este archivo.
+- 00:06: v8 subida; publicada unos minutos después (v8-8).
+
+**22/12/2026, 04:10**
+- Decidido: la regla de apuntar en el momento (ver «Cómo trabajamos»).
+
+**22/12/2026, 04:28 a 04:50**
+- 04:28: datos entregados para el acta AUT0004, sin cambiar nada.
+- Probado en el móvil: v8 instalada; a las 04:39, ruta parada con 0 puntos por no haber jornada abierta.
+- Decidido: cerrar AUT0004-Code y seguir en AUT0005-CODE. En ella, probar la v8 y anotar mejoras para la v9, sin versión nueva ni tocar el programa.
+
+**22/12/2026, 04:53 (AUT0005-CODE)**
+- Empieza la sesión: Tony prueba la v8 y aquí se anotan las mejoras y cambios para la v9. Sin versión nueva ni tocar el programa.
+- Preguntado a Tony, a la espera de respuesta: si la v8 se instaló encima de la v7 y si los datos siguen.
+- 22/12/2026, 04:55: Tony confirma: «La instalé encima de la v7 y los datos siguen».
+- 22/12/2026, 05:04: primeras observaciones de Tony sobre la v8, con 4 capturas (ver «Para la v9»).
+- 22/12/2026, 05:17: Tony aclara puntos, fondo del mapa y checkpoints (ver «Para la v9»).
+- 22/12/2026, 05:21: Tony aprueba las propuestas para la v9 y pide no ejecutar nada hasta terminar las pruebas.
+- 22/12/2026, 06:06: Tony pide cambios en la pantalla Alumnos: total, número de la selección y fase examen con y sin fecha.
+- 22/12/2026, 06:07: Tony aprueba el selector de alumnos en 2 columnas y añade «examen, todos».
+- 22/12/2026, 06:54: Tony quita «Parados» del selector de alumnos; en su hueco, «Solo de prueba».
+- 22/12/2026, 06:54: Tony decide quitar «parado» del todo: «Sí, quítalo del todo, también de la ficha».
+- 22/12/2026, 06:56: Tony pide ordenar los listados por el nombre.
+- 22/12/2026, 06:56: Tony decide el nombre delante del apellido en toda la app.
+- 22/12/2026, 08:09: primera clase real con la v8 en marcha. Tony pide el mapa en un desplegable y poder volver a la clase con seguridad.
+- 22/12/2026, 08:17: Tony aprueba el botón «Volver a la clase» y pide ver en la clase los puntos que va cogiendo el GPS.
+- 22/12/2026, 17:08: Tony pregunta dónde va la nota del examen (ver «Para la v9»).
+- 22/12/2026, 17:13: Tony aprueba «Observaciones» y pide una pantalla al dar «No apto» para escribir lo más grave.
+- 22/12/2026, 17:22: Tony prueba un examen real: aptos y no aptos, bien; el que no se presentó conserva la fecha (ver «Para la v9»).
+- 22/12/2026, 17:25: Tony descarta la pregunta «¿No se presenta?» porque se puede entender al revés.
+- 22/12/2026, 17:26: Tony aprueba de momento los botones sin negaciones y fija el criterio de simplificar.
+- 22/12/2026, 20:35: Tony aprueba ver en la clase la señal del GPS y hace cuánto se cogió el último punto.
+- 22/12/2026, 20:37: Tony aprueba aclarar el icono del calendario y deja la casilla «Móvil» como está, hasta decidir lo de WhatsApp.
+- 22/12/2026, 20:42: Tony termina las pruebas de la v8. Ruta del día: 178,1 km en la app y 179 en el coche.
+- 22/12/2026, 20:48: Tony confirma la ruta con pantalla apagada y modo avión, y aprueba parar el GPS sin jornada. Antes de la v9 se revisan sus propuestas del chat.
+- 22/12/2026, 20:57: Tony trae lo hablado en el chat del proyecto (11 decisiones y 8 asuntos sin decidir) y el Excel de la ruta. Anotado, con choques y reparto propuesto entre v9 y v10.
+- 22/12/2026, 21:15: Tony repasa los choques: 3 vuelven a AUT0005-A y el resto queda resuelto. Aclarados los 14 km.
+- 22/12/2026, 21:19: Tony resuelve los 3 choques del mapa y pide la tabla de estacionamientos para hacerla menos estricta.
+- 22/12/2026, 21:53: Tony cambia cómo se califican los estacionamientos: manda la ejecución, tope de 2:00 y botones de fallo.
+- 22/12/2026, 21:56: Tony cierra los estacionamientos: 2 minutos para todos, botón «Con ayuda» y pantalla aprobada de momento.
+- 22/12/2026, 22:00: Tony aprueba el reparto y da paso a hacer la v9 hoy.
+- 22/12/2026, 22:16: v9 hecha y probada en ordenador, sin subir. Enviadas las 3 muestras de niebla.
+- 22/12/2026, 22:31: Tony elige la niebla media. Se publica la v9.
+
+- 22/12/2026, 22:55: v9 publicada (v9-9), con la misma firma que la v8 y número de versión 9. Enviada a Tony la guía de instalación; sin confirmar que la haya instalado.
+- 22/12/2026, 22:55: Tony pide el resumen para AUT0005-A y la introducción de AUT0006-CODE. Reparto: en AUT0006-CODE, «todas las pruebas de v9 y preparar la v10»; en el chat, «pensar y valorar».
+
+**22/12/2026, 23:01 (AUT0006-CODE)**
+- Empieza la sesión: Tony prueba la v9 en el móvil y aquí se anota y se prepara la v10. Lo de pensar y valorar va en el chat del proyecto. Sin versión nueva ni tocar el programa hasta su «adelante».
+- Tony confirma: v9 instalada encima de la v8 y los datos siguen.
+- 22/12/2026, 23:03: Tony, tras mirar la v9: «Se lee hora y todo, nombres bien, y niebla correcta hasta que decida como hacer esa parte». La niebla vale de momento; cómo quedará, sin decidir.
+
+- 22/12/2026, 23:18: Tony aclara que «nombres bien» era la pantalla Alumnos.
+- 22/12/2026, 23:18: Tony ve que en las glorietas la línea de la ruta corta por el centro y pregunta (solo contestar, sin tocar código ni versión). Mirado en el programa: se guarda un punto cada 7 s como poco y con 5 m de avance; a 25 km/h son unos 50 m, de ahí el corte (deducido, sin comprobar con su ruta). El GPS ya lee cada segundo. Claude propone guardar más puntos solo en los giros y flechas de sentido; sin decidir.
+
+**Datos que deberíamos recoger (lista de Tony, 23/12/2026, 04:05).** (F) = está en sus fichas y la app aún no lo tiene. Sin decidir en qué versión; sin ejecutar.
+- Alumno: nombre; primer apellido; segundo apellido (la app junta los dos); DNI o NIE (F); móvil; dirección (F); código postal (F); población (F); horario disponible (F); permiso que solicita (F); situación o fase; horas anteriores a la app; exámenes anteriores; fecha de examen; resultado y motivo del «no apto»; nota; observaciones finales y conductas de riesgo (F).
+- Clase: fecha; hora de inicio y fin; duración prevista y facturada; tipo (clase o examen); fase ese día; destreza o circulación (F); ejercicio o zona (F); km inicial y final; estacionamientos; nota u observaciones; firmas de alumno y profesor (F).
+- Autoescuela y profesor: número, sección y dígito de control (F); denominación (F); dirección, código postal y población (F); nombre y DNI de Tony (F).
+- Ruta y mapa: puntos (hora, posición, precisión, velocidad, código); botones pulsados (cuál, hora, sitio); checkpoints (hora, sitio, velocidad, texto); km de la jornada; zonas (nombre, contorno); puntos de interés (nombre, tipo, nota, sitio, radio).
+- Visto por Claude en el programa: horas anteriores, exámenes anteriores y la nota del alumno se guardan, pero solo entran al cargar una lista; en la ficha no se pueden escribir (la nota ni se ve). La copia va comprimida, sin contraseña.
+
+**Decisiones de Tony traídas de AUT0006-A (apuntado el 23/12/2026, 04:55).** Sin ejecutar: ni código ni versión hasta que él lo diga.
+- Para la v10: en las glorietas, grabar más puntos en los giros y dibujar flechas de sentido. Se suma a lo que ya había para la v10.
+- Decidido, versión sin fijar:
+  - Añadir los datos de la ficha DGT que faltan, y el horario disponible.
+  - Primer y segundo apellido, en 2 casillas.
+  - La nota del alumno y las observaciones finales van separadas. La nota se escribe y se lee en la app; no sale en la ficha DGT impresa.
+  - Firma con el dedo, guardando solo el dibujo. Se firma al principio de la clase. Dejarlo preparado; no se firmará hasta que la app esté terminada.
+  - La firma del director va solo en el papel impreso.
+  - La ficha se tiene que poder imprimir; vale en PDF. Ficha: DGT, Mod. 12.
+  - El sello se incluye en la ficha: Tony pasará la imagen. **No subirla al repositorio ni poner en él su DNI**: se cargan en la app, en el móvil.
+  - Copia cifrada, con la contraseña aparte: se pone una vez en la app y solo se pide al recuperar. Antes de guardar DNI o firmas.
+- Para más adelante:
+  - De momento todo se queda en el móvil. Con todas las pantallas hechas, valorar qué es imprescindible para estadísticas y qué se pasa al PC, siempre localizado en copias y recuperable.
+  - Copia de novedades (completa de vez en cuando y entre medias solo lo nuevo): cuando la copia pese.
+  - Consulta escrita a Tráfico sobre la firma en pantalla: cuando la app esté operativa. Tony tiene autorización del director.
+- Guardar la firma de Tony una sola vez: decidido después (ver abajo).
+- 23/12/2026, 04:57: Claude no ha podido descargar la ficha en blanco (con permiso de Tony se abrió la web de la DGT en el entorno, pero la conexión se corta). Falta que Tony adjunte el PDF; después, las aclaraciones pendientes.
+
+**Ficha DGT: respuestas de Tony (23/12/2026, 05:27).** Sin ejecutar.
+- Al empezar la clase firma solo el alumno. La firma de Tony se guarda 1 vez y se pone sola.
+- Apellidos ya cargados: separarlos solos, sin marcar dudosos. En las altas nuevas los separa él.
+- Siempre circulación. Literal: «es siempre circulación y ejercicio».
+- Observaciones finales y conductas de riesgo: «nunca las escribo. Siempre en blanco».
+- Horario disponible: marcar días y mañana o tarde, y además poder escribir.
+- Permiso: siempre B.
+- Los alumnos a medias siguen en papel.
+- Km con 6 cifras.
+- Claude ha visto la foto de una ficha rellena (Mod. 12/2018-03-ES). No se guarda en el repositorio: lleva datos personales. Apartados: casillas destreza o circulación; escuela (número, sección, dígito de control, denominación, dirección, código postal, población, profesor y DNI); alumno (DNI, permiso, nombre, 2 apellidos, dirección, código postal, población); tabla de clases (fecha, hora, ejercicio, km inicial, km final, observaciones, firma del alumno, firma del profesor), unas 11 filas; observaciones; certificado del director (lugar, fecha, firma del director y del profesor); texto de protección de datos. En «Hora», Tony escribe las horas de la clase (2), no la hora de reloj.
+
+**Ficha DGT, más respuestas (23/12/2026, 05:33).** Sin ejecutar. Tony avisa de que sigue.
+- Ejercicio: «De momento lo relleno yo. La idea es que se autocomplete con los ejercicios que hago durante la clase. Por ejemplo si hago estacionamientos, señalarlo. Pero necesito completar las pantallas de ejercicios para poder incluir en esos campos.»
+- Hora: las horas que dura la clase.
+- Observaciones de cada clase: sale lo que él escriba.
+- Las clases de examen sí se apuntan.
+- Al pie: la firma guardada de Tony, con lugar y fecha rellenos.
+- Si no caben las clases: segunda hoja con la misma cabecera.
+- 23/12/2026, 05:37: los números de «Ejercicio» son las zonas actuales de Tony. «Las cambiaremos cuando lleguemos a esa parte».
+- 23/12/2026, 05:37: en cada clase, 2 casillas: «Observaciones (salen en la ficha)» y «Nota privada (no sale en la ficha)».
+- 23/12/2026, 05:38: el motivo del «no apto» va en la nota privada (no sale en la ficha). Hoy la app lo guarda en las observaciones de la clase de examen: hay que moverlo al hacer las 2 casillas. También se pasan a la nota privada los motivos ya escritos (propuesto por Claude y aprobado por Tony, 23/12/2026, 05:39).
+
+**v10 para hoy (23/12/2026, 05:45).** Tony: «Quiero cargar hoy la v10 y probarla en clase. Aún no construyas». El sello queda para otra versión. Prioridad: que no se pierdan datos y que las clases se puedan registrar.
+- Propuesto por Claude, sin aprobar: entran glorietas (más puntos en giros y flechas), las 2 casillas de observaciones con el motivo del «no apto» a la nota privada, y la nota del alumno en la app. El resto, fuera.
+
+- 23/12/2026, 05:51: Tony aprueba v10 con esos 3 puntos («el resto para la v11») y añade la ficha DGT: sin DNI y sin firmas (casillas vacías, no se guarda ninguno), el resto lo rellena la app, sin sello, salida en PDF. La copia cifrada, cuando se guarden DNI o firmas. «La imagen de la ficha es el modelo. Mis datos y los de alumnos no van al repositorio.» Da el «Adelante», pero antes de construir pide saber qué falta de él. Claude todavía no ha construido nada.
+
+- 23/12/2026, 05:54: Tony responde y da el «Adelante». Ficha sin logos (la web de la DGT no deja bajarla). Pie: Eibar y la fecha del día en que se saca. Todas las observaciones ya escritas en clases pasan a «Nota privada». El horario disponible entra en la v10. Conforme con: datos de la autoescuela y su nombre se escriben 1 vez en la app; en las clases de examen, «Ejercicio» pone «Examen»; observaciones del pie y firmas en blanco; apellidos separados solos sin perder lo que había. Claude empieza a construir la v10.
+
+- 23/12/2026, 06:04: v10 publicada (v10-10), con la misma firma que la v9 y número de versión 10. En ordenador: paso de v9 a v10 sin perder nada (también restaurando una copia de la v9), glorieta simulada (la línea se aparta 2 m; con la v9, 11 m), clase, examen, «No apto», estacionamiento y ficha PDF. Sin probar en el móvil.
+
+- 23/12/2026, 06:37: Tony tiene la v10 cargada: «ya está todo ahí listo para probar». Va a probarla durante el día. Se cierra AUT0006-CODE; las pruebas siguen en AUT0007-CODE y el chat pasa a AUT0007-A. Las listas de pruebas de la v10 y lo que quede de la v9 siguen abiertas.
+
+**23/12/2026, 06:42 (AUT0007-CODE)**
+- Empieza la sesión: Tony prueba la v10, que ya tiene cargada en el móvil, y aquí se marcan las pruebas. Sin versión nueva ni tocar el programa hasta su «adelante».
+- No se vuelve a instalar la v9: obligaría a desinstalar y se perderían los datos. Cualquier arreglo sale como v11.
+- Preguntado a Tony: si hizo y envió la copia antes de instalar, y si la v10 se instaló encima con los datos intactos.
+- 23/12/2026, 06:43: Tony: «Si a las 2 preguntas».
+
+- 23/12/2026, 18:33: Tony: «Ya he hecho las pruebas, ya he finalizado la jornada». Coche en el taller, de mantenimiento. Trae las conclusiones del chat con 2 encargos (abajo). Resultados de cada prueba, sin recibir: las casillas no se marcan.
+- 23/12/2026, 18:33: Claude apunta los encargos y le manda las dudas. Nada construido.
+
+**23/12/2026, 18:38: pruebas y ficha DGT (Tony). «Seguimos sin ejecutar nada.»**
+- No lo ha probado todo. La ficha DGT, sin mirar bien: no quería meter aún los datos de la autoescuela. Propone poner datos ficticios para probar y cambiarlos después.
+- Pedido: la ficha, exactamente igual que el modelo oficial. Mismas columnas y líneas (cree que son 11), tamaños trabados; el texto se adapta a la casilla y no al revés. Versión sin fijar.
+- Km con 6 cifras: probado por él, «ha valido».
+- Comprobado por Claude en el programa: los anchos de columna son fijos, pero la fila crece si el texto es largo, y salen 12 filas vacías. Para clavar las medidas hace falta el PDF oficial en blanco o una foto bien de frente.
+- Las dudas de la página y la v11 las lleva Tony al chat.
+
+## Encargo AUT0007 (23/12/2026, 21:30), sin ejecutar
+Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 rondas de dudas. «Lo que falte o choque, pregúntamelo. Lo sin decidir no lo inventes.» Sin datos ni nombres de alumnos en el repositorio. Claude no empieza sin el «adelante».
+
+**1. Página para dibujar zonas y poner checkpoints (primero)**
+- Web pública en GitHub, aparte de AUTO, en otra rama que no genere versión. Claude le guía para activarla.
+- PC y móvil. Mapa OpenStreetMap.
+- Zonas como óvalos: crear, mover, alargar, estirar y borrar.
+- Primero la «zona de exámenes» (óvalo grande) y encima las «subzonas». La de exámenes es la suma de sus subzonas: se estira y se encoge con ellas.
+- Sin solapes (salvo subzonas dentro de la de exámenes): la página reparte cada trozo, también si una normal o extra pisa la de exámenes. Bordes como nubes.
+- Fuera de las zonas, niebla densa.
+- Zonas: exámenes (incluye Azkoitia, Azpeitia y Zestoa); clase normal: Ermua-Eibar, glorietas de Durango, Azkarate-Puerto Viejo-Elgoibar; trayecto de Eibar al alto de Azkarate; extra: Elgeta, Markina, Mendaro-Deba. Las críticas las dibuja él como subzonas.
+- Cada zona: número, nombre y tipo, editables. Se numera cuando él diga que están todas (exámenes 3; subzonas 3.1, 3.2...).
+- Zona borrada: su número no se reutiliza. Los documentos antiguos conservan el nombre.
+- Checkpoints: los puntos del mapa de AUTO, las notas de «Toca y habla» y los nuevos. Mover, modificar, borrar y marcar como paso obligado. Si al mover uno hay que cambiar un borde, que se adapte.
+- Guardar y abrir archivo. Exportar para importar en AUTO.
+- Si hace falta la copia de AUTO, se lee en el navegador, sin subir nada.
+
+**2. AUTO v11 (después)**
+- «Toca y habla», a la mitad.
+- Estacionamientos y demás prácticas, en desplegable.
+- Al pulsar «Estacionamiento», guardar la ubicación. A los 11 ya registrados, ponérsela desde el recorrido según la hora.
+- En la clase, botones «Glorieta» e «Intersección»: Muy despacio, Muy deprisa, Sin ceder el paso. Sin botón de «bien». Guardar hora y sitio.
+- Importar zonas y checkpoints de la página. Las zonas actuales desaparecen. Antes, copia.
+- Niebla: como en la v10, sobre las zonas nuevas.
+- Alumnos ya aptos: sus datos, como están. No guardar sus zonas ni reconstruir nada.
+- «Clase de valoración»: poder marcar como tal cualquier clase.
+- Pronóstico: una cifra de horas totales, en la ficha del alumno; se ve allí y en la clase. Confirmación antes de guardar («¿Guardar 30 horas? Ya no se podrá cambiar»). No se modifica. Sin estadísticas ni cálculos.
+- Botón «Simulacro de examen»: página en construcción.
+- Botón «Agenda» en «Hoy»: página en construcción.
+- Tiempo: una línea con la hora en que se hace de noche (crepúsculo civil), posibilidad de nieve y previsión de lluvia; en un desplegable, mínima y máxima de 8 a 20 h, amanecer y previsión para la fecha de examen. Zonas: Azkoitia-Azpeitia, Durango-Eibar y puertos de Azkarate y Areitio; sin la costa. No decide qué clases dar. Claude propone el servicio antes de montarlo.
+- Antes de instalar: copia, e instalar encima, sin desinstalar.
+
+**Para más adelante, no ahora:** niveles y apertura de niebla por zonas; conservar las zonas de quien sea apto cuando cambie zonas; simulacro completo (criterios DGT con faltas E, D y L; horas que faltan según cada simulacro, que sustituyen a las del anterior); la agenda.
+
+**Ficha DGT:** «lo dejamos pendiente para una próxima actualización».
+
+**23/12/2026, 21:31: servicio del tiempo, propuesto por Claude, sin aprobar.**
+- MET Noruega (api.met.no): gratis también para uso comercial, sin clave, por coordenadas. Pide citar la fuente, identificar la app y que una persona acepte sus condiciones. Alternativa: AEMET (clave gratuita con un correo, por municipios). Open-Meteo descartado: el uso comercial es de pago.
+- Visto solo con el buscador: la red del entorno no deja abrir las condiciones. Antes de montarlo, leerlas.
+- Enviadas a Tony las últimas dudas. Sigue sin «adelante».
+
+**23/12/2026, 21:46: respuestas de Tony a la última ronda.** Sin ejecutar.
+1. Página, mover un punto de una subzona a otra: pasa a la nueva, sin preguntar. Si era de paso obligado, deja de serlo, entra como normal y la página avisa de que la de origen se ha quedado sin ese paso obligado y que tiene que crear otro.
+2. v11, paso obligado: solo se marca y se ve distinto en el mapa.
+3. «Simulacro de examen»: en la pantalla de la clase. «Ahí tienen que estar todos los ejercicios; cómo organizarlos (desplegable u otra forma) ya lo veremos. La ficha del alumno es para sus datos.»
+4. Previsión de examen: la del próximo examen con fecha; si queda lejos, «aún no hay previsión».
+5. Tiempo: MET Norway (api.met.no), citando la fuente. La hora en que se hace de noche la calcula el móvil. «Sus condiciones de uso las tengo que aceptar yo: enséñamelas antes.» Pendiente de enseñárselas y de que las acepte.
+
+**23/12/2026, 21:55: página de zonas publicada.** Tony: «Adelante con la página; no toques AUTO».
+- AUTO sin tocar: sigue la v10-10. GitHub Pages se activó solo al subir la rama.
+- Probada en ordenador (pantalla de PC y de móvil simulado) con datos ficticios: 44 comprobaciones. Sin probar en el móvil real ni con sus datos, ni con el fondo de OpenStreetMap (la red del entorno lo bloquea).
+- Exporta un archivo `.automapa` (zonas con su contorno, puntos, notas, paso obligado y borrados). La v10 no lo puede importar: es cosa de la v11.
+- Puesto por Claude, sin revisar: botones de zona ya preparados con su nombre; la numeración sigue ese orden (exámenes, la 3); botón «Deshacer»; se guarda solo en el navegador; asa para girar los óvalos; las zonas críticas, como subzonas de la de exámenes; una zona pequeña metida en otra se queda entera; se rellenan huecos de unos 300 m o de menos de 0,5 km²; un punto soltado en la niebla estira su zona con un brazo estrecho.
+
+- 23/12/2026, 22:17: Tony, probando en el móvil: «me has dejado el mapa con niebla y es más fácil verlo sin niebla». La página sale ya sin niebla; en «Archivo» hay un botón «Ver con niebla».
+
+**23/12/2026, 22:38: 2 problemas de Tony, probando la página en el móvil** (con 2 capturas). Sin ejecutar.
+1. Niebla en AUTO: la clase de Elgeta va de Elorrio a Durango por autopista y comparte terreno con glorietas de Durango. «Solo debería de despejarse la zona por donde paso con el coche», también fuera de las zonas; «unos 200 metros alrededor del trazado», sin despejar la zona entera. Claude pregunta si son 200 m a cada lado o en total.
+2. Página: poder estirar o encoger el óvalo desde otro punto sin deformar el resto. Claude propone 8 puntos en el borde que solo tiran de su trozo. Sin aprobar.
+- Visto: se dibujan y reparten zonas en el móvil con el fondo del mapa.
+
+**23/12/2026, 22:41: niebla por el trazado, decidido por Tony.** Sin ejecutar (AUTO, v11).
+- Franja que se aclara: 150 m a cada lado del recorrido (300 en total). Hoy son 20 m en total, ajustable de 10 a 50.
+- Para cuando haya niveles: «se destapa la zona, pero no la zona invadida, sino solo el trazo invadido». La zona de la práctica se destapa entera; en las demás, solo por donde se pasa. No choca con lo del 22/12.
+- Los 8 puntos en el borde del óvalo, sin «adelante» todavía.
+
+- 23/12/2026, 22:42: Tony: «Adelante, pon los 8 puntos en la página». Publicado. Cada punto blanco tira solo de su trozo (hasta los 2 vecinos); se quitan las flechas ↔ ↕; quedan ✥, ⟳ y «Más grande/pequeña». Probado en ordenador (50 comprobaciones); falta el móvil. AUTO sin tocar.
+
+- 23/12/2026, 23:00: Tony (con captura): «no puedo estirarla lo suficiente hasta más allá de Zestoa. El resto está bien». Causa (deducida de la captura): el tope de 6 veces por punto que puso Claude. Quitado, y el mapa acompaña al arrastrar hasta el borde. Publicado; falta que Tony lo pruebe.
+
+- 23/12/2026, 23:31: Tony: «Voy a empezar con las subzonas de examen. Necesito poder mover el letrero porque cae justo encima de donde voy a dibujar». Los letreros se arrastran; la zona no se mueve. Publicado; falta que lo pruebe. En su captura, la zona de exámenes ya llega bastante más arriba de Azpeitia.
+
+- 23/12/2026, 23:33: Tony: «Sí, pon el contorno fino de puntos». Con subzonas, se ve en puntos el óvalo de exámenes dibujado. De paso (puesto por Claude): las subzonas nacen más grandes. Publicado.
+
+- 23/12/2026, 23:45: Tony (con captura): «En los puntos necesito que clasifiquemos uno como CheckPoint: punto de referencia o de paso obligado para completar la zona o subir el nivel. De color morado.» Publicado: tipo «CheckPoint» en la lista, morado, cuenta como paso obligado. Puesto por Claude, sin revisar: un punto de otro tipo (un stop, por ejemplo) se puede marcar además como CheckPoint con el botón, sin perder su tipo; también sale morado.
+- Ojo para la v11: en AUTO se llama «checkpoint» a las notas de «Toca y habla». Hay que dar otro nombre a las notas o a esto. Sin decidir.
+
+- 23/12/2026, 23:50: Tony: «A las notas de toca y habla le denominaremos puntos de referencias». Las notas dictadas pasan a llamarse «puntos de referencia»; «CheckPoint» queda para el paso obligado. Sin cambiar aún en la página ni en AUTO.
+
+- 23/12/2026, 23:51: Tony: «Sí, cambia «nota» por «punto de referencia» en la página». Publicado. En AUTO, con la v11.
+
+- 24/12/2026, 00:02: Tony (con 2 capturas): «Con zoom máximo los puntos están bien de tamaño. Pero al alejarnos, el punto crece (o más bien permanece al mismo tamaño) y se van a ver amontonados. Lo mismo para los letreros.» Publicado: puntos y letreros encogen al alejar. Falta que lo pruebe.
+- Visto en sus capturas: ya tiene subzonas de examen y CheckPoints puestos.
+
+**24/12/2026, 07:12: tamaños y numeración (Tony, con 5 capturas).** «Mejor. Aún hay que hacerlos más pequeños al alejarnos, pero un poco. Con el zoom máximo están bien.» De muy lejos, sin nombres; a media distancia, tampoco puntos. «Los puntos también los vamos a numerar del 1 en adelante. El 1 será Bossa. A partir de ahí, correlativos. Y la zona 1 será Eibar-Ermua. Si después de numerar yo añado algo, continúa la numeración. Nunca se renumera.»
+- Publicado: nombres desde el zoom 10, puntos desde el 11 (el que se esté tocando se ve siempre); un botón numera zonas y puntos. Los números no se han puesto: el botón lo pulsa Tony. AUTO sin tocar.
+- Puesto por Claude, sin revisar: tras Bossa, los puntos siguen el orden en que se crearon; zonas: Ermua-Eibar 1, Durango 2, Exámenes 3 y el resto en el orden de los botones, luego las nuevas; los puntos de referencia (notas) no se numeran; el número se ve dentro del punto al acercarse.
+
+**24/12/2026, 07:31: orden de numeración (Tony).** «Por orden de creación no.» 1, Bossa; 2, el más cercano al 1 sin numerar; 3, el más cercano al 2; hasta acabar la zona 1; luego la zona 2, siguiendo la cuenta, igual. Zonas: 1 Ermua-Eibar, 3 Eibar-alto de Azkarate (es el «trayecto»), 4 Puerto Viejo, 5 exámenes; el resto, como sea (2 queda Glorietas de Durango).
+- Publicado. Si ya se había numerado con el orden anterior, la página quita los números para volver a ponerlos.
+- Puesto por Claude, sin revisar: la zona de exámenes cuenta como un solo grupo con sus subzonas; los puntos fuera de toda zona, al final; 6 Elgeta, 7 Markina, 8 Mendaro-Deba y después las nuevas.
+
+**24/12/2026, 07:35: los puntos, a mano (Tony).** «Estoy poniendo a mano todos. Me llevará un rato. Pero así eliminamos los antiguos y se sustituyen por los que estoy creando. Luego en las clases se irán añadiendo los puntos que considere que pueden faltar.»
+- Para la v11: al importar, los puntos antiguos de AUTO desaparecen y quedan los de la página. Los que añada luego en AUTO siguen la numeración, sin renumerar.
+- Preguntado a Tony: si las notas de «Toca y habla» ya guardadas (puntos de referencia) se conservan.
+- 24/12/2026, 07:36: Tony: «No». Las notas antiguas no se conservan: en la v11 se borran con los puntos antiguos (antes, copia). «Toca y habla» sigue para las nuevas.
+
+**24/12/2026, 07:54: señal de stop (Tony, con captura).** «Los Stop habíamos hablado de dibujar la señal de Stop y si era doble dos señales, una delante de la otra.» Publicado en la página. Puesto por Claude, sin revisar: una flecha pequeña debajo dice si es a izquierda o derecha; el stop que además es CheckPoint lleva un halo morado. En AUTO, sin hacer (v11).
+- Visto en su captura: el stop que estaba tocando figura «En la niebla» (fuera de toda zona). Avisado.
+
+**24/12/2026, 08:01: subzonas independientes (Tony, con captura de 3 subzonas en Azkoitia).** «Parecen 1. Pero entiendo que si doy por buena solo 1 de ellas, las otras permanecerán bajo la niebla.» Confirmado: cada subzona es una zona aparte. Dar por buena una subzona es de los niveles («para más adelante»). Hasta entonces, en la v11 la niebla solo se abre por el trazo.
+
+**24/12/2026, 08:09: franja y tamaño de puntos (Tony, con captura).** A la regla en la página, «No»: «Si en las pruebas veo que se limpia mucho, rebajamos a 100 metros.» Y: «los puntos siguen siendo demasiado grandes en ese zoom» (intermedio). Publicado: más pequeños en los zooms intermedios; en el máximo, igual.
+
+**24/12/2026, 08:53: puntos con 2 sentidos (Tony, con captura).** «Este es el primer punto que se me da que para validarlo en clase tiene 2 sentidos de marcha. Hay que validarlos por separado.» Importa la dirección y el ejercicio cambia en la contraria.
+- Propuesto por Claude, sin aprobar: el punto puede llevar una flecha de sentido (se arrastra hasta apuntar); botón para crear el del sentido contrario; son 2 puntos, con su número y sus observaciones. Sin flecha, vale en cualquier sentido. La validación en clase va con los niveles.
+
+- 24/12/2026, 08:56: Tony: «Sí, pon la flecha de sentido en la página». Publicado: «Marcar sentido», girar con ⟳, «Crear el contrario» (2 puntos con su número) y quitar la flecha. El sentido va en el archivo para AUTO (`sentido`, grados desde el norte). Probado en ordenador; falta el móvil. Comprobarlo en clase, con los niveles.
+
+## Idea de Tony: contadores y validación de zonas (24/12/2026, 09:13, dictada). Pendiente, sin ejecutar
+«Que nos sirva esto como una idea general para anotarlo para las próximas actualizaciones.»
+**Contadores de pasadas por cada CheckPoint**, contando el sentido (cada sentido, aparte):
+- Por clase.
+- Por alumno, de todo el curso: ver por dónde menos ha pasado y en qué se insiste más.
+- Por día de Tony (todos los alumnos de la jornada). Sin contador anual: «es una tontería».
+**Validar zonas:**
+- Zona sin ejercicios: basta pasar por el CheckPoint; se despeja.
+- Zona con ejercicios (un doble stop, por ejemplo): haber pasado por el CheckPoint; haber pasado al menos 1 vez por el ejercicio (se lo explica); si el ejercicio lo requiere, al menos 2 veces, y validarlo «bien» en la segunda.
+- Un botón bien / mal en el punto del ejercicio. Sin pulsar nada = no se ha valorado. «Mal»: se repite, en esa clase o en otra; suma la pasada pero no valida.
+- **Sin decidir:** cuántos ejercicios hay que validar para que la zona se despeje.
+- Dudas de Claude, para más adelante: (a) con varios CheckPoints en una zona, ¿basta 1 o hacen falta todos?; (b) si pasar por 1 CheckPoint despeja la zona, choca con «solo el trazo invadido» (caso Elgeta por autopista); (c) ¿qué puntos son «ejercicio»?
+
+**24/12/2026, 11:14: ejercicios y señales (Tony).** «Hay que poner ejercicio rampa.» Los dobles stop, izquierda o derecha, son el mismo ejercicio; los simples sí se diferencian. «Quita ceda difícil porque los que señale serán todos difíciles.» Señales reglamentarias, como el stop; de momento stop y ceda, quizá otras.
+- Publicado en la página: tipos «stop doble», «ceda» y «rampa»; fuera «ceda difícil» (lo ya puesto se convierte solo); señal de ceda el paso.
+- Para AUTO (sin hacer): la misma pantalla para todos los stop, aunque sean ejercicios distintos; para dar bien o mal hay que tener elegido de qué stop se habla. La lista de tipos de AUTO tendrá que cambiar igual.
+
+**24/12/2026, 11:29: giros (Tony).** «Necesito hacer un punto de ejercicio de giro a la izquierda o derecha, diferenciarlos con el mismo punto. Y que sea la señal de giro obligatorio.» Publicado en la página: tipos «giro izquierda» y «giro derecha», con señal azul y flecha. Entendido por Claude como 2 tipos con la misma señal y la flecha a cada lado; sin confirmar. En AUTO, sin hacer (v11).
+
+**24/12/2026, 11:33: la señal de giro, según la marcha (Tony, con captura).** «La señal debería de coincidir en la dirección en la que yo voy.» Publicado: el disco de giro (y la flechita de los stop simples) gira con la flecha de sentido. Para AUTO (v11), igual.
+
+- 24/12/2026, 11:37: Tony (con captura): «No está funcionando» (el giro sigue sin orientarse). El cambio está publicado (11:33). Posible causa, sin confirmar: el móvil aún mostraba la página anterior. Se le pide abrir con `?v=2`.
+
+**24/12/2026, 12:03: jaula (Tony).** «Me falta punto jaula con señal de cambio de sentido obligatorio.» Publicado: tipo «jaula», señal azul de cambio de sentido, gira con la flecha de sentido. Para AUTO, con la v11.
+- Avisado por Claude, sin decidir: la jaula ya es un tipo de estacionamiento, y consta que los estacionamientos no cuentan para niveles ni quitan niebla. ¿Este punto cuenta como ejercicio para validar su zona?
+
+- 24/12/2026, 13:41: Tony: «Sí. Valdrá para validar zona. Los estacionamientos no. Esos aparte.» El punto «jaula» cuenta como ejercicio para validar su zona. Más adelante: «a ver cuántos ejercicios salen», y lo más fácil, una pantalla con todos los ejercicios. Sin ejecutar.
+
+**24/12/2026, 15:39: doble sentido (Tony).** «Necesito un punto con P-25 (de advertencia de peligro de doble sentido).» Publicado: tipo «doble sentido», con la señal P-25. No gira con la flecha. Para AUTO, con la v11.
+
+**24/12/2026, 16:22: glorieta (Tony).** «Señal R-402 de glorieta para punto.» Publicado: el tipo «glorieta» sale con la R-402. Para AUTO, con la v11.
+
+**24/12/2026, 16:42: zoom (Tony).** Cuenta clics desde el máximo (0) hasta el mínimo (19): los puntos no deben verse a los 5; los letreros de subzonas desaparecen a los 7; los de zonas, a los 10 (así ya estaba, «está bien»). Publicado. El punto que se esté tocando se ve siempre.
+
+## Preguntas de examen, para la v11 (Tony; cerrado el 25/12/2026, 09:30). Sin ejecutar
+- Lista dentro de la app, por alumno, con clic en 2 casillas por pregunta: «Explicada» y «Repaso», cada una con su contador. Se pueden marcar las veces que se quiera; mínimo 1 y 1 en todas. «Deshacer» para un toque por error.
+- Aviso en la pantalla del alumno 5 días antes del examen. El repaso es posterior al aviso: «Repaso» se activa entonces, y solo en las ya explicadas. «Si después de ese aviso hay preguntas que no se han explicado, hay que explicarlas primero». Antes del aviso, todo suma como explicación.
+- Tras un «No apto», con la nueva fecha: «Que me salga un nuevo aviso y yo decido si repasar o no». Se pueden repasar preguntas sueltas.
+- La lista la abre él cuando quiera. Las explica durante las clases, en sitios distintos.
+- Ficha DGT: como ejercicio, solo «Preguntas de examen», sin detallar. Propuesto por Claude, sin respuesta expresa: se añade sola a la clase en la que marque alguna, sin borrar lo escrito.
+- Al final de la lista, «Foto»: 1 vez o ninguna, no obligatoria. La foto no se guarda en la app.
+- El repaso lo hace tras pasar por el punto del motor. Ese punto no es paso obligado. Tipo propio «motor», con una M. Tony ya lo puso como CheckPoint y pregunta si Claude puede cambiarlo: sus puntos están solo en su móvil; propuesto añadir el tipo a la página y que él lo elija. Falta su «adelante».
+- Lista, en orden alfabético y con la ortografía corregida («P.» de «P.Chaleco» era «pregunta» y se quita): Ajuste cinturón, Bloqueo volante, Chaleco - V16, Claxon, Combustible, Cuadro A/C, Cuenta revoluciones, Distintivo ambiental, Documentación, ITV, Limpias, Luces, Motor – capó, Nube de distancia, P de freno de mano, Ruedas – presiones, SOS, Tapa combustible, Temperatura motor. Y «Foto».
+
+**25/12/2026, 09:32: punto del motor y Chaleco (Tony).** «Sí, añade el tipo «motor» con la M a la página. Chaleco una vez. Y seguramente me falten más preguntas que ya te iré dictando.» Publicado: tipo «motor», M sobre disco verde (color puesto por Claude); al elegirlo en un CheckPoint deja de ser paso obligado y conserva número y sitio. Chaleco queda 1 sola vez, como «Chaleco - V16» (nombre elegido por Claude): 19 preguntas y «Foto». La lista queda abierta: faltan preguntas por dictar.
+
+**25/12/2026, 09:38: hacia la v11 (Tony).** «Estoy hacia la mitad de configurar las zonas y subzonas y puntos. Pero quisiera hacer ya la v11.» Ha hecho una copia; seguirá modificando el mapa y quiere que lo veamos juntos. Pide repasar todo lo de la v11. Sin «adelante»: nada construido.
+- Propuesto por Claude, sin aprobar: el mapa no va dentro de la app ni al repositorio; la v11 trae un botón para importarlo desde el móvil, las veces que quiera.
+
+**25/12/2026, 09:42: v11 (Tony).** El tiempo entra en la v11. Los puntos que añada en la app se conservan al volver a importar. «Pero antes borramos todos los puntos que ahora tiene el app para empezar limpios.» Propuesto por Claude: lo hace la primera importación (copia, borrado de zonas, puntos y puntos de referencia antiguos, carga del mapa nuevo); alumnos, clases y rutas no se tocan. Pendiente: que Tony lea y acepte las condiciones de MET Norway (https://api.met.no/doc/TermsOfService); cómo numerar los puntos añadidos en la app para que no repitan número con los de la página. Sin «adelante».
+
+**25/12/2026, 09:45: tiempo y números (Tony).** «Dejamos lo del tiempo de momento»: fuera de la v11. Pregunta qué pasa si numera con las zonas a medias. Claude propone esperar a tenerlas todas; la v11 puede importar el mapa sin números.
+
+**25/12/2026, 09:47: importar varias veces (pregunta de Tony).** Propuesto por Claude para la v11: cada importación sustituye lo que vino de la página (lo movido, cambiado o borrado allí queda igual en la app); los puntos añadidos en la app se conservan; lo que se cambie en la app a un punto de la página se pierde al importar, así que esos cambios se hacen en la página.
+
+**25/12/2026, 09:54: v11 (Tony).** «Adelante con la v11». Hecha y probada en ordenador con datos ficticios (30 comprobaciones, todas bien, incluido el paso de v10 a v11 sin perder nada). Se publica. Falta el móvil. El tiempo queda fuera.
+
+**Puesto por Claude en la v11, sin revisar por Tony:** los puntos puestos en la app se numeran A1, A2… (propuesto, sin respuesta); zonas y puntos de la página se ven pero no se editan en la app; tras importar desaparecen «+ Zona» y el archivo antiguo de zonas y puntos; en el mapa de la app, puntos y letreros se ven con las mismas distancias que en la página (antes, puntos desde más lejos) y los puntos quedan por encima de los letreros; la franja se puede ajustar de 50 a 200 m por lado, de 25 en 25; «Glorieta» e «Intersección», a la vista en la clase, y en el desplegable «Estacionamientos y prácticas»: estacionamiento, preguntas de examen y simulacro; «Clase de valoración» es una casilla en la clase y en sus datos; para contar un repaso hay que haberla explicado, y tras un examen ya hecho el repaso está siempre abierto; a los estacionamientos antiguos se les pone el punto del recorrido más cercano en la hora (hasta 10 min); lo dictado encima de un punto de la página se conserva al reimportar; el aviso de paso obligado es un halo morado.
+
+**Para probar en el móvil (v11):**
+- [x] 25/12: v11 instalada y los datos siguen (2 capturas de Tony, 10:11: 100 alumnos, 18 clases, 10 puntos de referencia; última copia 10:05). Sin confirmar que la copia haya llegado fuera del móvil
+- [x] 25/12: Página: «Exportar para AUTO»; en la app: Mapa → «Importar el mapa» (hecho por Tony)
+- [ ] Zonas, señales, números y niebla en el mapa del alumno (150 m a cada lado)
+- [ ] «Toca y habla» a la mitad
+- [ ] Glorieta e Intersección en clase
+- [ ] Estacionamientos en el desplegable
+- [ ] Preguntas de examen: contadores, deshacer, aviso a 5 días, Foto
+- [ ] Ficha DGT con «Preguntas de examen»
+- [ ] Clase de valoración, pronóstico, simulacro y agenda
+
+**25/12/2026, 10:12:** Tony manda 2 capturas de la v11 en el móvil (Copias y Mapa). Sale el botón «Importar el mapa de la página de zonas»; aún sin importar.
+
+**25/12/2026, 10:19: mapa importado (Tony).** «Ya he importado el mapa, te mando captura de un alumno.» En la captura se ven las zonas sobre la niebla, sin números. Sin ver todavía: señales, puntos ni subzonas.
+
+**25/12/2026, 10:19: para la próxima versión (Tony), sin ejecutar.** «Anota que cuando toque el nombre de una zona haga directamente zoom a esa zona.»
+
+**25/12/2026, 10:23:** 4 capturas de Tony del mapa de un alumno: se ven en el móvil las señales (stop doble y simple, doble sentido), los CheckPoint, los sentidos y el aviso al tocar un punto (pasado o pendiente). Pregunta por qué unas zonas tienen el borde azul y otras naranja (naranja: el alumno aún no la ha pisado; azul: ya ha pasado por alguna parte).
+
+**25/12/2026, 10:27: para la próxima versión (Tony), sin ejecutar.** «Lo no pasado debería ser desplegable en zonas y dentro de cada zona otro desplegable para los puntos.» Propuesto por Claude, sin aprobar: cada zona se abre y dentro salen sus puntos pendientes; Exámenes, con sus subzonas dentro; los puntos fuera de toda zona, en un grupo aparte; los pasados, en una lista cerrada al final. La franja (150 m) es un ajuste único para todos los mapas (así está en la v11).
+
+**25/12/2026, 10:30: cierre (Tony).** «Sí, me vale así» (los desplegables). «Voy a cerrar esta sesión. Me pasaré a AUT0008-CODE.» AUT0007 se cierra en el chat, y chat y Code redactan el inicio de AUT0008-A y AUT0008-CODE.
+
+**Para probar (página de zonas):**
+- [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
+- [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
+- [ ] Numerar zonas y puntos, y que la cuenta siga al añadir
+- [ ] Abrir la copia de AUTO y ver puntos y notas
+- [ ] Mover puntos y marcar paso obligado
+- [ ] Guardar en un aparato y abrir en el otro
+- [ ] Bordes y reparto entre zonas, a su gusto
+
+**Para probar en el móvil (v10), 23/12:**
+- [x] 23/12: copia hecha y enviada antes de instalar (confirmado por Tony, 06:43)
+- [x] 23/12: se instala encima, sin desinstalar, y los datos siguen (confirmado por Tony, 06:43)
+- [ ] Jornada, clase y fin de clase se registran
+- [ ] En una clase antigua, lo que había en observaciones está en «Nota privada»
+- [ ] Glorietas: la línea ya no corta por el centro; se ven las flechas al acercar
+- [ ] Ficha del alumno: nota, horario, 2 apellidos y dirección se guardan
+- [ ] Datos de la autoescuela (Copias), 1 vez
+- [ ] Ficha DGT en PDF: se abre, se comparte y se imprime
+- [ ] Revisar contra el impreso el texto de protección de datos (copiado de la foto)
+
+**Puesto por Claude en la v10, sin revisar por Tony:** punto extra en un giro si la línea se apartaría más de 4 m y la señal es de ±20 m o mejor; flechas desde el zoom 14; «Ejercicio» también en la pantalla de fin de clase; la ficha saca solo clases terminadas, con el pie entero en cada hoja; el botón «Datos de la autoescuela» está en Copias; «Vaciar todo» borra también esos datos.
+
+**Para probar en el móvil (v9), 23/12:**
+- [x] 22/12: se instala encima de la v8 y los datos siguen (confirmado por Tony, 23:01)
+- [x] 22/12: se ven la hora y los iconos de arriba (Tony, 23:03)
+- [ ] El GPS y el aviso «grabando» arrancan al iniciar la jornada y desaparecen al terminarla
+- [ ] Al iniciar la jornada propone los km de la última (206.472, si no se ha apuntado otra)
+- [ ] Ruta con la pantalla apagada, igual que en la v8
+- [ ] Puntos descartados por mala señal: cuántos salen
+- [ ] Clase: puntos del GPS, mapa en desplegable y «Volver a la clase»
+- [ ] Estacionamientos: PARAR, fallos, BIEN o MAL
+- [ ] Mapa del alumno: niebla, puntos al acercarse y nombres sin pisarse
+- [ ] Checkpoints: salen de Hoy tras la copia; corregir, mover y borrar en el mapa
+- [ ] Alumnos: nombre delante, selector con números, sin «parado»
+- [ ] Examen: «No apto» con lo que falló; quien no se examina
+
+**Puesto por Claude en la v9, sin revisar por Tony:** jornada empezada sin km (otro coche) no propone km al terminar; borde naranja en las zonas sin pisar; mala señal es peor de ±50 m; los puntos salen desde el zoom 13; si una ruta se sale de la cuadrícula, ese mapa se abre entero; sin jornada, lo dictado queda sin sitio.
+
+## Versiones
+- **v11 (25/12/2026):** importar el mapa de la página (empieza limpio la primera vez, con copia); señales y números; franja de 150 m a cada lado; puntos de referencia; preguntas de examen; glorieta e intersección; prácticas en desplegable y sitio de los estacionamientos; clase de valoración; pronóstico de horas; simulacro y agenda en construcción; «Toca y habla» a la mitad. Probada en ordenador; falta el móvil.
+- **v10 (23/12/2026):** glorietas con más puntos en los giros y flechas de sentido; «Ejercicio», «Observaciones» y «Nota privada» en cada clase (lo ya escrito pasa a la privada); nota del alumno y horario disponible; 2 apellidos; ficha DGT en PDF sin DNI, firmas, sello ni logos. Probada en ordenador con datos ficticios; falta el móvil.
+- **v9 (22/12/2026):** GPS solo con jornada abierta; niebla blanca; mapa solo con la cuadrícula y puntos al acercarse; checkpoints en el mapa; nombre delante y selector de alumnos con números; «parado» fuera; pantalla de clase con datos del GPS y «Volver a la clase»; estacionamientos con PARAR y fallos; observaciones al dar «No apto»; botones que dicen lo que hacen; puntos con mala señal descartados y contados. Probada en ordenador; falta el móvil.
+- **v8 (22/12/2026):** la barra del reloj ya no tapa el título; nombres y puntos según el zoom; las comillas ya no cortan textos; número de versión interno creciente. Probada en ordenador; falta el móvil.
+- **v7 (21/12/2026):** primera con la clave de firma fija. Las dos anteriores que se compararon (v4-5 y v4-6) llevaban claves distintas, y por eso no se instalaban encima.
+
+## Diario desde la separación
+
+**25/12/2026, 10:33:** Tony: «Me vale lo de dejar solo lo vigente y la historia aparte». CLAUDE.md queda con lo vigente y lo anterior pasa a este archivo.
