@@ -573,7 +573,7 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **Puesto por Claude en la v11, sin revisar por Tony:** los puntos puestos en la app se numeran A1, A2… (propuesto, sin respuesta); zonas y puntos de la página se ven pero no se editan en la app; tras importar desaparecen «+ Zona» y el archivo antiguo de zonas y puntos; en el mapa de la app, puntos y letreros se ven con las mismas distancias que en la página (antes, puntos desde más lejos) y los puntos quedan por encima de los letreros; la franja se puede ajustar de 50 a 200 m por lado, de 25 en 25; «Glorieta» e «Intersección», a la vista en la clase, y en el desplegable «Estacionamientos y prácticas»: estacionamiento, preguntas de examen y simulacro; «Clase de valoración» es una casilla en la clase y en sus datos; para contar un repaso hay que haberla explicado, y tras un examen ya hecho el repaso está siempre abierto; a los estacionamientos antiguos se les pone el punto del recorrido más cercano en la hora (hasta 10 min); lo dictado encima de un punto de la página se conserva al reimportar; el aviso de paso obligado es un halo morado.
 
 **Para probar en el móvil (v11):**
-- [ ] Copia hecha y enviada antes de instalar; se instala encima, sin desinstalar, y los datos siguen
+- [x] 25/12: v11 instalada y los datos siguen (2 capturas de Tony, 10:11: 100 alumnos, 18 clases, 10 puntos de referencia; última copia 10:05). Sin confirmar que la copia haya llegado fuera del móvil
 - [ ] Página: «Exportar para AUTO»; en la app: Mapa → «Importar el mapa»
 - [ ] Zonas, señales, números y niebla en el mapa del alumno (150 m a cada lado)
 - [ ] «Toca y habla» a la mitad
@@ -582,6 +582,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 - [ ] Preguntas de examen: contadores, deshacer, aviso a 5 días, Foto
 - [ ] Ficha DGT con «Preguntas de examen»
 - [ ] Clase de valoración, pronóstico, simulacro y agenda
+
+**25/12/2026, 10:12:** Tony manda 2 capturas de la v11 en el móvil (Copias y Mapa). Sale el botón «Importar el mapa de la página de zonas»; aún sin importar.
 
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
