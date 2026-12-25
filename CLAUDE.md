@@ -562,6 +562,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **25/12/2026, 09:38: hacia la v11 (Tony).** «Estoy hacia la mitad de configurar las zonas y subzonas y puntos. Pero quisiera hacer ya la v11.» Ha hecho una copia; seguirá modificando el mapa y quiere que lo veamos juntos. Pide repasar todo lo de la v11. Sin «adelante»: nada construido.
 - Propuesto por Claude, sin aprobar: el mapa no va dentro de la app ni al repositorio; la v11 trae un botón para importarlo desde el móvil, las veces que quiera.
 
+**25/12/2026, 09:42: v11 (Tony).** El tiempo entra en la v11. Los puntos que añada en la app se conservan al volver a importar. «Pero antes borramos todos los puntos que ahora tiene el app para empezar limpios.» Propuesto por Claude: lo hace la primera importación (copia, borrado de zonas, puntos y puntos de referencia antiguos, carga del mapa nuevo); alumnos, clases y rutas no se tocan. Pendiente: que Tony lea y acepte las condiciones de MET Norway (https://api.met.no/doc/TermsOfService); cómo numerar los puntos añadidos en la app para que no repitan número con los de la página. Sin «adelante».
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
