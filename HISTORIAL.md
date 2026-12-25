@@ -680,3 +680,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **25/12/2026, 23:22:** Tony: «adelante con los puntos en la línea y el Área AUTO. Quitamos eso de que en fase de examen se despeja todo el mapa». Puntos en la línea y Área AUTO, hechos en la página y probados en ordenador. Lo de la fase de examen va en la app: apuntado para la próxima versión.
 
 **25/12/2026, 23:37:** Tony confirma en el móvil «las 3»: línea de Exámenes ajustada, Área AUTO creada y archivo de la página guardado y recibido en el correo.
+
+**25/12/2026, 23:50:** Tony: «No me has incluido los WPC Watpoint. Y me gustsria que los checkpoint tuvieran forma heptagono mismo color que ahora y un símbolo de check en medio salvo que coincida con una de las señales y los WPC heptagono color amarillo y una símbolo de W negra en medio tapando la señal o el checkpoint si lo hubiera hasta que se de por cumplimentado el nivel 3». Hecho en la página; probado en ordenador. En la app, con la próxima versión (sin «adelante»).

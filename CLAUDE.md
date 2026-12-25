@@ -31,6 +31,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
   3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). «Pero antes decidiremos todas»: la v12 espera a que la lista esté cerrada. En la v11, las señales nuevas salen como punto redondo, con su nombre.
   4. En fase de examen el mapa deja de salir despejado («Quitamos eso»). La v11 aún lo despeja.
+  5. La app muestra CheckPoints y WPC como la página; el WPC se destapa al cumplir el nivel 3.
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
@@ -55,7 +56,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **Página de zonas**
 - Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
 - Numeración: el 1 es Bossa y sigue el más cercano, zona por zona (1 Ermua-Eibar, 2 Glorietas de Durango, 3 Eibar-Azkarate, 4 Puerto Viejo, 5 Exámenes, 6 Elgeta, 7 Markina, 8 Mendaro-Deba y Urretxu la última). Nunca se renumera; lo nuevo sigue la cuenta.
-- Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado.
+- Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado. **CheckPoint:** heptágono morado con un check; si lleva señal, se ve la señal con halo morado. **WPC:** marca aparte sobre cualquier punto; heptágono amarillo con W negra que tapa la señal o el CheckPoint hasta cumplir el nivel 3.
 
 **Preguntas de examen:** «Explicada» y «Repaso» con contador, mínimo 1 y 1; «Deshacer»; aviso 5 días antes; el repaso, después del aviso y solo en las explicadas; tras «No apto», nuevo aviso y Tony decide. «Foto», 1 vez o ninguna, no se guarda. En la ficha DGT, solo «Preguntas de examen». Lista abierta: faltan por dictar.
 
@@ -121,6 +122,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - [ ] Clase (puntos del GPS, mapa, «Volver a la clase»), estacionamientos, selector de alumnos, «No apto»
 
 **Página de zonas**
+- [ ] CheckPoint en heptágono y marcar WPC (probado solo en ordenador)
 - [ ] Señales nuevas y desplegable con dibujos (probado solo en ordenador)
 - [x] Exámenes: ajustar la línea por puntos; Área AUTO creada (hecho en el móvil, 25/12)
 - [ ] Punto entre subzonas; quitar puntos de la línea (sin confirmar)
