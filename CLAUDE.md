@@ -589,6 +589,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **25/12/2026, 10:19: para la próxima versión (Tony), sin ejecutar.** «Anota que cuando toque el nombre de una zona haga directamente zoom a esa zona.»
 
+**25/12/2026, 10:23:** 4 capturas de Tony del mapa de un alumno: se ven en el móvil las señales (stop doble y simple, doble sentido), los CheckPoint, los sentidos y el aviso al tocar un punto (pasado o pendiente). Pregunta por qué unas zonas tienen el borde azul y otras naranja (naranja: el alumno aún no la ha pisado; azul: ya ha pasado por alguna parte).
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
