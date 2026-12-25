@@ -90,8 +90,17 @@
   var TIPOS = { examen: 'Zona de exámenes', sub: 'Subzona', critica: 'Zona crítica', normal: 'Clase normal', trayecto: 'Trayecto', extra: 'Extra' };
   var COLOR = { examen: '#d0342c', sub: '#e8833a', critica: '#b0126b', normal: '#1f7a45', trayecto: '#1f6feb', extra: '#7a4fc9' };
   // las zonas que Tony ha dicho; el orden es el de la numeración (exámenes, la 5)
-  var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Eibar-alto de Azkarate', 'trayecto'], ['Azkarate-Puerto Viejo-Elgoibar', 'normal'],
-    ['Exámenes', 'examen'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra']];
+  var PREVISTAS = [['Ermua-Eibar', 'normal'], ['Glorietas de Durango', 'normal'], ['Eibar-Azkarate', 'trayecto'], ['Puerto Viejo', 'normal'],
+    ['Exámenes', 'examen'], ['Elgeta', 'extra'], ['Markina', 'extra'], ['Mendaro-Deba', 'extra'], ['Urretxu', 'extra']];
+  // se reconocen por la palabra clave: Tony puede cambiarles el nombre sin perder el orden. Las que no estén aquí van justo antes de Urretxu, la última
+  var CLAVES = [/ermua/i, /durango/i, /^(?!.*puerto viejo).*azkarate/i, /puerto viejo/i, null, /elgeta/i, /markina/i, /mendaro|deba/i, /urretxu/i];
+  function cualPrevista(z) {
+    if (z.tipo === 'examen') return 4;
+    if (z.tipo === 'sub' || z.tipo === 'critica') return -1;
+    for (var i = 0; i < PREVISTAS.length; i++) if (PREVISTAS[i][0] === z.nombre) return i;
+    for (i = 0; i < CLAVES.length; i++) if (CLAVES[i] && CLAVES[i].test(z.nombre)) return i;
+    return -1;
+  }
   // los puntos antiguos con el tipo «cruce» lo conservan hasta que Tony elija su señal
   var TIPOS_PUNTO = ['stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'giro izquierda', 'giro derecha', 'jaula', 'doble sentido', 'glorieta', 'P-1', 'P-1a', 'P-1b', 'P-1c', 'P-1d', 'P-2',
     'semáforo', 'paso de peatones', 'P-20a', 'rampa', 'P-16a', 'estrechamiento', 'carril de aceleración', 'carril de deceleración', 'S-52a', 'S-50c', 'S-50d', 'motor', 'sin clasificar', 'CheckPoint', 'otro', 'dictado'];
@@ -182,7 +191,8 @@
   var G = null; // rejilla: de quién es cada trozo
   function calcular() {
     var ex = examen(), haySub = subzonas().length > 0;
-    var hojas = E.zonas.filter(function (z) { return !(z.tipo === 'examen' && haySub); }).map(ovalo);
+    // exámenes con subzonas se reparte al final: rellena entre ellas sin quitarles nada
+    var hojas = E.zonas.filter(function (z) { return !(z.tipo === 'examen' && haySub); }).map(ovalo), fondo = ex && haySub ? ovalo(ex) : null;
     if (!hojas.length) { G = null; return; }
     // una zona pequeña metida dentro de otra mayor se queda entera
     hojas.forEach(function (o) {
@@ -198,12 +208,13 @@
     var x0 = 1e12, y0 = 1e12, x1 = -1e12, y1 = -1e12;
     function caja(x, y, m) { x0 = Math.min(x0, x - m); x1 = Math.max(x1, x + m); y0 = Math.min(y0, y - m); y1 = Math.max(y1, y + m); }
     hojas.forEach(function (o) { caja(o.cx, o.cy, o.lejos * 1.3 + 500); });
+    if (fondo) caja(fondo.cx, fondo.cy, fondo.lejos * 1.3 + 500);
     anclas.forEach(function (a) { caja(a.x, a.y, 600); });
     var cel = Math.max(20, Math.sqrt((x1 - x0) * (y1 - y0) / 1400000));
     var nx = Math.ceil((x1 - x0) / cel), ny = Math.ceil((y1 - y0) / cel), N = nx * ny;
     var due = new Int16Array(N), niv = new Int8Array(N), mej = new Float32Array(N);
-    var idz = [null];
-    hojas.forEach(function (o) {
+    var idz = [null], sinTocar = {};
+    function repartir(o) {
       var k = idz.push(o.z.id) - 1, amp = Math.min(220, .22 * o.corto), m = o.lejos + amp + cel;
       var i0 = Math.max(0, Math.floor((o.cx - m - x0) / cel)), i1 = Math.min(nx - 1, Math.ceil((o.cx + m - x0) / cel));
       var j0 = Math.max(0, Math.floor((o.cy - m - y0) / cel)), j1 = Math.min(ny - 1, Math.ceil((o.cy + m - y0) / cel));
@@ -214,13 +225,14 @@
         r = radioEn(o, x + amp * deforma(x, y, 1), y + amp * deforma(x, y, 2));
         if (r > 1) continue;
         var c = j * nx + i;
+        if (o === fondo && due[c] && (sinTocar[due[c]] || !mej[c])) continue;
         if (!due[c] || o.nivel > niv[c] || (o.nivel === niv[c] && r < mej[c])) { due[c] = k; niv[c] = o.nivel; mej[c] = r; }
       }
-    });
+    }
+    hojas.forEach(repartir);
     // puntos arrastrados a la niebla: su zona se estira hasta ellos
-    anclas.forEach(function (a) {
+    function estirar(a) {
       var z = zona(a.zid), c = XY(z.lat, z.lng), k = idz.indexOf(a.zid);
-      if (k < 0) { var s = subzonas()[0]; k = s ? idz.indexOf(s.id) : -1; c = s ? XY(s.lat, s.lng) : c; }
       if (k < 0) return;
       var dx = a.x - c[0], dy = a.y - c[1], L2 = dx * dx + dy * dy || 1, an = 110;
       var i0 = Math.max(0, Math.floor((Math.min(c[0], a.x) - an - x0) / cel)), i1 = Math.min(nx - 1, Math.ceil((Math.max(c[0], a.x) + an - x0) / cel));
@@ -229,10 +241,18 @@
         var x = x0 + (i + .5) * cel, y = y0 + (j + .5) * cel;
         var t = Math.max(0, Math.min(1, ((x - c[0]) * dx + (y - c[1]) * dy) / L2));
         var d = Math.hypot(x - c[0] - t * dx, y - c[1] - t * dy), q = j * nx + i;
-        if (Math.hypot(x - a.x, y - a.y) <= an) due[q] = k; else if (d <= an && !due[q]) due[q] = k;
+        if (Math.hypot(x - a.x, y - a.y) <= an) { due[q] = k; mej[q] = 0; } else if (d <= an && !due[q]) { due[q] = k; mej[q] = 0; }
       }
-    });
+    }
+    anclas.forEach(estirar);
     repartirHuecos(due, nx, ny, cel);
+    if (fondo) {
+      subzonas().forEach(function (z) { sinTocar[idz.indexOf(z.id)] = 1; });
+      fondo.nivel = 0;
+      repartir(fondo);
+      anclas.filter(function (a) { return a.zid === ex.id; }).forEach(estirar);
+      repartirHuecos(due, nx, ny, cel);
+    }
     G = { x0: x0, y0: y0, cel: cel, nx: nx, ny: ny, due: due, idz: idz };
   }
   // los huecos estrechos o pequeños se reparten solos entre las zonas vecinas
@@ -314,7 +334,7 @@
   function anillosDe(z) {
     if (!G) return [];
     if (z.tipo === 'examen' && subzonas().length) {
-      var ks = subzonas().map(function (s) { return G.idz.indexOf(s.id); });
+      var ks = subzonas().concat(z).map(function (s) { return G.idz.indexOf(s.id); });
       return contornos(function (d) { return ks.indexOf(d) >= 0; });
     }
     var k = G.idz.indexOf(z.id);
@@ -333,26 +353,20 @@
     var todo = G ? contornos(function (d) { return d > 0; }) : [];
     if (niebla) L.polygon([MUNDO].concat(todo), { renderer: lienzo, stroke: true, color: '#ffffff', weight: 8, opacity: .7, fillColor: '#c9d3db', fillOpacity: .86, interactive: false }).addTo(cZonas);
     var orden = E.zonas.slice().sort(function (a, b) { return (a.tipo === 'examen' ? 0 : 1) - (b.tipo === 'examen' ? 0 : 1); });
-    // para tocar con el dedo la línea de puntos de exámenes; va debajo de las zonas y no les quita el toque
-    var exL = subzonas().length ? examen() : null;
-    if (exL) L.polygon(contornoOvalo(exL), { renderer: lienzo, bubblingMouseEvents: false, color: '#8e1c16', weight: 26, opacity: 0, fill: false }).on('click', function (e) {
-      if (poniendo) { ponerPunto(e.latlng); return; } selZ = exL.id; selP = null; irA('zonas');
-    }).addTo(cZonas);
     orden.forEach(function (z) {
       var an = anillosDe(z);
       if (!an.length) return;
       var ex = z.tipo === 'examen', sel = z.id === selZ;
-      var pg = L.polygon(an, { renderer: lienzo, bubblingMouseEvents: false, color: sel ? '#ffd24a' : COLOR[z.tipo], weight: sel ? 5 : (ex ? 4 : 2), dashArray: ex && !sel ? '10 6' : null, fillColor: COLOR[z.tipo], fillOpacity: ex && subzonas().length ? 0 : (niebla ? .2 : .14), interactive: !(ex && subzonas().length) });
+      var pg = L.polygon(an, { renderer: lienzo, bubblingMouseEvents: false, color: sel ? '#ffd24a' : COLOR[z.tipo], weight: sel ? 5 : (ex ? 4 : 2), dashArray: ex && !sel ? '10 6' : null, fillColor: COLOR[z.tipo], fillOpacity: ex && subzonas().length ? .07 : (niebla ? .2 : .14) });
       pg.on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } selZ = z.id; selP = null; irA('zonas'); });
       pg.addTo(cZonas);
-      var mayor = an.reduce(function (a, b) { return b.length > a.length ? b : a; });
       var c = L.latLng(z.lat, z.lng), suma = ex && subzonas().length;
+      // el letrero de exámenes se coloca respecto a las subzonas, para que no se mueva de donde Tony lo puso
+      var ks = suma ? subzonas().map(function (w) { return G.idz.indexOf(w.id); }) : [], deSub = suma ? contornos(function (d) { return ks.indexOf(d) >= 0; }) : [];
+      var mayor = (deSub.length ? deSub : an).reduce(function (a, b) { return b.length > a.length ? b : a; });
       if (suma) c = L.latLng(L.latLngBounds(mayor).getNorth(), L.latLngBounds(mayor).getCenter().lng);
       if (!sel || suma) letrero(z, c, suma);
     });
-    // referencia: el óvalo de exámenes que se dibujó, aunque la zona ya sea la suma de sus subzonas
-    var ex = examen();
-    if (ex && subzonas().length) L.polygon(contornoOvalo(ex), { renderer: lienzo, color: '#8e1c16', weight: 2, dashArray: '2 6', fill: false, interactive: false, className: 'guia' }).addTo(cZonas);
     pintarAsas();
     pintarPuntos();
   }
@@ -523,7 +537,6 @@
     cAsas.clearLayers();
     var z = pest === 'zonas' ? zona(selZ) : null;
     if (!z || poniendo) return;
-    // en la de exámenes con subzonas, las asas mueven solo la línea de puntos: el terreno sigue siendo el de las subzonas
     var guia = L.polygon(contornoOvalo(z), { color: '#111', weight: 1.5, dashArray: '4 5', fill: false, interactive: false }).addTo(cAsas);
     var asas = {};
     function sitios() {
@@ -621,7 +634,7 @@
   }
   function numerar() {
     anotar();
-    function orden(z) { for (var i = 0; i < PREVISTAS.length; i++) if (PREVISTAS[i][0] === z.nombre) return i; return PREVISTAS.length; }
+    function orden(z) { var i = cualPrevista(z); return i < 0 ? PREVISTAS.length - 1.5 : i; }
     E.zonas.filter(function (z) { return z.tipo !== 'sub' && z.tipo !== 'critica'; }).map(function (z, i) { return [z, i]; })
       .sort(function (a, b) { return orden(a[0]) - orden(b[0]) || a[1] - b[1]; })
       .forEach(function (p) { p[0].num = siguienteNum(false); });
@@ -673,13 +686,13 @@
         '<label>Nombre</label><input type="text" id="zNombre" value="' + esc(z.nombre) + '">' +
         '<label>Tipo</label><select id="zTipo">' + opciones(Object.keys(TIPOS).filter(function (k) { return sub ? (k === 'sub' || k === 'critica') : (k !== 'sub' && k !== 'critica' && (k !== 'examen' || z.tipo === 'examen' || !examen())); }).map(function (k) { return [k, TIPOS[k]]; }), z.tipo) + '</select>' +
         (E.numerado ? '<label>Número</label><input type="text" id="zNum" inputmode="decimal" value="' + esc(z.num) + '">' : '');
-      if (z.tipo === 'examen' && subzonas().length) h += '<div class="nota">La línea de puntos es solo el contorno. Lo que cuenta como exámenes son las subzonas.</div>';
+      if (z.tipo === 'examen' && subzonas().length) h += '<div class="nota">Todo lo que queda dentro cuenta como exámenes. Al estirarla, las subzonas no cambian.</div>';
       h += '<div class="fila">' + boton('escala', 'Más pequeña', '.85') + boton('escala', 'Más grande', '1.18') + '</div><div class="nota">En el mapa: ✥ mover · puntos blancos: estirar o encoger ese trozo · ⟳ girar.</div>';
       if (z.tipo === 'examen') h += boton('sub', '+ Subzona', '', 'li ok') + boton('critica', '+ Zona crítica', '', 'li');
       h += boton('borrarZ', 'Borrar zona', z.id, 'li rojo');
       return h;
     }
-    var faltan = PREVISTAS.filter(function (p) { return !E.zonas.some(function (w) { return w.nombre === p[0]; }) && !(p[1] === 'examen' && examen()); });
+    var faltan = PREVISTAS.filter(function (p, i) { return !E.zonas.some(function (w) { return cualPrevista(w) === i; }); });
     h += '<div class="nota">Mueve el mapa hasta el sitio y toca la zona: aparece en el centro.</div>';
     h += faltan.map(function (p) { return boton('prevista', '+ ' + esc(p[0]) + ' <small>(' + TIPOS[p[1]] + ')</small>', PREVISTAS.indexOf(p), 'li'); }).join('');
     h += '<div class="fila">' + boton('sub', '+ Subzona') + boton('critica', '+ Crítica') + boton('otra', '+ Otra zona') + '</div>';
