@@ -566,6 +566,8 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **25/12/2026, 09:45: tiempo y números (Tony).** «Dejamos lo del tiempo de momento»: fuera de la v11. Pregunta qué pasa si numera con las zonas a medias. Claude propone esperar a tenerlas todas; la v11 puede importar el mapa sin números.
 
+**25/12/2026, 09:47: importar varias veces (pregunta de Tony).** Propuesto por Claude para la v11: cada importación sustituye lo que vino de la página (lo movido, cambiado o borrado allí queda igual en la app); los puntos añadidos en la app se conservan; lo que se cambie en la app a un punto de la página se pierde al importar, así que esos cambios se hacen en la página.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
