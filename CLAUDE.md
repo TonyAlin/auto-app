@@ -27,6 +27,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
+- Propuesto por Claude, sin aprobar: que la app dibuje P-17, S-50c, S-50d y S-52a. En la v11 salen como punto redondo, con su nombre.
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
@@ -51,7 +52,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **Página de zonas**
 - Zonas como óvalos; exámenes es la suma de sus subzonas. Sin solapes.
 - Numeración: el 1 es Bossa y sigue el más cercano, zona por zona (1 Ermua-Eibar, 3 Eibar-alto de Azkarate, 4 Puerto Viejo, 5 exámenes). Nunca se renumera; lo nuevo sigue la cuenta.
-- Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), rampa. Un punto con 2 sentidos se valida por separado.
+- Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d y S-52a (dibujos según BOE-A-2025-12199). Rampa, sin dibujo. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado.
 
 **Preguntas de examen:** «Explicada» y «Repaso» con contador, mínimo 1 y 1; «Deshacer»; aviso 5 días antes; el repaso, después del aviso y solo en las explicadas; tras «No apto», nuevo aviso y Tony decide. «Foto», 1 vez o ninguna, no se guarda. En la ficha DGT, solo «Preguntas de examen». Lista abierta: faltan por dictar.
 
@@ -93,10 +94,10 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Jornada empezada sin km no propone km al terminar; mala señal es peor de ±50 m y no se guarda; punto extra en un giro si la línea se apartaría más de 4 m; flechas desde el zoom 14.
 - La ficha saca solo clases terminadas; «Datos de la autoescuela» está en Copias; «Vaciar todo» los borra.
 - v11: zonas y puntos de la página se ven en la app pero se cambian en la página; tras importar desaparecen «+ Zona» y el archivo antiguo; los puntos quedan por encima de los letreros; franja ajustable de 50 a 200 m; «Glorieta» e «Intersección» a la vista y el resto en «Estacionamientos y prácticas»; tras un examen hecho, el repaso queda abierto; a los estacionamientos antiguos, el punto del recorrido más cercano en la hora; lo dictado sobre un punto de la página se conserva al reimportar.
-- Página: botones de zona ya preparados, «Deshacer», asa para girar, huecos pequeños rellenos, un punto soltado en la niebla estira su zona; disco verde del motor.
+- Página: botones de zona ya preparados, «Deshacer», asa para girar, huecos pequeños rellenos, un punto soltado en la niebla estira su zona; disco verde del motor; en un punto nuevo el desplegable de señales sale ya abierto.
 
 ## Pruebas pendientes en el móvil
-**Hecho:** v11 instalada con los datos intactos; «Exportar para AUTO» e importar; señales, CheckPoints, sentidos y aviso al tocar un punto. Copia v11 sin confirmar que haya salido del móvil.
+**Hecho:** v11 instalada con los datos intactos; «Exportar para AUTO» e importar; señales, CheckPoints, sentidos y aviso al tocar un punto. Copia v11 hecha y recibida en el correo (25/12).
 
 **v11**
 - [ ] Niebla y números en el mapa del alumno
@@ -113,4 +114,5 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - [ ] Clase (puntos del GPS, mapa, «Volver a la clase»), estacionamientos, selector de alumnos, «No apto»
 
 **Página de zonas**
+- [ ] Señales nuevas y desplegable con dibujos (probado solo en ordenador)
 - [ ] En el PC; borrar y girar zonas; guardar en un aparato y abrir en otro; numerar y que siga la cuenta; bordes a su gusto

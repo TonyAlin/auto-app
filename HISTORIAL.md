@@ -660,3 +660,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **25/12/2026, 10:33:** Tony: «Me vale lo de dejar solo lo vigente y la historia aparte». CLAUDE.md queda con lo vigente y lo anterior pasa a este archivo.
 
 **25/12/2026, 10:37:** empieza AUT0008-CODE: pruebas de la v11 y página de zonas. Permiso de Tony para esta sesión: «sí, sube las notas a main y la página a gh-pages». La app, solo con su «adelante».
+
+**25/12/2026, 13:16:** Tony: «ya he hecho la copia y ha llegado al correo». Pide para puntos «la señal de estrechamiento P17 y las s50c, s52a y s50d» y verlas en un desplegable «en vez de buscar en» el texto. Hecho en la página (`gh-pages`), con los dibujos del anexo del Real Decreto 465/2025. Probado en ordenador. Tony permitió consultar BOE, DGT y Wikimedia desde el entorno.
