@@ -559,6 +559,9 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 
 **25/12/2026, 09:32: punto del motor y Chaleco (Tony).** «Sí, añade el tipo «motor» con la M a la página. Chaleco una vez. Y seguramente me falten más preguntas que ya te iré dictando.» Publicado: tipo «motor», M sobre disco verde (color puesto por Claude); al elegirlo en un CheckPoint deja de ser paso obligado y conserva número y sitio. Chaleco queda 1 sola vez, como «Chaleco - V16» (nombre elegido por Claude): 19 preguntas y «Foto». La lista queda abierta: faltan preguntas por dictar.
 
+**25/12/2026, 09:38: hacia la v11 (Tony).** «Estoy hacia la mitad de configurar las zonas y subzonas y puntos. Pero quisiera hacer ya la v11.» Ha hecho una copia; seguirá modificando el mapa y quiere que lo veamos juntos. Pide repasar todo lo de la v11. Sin «adelante»: nada construido.
+- Propuesto por Claude, sin aprobar: el mapa no va dentro de la app ni al repositorio; la v11 trae un botón para importarlo desde el móvil, las veces que quiera.
+
 **Para probar (página de zonas):**
 - [ ] Se abre en el PC y en el móvil, con el mapa (23/12: en el móvil, sí; falta el PC)
 - [ ] Dibujar, estirar, girar y borrar zonas con el dedo (incluidos los 8 puntos del borde)
