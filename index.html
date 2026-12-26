@@ -69,6 +69,8 @@
   .tipos summary .dib { min-height: 0; padding: 6px 0; }
   label.fijar { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; color: #eef2f6; cursor: pointer; }
   label.fijar input { width: 24px; height: 24px; margin: 0; flex: none; }
+  .li.dentro { margin-left: 14px; width: calc(100% - 14px); }
+  .ojo { color: #ffd24a; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -781,8 +783,53 @@
       '<div class="nota">Lo que haces se va guardando solo en este navegador.</div>';
     $('panel').innerHTML = h;
   }
+  // con Exámenes fijada no se ofrecen subzonas: un toque sin querer creaba una
+  function sinSubBotones() { var ex = examen(); return !!ex && !ex.libre; }
+  var informe = false;
+  function panelInforme() {
+    var cuenta = {}, fuera = [], refs = 0, sinSitio = 0, celdas = [], i;
+    E.puntos.forEach(function (p) {
+      if (p.clase === 'nota') { refs++; return; }
+      if (p.lat == null) { sinSitio++; return; }
+      var k = p.ancla || duenoEn(p.lat, p.lng);
+      if (!k || !zona(k)) { fuera.push(p); return; }
+      var c = cuenta[k] || (cuenta[k] = { n: 0, c: 0, w: 0 });
+      c.n++; if (p.paso) c.c++; if (p.wpc) c.w++;
+    });
+    if (G) for (i = 0; i < G.due.length; i++) if (G.due[i]) celdas[G.due[i]] = (celdas[G.due[i]] || 0) + 1;
+    function km(z) { var k = G ? G.idz.indexOf(z.id) : -1; return k < 0 ? 0 : (celdas[k] || 0) * G.cel * G.cel / 1e6; }
+    function num(v) { return (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)).toString().replace('.', ','); }
+    function linea(c) { return c.n + (c.n === 1 ? ' punto · ' : ' puntos · ') + c.c + (c.c === 1 ? ' CheckPoint · ' : ' CheckPoints · ') + c.w + ' WPC'; }
+    var subs = subzonas().slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es', { numeric: true }); });
+    var medio = subs.map(km).sort(function (a, b) { return a - b; })[Math.floor(subs.length / 2)] || 0;
+    function fila(z, sub) {
+      var c = cuenta[z.id] || { n: 0, c: 0, w: 0 }, a = km(z), ojo = [];
+      if (!c.n) ojo.push('sin puntos');
+      if (sub && medio && a > medio * 8) ojo.push('mucho más grande que las demás');
+      if (!a) ojo.push('sin terreno');
+      return boton('verZ', '<b>' + esc(nombreZ(z)) + '</b><br><small>' + linea(c) + ' · ' + num(a) + ' km²</small>' + (ojo.length ? '<br><span class="ojo">⚠ ' + ojo.join(' · ') + '</span>' : ''), z.id, 'li' + (sub ? ' dentro' : ''));
+    }
+    function orden(z) { var i = cualPrevista(z); return i < 0 ? 7.5 : i; }
+    var h = boton('cerrarInforme', '← Todas las zonas') + '<h3>Informe de puntos</h3>';
+    var total = { n: 0, c: 0, w: 0 };
+    Object.keys(cuenta).forEach(function (k) { total.n += cuenta[k].n; total.c += cuenta[k].c; total.w += cuenta[k].w; });
+    fuera.forEach(function (p) { total.n++; if (p.paso) total.c++; if (p.wpc) total.w++; });
+    h += '<div class="nota">En total: ' + linea(total) + '. Puntos de referencia: ' + refs + '.' + (sinSitio ? ' Sin sitio: ' + sinSitio + '.' : '') + '<br>' +
+      (E.puntos.some(function (p) { return p.clase !== 'nota' && /^\s*bossa/i.test(p.nombre); }) ? 'Hay un punto «Bossa»: será el 1.' : '<span class="ojo">⚠ No hay ningún punto cuyo nombre empiece por «Bossa».</span>') + '<br>Toca una fila para verla en el mapa.</div>';
+    E.zonas.filter(function (z) { return z.tipo !== 'sub' && z.tipo !== 'critica'; }).sort(function (a, b) { return orden(a) - orden(b); }).forEach(function (z) {
+      if (z.tipo !== 'examen') { h += fila(z); return; }
+      var t = { n: 0, c: 0, w: 0 };
+      [z].concat(subs).forEach(function (w) { var c = cuenta[w.id]; if (c) { t.n += c.n; t.c += c.c; t.w += c.w; } });
+      var e = cuenta[z.id] || { n: 0, c: 0, w: 0 };
+      h += boton('verZ', '<b>' + esc(nombreZ(z)) + ', en total</b><br><small>' + linea(t) + '<br>Entre subzonas: ' + linea(e) + ' · ' + num(km(z)) + ' km²<br>Subzonas y críticas: ' + subs.length + '</small>', z.id, 'li');
+      h += subs.map(function (w) { return fila(w, true); }).join('');
+    });
+    h += '<h3>Fuera de las zonas (' + fuera.length + ')</h3>' + (fuera.length ? fuera.map(filaPunto).join('') : '<div class="nota">Ninguno.</div>');
+    return h;
+  }
   function panelZonas() {
     var z = zona(selZ), h = '';
+    if (informe && !selZ) return panelInforme();
     var quitar = selV == null ? '' : boton('quitarV', 'Quitar el punto marcado', '', 'li');
     var ayuda = '<div class="nota">En el mapa: toca la línea y sale un punto nuevo · arrastra un punto blanco para mover solo ese trozo · ✥ mueve todo.</div>';
     function casilla(w, que) { return '<label class="fijar"><input type="checkbox" id="zFija"' + (w.libre ? '' : ' checked') + '> ' + que + '</label>' + (w.libre ? '' : '<div class="nota">No se puede mover ni cambiar. Para hacerlo, quita la marca.</div>'); }
@@ -790,7 +837,7 @@
     if (z) {
       var sub = z.tipo === 'sub' || z.tipo === 'critica';
       h += boton('quitarSel', '← Todas las zonas') + '<h3>' + esc(nombreZ(z)) + '</h3>' + casilla(z, 'Zona fijada');
-      if (!z.libre) return h + (z.tipo === 'examen' ? boton('sub', '+ Subzona', '', 'li ok') + boton('critica', '+ Zona crítica', '', 'li') : '');
+      if (!z.libre) return h;
       h +=
         '<label>Nombre</label><input type="text" id="zNombre" value="' + esc(z.nombre) + '">' +
         '<label>Tipo</label><select id="zTipo">' + opciones(Object.keys(TIPOS).filter(function (k) { return sub ? (k === 'sub' || k === 'critica') : (k !== 'sub' && k !== 'critica' && (k !== 'examen' || z.tipo === 'examen' || !examen())); }).map(function (k) { return [k, TIPOS[k]]; }), z.tipo) + '</select>' +
@@ -806,7 +853,8 @@
     h += '<div class="nota">Mueve el mapa hasta el sitio y toca la zona: aparece en el centro.</div>';
     if (!E.area) h += boton('area', '+ Área AUTO <small>(límite de las clases)</small>', '', 'li ok');
     h += faltan.map(function (p) { return boton('prevista', '+ ' + esc(p[0]) + ' <small>(' + TIPOS[p[1]] + ')</small>', PREVISTAS.indexOf(p), 'li'); }).join('');
-    h += '<div class="fila">' + boton('sub', '+ Subzona') + boton('critica', '+ Crítica') + boton('otra', '+ Otra zona') + '</div>';
+    h += '<div class="fila">' + (sinSubBotones() ? '' : boton('sub', '+ Subzona') + boton('critica', '+ Crítica')) + boton('otra', '+ Otra zona') + '</div>';
+    if (E.zonas.length) h += boton('informe', 'Informe de puntos', '', 'li ok');
     Object.keys(E.falta).forEach(function (k) { var w = zona(k); if (w) h += '<div class="aviso">⚠ «' + esc(nombreZ(w)) + '» se quedó sin un CheckPoint. Marca uno nuevo.</div>'; });
     if (E.area) h += boton('selZ', 'Área AUTO <small>límite de las clases</small>', 'area', 'li');
     if (E.zonas.length) {
@@ -859,6 +907,12 @@
     otra: function () { nuevaZona('Zona nueva', 'normal'); },
     selZ: function (x) { selZ = x; selV = null; pintar(); panel(); var z = elegida(); mapa.panTo([z.lat, z.lng]); },
     area: crearArea,
+    informe: function () { informe = true; selZ = null; pintar(); panel(); $('panel').scrollTop = 0; },
+    cerrarInforme: function () { informe = false; panel(); },
+    verZ: function (x) {
+      selZ = x; selV = null; selP = null; pintar(); panel(); $('panel').scrollTop = 0;
+      var an = anillosDe(zona(x)); if (an.length) mapa.fitBounds(L.latLngBounds([].concat.apply([], an)).pad(.15), { maxZoom: 16 });
+    },
     quitarV: function () {
       var z = elegida(), l = z && lineaDe(z);
       if (!l || selV == null) return;
@@ -930,7 +984,7 @@
   $('tZonas').onclick = function () { pulsarPestana('zonas'); };
   $('tPuntos').onclick = function () { pulsarPestana('puntos'); };
   $('tArchivo').onclick = function () { pulsarPestana('archivo'); };
-  function pulsarPestana(n) { if (pest === n && $('panel').className !== 'cerrado') { $('panel').className = 'cerrado'; mapa.invalidateSize(); return; } irA(n); }
+  function pulsarPestana(n) { informe = false; if (pest === n && $('panel').className !== 'cerrado') { $('panel').className = 'cerrado'; mapa.invalidateSize(); return; } irA(n); }
   $('bDeshacer').onclick = function () {
     if (!historia.length) return;
     E = JSON.parse(historia.pop()); $('bDeshacer').disabled = !historia.length;
