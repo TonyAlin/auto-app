@@ -83,6 +83,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
+- **Fijar zonas** (anotado, no hacer de momento): una casilla junto al nombre; fijada, no se mueve ni se cambia hasta desfijarla. Valdría también para la app. Los puntos preocupan menos.
+- Cambiar el mapa desde la app: ¿un botón que lleve a la página y guarde solo en la app? Valorado el 26/12; sin decidir.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
 - Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, qué CheckPoints y ejercicios son WPC, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
 - Tiempo: fuera de momento. Era MET Norway, con condiciones sin aceptar (https://api.met.no/doc/TermsOfService), citando la fuente.

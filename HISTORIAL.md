@@ -682,3 +682,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **25/12/2026, 23:37:** Tony confirma en el móvil «las 3»: línea de Exámenes ajustada, Área AUTO creada y archivo de la página guardado y recibido en el correo.
 
 **25/12/2026, 23:50:** Tony: «No me has incluido los WPC Watpoint. Y me gustsria que los checkpoint tuvieran forma heptagono mismo color que ahora y un símbolo de check en medio salvo que coincida con una de las señales y los WPC heptagono color amarillo y una símbolo de W negra en medio tapando la señal o el checkpoint si lo hubiera hasta que se de por cumplimentado el nivel 3». Hecho en la página; probado en ordenador. En la app, con la próxima versión (sin «adelante»).
+
+**26/12/2026, 10:14:** Tony: «Está funcionando bastante bien todo». Para anotar, «no para cambiarlo de momento»: al pasar por encima mueve zonas sin querer; idea de una casilla que las deje fijadas. Y pide valorar, sin hacer nada, que la app lleve a la página para las modificaciones y que lo grabado quede en la app.
