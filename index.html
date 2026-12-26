@@ -67,6 +67,8 @@
   .rejilla.texto button { min-height: 44px; justify-content: center; }
   .dib { display: flex; align-items: center; justify-content: center; min-height: 52px; }
   .tipos summary .dib { min-height: 0; padding: 6px 0; }
+  label.fijar { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; color: #eef2f6; cursor: pointer; }
+  label.fijar input { width: 24px; height: 24px; margin: 0; flex: none; }
 </style>
 </head>
 <body>
@@ -399,7 +401,7 @@
   // el letrero se arrastra con el dedo; se guarda cuánto se ha apartado de su sitio
   function letrero(z, c, arriba) {
     var r = z.rot || [0, 0];
-    var m = L.marker([c.lat + r[0], c.lng + r[1]], { draggable: true, autoPan: true, zIndexOffset: -100,
+    var m = L.marker([c.lat + r[0], c.lng + r[1]], { draggable: !!z.libre, autoPan: true, zIndexOffset: -100,
       icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="rot' + (arriba ? ' arriba' : '') + (z.tipo === 'sub' || z.tipo === 'critica' ? ' sub' : '') + '">' + esc(nombreZ(z)) + '</div>' }) }).addTo(cZonas);
     m.on('click', function (e) { if (poniendo) { ponerPunto(e.latlng); return; } selZ = z.id; selP = null; irA('zonas'); });
     m.on('dragend', function () { anotar(); var p = m.getLatLng(); z.rot = [p.lat - c.lat, p.lng - c.lng]; guardarLocal(); });
@@ -629,14 +631,14 @@
     while (corto.length > 18 && tol < 3000) { var m = Math.floor(h.length / 2); corto = simplificar(h.slice(0, m + 1), tol).concat(simplificar(h.slice(m).concat([h[0]]), tol).slice(1, -1)); tol *= 1.4; }
     // los que quedan muy juntos sobran
     corto = corto.filter(function (p, i) { if (!i) return true; var a = corto[i - 1]; return Math.hypot(p[0] - a[0], p[1] - a[1]) > 1200; });
-    anotar(); E.area = { pts: corto.map(function (p) { return redondo(LL(p[0], p[1])); }) }; centrar(E.area); selZ = 'area'; selP = null; selV = null; cambio();
+    anotar(); E.area = { libre: true, pts: corto.map(function (p) { return redondo(LL(p[0], p[1])); }) }; centrar(E.area); selZ = 'area'; selP = null; selV = null; cambio();
     mapa.fitBounds(L.latLngBounds(E.area.pts).pad(.05));
   }
   function contornoOvalo(z) { var o = ovalo(z), l = []; for (var t = 0; t < 64; t++) { var p = puntoOvalo(o, t * Math.PI / 32, 1); l.push(LL(p[0], p[1])); } return l; }
   function pintarAsas() {
     cAsas.clearLayers();
     var z = pest === 'zonas' ? elegida() : null;
-    if (!z || poniendo) return;
+    if (!z || !z.libre || poniendo) return;
     if (porPuntos(z)) { asasLinea(z); return; }
     var guia = L.polygon(contornoOvalo(z), { color: '#111', weight: 1.5, dashArray: '4 5', fill: false, interactive: false }).addTo(cAsas);
     var asas = {};
@@ -721,7 +723,7 @@
     anotar();
     var b = mapa.getBounds(), c = mapa.getCenter(), ancho = mapa.distance([c.lat, b.getWest()], [c.lat, b.getEast()]);
     var a = Math.max(100, ancho * (tipo === 'examen' ? .3 : (sub ? .2 : .16)));
-    var z = { id: id('z'), num: '', nombre: nombre, tipo: tipo, lat: c.lat, lng: c.lng, a: a, b: a * .7, ang: 0 };
+    var z = { id: id('z'), libre: true, num: '', nombre: nombre, tipo: tipo, lat: c.lat, lng: c.lng, a: a, b: a * .7, ang: 0 };
     E.zonas.push(z);
     if (E.numerado) z.num = siguienteNum(sub);
     selZ = z.id; selP = null; cambio();
@@ -783,10 +785,13 @@
     var z = zona(selZ), h = '';
     var quitar = selV == null ? '' : boton('quitarV', 'Quitar el punto marcado', '', 'li');
     var ayuda = '<div class="nota">En el mapa: toca la línea y sale un punto nuevo · arrastra un punto blanco para mover solo ese trozo · ✥ mueve todo.</div>';
-    if (selZ === 'area' && E.area) return boton('quitarSel', '← Todas las zonas') + '<h3>Área AUTO</h3><div class="nota">Es el límite de las clases. No es una zona: no tiene número ni terreno.</div>' + ayuda + quitar + boton('borrarArea', 'Borrar el Área AUTO', '', 'li rojo');
+    function casilla(w, que) { return '<label class="fijar"><input type="checkbox" id="zFija"' + (w.libre ? '' : ' checked') + '> ' + que + '</label>' + (w.libre ? '' : '<div class="nota">No se puede mover ni cambiar. Para hacerlo, quita la marca.</div>'); }
+    if (selZ === 'area' && E.area) return boton('quitarSel', '← Todas las zonas') + '<h3>Área AUTO</h3>' + casilla(E.area, 'Área fijada') + '<div class="nota">Es el límite de las clases. No es una zona: no tiene número ni terreno.</div>' + (E.area.libre ? ayuda + quitar + boton('borrarArea', 'Borrar el Área AUTO', '', 'li rojo') : '');
     if (z) {
       var sub = z.tipo === 'sub' || z.tipo === 'critica';
-      h += boton('quitarSel', '← Todas las zonas') + '<h3>' + esc(nombreZ(z)) + '</h3>' +
+      h += boton('quitarSel', '← Todas las zonas') + '<h3>' + esc(nombreZ(z)) + '</h3>' + casilla(z, 'Zona fijada');
+      if (!z.libre) return h + (z.tipo === 'examen' ? boton('sub', '+ Subzona', '', 'li ok') + boton('critica', '+ Zona crítica', '', 'li') : '');
+      h +=
         '<label>Nombre</label><input type="text" id="zNombre" value="' + esc(z.nombre) + '">' +
         '<label>Tipo</label><select id="zTipo">' + opciones(Object.keys(TIPOS).filter(function (k) { return sub ? (k === 'sub' || k === 'critica') : (k !== 'sub' && k !== 'critica' && (k !== 'examen' || z.tipo === 'examen' || !examen())); }).map(function (k) { return [k, TIPOS[k]]; }), z.tipo) + '</select>' +
         (E.numerado ? '<label>Número</label><input type="text" id="zNum" inputmode="decimal" value="' + esc(z.num) + '">' : '');
@@ -910,6 +915,7 @@
   });
   $('panel').addEventListener('change', function (e) {
     var z = zona(selZ), p = punto(selP), v = e.target.value.trim(), k = e.target.id;
+    if (k === 'zFija') { var w = elegida(); if (w) { if (e.target.checked) delete w.libre; else w.libre = true; selV = null; guardarLocal(); pintar(); panel(); } return; }
     if (z && k === 'zNombre') { anotar(); z.nombre = v || z.nombre; cambio(); }
     else if (z && k === 'zTipo') { anotar(); z.tipo = v; cambio(); }
     else if (z && k === 'zNum') {
