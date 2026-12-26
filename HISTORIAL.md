@@ -688,3 +688,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **26/12/2026, 10:25:** Tony: «solamente implementaremos la parte de fijar las zonas, y eso lo podemos hacer ya». Hecho en la página, probado en ordenador. Modificar desde la app, «anotado como pendiente», con la idea de «Toca y habla» en esa pantalla. CheckPoints de las zonas que no son de examen: «solo van a tener 4, 6 o 10». Idea de niveles desde el 4, «solamente anotarlo»; la va a hablar en el chat.
 
 **27/12/2026, 00:12:** Tony: «Creo que he acabado con las zonas y los puntos de todas las zonas». Para contarlos antes de numerar: «Más facil sería si me hace un report en pantalla. O pasarle la copia a chat». Ve una «Subzona 36» que no le suena: grande, ocupa casi todo Exámenes. Propuesto, sin «adelante»: informe en pantalla y esconder «+ Subzona» con Exámenes fijada.
+
+**27/12/2026, 00:15:** Tony: «adelante con el informe y esconde esos botones. No quiero borrar subzona 36 sin tenerlo claro». Hecho en la página y probado en ordenador.

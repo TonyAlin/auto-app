@@ -24,7 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido» y sin numerar.
-- Tony sigue poniendo CheckPoints en las demás zonas. La página se numera cuando él diga que está todo.
+- Zonas y puntos, «creo que he acabado» (45 zonas). Falta revisar con el informe y numerar. Sin decidir: «Subzona 36», grande, sobre Exámenes; Tony no la borra hasta tenerlo claro.
 - **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
@@ -54,7 +54,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Las dictadas con «Toca y habla» se llaman «puntos de referencia». «CheckPoint» es el paso obligado (morado).
 
 **Página de zonas**
-- Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. **Zonas y Área fijadas:** con la casilla marcada no se mueven ni cambian; vienen marcadas, y las nuevas salen sin marcar. Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
+- Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. **Zonas y Área fijadas:** con la casilla marcada no se mueven ni cambian; vienen marcadas, y las nuevas salen sin marcar. Con Exámenes fijada no salen «+ Subzona» ni «+ Crítica». **Informe de puntos** (en Zonas): puntos, CheckPoints, WPC y km² de cada zona y subzona. Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
 - Numeración: el 1 es Bossa y sigue el más cercano, zona por zona (1 Ermua-Eibar, 2 Glorietas de Durango, 3 Eibar-Azkarate, 4 Puerto Viejo, 5 Exámenes, 6 Elgeta, 7 Markina, 8 Mendaro-Deba y Urretxu la última). Nunca se renumera; lo nuevo sigue la cuenta.
 - Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado. **CheckPoint:** heptágono morado con un check; si lleva señal, se ve la señal con halo morado. **WPC:** marca aparte sobre cualquier punto; heptágono amarillo con W negra que tapa la señal o el CheckPoint hasta cumplir el nivel 3.
 
@@ -125,6 +125,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - [ ] Clase (puntos del GPS, mapa, «Volver a la clase»), estacionamientos, selector de alumnos, «No apto»
 
 **Página de zonas**
+- [ ] Informe de puntos (probado solo en ordenador)
 - [ ] Zona fijada y Área fijada (probado solo en ordenador)
 - [ ] CheckPoint en heptágono y marcar WPC (probado solo en ordenador)
 - [ ] Señales nuevas y desplegable con dibujos (probado solo en ordenador)
