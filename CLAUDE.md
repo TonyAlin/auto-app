@@ -54,7 +54,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Las dictadas con «Toca y habla» se llaman «puntos de referencia». «CheckPoint» es el paso obligado (morado).
 
 **Página de zonas**
-- Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
+- Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. **Zonas y Área fijadas:** con la casilla marcada no se mueven ni cambian; vienen marcadas, y las nuevas salen sin marcar. Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
 - Numeración: el 1 es Bossa y sigue el más cercano, zona por zona (1 Ermua-Eibar, 2 Glorietas de Durango, 3 Eibar-Azkarate, 4 Puerto Viejo, 5 Exámenes, 6 Elgeta, 7 Markina, 8 Mendaro-Deba y Urretxu la última). Nunca se renumera; lo nuevo sigue la cuenta.
 - Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado. **CheckPoint:** heptágono morado con un check; si lleva señal, se ve la señal con halo morado. **WPC:** marca aparte sobre cualquier punto; heptágono amarillo con W negra que tapa la señal o el CheckPoint hasta cumplir el nivel 3.
 
@@ -71,8 +71,9 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Nivel 1: cumplir Ermua-Eibar; despeja esa zona.
 - Nivel 2: cumplir Glorietas; despeja la 2 y la 1 aunque no se hubiera hecho.
 - Nivel 3: cumplir Eibar-Azkarate más los WPC (CheckPoints y ejercicios especiales, por determinar; al alcanzar el nivel pasan a ser normales). Despeja del todo solo las zonas 1, 2 y 3. Sirve para valorar el pronóstico de horas. En Exámenes, lo no recorrido sigue muy denso (subzonas incluidas) y lo recorrido, densidad media; no se dan por hechas esas clases.
-- Nivel 4 en adelante, sin decidir. Los estacionamientos no destapan mapa.
+- Nivel 4 en adelante, ver «Sin decidir». Los estacionamientos no destapan mapa.
 - «Clases extra» (Elgeta; Eibar-Arrate-Markina): destapan, no suben nivel. Zonas críticas: paso obligado y cuentan como nivel. Glorietas: avisar «mejorar entradas» con el motivo.
+- Zonas que no son de examen: solo 4, 6 o 10 CheckPoints, para trazar las rutas de paso que despejan la zona y suben nivel.
 - La jaula como punto sirve para validar zona; los estacionamientos no.
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.
@@ -83,8 +84,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
-- **Fijar zonas** (anotado, no hacer de momento): una casilla junto al nombre; fijada, no se mueve ni se cambia hasta desfijarla. Valdría también para la app. Los puntos preocupan menos.
-- Cambiar el mapa desde la app: ¿un botón que lleve a la página y guarde solo en la app? Valorado el 26/12; sin decidir.
+- Cambiar el mapa desde la app: pendiente, no de momento. Idea de Tony: en la pantalla de modificar el mapa, el botón «Toca y habla» para poner CheckPoints, que habrá que nombrar y clasificar.
+- **Niveles del 4 en adelante (idea, 26/12, a valorar en el chat):** cada logro sube 1 sobre el que se tenga, en cualquier orden y sin exigir los anteriores. Aparcar en batería (4) y luego en línea (5), en cualquier sitio; diagonal, +1; cumplimentar una zona, +1 (Elgeta, Puerto Viejo, Mendaro-Deba…). Si en una clase se hacen las 2 cosas, +2.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
 - Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, qué CheckPoints y ejercicios son WPC, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
 - Tiempo: fuera de momento. Era MET Norway, con condiciones sin aceptar (https://api.met.no/doc/TermsOfService), citando la fuente.
@@ -124,6 +125,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - [ ] Clase (puntos del GPS, mapa, «Volver a la clase»), estacionamientos, selector de alumnos, «No apto»
 
 **Página de zonas**
+- [ ] Zona fijada y Área fijada (probado solo en ordenador)
 - [ ] CheckPoint en heptágono y marcar WPC (probado solo en ordenador)
 - [ ] Señales nuevas y desplegable con dibujos (probado solo en ordenador)
 - [x] Exámenes: ajustar la línea por puntos; Área AUTO creada (hecho en el móvil, 25/12)
