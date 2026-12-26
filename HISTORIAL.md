@@ -690,3 +690,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 00:12:** Tony: «Creo que he acabado con las zonas y los puntos de todas las zonas». Para contarlos antes de numerar: «Más facil sería si me hace un report en pantalla. O pasarle la copia a chat». Ve una «Subzona 36» que no le suena: grande, ocupa casi todo Exámenes. Propuesto, sin «adelante»: informe en pantalla y esconder «+ Subzona» con Exámenes fijada.
 
 **27/12/2026, 00:15:** Tony: «adelante con el informe y esconde esos botones. No quiero borrar subzona 36 sin tenerlo claro». Hecho en la página y probado en ordenador.
+
+**27/12/2026, 00:25:** Tony enseña el informe en el móvil: 218 puntos, 200 CheckPoints, 9 WPC, 0 puntos de referencia, 0 fuera de zona, con «Bossa». Ermua-Eibar 9, Glorietas 6, Markina 4, Mendaro-Deba 4, Urretxu 4. «El informe es en pantalla asi que no te lo puedo pasar». Propuesto «Copiar informe», sin «adelante».

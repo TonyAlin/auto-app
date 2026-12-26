@@ -24,7 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido» y sin numerar.
-- Zonas y puntos, «creo que he acabado» (45 zonas). Falta revisar con el informe y numerar. Sin decidir: «Subzona 36», grande, sobre Exámenes; Tony no la borra hasta tenerlo claro.
+- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Falta revisar y numerar. «Subzona 36» (grande, sobre Exámenes): sin confirmar si la ha borrado.
 - **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
@@ -125,7 +125,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - [ ] Clase (puntos del GPS, mapa, «Volver a la clase»), estacionamientos, selector de alumnos, «No apto»
 
 **Página de zonas**
-- [ ] Informe de puntos (probado solo en ordenador)
+- [x] Informe de puntos (visto en el móvil, 27/12)
 - [ ] Zona fijada y Área fijada (probado solo en ordenador)
 - [ ] CheckPoint en heptágono y marcar WPC (probado solo en ordenador)
 - [ ] Señales nuevas y desplegable con dibujos (probado solo en ordenador)
