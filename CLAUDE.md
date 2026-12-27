@@ -24,7 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
-- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Falta poner nombres a los puntos y guardar archivo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
+- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Falta guardar archivo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
@@ -130,7 +130,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 **Página de zonas**
 - [x] Informe de puntos (visto en el móvil, 27/12)
-- [ ] Botón «Poner nombres a los puntos»: copia descargada y cifras iguales (probado solo en ordenador)
+- [x] Nombres de los puntos puestos, cifras iguales (218, 200, 9; en el móvil, 27/12)
+- [ ] Guardar archivo con los nombres y que llegue al correo
 - [ ] «+ Otra zona» hace subzonas; «Copiar informe» (probado solo en ordenador)
 - [ ] Zona fijada y Área fijada (probado solo en ordenador)
 - [ ] CheckPoint en heptágono y marcar WPC (probado solo en ordenador)
