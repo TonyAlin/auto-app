@@ -62,14 +62,14 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **En la clase:** botones «Glorieta» e «Intersección» (muy despacio, muy deprisa, sin ceder el paso); «Clase de valoración»; pronóstico de horas, se guarda 1 vez y no se cambia. «Simulacro de examen» y «Agenda», en construcción.
 
 ## Pendiente de implementar en la v13 (sin «adelante»; detalle debajo)
-Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
+Antes, Tony completa la lista única de ejercicios y sus puntos.
 - [ ] Todo lo de la v12 (ya fabricado en la v12-12, sin instalar).
 - [ ] Zona cumplida por todos sus CheckPoints (la 3, además todos los WPC de Exámenes), a 10 m; la 3 da la 2 y la 1, y la 2 da la 1.
 - [ ] Puerto Viejo por sentidos.
 - [ ] Carretera recorrida limpia.
 - [ ] Nubes elegidas (muy densa A, media B, blancas C) y rayos pequeños, a la medida.
 - [ ] Corona en sus 4 estados; aptos de antes, sin nubes.
-- [ ] Exámenes con la regla provisional; la subzona habilitada, despejada.
+- [ ] Habilidades: subzonas y resto de Exámenes, ejercicios, MAL y anotar en clase (ver «Habilidades»).
 - [ ] Clic para ver u ocultar las nubes, por alumno.
 - [ ] Habilitar a mano (alumnos en curso): zonas, subzonas de Exámenes, Puerto Viejo sentido Azkoitia y clases de batería, línea y diagonal.
 - [ ] Alumno patrón, en la pantalla de Alumnos.
@@ -79,7 +79,7 @@ Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
 
 - [ ] Pregunta de examen «Nube de distancia» pasa a **«Distancia frontal»**, conservando lo ya marcado.
 
-**Sin decidir para la v13:** condición de cada subzona (hasta entonces, a mano: propuesta de Claude, sin aprobar) y ejercicios.
+**Sin decidir para la v13:** lista única de ejercicios y sus puntos; qué hacer con los ejercicios de los alumnos en curso.
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está.
 
 ## Decidido, sin construir
@@ -95,18 +95,21 @@ Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
 - **Clic de nubes:** por alumno, siempre disponible; muestra u oculta las nubes sin cambiar lo hecho.
 - **Nubes blancas (Tony):** restos de una tormenta que ya ha pasado, blancos y grisáceos, que no cubren todo; medio tapan y dejan ver el mapa en algunos sitios, y se ve su forma.
 - **Nubes elegidas (27/12, «Me gusta esa»):** muy densa **A**, media **B**, blancas **C** de `nubes.html` (ahí están los colores y opacidades).
-- **Exámenes, provisional:** nube muy densa; por donde se pasa en práctica se abre. La subzona habilitada se despeja entera. Un rayo pequeño sobre cada subzona sin habilitar.
+- **Exámenes:** ver «Habilidades». La subzona habilitada se despeja entera; un rayo pequeño sobre cada subzona sin habilitar; por donde se pasa en práctica se abre.
 - **Rayos, aprobados en la muestra** («así me gusta el rayo»): pequeños, a la medida de la zona que cubren.
-- **Pendiente, sin decidir:** Exámenes (se verá con las habilidades, incluido si al ser apto se despeja sola) y la condición de cada subzona.
 
-**Habilidades (AUT0008-C, 27/12; para la v13; «No construyas nada». Con choques y dudas preguntados)**
-- **Subzona de Exámenes, se despeja con:** 70 % de sus CheckPoints (hacia arriba); cada ejercicio de la subzona enseñado y repetido otro día, donde sea (las preguntas no cuentan); ninguno en «mal» (salvo lo de MAL). Sin las 2 primeras, nube muy densa con rayo.
-- **Resto de Exámenes:** media con 40 % de ejercicios enseñados y 40 % de CheckPoints. Blanca con 80 % de ejercicios (cada uno ≥50 % de bien) y 60 % de CheckPoints, o si faltan menos de 5 días hábiles para el examen. Despejada con 90 % de ejercicios (cada uno ≥70 %), 80 % de CheckPoints y todas las preguntas enseñadas (sin repaso).
-- **MAL:** nubla 3 subzonas con ese ejercicio (la del fallo y 2 al azar; si hay menos, todas); nube media, o blanca si el ejercicio ya cumple el porcentaje. Señal roja (no rayo) sobre el punto y «repetir» en pendientes. Se recupera con un «bien».
-- **Ejercicios:** primero enseñanza, luego bien o mal. El % de bien cuenta desde 3 repeticiones. «Dominado» (confirmación sí/no) lo quita de pendientes; vuelve solo si sale mal, también en simulacro. Al cambiar de fase las cuentas empiezan de cero; las nubes se quedan.
-- **Anotar en clase:** al entrar en una subzona salen sus ejercicios con BIEN y MAL mientras se esté dentro; sin tocar, no se anota. Si no lo tenía, queda enseñado; otro día, repetición. Botón «Otro» (propuesta sin confirmar).
-- **Aptos:** ser apto no despeja el mapa (choca con lo anterior, preguntado). Sigue el botón de nubes.
-- **Sin decidir:** lista única de ejercicios y puntos que faltan; alumnos en curso sin historial; 50 o 70 % para la nube blanca tras un «mal».
+**Habilidades (AUT0008-C, 27/12; para la v13; sin construir)**
+- **Subzona de Exámenes, se despeja con:** 70 % de sus CheckPoints, hacia arriba (con 3 o menos, todos); cada ejercicio de la subzona enseñado y repetido otro día, donde sea (las preguntas no cuentan); ninguno en «mal» (salvo lo de MAL). Sin las 2 primeras, nube muy densa con rayo.
+- **Resto de Exámenes** (% sobre toda la zona: todos sus CheckPoints y ejercicios): antes, nube muy densa. Media con 40 % de ejercicios enseñados y 40 % de CheckPoints. Blanca con 80 % de ejercicios (cada uno ≥50 % de bien) y 60 % de CheckPoints, o si faltan 6 días hábiles (lunes a viernes; sin festivos) para el examen. Despejada con 90 % de ejercicios (cada uno ≥70 %), 80 % de CheckPoints y todas las preguntas enseñadas (sin repaso).
+- **MAL** (el último intento): nubla solo 3 subzonas con ese ejercicio, la del fallo y 2 al azar (si fue fuera de subzonas, 3 al azar). Nube blanca si el ejercicio tiene ≥50 % de bien; si no, media. Señal roja sobre los puntos de ese ejercicio en las 3, y «repetir» en pendientes. Se recupera con un «bien». La corona puede volver atrás si se baja de 10 subzonas.
+- **Ejercicios:** primero enseñanza (no cuenta en el %), luego bien o mal. Con menos de 3 repeticiones (en todo el curso) no cuenta como cumplido para nube blanca ni despejada; sí para subzonas y nube media. «Dominado» (confirmación sí/no) lo quita de pendientes y cuenta como 100 % en cualquier fase; un «mal» lo quita, también en simulacro (cuando se construya).
+- **Estacionamientos:** el primer intento es enseñanza. Siguen el 50 % en circulación y el 80 % en examen con «necesita practicar». Las nubes van aparte (50 % blanca, 70 % despejada).
+- **Cambio de fase:** solo se pone a cero el % de bien o mal. CheckPoints, enseñado, repetido, repeticiones y Dominado se quedan. Las nubes, como estaban.
+- **Anotar en clase:** al entrar en una subzona salen sus ejercicios con BIEN y MAL, y siguen hasta entrar en otra. Sin tocar, no se anota. Si no lo tenía, queda enseñado; otro día, repetición. Botón **«Otro»** junto a ellos: abre la lista completa para marcar uno sin botón allí.
+- **Preguntas:** el aviso, 6 días hábiles antes (hoy son 5 naturales).
+- **Aptos:** los de hoy, sin ninguna nube. Quien apruebe desde ahora pierde la corona; zonas y subzonas no cumplidas, también de Exámenes, siguen nubladas; el botón las oculta.
+- **Alumnos en curso:** sigue lo de habilitar a mano. Qué hacer con sus ejercicios, más adelante.
+- **Pendiente:** la lista única de ejercicios y sus puntos.
 
 **Reglas antiguas, anuladas (27/12):** práctica superada con 50 % y «bien», niebla ligera de la zona a medias, clases extra que destapan y zonas críticas como paso obligado. «Se verá con las habilidades».
 - Siguen: cada zona y subzona, mínimo 1 CheckPoint; estacionamientos en cualquier sitio, marcados en el mapa de cada alumno con la suma de sus clases.
@@ -118,7 +121,6 @@ Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
 - Se ve en la pantalla de Alumnos, con el resto de los alumnos.
 - Los alumnos de prueba no cuentan para nada: ni tiempos, ni recorridos, ni habilidades.
 - De los alumnos en curso cuentan solo los recorridos y clases nuevos, a partir del 27/12; nada anterior. Cuenta todo lo nuevo (tiempo dentro, kilómetros, estacionamientos) **menos las «horas hasta habilitar»**, que salen solo de los alumnos que empiecen desde cero.
-- **Sin cerrar (lo decide Tony):** condición para habilitar cada subzona (hay tiempo: tiene unos días antes de retomar las clases).
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.
 
@@ -128,7 +130,6 @@ Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
-- Valorando que todos los ejercicios se evalúen como los estacionamientos (AUT0008-C, 27/12).
 - **Editar el mapa en la app** (quiere, 27/12; sin «adelante» ni versión): que la app haga lo mismo que la página con zonas y puntos, y poder volver a la web si hay mucho trabajo. Idea suya aparte: «Toca y habla» en esa pantalla para poner CheckPoints.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
 - Qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
