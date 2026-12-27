@@ -750,3 +750,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 21:41:** Tony: «Apunta para la v13 que donde decimos niebla ahora son nubes de tormenta».
 
 **27/12/2026, 21:56:** Desde AUT0008-C: «Quiero balorar que todos los ejercicios se evalúen igual que los estacionamientos» (6 preguntas; solo responder). «Para anotar, sin construir: «Nube de distancia» pasa a «Distancia frontal»».
+
+**27/12/2026, 23:23:** «AUT0008-C, 27/12. Decisiones de habilidades para la v13. No construyas nada: dime pegas, dudas y lo que choque con lo que ya hay»: subzonas de Exámenes (70 % de CheckPoints, ejercicios enseñados y repetidos otro día, ninguno en mal); resto de Exámenes (media 40/40; blanca 80/60 o menos de 5 días hábiles; despejada 90/80 y preguntas enseñadas); MAL nubla 3 subzonas; enseñanza y bien o mal, porcentaje desde 3 repeticiones, «Dominado»; anotar en clase al entrar en la subzona; «Ser apto no despeja el mapa». Sin decidir: lista de ejercicios, alumnos en curso sin historial, 50 o 70 % tras un mal.

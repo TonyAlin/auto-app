@@ -99,6 +99,15 @@ Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
 - **Rayos, aprobados en la muestra** («así me gusta el rayo»): pequeños, a la medida de la zona que cubren.
 - **Pendiente, sin decidir:** Exámenes (se verá con las habilidades, incluido si al ser apto se despeja sola) y la condición de cada subzona.
 
+**Habilidades (AUT0008-C, 27/12; para la v13; «No construyas nada». Con choques y dudas preguntados)**
+- **Subzona de Exámenes, se despeja con:** 70 % de sus CheckPoints (hacia arriba); cada ejercicio de la subzona enseñado y repetido otro día, donde sea (las preguntas no cuentan); ninguno en «mal» (salvo lo de MAL). Sin las 2 primeras, nube muy densa con rayo.
+- **Resto de Exámenes:** media con 40 % de ejercicios enseñados y 40 % de CheckPoints. Blanca con 80 % de ejercicios (cada uno ≥50 % de bien) y 60 % de CheckPoints, o si faltan menos de 5 días hábiles para el examen. Despejada con 90 % de ejercicios (cada uno ≥70 %), 80 % de CheckPoints y todas las preguntas enseñadas (sin repaso).
+- **MAL:** nubla 3 subzonas con ese ejercicio (la del fallo y 2 al azar; si hay menos, todas); nube media, o blanca si el ejercicio ya cumple el porcentaje. Señal roja (no rayo) sobre el punto y «repetir» en pendientes. Se recupera con un «bien».
+- **Ejercicios:** primero enseñanza, luego bien o mal. El % de bien cuenta desde 3 repeticiones. «Dominado» (confirmación sí/no) lo quita de pendientes; vuelve solo si sale mal, también en simulacro. Al cambiar de fase las cuentas empiezan de cero; las nubes se quedan.
+- **Anotar en clase:** al entrar en una subzona salen sus ejercicios con BIEN y MAL mientras se esté dentro; sin tocar, no se anota. Si no lo tenía, queda enseñado; otro día, repetición. Botón «Otro» (propuesta sin confirmar).
+- **Aptos:** ser apto no despeja el mapa (choca con lo anterior, preguntado). Sigue el botón de nubes.
+- **Sin decidir:** lista única de ejercicios y puntos que faltan; alumnos en curso sin historial; 50 o 70 % para la nube blanca tras un «mal».
+
 **Reglas antiguas, anuladas (27/12):** práctica superada con 50 % y «bien», niebla ligera de la zona a medias, clases extra que destapan y zonas críticas como paso obligado. «Se verá con las habilidades».
 - Siguen: cada zona y subzona, mínimo 1 CheckPoint; estacionamientos en cualquier sitio, marcados en el mapa de cada alumno con la suma de sus clases.
 
