@@ -772,3 +772,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 00:44:** duda 4 (Intersección): Tony: «Cuenta para uno» (al marcar BIEN o MAL se elige stop izquierda, derecha, doble o ceda).
 
 **28/12/2026, 00:45:** duda 5 (ejercicios de los alumnos en curso): Tony: «Marcarlos a mano».
+
+**28/12/2026, 00:47:** Tony: «adelante con la v13».
