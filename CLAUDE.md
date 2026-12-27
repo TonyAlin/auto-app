@@ -77,6 +77,8 @@ Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
 
 - [ ] **Nombre:** donde se decía «niebla», ahora son **«nubes de tormenta»** (también en los textos de la app).
 
+- [ ] Pregunta de examen «Nube de distancia» pasa a **«Distancia frontal»**, conservando lo ya marcado.
+
 **Sin decidir para la v13:** condición de cada subzona (hasta entonces, a mano: propuesta de Claude, sin aprobar) y ejercicios.
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está.
 
@@ -117,6 +119,7 @@ Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
+- Valorando que todos los ejercicios se evalúen como los estacionamientos (AUT0008-C, 27/12).
 - **Editar el mapa en la app** (quiere, 27/12; sin «adelante» ni versión): que la app haga lo mismo que la página con zonas y puntos, y poder volver a la web si hay mucho trabajo. Idea suya aparte: «Toca y habla» en esa pantalla para poner CheckPoints.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
 - Qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.

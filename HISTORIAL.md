@@ -748,3 +748,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 20:47:** Tony: «Valen todos los WPC de la zona de Exámenes, sean los que sean (puede que hoy coincida con 9). Para cumplir la zona 3 hay que pasar por sus CheckPoints y por esos WPC. Al cumplir la zona 3 se destapa la parte de los WPC, porque debajo hay CheckPoints y ejercicios». Pide la lista de lo que incluye la v12 y si las nubes A, B y C son muy densa, media y ligera.
 
 **27/12/2026, 21:41:** Tony: «Apunta para la v13 que donde decimos niebla ahora son nubes de tormenta».
+
+**27/12/2026, 21:56:** Desde AUT0008-C: «Quiero balorar que todos los ejercicios se evalúen igual que los estacionamientos» (6 preguntas; solo responder). «Para anotar, sin construir: «Nube de distancia» pasa a «Distancia frontal»».
