@@ -118,7 +118,32 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function zona(i) { return E.zonas.filter(function (z) { return z.id === i; })[0] || null; }
   function punto(i) { return E.puntos.filter(function (p) { return p.id === i; })[0] || null; }
-  function subzonas() { return E.zonas.filter(function (z) { return z.tipo === 'sub' || z.tipo === 'critica'; }); }
+  function esSub(z) { return z.tipo === 'sub' || z.tipo === 'critica'; }
+  function padreDe(z) { if (!esSub(z)) return null; var p = z.padre ? zona(z.padre) : null; return p && !esSub(p) ? p : examen(); }
+  function hijos(p) { return p ? E.zonas.filter(function (w) { return esSub(w) && padreDe(w) === p; }) : []; }
+  function subzonas() { return hijos(examen()); }   // las de exámenes
+  function nombreSub() { var n = 0, l; do { l = 'Subzona ' + (++n); } while (E.zonas.some(function (w) { return w.nombre === l; })); return l; }
+  // las hechas con «+ Otra zona»: si caen casi enteras dentro de otra más grande, son subzonas suyas
+  function parteDentro(o, w) {
+    var d = 0, n = 0;
+    for (var t = 0; t < 12; t++) [.35, .75].forEach(function (r) { var p = puntoOvalo(o, t * Math.PI / 6, r); n++; if (radioEn(w, p[0], p[1]) <= 1) d++; });
+    return d / n;
+  }
+  function clasificar() {
+    E.zonas.forEach(function (z) {
+      if (!z.auto || !z.libre) return;
+      var o = ovalo(z), mejor = null, f = .74;
+      E.zonas.forEach(function (w) {
+        if (w === z || esSub(w) || hijos(z).length) return;
+        var ow = ovalo(w); if (ow.area <= o.area) return;
+        var p = parteDentro(o, ow); if (p > f) { f = p; mejor = w; }
+      });
+      if (mejor) {
+        if (!esSub(z)) { z.tipo = 'sub'; if (z.nombre === 'Zona nueva') z.nombre = nombreSub(); z.num = ''; }
+        z.padre = mejor.id;
+      } else if (esSub(z)) { z.tipo = 'normal'; delete z.padre; z.num = ''; if (/^Subzona \d+$/.test(z.nombre)) z.nombre = 'Zona nueva'; }
+    });
+  }
   function examen() { return E.zonas.filter(function (z) { return z.tipo === 'examen'; })[0] || null; }
   function nombreZ(z) { return (z.num ? z.num + ' · ' : '') + z.nombre; }
   function aviso(h) { $('msg').innerHTML = h + '<div class="fila"><button type="button" data-a="cerrar">Entendido</button></div>'; $('msg').style.display = 'block'; }
@@ -137,7 +162,7 @@
     function orden(p) {
       if (p.lat == null) return 1e9 + 1;
       var z = zona(p.ancla || duenoEn(p.lat, p.lng));
-      if (z && (z.tipo === 'sub' || z.tipo === 'critica')) z = examen() || z;
+      if (z && esSub(z)) z = padreDe(z) || z;
       return z && parseFloat(z.num) ? parseFloat(z.num) : 1e9;
     }
     function lejos(a, b) { if (a.lat == null || b.lat == null) return 0; var x = XY(a.lat, a.lng), y = XY(b.lat, b.lng); return Math.hypot(x[0] - y[0], x[1] - y[1]); }
@@ -159,7 +184,7 @@
   function normaliza() {
     E.puntos.forEach(function (p) { if (/^stop doble/.test(p.tipo)) p.tipo = 'stop doble'; else if (p.tipo === 'ceda difícil') p.tipo = 'ceda'; });
   }
-  function cambio() { normaliza(); calcular(); if (E.numerado) numerarPuntos(); guardarLocal(); pintar(); panel(); }
+  function cambio() { normaliza(); clasificar(); calcular(); if (E.numerado) numerarPuntos(); guardarLocal(); pintar(); panel(); }
 
   /* ---------- geometría (metros sobre la proyección del mapa) ---------- */
   var R = 6378137, K = Math.cos(43.2 * Math.PI / 180), RAD = Math.PI / 180;
@@ -223,9 +248,7 @@
       o.nivel = 0;
       hojas.forEach(function (w) {
         if (w === o || w.area <= o.area) return;
-        var d = 0, n = 0;
-        for (var t = 0; t < 12; t++) [.35, .75].forEach(function (r) { var p = puntoOvalo(o, t * Math.PI / 6, r); n++; if (radioEn(w, p[0], p[1]) <= 1) d++; });
-        if (d / n >= .75) o.nivel++;
+        if (parteDentro(o, w) >= .75) o.nivel++;
       });
     });
     var anclas = E.puntos.filter(function (p) { return p.ancla && zona(p.ancla); }).map(function (p) { var c = XY(p.lat, p.lng); return { x: c[0], y: c[1], zid: p.ancla }; });
@@ -725,15 +748,15 @@
     anotar();
     var b = mapa.getBounds(), c = mapa.getCenter(), ancho = mapa.distance([c.lat, b.getWest()], [c.lat, b.getEast()]);
     var a = Math.max(100, ancho * (tipo === 'examen' ? .3 : (sub ? .2 : .16)));
-    var z = { id: id('z'), libre: true, num: '', nombre: nombre, tipo: tipo, lat: c.lat, lng: c.lng, a: a, b: a * .7, ang: 0 };
+    var z = { id: id('z'), auto: nombre === 'Zona nueva' && tipo === 'normal', libre: true, num: '', nombre: nombre, tipo: tipo, lat: c.lat, lng: c.lng, a: a, b: a * .7, ang: 0 };
     E.zonas.push(z);
-    if (E.numerado) z.num = siguienteNum(sub);
+    if (E.numerado && tipo !== 'normal') z.num = siguienteNum(z);
     selZ = z.id; selP = null; cambio();
   }
   function usado(n, menos) { return E.retirados.indexOf(n) >= 0 || E.zonas.some(function (z) { return z !== menos && z.num === n; }); }
-  function siguienteNum(sub) {
-    var n;
-    if (sub) { var ex = examen(); do { n = (ex && ex.num || '0') + '.' + (++E.sigSub); } while (usado(n)); }
+  function siguienteNum(z) {
+    var n, k = 0;
+    if (esSub(z)) { var p = padreDe(z); do { n = (p && p.num || '0') + '.' + (++k); } while (usado(n)); }
     else do { n = String(++E.sig); } while (usado(n));
     return n;
   }
@@ -742,12 +765,12 @@
     function orden(z) { var i = cualPrevista(z); return i < 0 ? PREVISTAS.length - 1.5 : i; }
     E.zonas.filter(function (z) { return z.tipo !== 'sub' && z.tipo !== 'critica'; }).map(function (z, i) { return [z, i]; })
       .sort(function (a, b) { return orden(a[0]) - orden(b[0]) || a[1] - b[1]; })
-      .forEach(function (p) { p[0].num = siguienteNum(false); });
-    subzonas().forEach(function (z) { z.num = siguienteNum(true); });
+      .forEach(function (p) { p[0].num = siguienteNum(p[0]); });
+    E.zonas.filter(esSub).forEach(function (z) { z.num = siguienteNum(z); });
     E.numerado = true; E.orden = 2; cambio();
   }
   function borrarZona(z) {
-    var caen = [z].concat(z.tipo === 'examen' ? subzonas() : []);
+    var caen = [z].concat(hijos(z));
     preguntar('Borrar «' + nombreZ(z) + '»' + (caen.length > 1 ? ' y sus ' + (caen.length - 1) + ' subzonas' : '') + '.', 'Borrar la zona', function () {
       anotar();
       caen.forEach(function (w) {
@@ -774,7 +797,7 @@
     else if (pest === 'puntos') h = panelPuntos();
     else h = '<h3>Archivo</h3>' +
       boton('abrir', 'Abrir archivo', '', 'li') +
-      '<div class="nota">Sirve para un archivo guardado aquí, una copia de AUTO (.autocopia) o el de zonas y puntos (.autozonas). De AUTO solo se leen los puntos y los puntos de referencia. Nada sale de este aparato.</div>' +
+      '<div class="nota">Sirve para un archivo guardado aquí, una copia de AUTO (.autocopia) o el de zonas y puntos (.autozonas). De AUTO solo se leen los puntos. Nada sale de este aparato.</div>' +
       boton('guardar', 'Guardar archivo (para seguir en otro aparato)', '', 'li ok') +
       boton('exportar', 'Exportar para AUTO', '', 'li') +
       '<div class="nota">AUTO podrá importarlo a partir de la v11.</div>' +
@@ -786,46 +809,77 @@
   // con Exámenes fijada no se ofrecen subzonas: un toque sin querer creaba una
   function sinSubBotones() { var ex = examen(); return !!ex && !ex.libre; }
   var informe = false;
-  function panelInforme() {
-    var cuenta = {}, fuera = [], refs = 0, sinSitio = 0, celdas = [], i;
+  function datosInforme() {
+    var cuenta = {}, dentro = {}, fuera = [], sinSitio = 0, celdas = [], i, total = { n: 0, c: 0, w: 0 };
+    function suma(c, p) { c.n++; if (p.paso) c.c++; if (p.wpc) c.w++; }
     E.puntos.forEach(function (p) {
-      if (p.clase === 'nota') { refs++; return; }
+      if (p.clase === 'nota') return;
+      suma(total, p);
       if (p.lat == null) { sinSitio++; return; }
       var k = p.ancla || duenoEn(p.lat, p.lng);
       if (!k || !zona(k)) { fuera.push(p); return; }
-      var c = cuenta[k] || (cuenta[k] = { n: 0, c: 0, w: 0 });
-      c.n++; if (p.paso) c.c++; if (p.wpc) c.w++;
+      suma(cuenta[k] || (cuenta[k] = { n: 0, c: 0, w: 0 }), p);
+      (dentro[k] || (dentro[k] = [])).push(p);
     });
     if (G) for (i = 0; i < G.due.length; i++) if (G.due[i]) celdas[G.due[i]] = (celdas[G.due[i]] || 0) + 1;
+    function de(z) { return cuenta[z.id] || { n: 0, c: 0, w: 0 }; }
     function km(z) { var k = G ? G.idz.indexOf(z.id) : -1; return k < 0 ? 0 : (celdas[k] || 0) * G.cel * G.cel / 1e6; }
-    function num(v) { return (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)).toString().replace('.', ','); }
-    function linea(c) { return c.n + (c.n === 1 ? ' punto · ' : ' puntos · ') + c.c + (c.c === 1 ? ' CheckPoint · ' : ' CheckPoints · ') + c.w + ' WPC'; }
-    var subs = subzonas().slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es', { numeric: true }); });
-    var medio = subs.map(km).sort(function (a, b) { return a - b; })[Math.floor(subs.length / 2)] || 0;
-    function fila(z, sub) {
-      var c = cuenta[z.id] || { n: 0, c: 0, w: 0 }, a = km(z), ojo = [];
-      if (!c.n) ojo.push('sin puntos');
-      if (sub && medio && a > medio * 8) ojo.push('mucho más grande que las demás');
-      if (!a) ojo.push('sin terreno');
-      return boton('verZ', '<b>' + esc(nombreZ(z)) + '</b><br><small>' + linea(c) + ' · ' + num(a) + ' km²</small>' + (ojo.length ? '<br><span class="ojo">⚠ ' + ojo.join(' · ') + '</span>' : ''), z.id, 'li' + (sub ? ' dentro' : ''));
-    }
     function orden(z) { var i = cualPrevista(z); return i < 0 ? 7.5 : i; }
-    var h = boton('cerrarInforme', '← Todas las zonas') + '<h3>Informe de puntos</h3>';
-    var total = { n: 0, c: 0, w: 0 };
-    Object.keys(cuenta).forEach(function (k) { total.n += cuenta[k].n; total.c += cuenta[k].c; total.w += cuenta[k].w; });
-    fuera.forEach(function (p) { total.n++; if (p.paso) total.c++; if (p.wpc) total.w++; });
-    h += '<div class="nota">En total: ' + linea(total) + '. Puntos de referencia: ' + refs + '.' + (sinSitio ? ' Sin sitio: ' + sinSitio + '.' : '') + '<br>' +
-      (E.puntos.some(function (p) { return p.clase !== 'nota' && /^\s*bossa/i.test(p.nombre); }) ? 'Hay un punto «Bossa»: será el 1.' : '<span class="ojo">⚠ No hay ningún punto cuyo nombre empiece por «Bossa».</span>') + '<br>Toca una fila para verla en el mapa.</div>';
-    E.zonas.filter(function (z) { return z.tipo !== 'sub' && z.tipo !== 'critica'; }).sort(function (a, b) { return orden(a) - orden(b); }).forEach(function (z) {
-      if (z.tipo !== 'examen') { h += fila(z); return; }
-      var t = { n: 0, c: 0, w: 0 };
-      [z].concat(subs).forEach(function (w) { var c = cuenta[w.id]; if (c) { t.n += c.n; t.c += c.c; t.w += c.w; } });
-      var e = cuenta[z.id] || { n: 0, c: 0, w: 0 };
-      h += boton('verZ', '<b>' + esc(nombreZ(z)) + ', en total</b><br><small>' + linea(t) + '<br>Entre subzonas: ' + linea(e) + ' · ' + num(km(z)) + ' km²<br>Subzonas y críticas: ' + subs.length + '</small>', z.id, 'li');
-      h += subs.map(function (w) { return fila(w, true); }).join('');
+    function porNombre(a, b) { return a.nombre.localeCompare(b.nombre, 'es', { numeric: true }); }
+    var zonas = E.zonas.filter(function (z) { return !esSub(z); }).sort(function (a, b) { return orden(a) - orden(b); }).map(function (z) {
+      var h = hijos(z).sort(porNombre), t = { n: 0, c: 0, w: 0 };
+      [z].concat(h).forEach(function (w) { var c = de(w); t.n += c.n; t.c += c.c; t.w += c.w; });
+      return { z: z, hijos: h, total: t };
     });
-    h += '<h3>Fuera de las zonas (' + fuera.length + ')</h3>' + (fuera.length ? fuera.map(filaPunto).join('') : '<div class="nota">Ninguno.</div>');
+    var sin = E.zonas.filter(function (z) { return z.tipo !== 'examen' && !de(z).c; });
+    var bossa = E.puntos.some(function (p) { return p.clase !== 'nota' && /^\s*bossa/i.test(p.nombre); });
+    return { total: total, sinSitio: sinSitio, fuera: fuera, dentro: dentro, de: de, km: km, zonas: zonas, sin: sin, bossa: bossa };
+  }
+  function num(v) { return (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)).toString().replace('.', ','); }
+  function linea(c) { return c.n + (c.n === 1 ? ' punto · ' : ' puntos · ') + c.c + (c.c === 1 ? ' CheckPoint · ' : ' CheckPoints · ') + c.w + ' WPC'; }
+  function panelInforme() {
+    var d = datosInforme();
+    function fila(z, sub) {
+      var a = d.km(z), ojo = [];
+      if (!d.de(z).c) ojo.push('sin CheckPoint');
+      if (!a) ojo.push('sin terreno');
+      return boton('verZ', '<b>' + esc(nombreZ(z)) + '</b><br><small>' + linea(d.de(z)) + ' · ' + num(a) + ' km²</small>' + (ojo.length ? '<br><span class="ojo">⚠ ' + ojo.join(' · ') + '</span>' : ''), z.id, 'li' + (sub ? ' dentro' : ''));
+    }
+    var h = boton('cerrarInforme', '← Todas las zonas') + '<h3>Informe de puntos</h3>' + boton('copiar', 'Copiar informe', '', 'li ok') +
+      '<div class="nota">En total: ' + linea(d.total) + '.' + (d.sinSitio ? ' Sin sitio: ' + d.sinSitio + '.' : '') + '<br>' +
+      (d.bossa ? 'Hay un punto «Bossa»: será el 1.' : '<span class="ojo">⚠ No hay ningún punto cuyo nombre empiece por «Bossa».</span>') + '<br>' +
+      (d.sin.length ? '<span class="ojo">⚠ Zonas y subzonas sin CheckPoint: ' + d.sin.length + '.</span>' : 'Todas tienen al menos 1 CheckPoint.') + '<br>Toca una fila para verla en el mapa.</div>';
+    d.zonas.forEach(function (g) {
+      var z = g.z;
+      if (z.tipo === 'examen') h += boton('verZ', '<b>' + esc(nombreZ(z)) + ', en total</b><br><small>' + linea(g.total) + '<br>Entre subzonas: ' + linea(d.de(z)) + ' · ' + num(d.km(z)) + ' km²<br>Subzonas y críticas: ' + g.hijos.length + '</small>', z.id, 'li');
+      else h += fila(z);
+      h += g.hijos.map(function (w) { return fila(w, true); }).join('');
+    });
+    h += '<h3>Fuera de las zonas (' + d.fuera.length + ')</h3>' + (d.fuera.length ? d.fuera.map(filaPunto).join('') : '<div class="nota">Ninguno.</div>');
     return h;
+  }
+  // el mismo informe en texto, con cada punto, para pegarlo en el chat
+  function textoInforme() {
+    var d = datosInforme(), l = ['AUTO · Informe de puntos del ' + hoy(), 'Total: ' + linea(d.total) + '. Zonas y subzonas: ' + E.zonas.length + '. Sin CheckPoint: ' + d.sin.length + '.'];
+    function punto(p, m) { l.push(m + '- ' + [(p.num ? p.num + ' ' : '') + (p.nombre || '(sin nombre)'), p.tipo, p.paso ? 'CheckPoint' : '', p.wpc ? 'WPC' : '', p.sentido != null ? 'sentido ' + flechaTxt(p.sentido) : '', String(p.nota || '').replace(/\s+/g, ' ')].filter(Boolean).join(' · ')); }
+    function bloque(z, m, titulo) {
+      l.push('', m + titulo + nombreZ(z) + ' (' + TIPOS[z.tipo] + ') · ' + linea(d.de(z)) + ' · ' + num(d.km(z)) + ' km²');
+      (d.dentro[z.id] || []).forEach(function (p) { punto(p, m); });
+    }
+    d.zonas.forEach(function (g) {
+      bloque(g.z, '', '## ');
+      if (g.hijos.length) l.push('Total con subzonas: ' + linea(g.total) + '. Subzonas: ' + g.hijos.length + '.');
+      g.hijos.forEach(function (w) { bloque(w, '  ', '### '); });
+    });
+    if (d.fuera.length) { l.push('', '## Fuera de las zonas'); d.fuera.forEach(function (p) { punto(p, ''); }); }
+    return l.join('\n');
+  }
+  function copiar(t) {
+    function aMano() {
+      $('msg').innerHTML = 'Mantén pulsado el texto, elige «Seleccionar todo» y «Copiar».<textarea readonly></textarea><div class="fila"><button type="button" data-a="cerrar">Entendido</button></div>';
+      $('msg').querySelector('textarea').value = t; $('msg').style.display = 'block';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { aviso('Informe copiado. Pégalo donde quieras.'); }, aMano); else aMano();
   }
   function panelZonas() {
     var z = zona(selZ), h = '';
@@ -890,7 +944,7 @@
       return h;
     }
     h += boton('poner', poniendo ? 'Toca el mapa donde va el punto…' : '+ Punto nuevo', '', 'li ok');
-    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Cuadrado amarillo: punto de referencia. Heptágono morado: CheckPoint (paso obligado). Heptágono amarillo con W: WPC.</div>';
+    h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Heptágono morado: CheckPoint (paso obligado). Heptágono amarillo con W: WPC.</div>';
     if (!E.puntos.length) return h + '<div class="nota">Para traer los de AUTO: Archivo → Abrir archivo → tu copia.</div>';
     var sin = E.puntos.filter(function (w) { return w.lat == null; });
     if (sin.length) h += '<h3>Sin sitio (' + sin.length + ')</h3>' + sin.map(filaPunto).join('');
@@ -902,11 +956,12 @@
   var A = {
     cerrar: function () { $('msg').style.display = 'none'; },
     prevista: function (x) { nuevaZona(PREVISTAS[+x][0], PREVISTAS[+x][1]); },
-    sub: function () { nuevaZona('Subzona ' + (subzonas().length + 1), 'sub'); },
+    sub: function () { nuevaZona(nombreSub(), 'sub'); },
     critica: function () { nuevaZona('Crítica ' + (subzonas().length + 1), 'critica'); },
     otra: function () { nuevaZona('Zona nueva', 'normal'); },
     selZ: function (x) { selZ = x; selV = null; pintar(); panel(); var z = elegida(); mapa.panTo([z.lat, z.lng]); },
     area: crearArea,
+    copiar: function () { copiar(textoInforme()); },
     informe: function () { informe = true; selZ = null; pintar(); panel(); $('panel').scrollTop = 0; },
     cerrarInforme: function () { informe = false; panel(); },
     verZ: function (x) {
@@ -969,14 +1024,14 @@
   });
   $('panel').addEventListener('change', function (e) {
     var z = zona(selZ), p = punto(selP), v = e.target.value.trim(), k = e.target.id;
-    if (k === 'zFija') { var w = elegida(); if (w) { if (e.target.checked) delete w.libre; else w.libre = true; selV = null; guardarLocal(); pintar(); panel(); } return; }
+    if (k === 'zFija') { var w = elegida(); if (w) { if (e.target.checked) { delete w.libre; if (E.numerado && !w.num && w !== E.area) w.num = siguienteNum(w); } else w.libre = true; selV = null; guardarLocal(); pintar(); panel(); } return; }
     if (z && k === 'zNombre') { anotar(); z.nombre = v || z.nombre; cambio(); }
-    else if (z && k === 'zTipo') { anotar(); z.tipo = v; cambio(); }
+    else if (z && k === 'zTipo') { anotar(); z.tipo = v; delete z.auto; cambio(); }
     else if (z && k === 'zNum') {
       if (!v || v === z.num) return;
       if (usado(v, z)) { aviso('El número ' + esc(v) + ' ya está usado o es de una zona borrada.'); panel(); return; }
       anotar();
-      if (z.tipo === 'examen') subzonas().forEach(function (s) { s.num = s.num.replace(z.num + '.', v + '.'); });
+      hijos(z).forEach(function (s) { s.num = s.num.replace(z.num + '.', v + '.'); });
       z.num = v; cambio();
     }
     else if (p && (k === 'pNombre' || k === 'pNota')) { anotar(); p[k === 'pNombre' ? 'nombre' : 'nota'] = v; guardarLocal(); pintarPuntos(); }
@@ -1006,8 +1061,8 @@
     E.zonas.forEach(function (z) {
       var v = anillosDe(z);
       if (!v.length) { vacias.push(nombreZ(z)); return; }
-      var s = z.tipo === 'sub' || z.tipo === 'critica';
-      zonas.push({ id: z.id, numero: z.num, nombre: z.nombre, tipo: z.tipo, padre: s && examen() ? examen().id : null, anillos: v });
+      var pa = padreDe(z);
+      zonas.push({ id: z.id, numero: z.num, nombre: z.nombre, tipo: z.tipo, padre: pa ? pa.id : null, anillos: v });
     });
     var pois = [], notas = [];
     E.puntos.forEach(function (p) {
