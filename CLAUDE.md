@@ -132,6 +132,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - [ ] CheckPoint en heptágono y marcar WPC (probado solo en ordenador)
 - [ ] Señales nuevas y desplegable con dibujos (probado solo en ordenador)
 - [x] Exámenes: ajustar la línea por puntos; Área AUTO creada (hecho en el móvil, 25/12)
-- [ ] Punto entre subzonas; quitar puntos de la línea (sin confirmar)
+- [x] Quitar puntos de la línea (quitó el pico, 27/12)
+- [ ] Punto entre subzonas (sin confirmar)
 - [x] Guardar archivo y que llegue al correo (25/12)
 - [ ] En el PC; borrar y girar zonas; guardar en un aparato y abrir en otro; numerar y que siga la cuenta; bordes a su gusto

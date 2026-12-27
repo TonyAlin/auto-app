@@ -696,3 +696,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 08:48:** Tony: «He borrado sub36. Correcto quitar ese pico del límite de exámenes. Tienes que hacer que el boton de + otra zona sirva para cuando haga subzonas. Tan sencillo como que si la zona cae dentro de una zona o tiene un % muy alto dentro de una zona, se convierte en subzona. Y los checkpoint no importa cuantos tenga cada zona o subzona, pero mínimo tiene que tener 1. Lo de los puntos de referencia no hay ninguno asi que los quitamos de poder hacerlos. Y hacemos lo de copiar informe detallado para que lo estudie en chat». Hecho en la página; probado en ordenador. El umbral del 75 %, puesto por Claude. Quitar «Toca y habla» de puntos de referencia va en la app: para la próxima versión.
 
 **27/12/2026, 08:54:** Tony: «He quitado el pico del límite de exámenes. Pero vamos a dejar en el app los puntos de referencia. Por eso no habia ninguno». Se retira de lo pendiente quitarlos.
+
+**27/12/2026, 08:55:** quitar un punto de la línea, probado en el móvil (pico de Exámenes). Tony pide el resumen para el chat.
