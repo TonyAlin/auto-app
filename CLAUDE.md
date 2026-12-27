@@ -75,7 +75,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Nubes blancas (Tony):** restos de una tormenta que ya ha pasado, blancos y grisáceos, que no cubren todo; medio tapan y dejan ver el mapa en algunos sitios, y se ve su forma.
 - **Nubes elegidas (27/12, «Me gusta esa»):** muy densa **A**, media **B**, blancas **C** de `nubes.html` (ahí están los colores y opacidades).
 - **Exámenes, provisional:** nube muy densa; por donde se pasa en práctica se abre. La subzona habilitada se despeja entera. Un rayo pequeño sobre cada subzona sin habilitar.
-- **Rayos:** «no tan grandes», proporcionados a la zona que cubren.
+- **Rayos, aprobados en la muestra** («así me gusta el rayo»): pequeños, a la medida de la zona que cubren.
 - **Pendiente, sin decidir:** Exámenes (se verá con las habilidades, incluido si al ser apto se despeja sola) y la condición de cada subzona.
 
 **Reglas antiguas, anuladas (27/12):** práctica superada con 50 % y «bien», niebla ligera de la zona a medias, clases extra que destapan y zonas críticas como paso obligado. «Se verá con las habilidades».

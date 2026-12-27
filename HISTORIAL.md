@@ -734,3 +734,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 19:52:** Tony elige las nubes: muy densa A, media B, blancas C («Me gusta esa»).
 
 **27/12/2026, 19:56:** Tony: «la subzona habilitada se despeja entera, y 1 rayo mas pequeño sobre las subzonas. No pongas rayos tan grandes. Que sean proporcionados a las zonas que tienen que cubrir, pero no tan grandes». Claude entiende 1 rayo en cada subzona sin habilitar y lo pone en la muestra.
+
+**27/12/2026, 19:59:** Tony: «escena vista, así me gusta el rayo».
