@@ -774,3 +774,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 00:45:** duda 5 (ejercicios de los alumnos en curso): Tony: «Marcarlos a mano».
 
 **28/12/2026, 00:47:** Tony: «adelante con la v13».
+
+**28/12/2026, 00:57:** v13 fabricada (v13-13) y publicada; página con los tipos «observación» y «distancias». Probada en ordenador con datos inventados; misma firma que la v11-11. Falta instalarla.

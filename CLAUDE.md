@@ -27,9 +27,9 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
-- **v12 fabricada (v12-12, 27/12), no se instala** (decidido): la siguiente en el móvil será la v13, con los niveles y lo que haya hasta entonces. Probada solo en ordenador; misma firma que la v11. https://github.com/TonyAlin/auto-app/releases/download/v12-12/AUTO-v12.apk
-  - Al instalar la v13: copia antes. Después: Mapa → Editar el mapa → Traer de la web → el archivo de «Guardar archivo» (no el de «antes de nombres»).
-  - Lleva: editar el mapa en la app; todas las señales, CheckPoints y WPC; lo pendiente en desplegables por zona; zoom al tocar el nombre; subzonas de cualquier zona; el examen ya no despeja. Sin niveles ni niebla nueva (v13).
+- **v13 fabricada (v13-13, 28/12), sin instalar.** Probada solo en ordenador con datos inventados; misma firma que la v11. https://github.com/TonyAlin/auto-app/releases/download/v13-13/AUTO-v13.apk
+  - Al instalar: copia antes, instalar encima. Luego Mapa → Editar el mapa → Traer de la web → el último «Guardar archivo» (no el de «antes de nombres»).
+  - Lleva lo de la v12 (la v12 no se instala) y todo el encargo `diseno/encargo-v13.md`.
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
@@ -61,30 +61,10 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 **En la clase:** botones «Glorieta» e «Intersección» (muy despacio, muy deprisa, sin ceder el paso); «Clase de valoración»; pronóstico de horas, se guarda 1 vez y no se cambia. «Simulacro de examen» y «Agenda», en construcción.
 
-## Pendiente de implementar en la v13 (sin «adelante»; detalle debajo)
-**Encargo completo (AUT0008-D, 28/12): `diseno/encargo-v13.md`. Manda sobre lo anterior, avisando.** Primero lista y dudas de una en una; luego, «adelante».
-- [ ] Todo lo de la v12 (ya fabricado en la v12-12, sin instalar).
-- [ ] Zona cumplida por todos sus CheckPoints (la 3, además todos los WPC de Exámenes), a 10 m; la 3 da la 2 y la 1, y la 2 da la 1.
-- [ ] Puerto Viejo por sentidos.
-- [ ] Carretera recorrida limpia.
-- [ ] Nubes elegidas (muy densa A, media B, blancas C) y rayos pequeños, a la medida.
-- [ ] Corona en sus 4 estados; aptos de antes, sin nubes.
-- [ ] Habilidades: subzonas y resto de Exámenes, ejercicios, MAL y anotar en clase (ver «Habilidades»).
-- [ ] Clic para ver u ocultar las nubes, por alumno.
-- [ ] Habilitar a mano (alumnos en curso): zonas, subzonas de Exámenes, Puerto Viejo sentido Azkoitia y clases de batería, línea y diagonal.
-- [ ] Alumno patrón, en la pantalla de Alumnos.
-- [ ] WPC que se destapan al cumplir la zona 3 (debajo hay CheckPoints y ejercicios).
+## v13, construida (detalle de las reglas, más abajo y en `diseno/encargo-v13.md`)
+**De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está; puntos de observación y distancias (tipos nuevos).
 
-- [ ] **Nombre:** donde se decía «niebla», ahora son **«nubes de tormenta»** (también en los textos de la app).
-
-- [ ] Pregunta de examen «Nube de distancia» pasa a **«Distancia frontal»**, conservando lo ya marcado.
-
-- [ ] Iconos de 6 ejercicios (AUT0008-D, 28/12): batería, línea, diagonal, parada, observación de señales y líneas, distancias laterales. Originales en `diseno/ejercicios-v13/`; **elegida la simplificada** («Me quedo con la simplificada»).
-
-**Estado de la v13:** las 5 dudas, resueltas (28/12) y anotadas en el encargo; los ejercicios de los alumnos en curso se marcan a mano. Falta el «adelante».
-**De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está.
-
-## Decidido, sin construir
+## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
 - **Zona cumplida** (todas menos Exámenes): pasar por todos sus CheckPoints (**a 10 m, antes 30**; se mide hasta la línea de la ruta, que ya es así; Tony lo comprobará en los recorridos); Tony no valida. La 3, además, **todos los WPC de la zona de Exámenes, sean los que sean** (hoy puede que 9). A medias cuenta como sin hacer.
@@ -148,6 +128,10 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Por comprobar: AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung; uso comercial y geolocalización de trabajadores.
 
 ## Puesto por Claude, sin revisar por Tony
+- v13: sin enseñar, un solo botón «Enseñado» (después, BIEN y MAL). «Dominado» cuenta como enseñado y repetido; «Enseñado» a mano solo como enseñado.
+- v13: lo que se gana (subzona despejada, nivel del resto de Exámenes) no se pierde salvo por un «mal»; lo de los 6 días hábiles no se guarda. Una subzona sin CheckPoints ni ejercicios no se despeja sola.
+- v13: en Puerto Viejo, sin flechas, pasar por 1 y 3 cuenta como Azkoitia en cualquier dirección; con flechas se mira el sentido (±75°).
+- v13: los 10 m valen para todos los puntos; la clase abierta cuenta al momento; sigue la lista «Zonas: lo que falta primero»; en el alumno patrón solo entran alumnos con clases desde el 27/12.
 - No se cierra la jornada con una clase abierta; el cronómetro arranca al tocar el tipo; «No se hizo» quita la hora de examen; los km de cada clase se calculan solos.
 - Jornada empezada sin km no propone km al terminar; mala señal es peor de ±50 m y no se guarda; punto extra en un giro si la línea se apartaría más de 4 m; flechas desde el zoom 14.
 - La ficha saca solo clases terminadas; «Datos de la autoescuela» está en Copias; «Vaciar todo» los borra.
@@ -158,8 +142,14 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 ## Pruebas pendientes en el móvil
 **Hecho:** v11 instalada con los datos intactos; «Exportar para AUTO» e importar; señales, CheckPoints, sentidos y aviso al tocar un punto. Copia v11 hecha y recibida en el correo (25/12).
 
-**v12**
-- [ ] Instalar encima y datos intactos
+**v13**
+- [ ] Instalar encima y datos intactos; traer el mapa de la web
+- [ ] Mapa del alumno: nubes, rayos, corona, «Ocultar las nubes» y que no vaya lento
+- [ ] En clase: ejercicios al entrar en una subzona, «Otro», Glorieta e Intersección con BIEN y MAL
+- [ ] Habilitar a mano, Ejercicios, «Dominado» y alumno patrón
+- [ ] CheckPoints a 10 m en recorridos de verdad
+
+**v12 (dentro de la v13)**
 - [ ] Traer de la web y ver el mapa; cambiar algo y salir con «‹ AUTO»
 - [ ] Mapa del alumno: señales, CheckPoints, WPC, desplegables y zoom por nombre
 - [ ] «Llevar a la web»
