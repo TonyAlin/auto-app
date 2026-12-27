@@ -66,8 +66,10 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
 - **Zona cumplida** (todas menos Exámenes): pasar por todos sus CheckPoints (**a 10 m, antes 30**; se mide hasta la línea de la ruta, que ya es así; Tony lo comprobará en los recorridos); Tony no valida. La 3, además, los 9 WPC. A medias cuenta como sin hacer.
 - **Sentido:** no cuenta, salvo en Puerto Viejo: puntos 1 y 3 sentido Azkoitia, 2 y 4 sentido Elgoibar. 1 sentido hecho, nubes blancas; los 2, despejada.
-- **Nubes:** fuera del Área AUTO, siempre despejado. Zona sin hacer, nube muy densa y un rayo encima. Corona (del límite de las zonas al del Área): muy densa al empezar; media con las zonas 1, 2 y 3; **ligera** (nubes blancas) cuando además hay Puerto Viejo sentido Azkoitia, 10 subzonas habilitadas cualesquiera (la condición de cada una, por definir) y dadas las clases de estacionamiento en batería, línea y diagonal (la de batería habilita también la jaula); despejada con el alumno apto.
-- **Alumnos de antes:** los ya aptos, sin nubes (solo ellos). Los que están en curso: Tony marca a mano zonas y subzonas de Exámenes.
+- **Nubes:** fuera del Área AUTO, siempre despejado. Zona sin hacer, nube muy densa y un rayo encima. Corona (del límite de las zonas al del Área): muy densa al empezar; media con las zonas 1, 2 y 3; **ligera** (nubes blancas) cuando además hay Puerto Viejo sentido Azkoitia, 10 subzonas habilitadas cualesquiera (la condición de cada una, por definir) y dadas las clases de estacionamiento en batería, línea y diagonal (batería y jaula son la misma clase); despejada con el alumno apto.
+- **Aptos (confirmado):** quien ya es apto hoy, sin ninguna nube. Quien apruebe a partir de ahora pierde la corona, pero las zonas sin hacer le siguen con nube y rayo.
+- **Alumnos en curso:** Tony habilita a mano las zonas y las subzonas de Exámenes («no son muchos y la mitad aun no estan en examen»).
+- **Subzona Elgoibar**, dentro de Eibar-Azkarate: suma tiempo, pero no cuenta entre las 10 subzonas de la corona (que son las de Exámenes). Sin confirmar que exista en el mapa.
 - **Carretera recorrida: limpia** (no en niebla ligera), unos 150 m a cada lado, aunque la zona no esté cumplida. La opción de 100 o 50 m sigue (sin probar).
 - **Clic de nubes:** por alumno, siempre disponible; muestra u oculta las nubes sin cambiar lo hecho.
 - **Nubes blancas (Tony):** restos de una tormenta que ya ha pasado, blancos y grisáceos, que no cubren todo; medio tapan y dejan ver el mapa en algunos sitios, y se ve su forma.
@@ -76,6 +78,11 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 **Reglas antiguas, anuladas (27/12):** práctica superada con 50 % y «bien», niebla ligera de la zona a medias, clases extra que destapan y zonas críticas como paso obligado. «Se verá con las habilidades».
 - Siguen: cada zona y subzona, mínimo 1 CheckPoint; estacionamientos en cualquier sitio, marcados en el mapa de cada alumno con la suma de sus clases.
+
+**Alumno patrón (27/12; para la v13)**
+- Se calcula solo, sin botones, con las clases de todos los alumnos. Por cada zona o subzona, promedio de lo que necesita un alumno hasta tenerla habilitada, quitando la mejor y la peor. En horas completas. Referencia de horas, zonas recorridas, ejercicios, estacionamientos y kilómetros.
+- **Tiempos:** la clase cuenta entera, de principio a fin, ida y vuelta. Se reparte entre las zonas y subzonas por donde pasa el coche, sin contar dos veces. Se guardan 2 datos: horas acumuladas hasta habilitar cada una (no se suman entre sí) y tiempo dentro de cada una, sumando entradas y salidas.
+- **Sin cerrar (lo decide Tony):** qué hacer con menos de 3 alumnos; condición para habilitar cada subzona.
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.
 
