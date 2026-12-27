@@ -38,6 +38,7 @@ Copiado del mensaje de Tony. «Si algo choca con lo que ya tienes, manda esto, p
 
 ## F) Ejercicios y puntos (informe del 27/12)
 - Estacionamientos, sin punto: Batería, Línea, Diagonal, Parada.
+- (Aclarado 28/12: la jaula se evalúa como estacionamiento, con cronómetro y fallos.)
 - Jaula: Bomberos 1; Hotel Loiola 2; Museo 1; Pista 8; San Francisco 3; SanJuandegi 5, 6; Scalestrix 3; Solozabal 1; Tanatorio Azko 13.
 - Stop doble: Fronton 3; Iraurgi 2; Madalena 1-3; San Antonio 4; Stop Diabólicos 3-7; Stop Muerte 3; Tanatorio Azko 8; Toros 4, 6.
 - Stop simple izq.: Hotel Loiola 5, 6; Pista 10; Stop Muerte 2.

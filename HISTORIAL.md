@@ -764,3 +764,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 00:41:** Tony: «Me quedo con la simplificada. Y vamos a hacer la v13», con el encargo de AUT0008-D (guardado entero en `diseno/encargo-v13.md`). Pide lista, dudas de una en una y esperar su «adelante».
 
 **28/12/2026, 00:42:** duda 1 (aptos): Tony: «Solo los de hoy». Sin nubes ni corona solo quien ya es apto hoy.
+
+**28/12/2026, 00:42:** duda 2 (jaula): Tony: «Como estacionamiento, con cronómetro y fallos».
