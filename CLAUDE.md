@@ -61,6 +61,23 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 **En la clase:** botones «Glorieta» e «Intersección» (muy despacio, muy deprisa, sin ceder el paso); «Clase de valoración»; pronóstico de horas, se guarda 1 vez y no se cambia. «Simulacro de examen» y «Agenda», en construcción.
 
+## Pendiente de implementar en la v13 (sin «adelante»; detalle debajo)
+Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
+- [ ] Todo lo de la v12 (ya fabricado en la v12-12, sin instalar).
+- [ ] Zona cumplida por todos sus CheckPoints (la 3, además los 9 WPC), a 10 m; la 3 da la 2 y la 1, y la 2 da la 1.
+- [ ] Puerto Viejo por sentidos.
+- [ ] Carretera recorrida limpia.
+- [ ] Nubes elegidas (muy densa A, media B, blancas C) y rayos pequeños, a la medida.
+- [ ] Corona en sus 4 estados; aptos de antes, sin nubes.
+- [ ] Exámenes con la regla provisional; la subzona habilitada, despejada.
+- [ ] Clic para ver u ocultar las nubes, por alumno.
+- [ ] Habilitar a mano (alumnos en curso): zonas, subzonas de Exámenes, Puerto Viejo sentido Azkoitia y clases de batería, línea y diagonal.
+- [ ] Alumno patrón, en la pantalla de Alumnos.
+- [ ] WPC que se destapan al cumplir la zona 3.
+
+**Sin decidir para la v13:** condición de cada subzona (hasta entonces, a mano: propuesta de Claude, sin aprobar) y ejercicios.
+**De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está.
+
 ## Decidido, sin construir
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).

@@ -742,3 +742,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 20:27:** Tony: «Tenemos 3 alumnos de prueba que se borran cuando le de al boton de borrarlos. No voy a crear mas». No hace falta la casilla «Alumno de prueba». Sin contestar: las «horas hasta habilitar» de los alumnos en curso.
 
 **27/12/2026, 20:28:** Tony: «sí, me vale»: las «horas hasta habilitar» salen solo de los alumnos que empiecen desde cero.
+
+**27/12/2026, 20:37:** Tony: «Anotalo todo pendiente de implementar en la v13. Voy a resolver primero lo de habilitar las zonas y para eso tengo que completar ejercicios». Lista reunida en CLAUDE.md. Sin «adelante».
