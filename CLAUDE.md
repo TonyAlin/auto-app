@@ -29,7 +29,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
-  3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). «Pero antes decidiremos todas»: la v12 espera a que la lista esté cerrada. En la v11, las señales nuevas salen como punto redondo, con su nombre.
+  3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). Lista cerrada el 27/12 («de momento no pongo mas»). En la v11, las señales nuevas salen como punto redondo, con su nombre.
   4. En fase de examen el mapa deja de salir despejado («Quitamos eso»). La v11 aún lo despeja.
   5. La app muestra CheckPoints y WPC como la página; el WPC se destapa al cumplir el nivel 3.
   6. La app debe entender subzonas de cualquier zona, no solo de Exámenes.
@@ -88,7 +88,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
-- Cambiar el mapa desde la app: pendiente, no de momento. Idea de Tony: en la pantalla de modificar el mapa, el botón «Toca y habla» para poner CheckPoints, que habrá que nombrar y clasificar.
+- **Editar el mapa en la app** (quiere, 27/12; sin «adelante» ni versión): que la app haga lo mismo que la página con zonas y puntos, y poder volver a la web si hay mucho trabajo. Idea suya aparte: «Toca y habla» en esa pantalla para poner CheckPoints.
 - **Niveles del 4 en adelante (idea, 26/12, a valorar en el chat):** cada logro sube 1 sobre el que se tenga, en cualquier orden y sin exigir los anteriores. Aparcar en batería (4) y luego en línea (5), en cualquier sitio; diagonal, +1; cumplimentar una zona, +1 (Elgeta, Puerto Viejo, Mendaro-Deba…). Si en una clase se hacen las 2 cosas, +2.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
 - Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, qué CheckPoints y ejercicios son WPC, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.

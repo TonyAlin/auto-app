@@ -708,3 +708,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 09:36:** Tony: «ya he guardado el archivo y han llegado los dos al correo».
 
 **27/12/2026, 09:37:** Tony: «Creo que con esto he acabado el mapa de zonas y puntos».
+
+**27/12/2026, 09:40:** Tony: «Señales de momento no pongo mas. Este formato esta bien para hacer el trabajo en bruto. Pero el app debería de poder hacer lo mismo y asi a partir de que use el app poder trabajar con ella las zonas y los puntos y si es mucho trabajo (como por ejemplo revisar una zona con muchos cambios) tener la opción de volver a este formato web».
