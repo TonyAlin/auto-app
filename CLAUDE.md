@@ -75,6 +75,8 @@ Antes, Tony completa los ejercicios y decide cómo se habilitan las subzonas.
 - [ ] Alumno patrón, en la pantalla de Alumnos.
 - [ ] WPC que se destapan al cumplir la zona 3 (debajo hay CheckPoints y ejercicios).
 
+- [ ] **Nombre:** donde se decía «niebla», ahora son **«nubes de tormenta»** (también en los textos de la app).
+
 **Sin decidir para la v13:** condición de cada subzona (hasta entonces, a mano: propuesta de Claude, sin aprobar) y ejercicios.
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está.
 
