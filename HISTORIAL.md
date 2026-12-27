@@ -768,3 +768,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 00:42:** duda 2 (jaula): Tony: «Como estacionamiento, con cronómetro y fallos».
 
 **28/12/2026, 00:43:** duda 3 (botones Glorieta e Intersección): Tony: «Déjalos como están, no quites nada que funcione y añade bien y mal».
+
+**28/12/2026, 00:44:** duda 4 (Intersección): Tony: «Cuenta para uno» (al marcar BIEN o MAL se elige stop izquierda, derecha, doble o ceda).
