@@ -62,20 +62,22 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **En la clase:** botones «Glorieta» e «Intersección» (muy despacio, muy deprisa, sin ceder el paso); «Clase de valoración»; pronóstico de horas, se guarda 1 vez y no se cambia. «Simulacro de examen» y «Agenda», en construcción.
 
 ## Decidido, sin construir
-**Niveles**
-- «Clases prácticas» en fase 1 y 2, cada ejercicio con su pantalla.
-- Superado: pasar por el 50 % de los puntos del recorrido (con el radio de cada punto; 50 m si no tiene) y «bien». Con «mal», no se supera y se repite.
-- La zona de la práctica, o la de niveles inferiores, pasa a niebla ligera aunque quede a medias; en las demás, solo el trazo por donde se pasa.
-- **Área AUTO:** un límite que envuelve todas las zonas; dentro se dan todas las clases. No es una zona (la que creó en la página, borrada). Dentro, tormenta muy densa con forma de nubes, también entre zonas; fuera, limpio. Todo limpio solo con todos los niveles y requisitos.
-- Niveles 1, 2 y 3 equivalen a dar por dominadas las zonas 1, 2 y 3 (27/12).
-- Nivel 1: cumplir Ermua-Eibar; despeja esa zona.
-- Nivel 2: cumplir Glorietas; despeja la 2 y la 1 aunque no se hubiera hecho.
-- Nivel 3: cumplir Eibar-Azkarate más los WPC (CheckPoints y ejercicios especiales, por determinar; al alcanzar el nivel pasan a ser normales). Despeja del todo solo las zonas 1, 2 y 3. Sirve para valorar el pronóstico de horas. En Exámenes, lo no recorrido sigue muy denso (subzonas incluidas) y lo recorrido, densidad media; no se dan por hechas esas clases.
-- Nivel 4 en adelante, ver «Sin decidir». Los estacionamientos no destapan mapa.
-- «Clases extra» (Elgeta; Eibar-Arrate-Markina): destapan, no suben nivel. Zonas críticas: paso obligado y cuentan como nivel. Glorietas: avisar «mejorar entradas» con el motivo.
-- Cada zona y subzona, mínimo 1 CheckPoint; el número da igual. Trazan las rutas de paso que despejan la zona y suben nivel.
-- La jaula como punto sirve para validar zona; los estacionamientos no.
-- Estacionamientos: se hacen en cualquier sitio. En el mapa de cada alumno queda marcado dónde se hicieron, y la suma de todas sus clases.
+**Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
+- **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
+- **Zona cumplida** (todas menos Exámenes): pasar por todos sus CheckPoints; Tony no valida. La 3, además, los 9 WPC. A medias cuenta como sin hacer.
+- **Sentido:** no cuenta, salvo en Puerto Viejo: puntos 1 y 3 un sentido, 2 y 4 el otro. 1 sentido hecho, nubes blancas; los 2, despejada.
+- **Nubes:** fuera del Área AUTO, siempre despejado. Zona sin hacer, nube muy densa y un rayo encima. Corona (del límite de las zonas al del Área): muy densa al empezar; media con las zonas 1, 2 y 3; ligera (nubes blancas) con otras 3; despejada con el alumno apto. Siendo apto, las zonas sin hacer siguen con nube y rayo.
+- **Carretera recorrida, como hoy:** unos 150 m a cada lado quedan hechos aunque la zona no esté cumplida. La opción de 100 o 50 m sigue (sin probar).
+- **Clic de nubes:** por alumno, siempre disponible; muestra u oculta las nubes sin cambiar lo hecho.
+- **Nubes blancas (Tony):** restos de una tormenta que ya ha pasado, blancos y grisáceos, que no cubren todo; medio tapan y dejan ver el mapa en algunos sitios, y se ve su forma.
+- **Pendiente, sin decidir:** Exámenes (se verá con las habilidades, incluido si al ser apto se despeja sola).
+
+**Otras reglas anteriores (en duda desde el 27/12, preguntado)**
+- «Clases prácticas» en fase 1 y 2, cada ejercicio con su pantalla. Superado: 50 % de los puntos del recorrido y «bien»; con «mal», se repite.
+- La zona de la práctica pasa a niebla ligera aunque quede a medias.
+- «Clases extra» (Elgeta; Eibar-Arrate-Markina) destapan. Zonas críticas: paso obligado. Glorietas: avisar «mejorar entradas» con el motivo.
+- Cada zona y subzona, mínimo 1 CheckPoint. La jaula como punto sirve para validar zona; los estacionamientos no.
+- Estacionamientos: en cualquier sitio; quedan marcados en el mapa de cada alumno, con la suma de sus clases. No destapan mapa.
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.
 
@@ -86,9 +88,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Sin decidir
 - **Editar el mapa en la app** (quiere, 27/12; sin «adelante» ni versión): que la app haga lo mismo que la página con zonas y puntos, y poder volver a la web si hay mucho trabajo. Idea suya aparte: «Toca y habla» en esa pantalla para poner CheckPoints.
-- **Niveles del 4 en adelante (idea, 26/12, a valorar en el chat):** cada logro sube 1 sobre el que se tenga, en cualquier orden y sin exigir los anteriores. Aparcar en batería (4) y luego en línea (5), en cualquier sitio; diagonal, +1; cumplimentar una zona, +1 (Elgeta, Puerto Viejo, Mendaro-Deba…). Si en una clase se hacen las 2 cosas, +2.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
-- Niveles: listado completo (unos 12 a 15), dónde van las zonas críticas, si la pista suma, qué cuenta repetir un ejercicio en otra zona, niebla en la valoración, cuántos ejercicios despejan una zona, qué CheckPoints y ejercicios son WPC, si basta 1 CheckPoint, qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
+- Qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
 - Tiempo: fuera de momento. Era MET Norway, con condiciones sin aceptar (https://api.met.no/doc/TermsOfService), citando la fuente.
 - Agenda con WhatsApp, cancelaciones, ejercicios clave por alumno.
 - Repositorio público o privado. **Riesgo sin resolver:** la clave de firma está en el repositorio público.
