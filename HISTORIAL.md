@@ -738,3 +738,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 19:59:** Tony: «escena vista, así me gusta el rayo».
 
 **27/12/2026, 20:24:** Tony, sobre el alumno patrón: «me parecen bien las dos. Va con el resto de los alumnos. Los alumnos de prueba no cuentan ni tiempos ni recorridos ni habilidades, ni nada. Y los alumnos que están en curso contarán solo los nuevos recorridos y clases de a partir de ahora, nada de lo anterior».
+
+**27/12/2026, 20:27:** Tony: «Tenemos 3 alumnos de prueba que se borran cuando le de al boton de borrarlos. No voy a crear mas». No hace falta la casilla «Alumno de prueba». Sin contestar: las «horas hasta habilitar» de los alumnos en curso.
