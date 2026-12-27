@@ -87,7 +87,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Con menos de 3 alumnos, el promedio sale tal cual, sin aviso.
 - Se ve en la pantalla de Alumnos, con el resto de los alumnos.
 - Los alumnos de prueba no cuentan para nada: ni tiempos, ni recorridos, ni habilidades.
-- De los alumnos en curso cuentan solo los recorridos y clases nuevos, a partir del 27/12; nada anterior. (Preguntado: cómo entran en «horas hasta habilitar».)
+- De los alumnos en curso cuentan solo los recorridos y clases nuevos, a partir del 27/12; nada anterior. Cuenta todo lo nuevo (tiempo dentro, kilómetros, estacionamientos) **menos las «horas hasta habilitar»**, que salen solo de los alumnos que empiecen desde cero.
 - **Sin cerrar (lo decide Tony):** condición para habilitar cada subzona (hay tiempo: tiene unos días antes de retomar las clases).
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.
