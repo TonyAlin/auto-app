@@ -81,7 +81,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 - [ ] Iconos de 6 ejercicios (AUT0008-D, 28/12): batería, línea, diagonal, parada, observación de señales y líneas, distancias laterales. Originales en `diseno/ejercicios-v13/`; **elegida la simplificada** («Me quedo con la simplificada»).
 
-**Sin decidir para la v13:** qué hacer con los ejercicios de los alumnos en curso. La lista de ejercicios ya está en el encargo.
+**Estado de la v13:** las 5 dudas, resueltas (28/12) y anotadas en el encargo; los ejercicios de los alumnos en curso se marcan a mano. Falta el «adelante».
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está.
 
 ## Decidido, sin construir
