@@ -32,6 +32,8 @@ jobs:
           mkdir -p www/lib
           cp node_modules/leaflet/dist/leaflet.js node_modules/leaflet/dist/leaflet.css www/lib/
           cp -r node_modules/leaflet/dist/images www/lib/
+          cp node_modules/leaflet/dist/leaflet.js node_modules/leaflet/dist/leaflet.css www/mapa/
+          cp -r node_modules/leaflet/dist/images www/mapa/
           cp node_modules/@capacitor/core/dist/capacitor.js www/lib/capacitor-core.js
 
       - name: Crear el proyecto Android
@@ -88,7 +90,7 @@ jobs:
       - name: Poner el número de versión
         run: |
           G=android/app/build.gradle
-          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"11.${{ github.run_number }}\"/" $G
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"12.${{ github.run_number }}\"/" $G
           grep -q "versionCode ${{ github.run_number }}" $G
           grep -n "version" $G
 
@@ -105,5 +107,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v11.apk
-          gh release create "v11-${{ github.run_number }}" AUTO-v11.apk --title "AUTO v11 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v11.apk en el móvil."
+          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v12.apk
+          gh release create "v12-${{ github.run_number }}" AUTO-v12.apk --title "AUTO v12 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v12.apk en el móvil."
