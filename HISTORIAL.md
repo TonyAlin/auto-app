@@ -700,3 +700,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 08:55:** quitar un punto de la línea, probado en el móvil (pico de Exámenes). Tony pide el resumen para el chat.
 
 **27/12/2026, 09:21:** Desde AUT0008-B, Tony: «ADELANTE: SOLO LA PÁGINA DE ZONAS». Nombres «Zona número» con sus 6 reglas, copia antes y comprobar cifras; sin tocar posición, tipo, sentido ni CheckPoint/WPC, ni AUTO. Para la app, sin adelante: «Niveles 1, 2 y 3 equivalen a dar por dominadas las zonas 1, 2 y 3» y «Estacionamientos: se hacen en cualquier sitio. En el mapa de cada alumno queda marcado dónde se hicieron y la suma de todas sus clases». Hecho en la página y probado en ordenador; lo aplica Tony con el botón.
+
+**27/12/2026, 09:27:** Tony: «sí, quita el botón de numerar». Quitado en la página; probado en ordenador.

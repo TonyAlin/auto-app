@@ -23,8 +23,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
-- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido» y sin numerar.
-- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Falta revisar y numerar. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
+- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
+- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Falta poner nombres a los puntos y guardar archivo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
@@ -57,7 +57,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **Página de zonas**
 - Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. **Zonas y Área fijadas:** con la casilla marcada no se mueven ni cambian; vienen marcadas, y las nuevas salen sin marcar. Con Exámenes fijada no salen «+ Subzona» ni «+ Crítica». **Informe de puntos** (en Zonas): puntos, CheckPoints, WPC y km² de cada zona y subzona, avisa de las que no tienen CheckPoint, y «Copiar informe» lo saca en texto con cada punto. **Subzonas:** una zona hecha con «+ Otra zona» que cae un 75 % o más dentro de otra mayor pasa a ser subzona suya (vale para cualquier zona). Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
 - **Nombres de los puntos:** «Zona número» (manda la subzona), correlativo en cada zona o subzona y para todos los puntos; el nombre anterior detrás («Madalena 1 · Trenes»), salvo «Punto nuevo», «CheckPoint», «WPC» o el de la zona. Se puede editar. Los nuevos toman el siguiente; un número borrado no vuelve; al cambiar de zona, número nuevo. Se activa 1 vez con un botón, que antes descarga una copia y enseña las cifras.
-- Numeración general (botón «numerar», sin usar): el 1 es Bossa y sigue el más cercano, zona por zona (1 Ermua-Eibar, 2 Glorietas de Durango, 3 Eibar-Azkarate, 4 Puerto Viejo, 5 Exámenes, 6 Elgeta, 7 Markina, 8 Mendaro-Deba y Urretxu la última). Nunca se renumera; lo nuevo sigue la cuenta.
+- **Sin numeración general:** el botón de numerar, quitado (27/12). Las zonas van por su nombre; para los niveles, 1 Ermua-Eibar, 2 Glorietas de Durango, 3 Eibar-Azkarate.
 - Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado. **CheckPoint:** heptágono morado con un check; si lleva señal, se ve la señal con halo morado. **WPC:** marca aparte sobre cualquier punto; heptágono amarillo con W negra que tapa la señal o el CheckPoint hasta cumplir el nivel 3.
 
 **Preguntas de examen:** «Explicada» y «Repaso» con contador, mínimo 1 y 1; «Deshacer»; aviso 5 días antes; el repaso, después del aviso y solo en las explicadas; tras «No apto», nuevo aviso y Tony decide. «Foto», 1 vez o ninguna, no se guarda. En la ficha DGT, solo «Preguntas de examen». Lista abierta: faltan por dictar.
@@ -88,7 +88,6 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «Ejercicio», que se rellene solo con lo hecho en la clase. La lista de datos a recoger está en `HISTORIAL.md`.
 
 ## Sin decidir
-- Si se quita la numeración general (la de Bossa), ahora que los puntos se nombran por zona.
 - Cambiar el mapa desde la app: pendiente, no de momento. Idea de Tony: en la pantalla de modificar el mapa, el botón «Toca y habla» para poner CheckPoints, que habrá que nombrar y clasificar.
 - **Niveles del 4 en adelante (idea, 26/12, a valorar en el chat):** cada logro sube 1 sobre el que se tenga, en cualquier orden y sin exigir los anteriores. Aparcar en batería (4) y luego en línea (5), en cualquier sitio; diagonal, +1; cumplimentar una zona, +1 (Elgeta, Puerto Viejo, Mendaro-Deba…). Si en una clase se hacen las 2 cosas, +2.
 - Numeración A1, A2… de los puntos puestos en la app (así está en la v11).
@@ -110,7 +109,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Jornada empezada sin km no propone km al terminar; mala señal es peor de ±50 m y no se guarda; punto extra en un giro si la línea se apartaría más de 4 m; flechas desde el zoom 14.
 - La ficha saca solo clases terminadas; «Datos de la autoescuela» está en Copias; «Vaciar todo» los borra.
 - v11: zonas y puntos de la página se ven en la app pero se cambian en la página; tras importar desaparecen «+ Zona» y el archivo antiguo; los puntos quedan por encima de los letreros; franja ajustable de 50 a 200 m; «Glorieta» e «Intersección» a la vista y el resto en «Estacionamientos y prácticas»; tras un examen hecho, el repaso queda abierto; a los estacionamientos antiguos, el punto del recorrido más cercano en la hora; lo dictado sobre un punto de la página se conserva al reimportar.
-- Página: botones de zona ya preparados, «Deshacer», asa para girar, huecos pequeños rellenos, un punto soltado en la niebla estira su zona; disco verde del motor; en un punto nuevo el desplegable de señales sale ya abierto; la «rampa» de antes es la subida (P-16b) y el «paso de peatones», el azul (S-13); una zona nueva sin orden decidido se numera justo antes de Urretxu; un CheckPoint arrastrado de una subzona al terreno de Exámenes deja de serlo, con aviso, como al pasar a otra zona.
+- Página: botones de zona ya preparados, «Deshacer», asa para girar, huecos pequeños rellenos, un punto soltado en la niebla estira su zona; disco verde del motor; en un punto nuevo el desplegable de señales sale ya abierto; la «rampa» de antes es la subida (P-16b) y el «paso de peatones», el azul (S-13); un CheckPoint arrastrado de una subzona al terreno de Exámenes deja de serlo, con aviso, como al pasar a otra zona.
 
 ## Pruebas pendientes en el móvil
 **Hecho:** v11 instalada con los datos intactos; «Exportar para AUTO» e importar; señales, CheckPoints, sentidos y aviso al tocar un punto. Copia v11 hecha y recibida en el correo (25/12).
@@ -140,4 +139,4 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - [x] Quitar puntos de la línea (quitó el pico, 27/12)
 - [ ] Punto entre subzonas (sin confirmar)
 - [x] Guardar archivo y que llegue al correo (25/12)
-- [ ] En el PC; borrar y girar zonas; guardar en un aparato y abrir en otro; numerar y que siga la cuenta; bordes a su gusto
+- [ ] En el PC; borrar y girar zonas; guardar en un aparato y abrir en otro; bordes a su gusto
