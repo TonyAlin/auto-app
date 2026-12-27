@@ -712,3 +712,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 09:40:** Tony: «Señales de momento no pongo mas. Este formato esta bien para hacer el trabajo en bruto. Pero el app debería de poder hacer lo mismo y asi a partir de que use el app poder trabajar con ella las zonas y los puntos y si es mucho trabajo (como por ejemplo revisar una zona con muchos cambios) tener la opción de volver a este formato web».
 
 **27/12/2026, 09:43:** Tony: «No he terminado con el tema de niveles y dominio. Si lo ves bien, hacemos la v12 con lo que ya tenemos o le preguntamos a chat que tenemos claro de niveles y dominio y lo incluimos». Claude propone v12 sin niveles; falta el «adelante».
+
+**27/12/2026, 09:46:** Tony: «Adelante v12. Pero antes pidamos a chat que me diga por donde estamos con el tema de niebla y niveles y que nos falta por aclarar». v12 sin niveles: lo aprobado y el mapa editable dentro de la app, aceptando que baje el porcentaje de Exámenes.

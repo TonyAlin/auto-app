@@ -26,7 +26,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
-- Aprobado para la próxima versión, sin «adelante»:
+- **v12, en construcción («Adelante v12», 27/12),** sin niveles. Además de lo de abajo, el mapa editable dentro de la app («Llevar a la web» y «Traer de la web»):
   1. Al tocar el nombre de una zona, zoom a esa zona.
   2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
   3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). Lista cerrada el 27/12 («de momento no pongo mas»). En la v11, las señales nuevas salen como punto redondo, con su nombre.
