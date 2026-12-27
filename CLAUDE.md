@@ -79,6 +79,8 @@ Antes, Tony completa la lista única de ejercicios y sus puntos.
 
 - [ ] Pregunta de examen «Nube de distancia» pasa a **«Distancia frontal»**, conservando lo ya marcado.
 
+- [ ] Iconos de 6 ejercicios (AUT0008-D, 28/12): batería, línea, diagonal, parada, observación de señales y líneas, distancias laterales. Originales en `diseno/ejercicios-v13/`; propuesta simplificada enseñada, falta que Tony elija.
+
 **Sin decidir para la v13:** lista única de ejercicios y sus puntos; qué hacer con los ejercicios de los alumnos en curso.
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está.
 

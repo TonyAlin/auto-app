@@ -758,3 +758,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 23:47:** AUT0008-C responde A, B y C: en fase examen se usa el % de la fase anterior hasta que haya intento; las 2 al azar, entre las despejadas; no se despeja mientras el último intento siga en mal. «DÍAS. Confirmado: 6 días hábiles o menos».
 
 **27/12/2026, 23:47:** Tony: «Vale, aplica la misma regla en cualquier cambio de fase».
+
+**28/12/2026, 00:38:** AUT0008-D (28/12): imagen con 6 viñetas, una por ejercicio (batería, línea, diagonal, parada, observación de señales y líneas, distancias laterales); «guárdalo para la v13». Guardada en `diseno/ejercicios-v13/`. Probadas a tamaño de icono; Claude propone versión simplificada.
