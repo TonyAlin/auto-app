@@ -760,3 +760,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 23:47:** Tony: «Vale, aplica la misma regla en cualquier cambio de fase».
 
 **28/12/2026, 00:38:** AUT0008-D (28/12): imagen con 6 viñetas, una por ejercicio (batería, línea, diagonal, parada, observación de señales y líneas, distancias laterales); «guárdalo para la v13». Guardada en `diseno/ejercicios-v13/`. Probadas a tamaño de icono; Claude propone versión simplificada.
+
+**28/12/2026, 00:41:** Tony: «Me quedo con la simplificada. Y vamos a hacer la v13», con el encargo de AUT0008-D (guardado entero en `diseno/encargo-v13.md`). Pide lista, dudas de una en una y esperar su «adelante».

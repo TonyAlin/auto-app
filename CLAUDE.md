@@ -62,7 +62,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **En la clase:** botones «Glorieta» e «Intersección» (muy despacio, muy deprisa, sin ceder el paso); «Clase de valoración»; pronóstico de horas, se guarda 1 vez y no se cambia. «Simulacro de examen» y «Agenda», en construcción.
 
 ## Pendiente de implementar en la v13 (sin «adelante»; detalle debajo)
-Antes, Tony completa la lista única de ejercicios y sus puntos.
+**Encargo completo (AUT0008-D, 28/12): `diseno/encargo-v13.md`. Manda sobre lo anterior, avisando.** Primero lista y dudas de una en una; luego, «adelante».
 - [ ] Todo lo de la v12 (ya fabricado en la v12-12, sin instalar).
 - [ ] Zona cumplida por todos sus CheckPoints (la 3, además todos los WPC de Exámenes), a 10 m; la 3 da la 2 y la 1, y la 2 da la 1.
 - [ ] Puerto Viejo por sentidos.
@@ -79,9 +79,9 @@ Antes, Tony completa la lista única de ejercicios y sus puntos.
 
 - [ ] Pregunta de examen «Nube de distancia» pasa a **«Distancia frontal»**, conservando lo ya marcado.
 
-- [ ] Iconos de 6 ejercicios (AUT0008-D, 28/12): batería, línea, diagonal, parada, observación de señales y líneas, distancias laterales. Originales en `diseno/ejercicios-v13/`; propuesta simplificada enseñada, falta que Tony elija.
+- [ ] Iconos de 6 ejercicios (AUT0008-D, 28/12): batería, línea, diagonal, parada, observación de señales y líneas, distancias laterales. Originales en `diseno/ejercicios-v13/`; **elegida la simplificada** («Me quedo con la simplificada»).
 
-**Sin decidir para la v13:** lista única de ejercicios y sus puntos; qué hacer con los ejercicios de los alumnos en curso.
+**Sin decidir para la v13:** qué hacer con los ejercicios de los alumnos en curso. La lista de ejercicios ya está en el encargo.
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está.
 
 ## Decidido, sin construir
