@@ -10,7 +10,7 @@
   html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #0e1116; color: #eef2f6; }
   body { display: flex; flex-direction: column; height: 100dvh; }
   .fila { display: flex; gap: 6px; padding: 6px 6px 0; }
-  button { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 11px 2px; border-radius: 8px; border: 1px solid #3a4452; background: #222a35; color: #eef2f6; }
+  button { flex: 1; min-width: 0; font: inherit; font-size: 12.5px; padding: 11px 0; border-radius: 8px; border: 1px solid #3a4452; background: #222a35; color: #eef2f6; }
   button.on { background: #1f6feb; border-color: #1f6feb; }
   #mapa { flex: 1; min-height: 0; margin-top: 6px; background: #dfe5ea; }
   #pie { padding: 8px 10px; font-size: 14px; color: #b8c2cd; }
@@ -19,11 +19,12 @@
 </head>
 <body>
 <div class="fila" id="vistas">
-  <button data-v="densa" class="on">Muy densa</button><button data-v="media">Media</button><button data-v="blanca">Blancas</button><button data-v="todo">Todo junto</button>
+  <button data-v="densa" class="on">Muy densa</button><button data-v="media">Media</button><button data-v="blanca">Blancas</button><button data-v="comparar">Comparar</button><button data-v="todo">Escena</button>
 </div>
 <div class="fila" id="letras">
   <button data-l="A">A</button><button data-l="B" class="on">B</button><button data-l="C">C</button>
 </div>
+<div class="fila" id="corona"><button data-c="densa">Corona densa</button><button data-c="media" class="on">Corona media</button><button data-c="blanca">Corona blanca</button></div>
 <div id="mapa"></div>
 <div id="pie"></div>
 <script src="leaflet.js"></script>
@@ -48,8 +49,9 @@
   // color oscuro y claro, opacidad mínima y máxima; en las blancas, desde qué valor hay jirón
   var TIPOS = {
     densa: { A: { os: [52, 60, 74], cl: [132, 144, 160], a0: .86, a1: .95 }, B: { os: [34, 40, 52], cl: [112, 122, 138], a0: .93, a1: .99 }, C: { os: [16, 20, 30], cl: [90, 98, 114], a0: .97, a1: 1 } },
-    media: { A: { os: [98, 112, 128], cl: [204, 213, 222], a0: .46, a1: .78 }, B: { os: [72, 85, 102], cl: [168, 180, 194], a0: .64, a1: .88 }, C: { os: [56, 67, 83], cl: [140, 152, 168], a0: .78, a1: .94 } },
-    blanca: { A: { os: [190, 198, 208], cl: [255, 255, 255], a0: 0, a1: .66, d: .50 }, B: { os: [164, 174, 188], cl: [255, 255, 255], a0: .04, a1: .80, d: .46 }, C: { os: [136, 148, 164], cl: [250, 251, 253], a0: .10, a1: .88, d: .40 } }
+    media: { A: { os: [108, 122, 140], cl: [188, 198, 210], a0: .60, a1: .76 }, B: { os: [88, 101, 119], cl: [164, 176, 191], a0: .70, a1: .85 }, C: { os: [72, 84, 101], cl: [142, 154, 170], a0: .80, a1: .92 } },
+    // blancas: jirones sueltos, con huecos limpios entre ellos y sombra gris para que se vea su forma
+    blanca: { A: { os: [128, 142, 162], cl: [255, 255, 255], a0: 0, a1: .86, d: .52 }, B: { os: [112, 127, 148], cl: [255, 255, 255], a0: 0, a1: .93, d: .48 }, C: { os: [96, 112, 134], cl: [255, 255, 255], a0: 0, a1: .97, d: .43 } }
   };
   function textura(t, l) {
     var k = t + l; if (hechas[k]) return hechas[k];
@@ -59,8 +61,8 @@
       // se tuerce la posición para que salgan formas de nube y no manchas
       var wx = (i + (fbm(r2, i, j) - .5) * 90 + N) % N, wy = (j + (fbm(r3, i, j) - .5) * 90 + N) % N;
       var v = fbm(r1, wx, wy), luz = fbm(r1, (wx + 14) % N, (wy + 18) % N) - v;
-      var forma = p.d == null ? suave(.30, .72, v) : suave(p.d, p.d + .22, v);
-      var tono = Math.max(0, Math.min(1, suave(.34, .70, v) + luz * (p.d == null ? 3.2 : 1.6)));
+      var forma = p.d == null ? suave(.30, .72, v) : suave(p.d, p.d + .12, v);
+      var tono = Math.max(0, Math.min(1, p.d == null ? suave(.34, .70, v) + luz * 3.2 : suave(p.d - .02, p.d + .24, v) + luz * 4));
       var o = (j * N + i) * 4;
       for (var q = 0; q < 3; q++) d[o + q] = p.os[q] + (p.cl[q] - p.os[q]) * tono;
       d[o + 3] = 255 * (p.a0 + (p.a1 - p.a0) * forma);
@@ -78,7 +80,7 @@
     { n: 'Zona sin hacer', t: 'densa', p: ovalo(43.158, -2.330, .060, .040) }
   ];
   var RUTA = [[43.170, -2.69], [43.172, -2.61], [43.190, -2.55], [43.206, -2.48], [43.222, -2.42], [43.232, -2.36], [43.190, -2.34], [43.158, -2.33], [43.120, -2.36]];
-  var vista = 'densa', letra = { densa: 'B', media: 'B', blanca: 'B' };
+  var corona = 'media', vista = 'densa', letra = { densa: 'B', media: 'B', blanca: 'B' };
   var mapa = L.map('mapa').setView([43.19, -2.47], 11);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
   var pane = mapa.createPane('nubes'); pane.style.zIndex = 350; pane.style.pointerEvents = 'none';
@@ -106,8 +108,17 @@
       ctx.drawImage(c, 0, 0);
     }
     extras.clearLayers();
+    if (vista === 'comparar') {
+      var alto = s.y / 3;
+      ['densa', 'media', 'blanca'].forEach(function (t, i) {
+        ctx.save(); ctx.beginPath(); ctx.rect(0, i ? my + i * alto : 0, lienzo.width, i === 0 ? my + alto : (i === 2 ? alto + my : alto)); ctx.clip(); llenar(t); ctx.restore();
+        ctx.fillStyle = '#ffd24a'; ctx.fillRect(0, my + i * alto - 1, lienzo.width, i ? 2 : 0);
+        L.marker(mapa.containerPointToLatLng([s.x / 2, i * alto + 18]), { interactive: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div style="transform:translate(-50%,-50%);white-space:nowrap;width:max-content;font-size:14px;font-weight:700;color:#ffd24a;background:#161b22ee;padding:4px 10px;border-radius:6px">' + { densa: 'Muy densa ', media: 'Media ', blanca: 'Blancas ' }[t] + letra[t] + '</div>' }) }).addTo(extras);
+      });
+      return;
+    }
     if (vista !== 'todo') { llenar(vista); if (vista === 'densa') rayo(mapa.getCenter()); return; }
-    ctx.save(); ctx.beginPath(); camino(AREA); ctx.closePath(); ctx.clip(); llenar('media'); ctx.restore();
+    ctx.save(); ctx.beginPath(); camino(AREA); ctx.closePath(); ctx.clip(); llenar(corona); ctx.restore();
     Z.forEach(function (z) { dentro(z.t, z.p); });
     var mpp = 156543.03 * Math.cos(43.19 * Math.PI / 180) / Math.pow(2, mapa.getZoom()), w = Math.max(6, 300 / mpp);
     ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); camino(RUTA);
@@ -123,19 +134,22 @@
   function rayo(p) {
     L.marker(p, { interactive: false, icon: L.divIcon({ className: 'rayo', iconSize: [34, 48], html: '<svg width="34" height="48" viewBox="0 0 24 34"><path d="M14 0L2 19H10L7 34L22 13H13L19 0Z" fill="#ffd60a" stroke="#7a5200" stroke-width="1"/></svg>' }) }).addTo(extras);
   }
-  var PIE = { densa: 'Zona sin hacer. Elige A, B o C.', media: 'Corona con las zonas 1, 2 y 3. Elige A, B o C.', blanca: 'Restos de tormenta. Elige A, B o C.', todo: 'Las 3 elegidas juntas, con una ruta recorrida. Fuera del Área, limpio.' };
+  var PIE = { densa: 'Zona sin hacer. Elige A, B o C.', media: 'Corona con las zonas 1, 2 y 3. Elige A, B o C.', blanca: 'Restos de tormenta. Elige A, B o C.', comparar: 'Las 3 elegidas, una encima de otra.', todo: 'Arriba eliges la corona. Con ruta recorrida; fuera del Área, limpio.' };
   function marcar() {
     [].forEach.call(document.querySelectorAll('[data-v]'), function (b) { b.className = b.getAttribute('data-v') === vista ? 'on' : ''; });
-    document.getElementById('letras').style.visibility = vista === 'todo' ? 'hidden' : '';
+    var suelta = vista === 'densa' || vista === 'media' || vista === 'blanca';
+    document.getElementById('letras').style.display = suelta ? '' : 'none';
+    document.getElementById('corona').style.display = vista === 'todo' ? '' : 'none';
     [].forEach.call(document.querySelectorAll('[data-l]'), function (b) { b.className = b.getAttribute('data-l') === letra[vista] ? 'on' : ''; });
-    document.getElementById('pie').textContent = PIE[vista] + (vista === 'todo' ? ' (Muy densa ' + letra.densa + ', media ' + letra.media + ', blancas ' + letra.blanca + '.)' : '');
-    pintar();
+    [].forEach.call(document.querySelectorAll('[data-c]'), function (b) { b.className = b.getAttribute('data-c') === corona ? 'on' : ''; });
+    document.getElementById('pie').textContent = PIE[vista] + (suelta ? '' : ' (Muy densa ' + letra.densa + ', media ' + letra.media + ', blancas ' + letra.blanca + '.)');
+    mapa.invalidateSize(); pintar();
   }
   document.addEventListener('click', function (e) {
-    var v = e.target.getAttribute('data-v'), l = e.target.getAttribute('data-l');
-    if (v) vista = v; else if (l && vista !== 'todo') letra[vista] = l; else return;
-    if (v === 'todo') mapa.fitBounds(AREA, { animate: false });
+    var v = e.target.getAttribute('data-v'), l = e.target.getAttribute('data-l'), c = e.target.getAttribute('data-c');
+    if (v) vista = v; else if (l) letra[vista] = l; else if (c) corona = c; else return;
     marcar();
+    if (v === 'todo') { mapa.fitBounds(AREA, { animate: false }); pintar(); }
   });
   mapa.on('moveend zoomend resize', pintar);
   marcar();
