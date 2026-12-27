@@ -109,7 +109,7 @@
   }
   // los puntos antiguos con el tipo «cruce» lo conservan hasta que Tony elija su señal
   var TIPOS_PUNTO = ['stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'giro izquierda', 'giro derecha', 'jaula', 'doble sentido', 'glorieta', 'P-1', 'P-1a', 'P-1b', 'P-1c', 'P-1d', 'P-2',
-    'semáforo', 'paso de peatones', 'P-20a', 'rampa', 'P-16a', 'estrechamiento', 'carril de aceleración', 'carril de deceleración', 'S-52a', 'S-50c', 'S-50d', 'motor', 'sin clasificar', 'CheckPoint', 'otro', 'dictado'];
+    'semáforo', 'paso de peatones', 'P-20a', 'rampa', 'P-16a', 'estrechamiento', 'carril de aceleración', 'carril de deceleración', 'S-52a', 'S-50c', 'S-50d', 'observación', 'distancias', 'motor', 'sin clasificar', 'CheckPoint', 'otro', 'dictado'];
   var CLAVE = 'auto-zonas-v1';
 
   function vacio() { return { zonas: [], puntos: [], numerado: false, sig: 0, sigSub: 0, retirados: [], falta: {}, borrados: { pois: [], notas: [] } }; }
@@ -583,6 +583,9 @@
   function azul(d) { return '<rect width="24" height="26" rx="2.5" fill="#1455b8" stroke="#fff" stroke-width="1.5"/>' + d; }
   // por tipo: ancho y alto del dibujo, tamaño en el mapa y dibujo
   var OTRAS = {
+    // ejercicios sin señal propia: iconos elegidos por Tony (28/12)
+    'observación': [100, 100, 1.6, '<rect width="100" height="100" rx="12" fill="#4a4e55"/><path d="M17 4H35L48 17V35L35 48H17L4 35V17Z" fill="#cc1018" stroke="#fff" stroke-width="3"/><text x="26" y="31" fill="#fff" font-size="14" font-weight="800" text-anchor="middle" font-family="sans-serif">STOP</text><path d="M54 6H96L75 47Z" fill="#fff" stroke="#cc1018" stroke-width="7" stroke-linejoin="round"/><rect x="8" y="58" width="12" height="36" fill="#fff"/><rect x="26" y="58" width="12" height="36" fill="#fff"/><rect x="44" y="58" width="12" height="36" fill="#fff"/><rect x="62" y="58" width="12" height="36" fill="#fff"/><rect x="80" y="58" width="12" height="36" fill="#fff"/>'],
+    'distancias': [100, 100, 1.6, '<rect width="100" height="100" rx="12" fill="#4a4e55"/><path d="M7 0V100M93 0V100" stroke="#fff" stroke-width="5" fill="none" /><g transform="translate(50 50) rotate(0)"><rect x="-15" y="-33" width="30" height="66" rx="9" fill="#1e7fe0" stroke="#111" stroke-width="1.6"/><rect x="-9.9" y="-14.52" width="19.8" height="11.22" rx="1.5" fill="#14202e"/><rect x="-9.9" y="14.52" width="19.8" height="7.92" rx="1.5" fill="#14202e"/></g><path d="M11 50L20 39V46H24V39L33 50L24 61V54H20V61Z" fill="#ffd60a" stroke="#111" stroke-width="1.5"/><path d="M89 50L80 39V46H76V39L67 50L76 61V54H80V61Z" fill="#ffd60a" stroke="#111" stroke-width="1.5"/>'],
     'P-1': cruce(negra('M8.8 13.6H17.2', 1.8)),
     'P-1a': cruce(negra('M13 13.6H17.2', 1.8)),
     'P-1b': cruce(negra('M13 13.6H8.8', 1.8)),
@@ -633,7 +636,7 @@
       t === 'doble sentido' ? iconoP25(p, sel) : /^(giro|jaula)/.test(t) ? iconoGiro(p, sel) : OTRAS.hasOwnProperty(t) ? iconoOtra(p, sel) : null;
   }
   // desplegable: primero las señales dibujadas, luego lo que no tiene dibujo
-  var LETRERO = { 'estrechamiento': 'P-17 estrechamiento', 'P-1': 'P-1 cruce', 'P-1a': 'P-1a por la derecha', 'P-1b': 'P-1b por la izquierda', 'P-1c': 'P-1c incorporación derecha', 'P-1d': 'P-1d incorporación izquierda', 'P-2': 'P-2 prioridad derecha',
+  var LETRERO = { 'observación': 'observación (señales y líneas)', 'distancias': 'distancias laterales', 'estrechamiento': 'P-17 estrechamiento', 'P-1': 'P-1 cruce', 'P-1a': 'P-1a por la derecha', 'P-1b': 'P-1b por la izquierda', 'P-1c': 'P-1c incorporación derecha', 'P-1d': 'P-1d incorporación izquierda', 'P-2': 'P-2 prioridad derecha',
     'rampa': 'P-16b rampa, subida', 'P-16a': 'P-16a bajada', 'paso de peatones': 'S-13 paso de peatones', 'P-20a': 'P-20a aviso de paso', 'stop simple izquierda': 'stop izquierda', 'stop simple derecha': 'stop derecha' };
   function elegirTipo(p) {
     var con = '', sin = '';
@@ -848,14 +851,14 @@
     else if (AUTO) h = '<h3>Archivo</h3>' + (esperaArchivo() ? '<div class="aviso">Para editar aquí, trae primero el mapa de la web: el archivo de «Guardar archivo».</div>' : '') +
       boton('abrir', 'Traer de la web', '', 'li ok') +
       '<div class="nota">Sustituye el mapa de la app por el del archivo.</div>' +
-      (E.zonas.length ? boton('guardar', 'Llevar a la web', '', 'li') + '<div class="nota">En la página: Archivo → Abrir archivo. Hazlo antes de trabajar allí, para no pisar cambios.</div>' + boton('niebla', niebla ? 'Quitar la niebla' : 'Ver con niebla', '', 'li') : '');
+      (E.zonas.length ? boton('guardar', 'Llevar a la web', '', 'li') + '<div class="nota">En la página: Archivo → Abrir archivo. Hazlo antes de trabajar allí, para no pisar cambios.</div>' + boton('niebla', niebla ? 'Quitar las nubes' : 'Ver con nubes', '', 'li') : '');
     else h = '<h3>Archivo</h3>' +
       boton('abrir', 'Abrir archivo', '', 'li') +
       '<div class="nota">Sirve para un archivo guardado aquí, una copia de AUTO (.autocopia) o el de zonas y puntos (.autozonas). De AUTO solo se leen los puntos. Nada sale de este aparato.</div>' +
       boton('guardar', 'Guardar archivo (para seguir en otro aparato)', '', 'li ok') +
       boton('exportar', 'Exportar para AUTO', '', 'li') +
       '<div class="nota">AUTO podrá importarlo a partir de la v11.</div>' +
-      boton('niebla', niebla ? 'Quitar la niebla' : 'Ver con niebla', '', 'li') +
+      boton('niebla', niebla ? 'Quitar las nubes' : 'Ver con nubes', '', 'li') +
       boton('nuevo', 'Empezar de cero', '', 'li rojo') +
       '<div class="nota">Lo que haces se va guardando solo en este navegador.</div>';
     $('panel').innerHTML = h;
@@ -978,7 +981,7 @@
     if (p) {
       var z = p.lat == null ? null : zona(p.ancla || duenoEn(p.lat, p.lng));
       h += boton('quitarSel', '← Todos los puntos') + '<h3>' + (p.clase === 'nota' ? 'Punto de referencia («Toca y habla»)' : 'Punto' + (p.num ? ' ' + esc(p.num) : '')) + '</h3>' +
-        '<div class="nota">' + (z ? 'Zona: ' + esc(nombreZ(z)) : (p.lat == null ? 'Sin sitio.' : 'En la niebla.')) + (p.lat != null ? ' · Arrástralo en el mapa para moverlo.' : '') + '</div>';
+        '<div class="nota">' + (z ? 'Zona: ' + esc(nombreZ(z)) : (p.lat == null ? 'Sin sitio.' : 'En las nubes.')) + (p.lat != null ? ' · Arrástralo en el mapa para moverlo.' : '') + '</div>';
       if (p.clase === 'nota') h += '<label>Texto</label><textarea id="pNombre">' + esc(p.nombre) + '</textarea>';
       else {
         h += '<label>Señal o tipo</label>' + elegirTipo(p) + '<label>Nombre</label><input type="text" id="pNombre" value="' + esc(p.nombre) + '">' +

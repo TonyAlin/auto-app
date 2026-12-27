@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
-<title>AUTO-v12</title>
+<title>AUTO-v13</title>
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -179,6 +179,17 @@
   details.grupo details.grupo { margin: 6px 8px; background: #232b36; }
   #editor { position: fixed; left: 0; right: 0; bottom: 0; top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); z-index: 48; background: #0e1116; }
   #editor iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .ejico { display: inline-flex; justify-content: center; align-items: center; flex: none; }
+  .ejico svg { display: block; overflow: visible; }
+  .conico { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .ejf { display: flex; align-items: center; gap: 10px; margin-bottom: 0; }
+  .ejf .ejt { flex: 1; min-width: 0; font-size: 17px; }
+  .ejb { display: flex; gap: 6px; margin: 4px 0 8px; }
+  .ejb button { flex: 1; border: 0; border-radius: 10px; padding: 13px 4px; font-size: 17px; font-weight: 700; background: #2a3441; color: #fff; }
+  .ejb button.bien, .ejb button.ens { background: #1e7f4f; }
+  .ejb button.mal { background: #a5342a; }
+  #subEj .subn { font-size: 19px; font-weight: 700; margin: 10px 0 4px; color: #ffd24a; }
+  .rayo { filter: drop-shadow(0 0 3px #fff59d) drop-shadow(0 1px 2px #000); }
   /* ---------- v11 ---------- */
   #boton { height: 15vh; min-height: 86px; font-size: 24px; padding: 8px; border-radius: 20px; }
   #boton small { font-size: 14px; margin-top: 4px; }
@@ -203,7 +214,7 @@
 </head>
 <body>
 
-<h1 id="h1">AUTO-v12 · Mapa, zonas y alumnos</h1>
+<h1 id="h1">AUTO-v13 · Mapa, zonas y alumnos</h1>
 
 <div id="hoy">
 <div id="gps" class="bad"><span class="dot"></span><span id="gpsTxt">Buscando el GPS…</span></div>
@@ -638,6 +649,7 @@
     pintarJornadaTiempo();
     gestionarGps();
     pintarGpsClase();
+    mirarSubzona();
     if (!gpsOn) { gpsBox.className = 'off'; gpsTxt.textContent = 'GPS parado (sin jornada)'; return; }
     if (!fix) return;
     if (yo && mp2 && actual === pantClaseViva) yo.setLatLng([fix.lat, fix.lng]);
@@ -1435,6 +1447,7 @@
       '<div id="listaAl"></div>' +
       '<button class="b" type="button" data-a="examen">Examen: marcar quién se presenta</button>' +
       '<button class="b azul" type="button" data-a="especificas">Clases específicas</button>' +
+      '<button class="b" type="button" data-a="patron">Alumno patrón</button>' +
       (hayP ? '<button class="b rojo" type="button" data-a="borrarPrueba">Borrar los alumnos de prueba</button>'
         : '<button class="b" type="button" data-a="crearPrueba">Crear 3 alumnos ficticios</button>') + '</div>';
     $('busca').addEventListener('input', function () { busca = this.value; pintarListaAl(); });
@@ -1518,6 +1531,7 @@
       h += fa.pronostico ? '<div class="li">Pronóstico: <b>' + hTxt(fa.pronostico) + '</b></div>'
         : '<label>Pronóstico: horas en total (una vez guardado no se cambia)</label><input type="text" inputmode="decimal" id="fPron"><button class="b chico centro" type="button" data-a="pronostico">Guardar el pronóstico</button>';
       h += avisoPreg(fa) + '<button class="b azul" type="button" data-a="preg" data-x="' + fa.id + '">Preguntas de examen</button>';
+      h += '<button class="b azul" type="button" data-a="ejercicios" data-x="' + fa.id + '">Ejercicios</button><button class="b" type="button" data-a="aMano" data-x="' + fa.id + '">Habilitar a mano</button>';
       if (fa.estado === 'pendiente') h += botonesResultado(fa);
       else if (fa.estado === 'fase3' && fa.fechaExamen && fa.fechaExamen <= claveDia(Date.now())) h += '<button class="b chico centro" type="button" data-a="resNoHecho" data-x="' + fa.id + '">El examen no se hizo: quitar la fecha</button>';
     }
@@ -1903,6 +1917,7 @@
       '<div id="gpsClase" class="li" style="font-size:17px;line-height:1.4;padding:10px 14px"></div>' +
       '<div class="fila2"><button class="b azul centro" type="button" data-a="via" data-x="glorieta">Glorieta</button><button class="b azul centro" type="button" data-a="via" data-x="interseccion">Intersección</button></div>' +
       '<div id="viaOp"></div>' +
+      '<div id="subEj"></div>' +
       '<details id="practicas"><summary>Estacionamientos y prácticas</summary>' +
       '<button class="b azul" type="button" data-a="estac">Estacionamiento</button>' +
       '<button class="b azul" type="button" data-a="preg" data-x="' + a.id + '">Preguntas de examen</button>' +
@@ -1916,7 +1931,7 @@
     $('ranura').appendChild($('habla'));
     viaSel = null;
     $('vValor').addEventListener('change', function () { ab.valoracion = this.checked; sync('clases'); });
-    yo = null; pintarGpsClase();
+    yo = null; pintarGpsClase(); mirarSubzona(); pintarSubzona();
     $('vivaMapa').addEventListener('toggle', function () {
       limpiarMapa(); yo = null;
       if (!this.open) { $('vivaHueco').innerHTML = ''; return; }
@@ -1926,11 +1941,11 @@
       if (!m) return;
       dibujaZonas(m, true, true);
       if (fix) { m.setView([fix.lat, fix.lng], 15, { animate: false }); yo = L.circleMarker([fix.lat, fix.lng], { radius: 7, color: '#fff', weight: 3, fillColor: '#2a7fff', fillOpacity: 1, fijo: true }).addTo(m); }
-      var cl = ST.clases.filter(function (c) { return c.alumnoId === a.id && c.estado === 'hecha' && c.tipo !== 'examen'; });
-      Promise.all(cl.map(function (c) { return puntosDeClase(c.id); })).then(function (ls) {
+      listasDe(a).then(function (d) {
         if (mp2 !== m) return;
-        new Niebla({ cl: ls.map(function (p, i) { return { tier: 1, pts: p }; }) }).addTo(m);
-        dibujaPois(L.layerGroup().addTo(m), ls);
+        var res = calcularHab(a, d.listas);
+        nubesVivas = ponerNubes(m, a, res, d.listas);
+        dibujaPois(L.layerGroup().addTo(m), d.listas, res);
         if (yo) yo.bringToFront();
       });
     });
@@ -1962,13 +1977,15 @@
   function estResumen(a) {
     var l = a.est || [], fase = faseNum(a);
     var h = TIPOS_EST.map(function (t) {
-      var x = l.filter(function (e) { return e.tipo === t[0] && e.fase === fase; });
       var todos = l.filter(function (e) { return e.tipo === t[0]; }).length;
       if (!todos) return '';
+      var ens = historia(a, t[0]).ens, cuentan = estDe(a, t[0]).filter(function (e) { return e.ts !== ens; });
+      var x = cuentan.filter(function (e) { return e.fase === fase; }), previa = false;
+      if (!x.length && cuentan.length) { var uf = cuentan[cuentan.length - 1].fase; x = cuentan.filter(function (e) { return e.fase === uf; }); previa = true; }
       var b = x.filter(estBueno).length, pc = x.length ? Math.round(100 * b / x.length) : null;
       var meta = fase === 3 ? 80 : (fase === 2 ? 50 : null);
       var fal = FALLOS.map(function (f) { return [f[1].toLowerCase(), x.filter(function (e) { return (e.f || []).indexOf(f[0]) >= 0; }).length]; }).filter(function (f) { return f[1]; }).sort(function (p, q) { return q[1] - p[1]; });
-      return '<div style="margin-bottom:6px"><b>' + t[1] + '</b>: ' + todos + ' en total' + (x.length ? ' · en esta fase, ' + b + ' de ' + x.length + ' buenos (' + pc + ' %)' : '') +
+      return '<div style="margin-bottom:6px"><b>' + t[1] + '</b>: ' + todos + ' en total' + (x.length ? ' · en ' + (previa ? 'la fase anterior' : 'esta fase') + ', ' + b + ' de ' + x.length + ' buenos (' + pc + ' %)' : ' · el primero es la enseñanza') +
         (meta && x.length ? (pc >= meta ? ' ✓' : ' · <b style="color:#f5b041">necesita practicar</b>') : '') +
         (fal.length ? '<br><span style="color:#8a97a6">Fallos: ' + fal.map(function (f) { return f[0] + ' ' + f[1]; }).join(' · ') + '</span>' : '') + '</div>';
     }).join('');
@@ -1979,7 +1996,7 @@
     if (!l.length) return '<div class="sub">Todavía no hay ninguno.</div>';
     return l.slice(0, tope).map(function (e) {
       return '<button class="b chico" type="button" data-a="estBorrar" data-x="' + a.id + '|' + e.id + '">' + fechaCorta(claveDia(e.ts)) + ' ' + hmTxt(new Date(e.ts)) + ' · ' + nomEst(e.tipo) +
-        (e.s != null ? ' · ' + mmss(e.s) : '') + ' · ' + (estBueno(e) ? 'bien' : 'mal') + ((e.f || []).length ? '<br><small style="color:#8a97a6;font-weight:400">' + e.f.map(nomFallo).join(' · ') + '</small>' : '') + '</button>';
+        (e.s != null ? ' · ' + mmss(e.s) : '') + ' · ' + (e.ts === historia(a, e.tipo).ens ? 'enseñanza' : (estBueno(e) ? 'bien' : 'mal')) + ((e.f || []).length ? '<br><small style="color:#8a97a6;font-weight:400">' + e.f.map(nomFallo).join(' · ') + '</small>' : '') + '</button>';
     }).join('') + '<div class="sub">Toca uno solo si quieres borrarlo.</div>';
   }
   ACC.estBorrar = function (x) {
@@ -1998,7 +2015,7 @@
     var a = alumnoPorId(ab.alumnoId);
     O().innerHTML = '<div class="pant">' + atras() + '<h2>Estacionamiento</h2><div class="sub">Toca el tipo al meter la marcha atrás: el cronómetro empieza solo.</div>' +
       TIPOS_EST.map(function (t) {
-        return '<button class="b" type="button" data-a="estTipo" data-x="' + t[0] + '">' + t[1] + (t[0] === 'parada' ? ' <small>(sin cronómetro)</small>' : '') + '</button>';
+        return '<button class="b conico" type="button" data-a="estTipo" data-x="' + t[0] + '">' + iconoEj(ejPorId(t[0]), 34) + ' ' + t[1] + (t[0] === 'parada' ? ' <small>(sin cronómetro)</small>' : '') + '</button>';
       }).join('') + estResumen(a) + '<h2>Los últimos</h2>' + estLista(a, 8) + '</div>';
   }
   ACC.estac = function () { abrir(pantEstTipos); };
@@ -2052,7 +2069,9 @@
     crPara();
     var a = alumnoPorId(cr.al), bien = v === '1' && !(cr.s != null && cr.s >= TOPE_S);
     (a.est || (a.est = [])).push({ id: nuevoId('e'), ts: cr.ini, tipo: cr.tipo, s: cr.s, bien: bien, fase: cr.fase, clase: cr.clase, f: cr.f, lat: cr.lat, lng: cr.lng });
-    sync('alumnos'); toast('Anotado · ' + nomEst(cr.tipo) + ': ' + (cr.s != null ? mmss(cr.s) + ' · ' : '') + (bien ? 'bien' : 'mal') + (cr.f.length ? ' · ' + cr.f.map(nomFallo).join(', ') : ''));
+    var primero = historia(a, cr.tipo).ens === cr.ini;
+    if (!primero) { if (bien) recuperar(a, cr.tipo); else { var oe = (a.ej || {})[cr.tipo]; if (oe) { delete oe.dom; if (oe.man === 'd') oe.man = 'e'; } var sd = subDeSitio(cr.lat, cr.lng); nublar(a, cr.tipo, sd ? sd.id : null); } }
+    sync('alumnos'); toast('Anotado · ' + nomEst(cr.tipo) + ': ' + (cr.s != null ? mmss(cr.s) + ' · ' : '') + (primero ? 'enseñanza' : (bien ? 'bien' : 'mal')) + (cr.f.length ? ' · ' + cr.f.map(nomFallo).join(', ') : ''));
     cr = null; volver();
   };
 
@@ -2060,11 +2079,12 @@
   var VIAS = { glorieta: 'Glorieta', interseccion: 'Intersección' };
   var VIA_F = [['despacio', 'Muy despacio'], ['deprisa', 'Muy deprisa'], ['ceder', 'Sin ceder el paso']];
   var viaSel = null;
-  function nomVia(f) { for (var i = 0; i < VIA_F.length; i++) if (VIA_F[i][0] === f) return VIA_F[i][1].toLowerCase(); return f; }
+  function nomVia(f) { if (f === 'bien' || f === 'mal') return f; for (var i = 0; i < VIA_F.length; i++) if (VIA_F[i][0] === f) return VIA_F[i][1].toLowerCase(); return f; }
   // la hora y el sitio son los del primer toque: es cuando ha pasado
   ACC.via = function (t) {
     viaSel = { tipo: t, ts: Date.now(), p: puntoAhora() };
     $('viaOp').innerHTML = '<div class="li"><b>' + VIAS[t] + '</b>' + VIA_F.map(function (f) { return '<button class="b rojo centro" type="button" data-a="viaF" data-x="' + f[0] + '">' + f[1] + '</button>'; }).join('') +
+      '<div class="fila2"><button class="b ok bm" type="button" data-a="viaBM" data-x="1">BIEN</button><button class="b rojo bm" type="button" data-a="viaBM" data-x="0">MAL</button></div>' +
       '<button class="b chico centro" type="button" data-a="viaNo">Cerrar sin apuntar</button></div>';
   };
   ACC.viaNo = function () { viaSel = null; $('viaOp').innerHTML = ''; };
@@ -2076,12 +2096,36 @@
     ACC.viaNo();
     var r = $('viaRes'); if (r) r.outerHTML = viaResumen(a);
   };
+  function guardaVia(a, ab, f) {
+    var p = viaSel.p;
+    (a.vias || (a.vias = [])).push({ id: nuevoId('g'), ts: viaSel.ts, tipo: viaSel.tipo, f: f, clase: ab.id, fase: faseNum(a), lat: p ? p.lat : null, lng: p ? p.lng : null });
+  }
+  function cerrarVia(a) { ACC.viaNo(); var r = $('viaRes'); if (r) r.outerHTML = viaResumen(a); pintarSubzona(); }
+  ACC.viaBM = function (v) {
+    var ab = claseAbierta(); if (!ab || !viaSel) return;
+    var a = alumnoPorId(ab.alumnoId), bien = v === '1';
+    if (viaSel.tipo === 'interseccion') {   // hay que decir qué había: cuenta para ese ejercicio
+      $('viaOp').innerHTML = '<div class="li"><b>Intersección · ' + (bien ? 'bien' : 'mal') + '</b>' + ['stopI', 'stopR', 'stopD', 'ceda'].map(function (id) {
+        return '<button class="b azul centro" type="button" data-a="viaStop" data-x="' + id + '|' + v + '">' + ejPorId(id).n + '</button>'; }).join('') +
+        '<button class="b chico centro" type="button" data-a="viaNo">Cerrar sin apuntar</button></div>';
+      return;
+    }
+    var sd = viaSel.p ? subDeSitio(viaSel.p.lat, viaSel.p.lng) : null;
+    guardaVia(a, ab, bien ? 'bien' : 'mal');
+    apuntarEj(a, 'glorieta', bien, sd ? sd.id : null); cerrarVia(a);
+  };
+  ACC.viaStop = function (x) {
+    var ab = claseAbierta(); if (!ab || !viaSel) return;
+    var a = alumnoPorId(ab.alumnoId), p = x.split('|'), bien = p[1] === '1', sd = viaSel.p ? subDeSitio(viaSel.p.lat, viaSel.p.lng) : null;
+    guardaVia(a, ab, bien ? 'bien' : 'mal');
+    apuntarEj(a, p[0], bien, sd ? sd.id : null); cerrarVia(a);
+  };
   function viaResumen(a) {
     var l = a.vias || [];
     var h = Object.keys(VIAS).map(function (t) {
       var x = l.filter(function (e) { return e.tipo === t; });
       if (!x.length) return '';
-      return '<div style="margin-bottom:6px"><b>' + VIAS[t] + '</b>: ' + VIA_F.map(function (f) { var n = x.filter(function (e) { return e.f === f[0]; }).length; return n ? f[1].toLowerCase() + ' ' + n : ''; }).filter(Boolean).join(' · ') + '</div>';
+      return '<div style="margin-bottom:6px"><b>' + VIAS[t] + '</b>: ' + VIA_F.concat([['bien', 'Bien'], ['mal', 'Mal']]).map(function (f) { var n = x.filter(function (e) { return e.f === f[0]; }).length; return n ? f[1].toLowerCase() + ' ' + n : ''; }).filter(Boolean).join(' · ') + '</div>';
     }).join('');
     return '<div id="viaRes">' + (h ? '<div class="li" style="font-size:17px">' + h + '</div>' : '') + '</div>';
   }
@@ -2105,14 +2149,13 @@
 
   /* ---- v11: preguntas de examen ---- */
   var PREGUNTAS = ['Ajuste cinturón', 'Bloqueo volante', 'Chaleco - V16', 'Claxon', 'Combustible', 'Cuadro A/C', 'Cuenta revoluciones', 'Distintivo ambiental', 'Documentación', 'ITV',
-    'Limpias', 'Luces', 'Motor – capó', 'Nube de distancia', 'P de freno de mano', 'Ruedas – presiones', 'SOS', 'Tapa combustible', 'Temperatura motor'];
+    'Limpias', 'Luces', 'Motor – capó', 'Distancia frontal', 'P de freno de mano', 'Ruedas – presiones', 'SOS', 'Tapa combustible', 'Temperatura motor'];
   var pqId = null;
   function pdatos(a, k) { return (a.preg || {})[k] || { e: 0, r: 0, rx: null }; }
-  // el aviso sale 5 días naturales antes del examen
+  // el aviso sale 6 días hábiles (lunes a viernes) antes del examen
   function hayAviso(a) {
     if (!a.fechaExamen || ['apto', 'baja', 'pendiente'].indexOf(a.estado) >= 0) return false;
-    var f = a.fechaExamen.split('-');
-    return claveDia(Date.now()) >= claveDia(new Date(+f[0], +f[1] - 1, +f[2] - 5, 12).getTime());
+    return habilesHasta(a.fechaExamen) <= 6;
   }
   function faltanPreg(a) {
     return { e: PREGUNTAS.filter(function (k) { return !pdatos(a, k).e; }).length, r: PREGUNTAS.filter(function (k) { return pdatos(a, k).rx !== a.fechaExamen; }).length };
@@ -2140,7 +2183,7 @@
     // repaso: desde el aviso (o si ya se ha examinado) y solo en las ya explicadas
     var puede = hayAviso(a) || a.histExamenes > 0, f = faltanPreg(a);
     O().innerHTML = '<div class="pant">' + atras() + '<h2>Preguntas de examen</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' +
-      '<div class="sub">Sin explicar: ' + f.e + (hayAviso(a) ? ' · sin repasar: ' + f.r : '') + (puede ? '' : '<br>El repaso se activa con el aviso, 5 días antes del examen.') + '</div>' +
+      '<div class="sub">Sin explicar: ' + f.e + (hayAviso(a) ? ' · sin repasar: ' + f.r : '') + (puede ? '' : '<br>El repaso se activa con el aviso, 6 días hábiles antes del examen.') + '</div>' +
       '<button class="b chico centro" type="button" data-a="pregDeshacer"' + ((a.pregLog || []).length ? '' : ' disabled') + '>Deshacer el último toque</button>' +
       PREGUNTAS.map(function (k, i) {
         var d = pdatos(a, k);
@@ -2196,7 +2239,7 @@
   // rectángulo de trabajo: Bermeo (norte), Zarautz (este), Beasain (sureste), Murgia (oeste)
   var RECT = [[42.96, -2.88], [43.43, -2.16]];
   var TIPOS_POI = ['stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'giro izquierda', 'giro derecha', 'jaula', 'doble sentido', 'glorieta', 'P-1', 'P-1a', 'P-1b', 'P-1c', 'P-1d', 'P-2',
-    'semáforo', 'paso de peatones', 'P-20a', 'rampa', 'P-16a', 'estrechamiento', 'carril de aceleración', 'carril de deceleración', 'S-52a', 'S-50c', 'S-50d', 'motor', 'sin clasificar', 'CheckPoint', 'otro', 'dictado'];
+    'semáforo', 'paso de peatones', 'P-20a', 'rampa', 'P-16a', 'estrechamiento', 'carril de aceleración', 'carril de deceleración', 'S-52a', 'S-50c', 'S-50d', 'observación', 'distancias', 'motor', 'sin clasificar', 'CheckPoint', 'otro', 'dictado'];
   function esCarril(q) { return /^carril/.test(q.tipo || ''); }
   function dibujaCarril(q, capaD) { if (esCarril(q) && q.lat2 != null) L.polyline([[q.lat, q.lng], [q.lat2, q.lng2]], { color: '#38d6d6', weight: 6, opacity: .9, interactive: false, poi: true }).addTo(capaD); }
   // un carril cuenta como pasado si se pasa por el inicio y por el final
@@ -2245,6 +2288,9 @@
   function azul(d) { return '<rect width="24" height="26" rx="2.5" fill="#1455b8" stroke="#fff" stroke-width="1.5"/>' + d; }
   // por tipo: ancho y alto del dibujo, tamaño en el mapa y dibujo
   var OTRAS = {
+    // ejercicios sin señal propia: iconos elegidos por Tony (28/12)
+    'observación': [100, 100, 1.6, '<rect width="100" height="100" rx="12" fill="#4a4e55"/><path d="M17 4H35L48 17V35L35 48H17L4 35V17Z" fill="#cc1018" stroke="#fff" stroke-width="3"/><text x="26" y="31" fill="#fff" font-size="14" font-weight="800" text-anchor="middle" font-family="sans-serif">STOP</text><path d="M54 6H96L75 47Z" fill="#fff" stroke="#cc1018" stroke-width="7" stroke-linejoin="round"/><rect x="8" y="58" width="12" height="36" fill="#fff"/><rect x="26" y="58" width="12" height="36" fill="#fff"/><rect x="44" y="58" width="12" height="36" fill="#fff"/><rect x="62" y="58" width="12" height="36" fill="#fff"/><rect x="80" y="58" width="12" height="36" fill="#fff"/>'],
+    'distancias': [100, 100, 1.6, '<rect width="100" height="100" rx="12" fill="#4a4e55"/><path d="M7 0V100M93 0V100" stroke="#fff" stroke-width="5" fill="none" /><g transform="translate(50 50) rotate(0)"><rect x="-15" y="-33" width="30" height="66" rx="9" fill="#1e7fe0" stroke="#111" stroke-width="1.6"/><rect x="-9.9" y="-14.52" width="19.8" height="11.22" rx="1.5" fill="#14202e"/><rect x="-9.9" y="14.52" width="19.8" height="7.92" rx="1.5" fill="#14202e"/></g><path d="M11 50L20 39V46H24V39L33 50L24 61V54H20V61Z" fill="#ffd60a" stroke="#111" stroke-width="1.5"/><path d="M89 50L80 39V46H76V39L67 50L76 61V54H80V61Z" fill="#ffd60a" stroke="#111" stroke-width="1.5"/>'],
     'P-1': cruce(negra('M8.8 13.6H17.2', 1.8)),
     'P-1a': cruce(negra('M13 13.6H17.2', 1.8)),
     'P-1b': cruce(negra('M13 13.6H8.8', 1.8)),
@@ -2446,7 +2492,7 @@
   // ¿pasa la ruta (puntos {t,la,lo} ordenados) a menos del radio del punto? Cuenta la línea entre puntos, no solo los puntos sueltos.
   function poiPasado(q, pts) {
     if (q.lat == null) return false;
-    var r = q.radio || RADIO_DEF, ky = 110574, kx = 111320 * Math.cos(q.lat * Math.PI / 180), i, p, a;
+    var r = Math.min(q.radio || RADIO_PASO, RADIO_PASO), ky = 110574, kx = 111320 * Math.cos(q.lat * Math.PI / 180), i, p, a;
     for (i = 0; i < pts.length; i++) {
       p = pts[i];
       var y2 = (p.la - q.lat) * ky, x2 = (p.lo - q.lng) * kx;
@@ -2519,14 +2565,16 @@
     return porId;
   }
   // v9: puntos en el mapa del alumno. Verde, pasado; naranja, pendiente
-  function dibujaPois(grp, listas) {
+  function dibujaPois(grp, listas, res) {
     var r = { pas: [], pen: [], sin: [] };
     ST.pois.forEach(function (q) {
       if (q.lat == null) { r.sin.push(q); return; }
       var ok = listas.some(function (p) { return pasadoEn(q, p); });
+      // cumplida la zona 3, los WPC se destapan: debajo hay CheckPoints y ejercicios
+      var v = res && res.z3 && q.wpc ? Object.assign({}, q, { wpc: false }) : q;
       dibujaCarril(q, grp);
       (ok ? r.pas : r.pen).push(q);
-      marcaPoi(q, ok ? '#2ecc71' : '#ff8c1a')
+      marcaPoi(v, ok ? '#2ecc71' : '#ff8c1a')
         .bindPopup('<b>' + esc(nombreP(q)) + '</b><br>' + (ok ? 'pasado' : 'pendiente') + ' · ' + esc(q.tipo || '') + (notaP(q) ? '<br>' + esc(notaP(q)) : '')).addTo(grp);
     });
     return r;
@@ -2633,86 +2681,12 @@
   }
   pantVistaClase.sec = 'mapa';
 
-  /* ---- vista Alumno: niebla ---- */
+  /* ---- vista Alumno: nubes ---- */
   var va = null;
-  var LEYENDA = 'Niebla: sin pasar · niebla ligera: pasado. Al acercar el mapa salen los puntos: sobre verde, pasado; sobre naranja, pendiente. Heptágono morado: CheckPoint; amarillo con W: WPC. Toca el nombre de una zona para acercarte.';
+  var LEYENDA = 'Nubes: lo que falta; la carretera recorrida queda limpia. Al acercar el mapa salen los puntos: sobre verde, pasado; sobre naranja, pendiente. Heptágono morado: CheckPoint; amarillo con W: WPC. Toca el nombre de una zona para acercarte.';
   // v11: la franja que se aclara, en metros a cada lado del recorrido
   function ladoF() { return META.franja || 150; }
   function anchoF() { return 2 * ladoF(); }
-  // v9: niebla blanca con textura de nube. DENSIDAD: qué parte del mapa tapa donde no ha pasado
-  // muestras del 22/12/2026: suave .50 y .75 · media .72 y .80 (la elegida) · densa .90 y .85
-  var DENSIDAD = .72, QUITA_PASADO = .80, LADO_NUBE = 640, nube = null;
-  function texturaNube() {
-    if (nube) return nube;
-    var n = LADO_NUBE, c = document.createElement('canvas'); c.width = c.height = n;
-    var x = c.getContext('2d'), sem = 11;
-    function azar() { sem = (sem * 16807) % 2147483647; return sem / 2147483647; }
-    x.fillStyle = 'rgba(168,188,201,' + DENSIDAD + ')'; x.fillRect(0, 0, n, n);
-    // borlas de nube; las que se salen por un lado entran por el otro, para que no se note la junta
-    for (var i = 0; i < 150; i++) {
-      var r = 16 + 52 * azar(), px = n * azar(), py = n * azar(), a = .22 + .45 * azar();
-      for (var dx = -n; dx <= n; dx += n) for (var dy = -n; dy <= n; dy += n) {
-        var cx = px + dx, cy = py + dy;
-        if (cx + r < 0 || cx - r > n || cy + r < 0 || cy - r > n) continue;
-        var g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
-        g.addColorStop(0, 'rgba(250,252,253,' + a + ')'); g.addColorStop(.5, 'rgba(247,250,252,' + a * .6 + ')'); g.addColorStop(1, 'rgba(245,249,251,0)');
-        x.fillStyle = g; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
-      }
-    }
-    nube = c; return c;
-  }
-  var Niebla = window.L ? L.Layer.extend({
-    initialize: function (datos) { this._d = datos; },
-    onAdd: function (map) {
-      this._map = map;
-      if (!map.getPane('niebla')) { var p = map.createPane('niebla'); p.style.zIndex = 350; p.style.pointerEvents = 'none'; }
-      this._c = L.DomUtil.create('canvas', '', map.getPane('niebla'));
-      this._c.style.pointerEvents = 'none';
-      map.on('moveend zoomend resize', this.redibujar, this);
-      this.redibujar();
-    },
-    onRemove: function (map) { map.off('moveend zoomend resize', this.redibujar, this); L.DomUtil.remove(this._c); },
-    redibujar: function () {
-      var map = this._map, c = this._c;
-      if (!map || !c) return;
-      var s = map.getSize(), px = Math.round(s.x / 2), py = Math.round(s.y / 2);
-      var tl = map.containerPointToLayerPoint([-px, -py]);
-      L.DomUtil.setPosition(c, tl);
-      c.width = s.x + 2 * px; c.height = s.y + 2 * py;
-      var ctx = c.getContext('2d'), d = this._d, ancho = anchoF();
-      // la textura va pegada al mapa: no se mueve por su cuenta al arrastrar
-      var o = map.getPixelOrigin().add(tl), n = LADO_NUBE, ox = ((o.x % n) + n) % n, oy = ((o.y % n) + n) % n;
-      ctx.save(); ctx.translate(-ox, -oy);
-      ctx.fillStyle = ctx.createPattern(texturaNube(), 'repeat');
-      ctx.fillRect(0, 0, c.width + n, c.height + n);
-      ctx.restore();
-      var mpp = 156543.03392 * Math.cos(map.getCenter().lat * Math.PI / 180) / Math.pow(2, map.getZoom());
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      var w = Math.max(6, ancho / mpp);
-      // pasado (manejo y circulación) = niebla ligera; examen = despejado. El borde se difumina.
-      [1, 2].forEach(function (tier) {
-        ctx.beginPath();
-        (d.cl || []).forEach(function (cl) {
-          if (cl.tier !== tier) return;
-          var prev = null;
-          cl.pts.forEach(function (p) {
-            var q = map.latLngToLayerPoint([p.la, p.lo]), x = q.x - tl.x, y = q.y - tl.y;
-            if (prev && p.t - prev.t <= SALTO_MAX_MS) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-            prev = p;
-          });
-        });
-        ctx.globalCompositeOperation = 'destination-out';
-        var fin = tier === 1 ? QUITA_PASADO : 1;
-        [[w + Math.min(18, w * 1.2), .22], [w + Math.min(9, w * .6), .30], [w, null]].forEach(function (t) {
-          ctx.lineWidth = t[0];
-          // la última pasada deja exactamente la niebla que toca, contando lo que ya quitaron las anteriores
-          var q = t[1] == null ? 1 - (1 - fin) / ((1 - .22) * (1 - .30)) : t[1];
-          ctx.strokeStyle = 'rgba(0,0,0,' + q + ')'; ctx.stroke();
-        });
-      });
-    }
-  }) : null;
-
   // por zona: cuánto queda sin pasar (1), en niebla (2) o despejado (3), en celdas de rejilla
   function porcZona(z, cl, ancho) {
     var la0 = Infinity, la1 = -Infinity, lo0 = Infinity, lo1 = -Infinity;
@@ -2767,8 +2741,9 @@
     var cl = ST.clases.filter(function (c) { return c.alumnoId === a.id && c.estado === 'hecha' && c.tipo !== 'examen'; });
     O().innerHTML = '<div class="pant">' + atras() + '<h2>Mapa de ' + esc(a.nombre) + '</h2>' +
       '<div class="sub">' + plural(cl.length, 'clase', 'clases') + ' de práctica. Los exámenes no cuentan.</div>' +
-      '<div id="mapa2" class="mapa2"></div><div id="mapaAviso"></div><div class="sub">' + LEYENDA + ' Zona con borde naranja: aún sin pisar.</div>' +
-      '<label>Franja que se aclara a cada lado de la ruta</label><div class="paso"><button type="button" data-a="vaAncho" data-x="-25">−</button><div class="v" id="vaAn">' + ladoF() + ' m</div><button type="button" data-a="vaAncho" data-x="25">+</button></div>' +
+      '<div id="mapa2" class="mapa2"></div><div id="mapaAviso"></div>' + botonNubes(a) + '<div class="sub">' + LEYENDA + ' Zona con borde naranja: aún sin pisar.</div>' +
+      '<div class="fila2"><button class="b azul chico" type="button" data-a="ejercicios" data-x="' + a.id + '">Ejercicios</button><button class="b chico" type="button" data-a="aMano" data-x="' + a.id + '">Habilitar a mano</button></div>' +
+      '<label>Franja que se limpia a cada lado de la ruta</label><div class="paso"><button type="button" data-a="vaAncho" data-x="-25">−</button><div class="v" id="vaAn">' + ladoF() + ' m</div><button type="button" data-a="vaAncho" data-x="25">+</button></div>' +
       '<div id="vaInfo" class="sub">Calculando…</div><div id="vaLista"></div></div>';
     var m = crearMapa('mapa2', { zoomAnimation: false });
     if (!m) return;
@@ -2777,7 +2752,9 @@
     Promise.all(cl.map(function (c) { return puntosDeClase(c.id); })).then(function (ls) {
       if (mp2 !== m) return;
       va.cl = ls.map(function (p, i) { return { tier: 1, pts: p }; });
-      va.niebla = new Niebla(va).addTo(m);
+      va.hab = calcularHab(a, ls);
+      nubesVivas = ponerNubes(m, a, va.hab, ls);
+      va.niebla = nubesVivas.capa; va.al = a;
       va.poiGrp = L.layerGroup().addTo(m);
       vaRecalcular();
     });
@@ -2826,8 +2803,8 @@
     var ancho = anchoF();
     va.poiGrp.clearLayers();
     var listas = va.cl.map(function (c) { return c.pts; });
-    var dp = dibujaPois(va.poiGrp, listas), pas = dp.pas, pen = dp.pen, sin = dp.sin;
-    var h = '';
+    var dp = dibujaPois(va.poiGrp, listas, va.hab), pas = dp.pas, pen = dp.pen, sin = dp.sin;
+    var h = resumenHab(va.al, va.hab);
     if (!ST.zonas.length) h += '<div class="aviso-b">Todavía no hay zonas. Créalas en Mapa → Editar el mapa para ver cuánto queda por pasar en cada una.</div>';
     else {
       var filas = ST.zonas.map(function (z) { var r = porcZona(z, va.cl, ancho); r.z = z; return r; }).filter(function (r) { return r.n > 0; });
@@ -3295,7 +3272,10 @@
     t.objectStore('pois').clear(); pois.forEach(function (p) { t.objectStore('pois').put(p); });
     if (primera) t.objectStore('checkpoints').clear();
     t.objectStore('meta').put({ k: 'mapa', v: marca });
+    var limite = o.area && o.area.length > 2 ? o.area : null;
+    t.objectStore('meta').put({ k: 'area', v: limite });
     finTx(t).then(function () {
+      META.area = limite; cacheZona = null;
       ST.zonas = zonas; ST.pois = pois; META.mapa = marca; mapaLeido = null;
       if (primera) entradas = [];
       metaSet('porAplicar', false);
@@ -3364,9 +3344,9 @@
   }
   function construirCopia(pts) {
     return {
-      app: 'AUTO', v: 9, fecha: new Date().toISOString(),
+      app: 'AUTO', v: 10, fecha: new Date().toISOString(),
       alumnos: ST.alumnos, clases: ST.clases, checkpoints: entradas, marcas: marcas, zonas: ST.zonas, pois: ST.pois, informes: ST.informes,
-      meta: { franja: META.franja || null, escuela: META.escuela || null, mapa: META.mapa || null, sigA: META.sigA || null, editor: META.editor || null },
+      meta: { franja: META.franja || null, escuela: META.escuela || null, mapa: META.mapa || null, sigA: META.sigA || null, editor: META.editor || null, area: META.area || null },
       puntos: codificarPuntos(pts, ST.clases)
     };
   }
@@ -3445,9 +3425,10 @@
     if (o.v >= 7) t.objectStore('meta').put({ k: 'v7', v: { fecha: Date.now(), descontados: 0 } });
     if (o.v >= 8) t.objectStore('meta').put({ k: 'v10', v: { fecha: Date.now(), movidas: 0 } });
     if (o.v >= 9) t.objectStore('meta').put({ k: 'v11', v: { fecha: Date.now() } });
-    ['franja', 'mapa', 'sigA', 'editor'].forEach(function (k) { if (o.meta && o.meta[k]) t.objectStore('meta').put({ k: k, v: o.meta[k] }); });
+    if (o.v >= 10) t.objectStore('meta').put({ k: 'v13', v: { fecha: Date.now() } });
+    ['franja', 'mapa', 'sigA', 'editor', 'area'].forEach(function (k) { if (o.meta && o.meta[k]) t.objectStore('meta').put({ k: k, v: o.meta[k] }); });
     if (o.meta && o.meta.escuela) t.objectStore('meta').put({ k: 'escuela', v: o.meta.escuela });
-    finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
+    finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { cacheZona = null; }).then(migrarV13).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
       copiaLeida = null; pintarJornada(); pintarClasesHoy(); pintar(); pintarCopia(); pintarRuta();
       toast('Copia importada: ' + ST.alumnos.length + ' alumnos y ' + ST.clases.length + ' clases.');
       raiz(pantCopias);
@@ -3869,12 +3850,606 @@
     mantenerPantalla();
     if (!NATIVO && !SR) mensaje('Este navegador no dicta por voz. Abre la página en Chrome.', true);
   }
-  window.__auto = { leerMapaTxt: leerMapaTxt, hayAviso: hayAviso, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
+  /* ================= v13: ejercicios, habilidades, alumno patrón y nubes de tormenta ================= */
+  var RADIO_PASO = 10;              // un punto está pasado a 10 m de la línea de la ruta
+  var DESDE_PATRON = '2026-12-27';  // de los alumnos en curso solo cuenta lo nuevo
+  var ICONOS_EJ = { bateria: '<rect width="100" height="100" rx="12" fill="#4a4e55"/><rect width="100" height="15" fill="#d5d3cc"/><g transform="translate(20 52) rotate(0)"><rect x="-11" y="-24" width="22" height="48" rx="6.6" fill="#e23b30" stroke="#111" stroke-width="1.6"/><rect x="-7.260000000000001" y="-10.56" width="14.520000000000001" height="8.16" rx="1.5" fill="#14202e"/><rect x="-7.260000000000001" y="10.56" width="14.520000000000001" height="5.76" rx="1.5" fill="#14202e"/></g><g transform="translate(50 52) rotate(0)"><rect x="-11" y="-24" width="22" height="48" rx="6.6" fill="#1e7fe0" stroke="#111" stroke-width="1.6"/><rect x="-7.260000000000001" y="-10.56" width="14.520000000000001" height="8.16" rx="1.5" fill="#14202e"/><rect x="-7.260000000000001" y="10.56" width="14.520000000000001" height="5.76" rx="1.5" fill="#14202e"/></g><g transform="translate(80 52) rotate(0)"><rect x="-11" y="-24" width="22" height="48" rx="6.6" fill="#4caf3f" stroke="#111" stroke-width="1.6"/><rect x="-7.260000000000001" y="-10.56" width="14.520000000000001" height="8.16" rx="1.5" fill="#14202e"/><rect x="-7.260000000000001" y="10.56" width="14.520000000000001" height="5.76" rx="1.5" fill="#14202e"/></g><path d="M5 18V84M35 18V84M65 18V84M95 18V84" stroke="#fff" stroke-width="3.5" fill="none" />',
+    linea: '<rect width="100" height="100" rx="12" fill="#4a4e55"/><rect x="82" width="18" height="100" fill="#d5d3cc"/><g transform="translate(61 18) rotate(0)"><rect x="-12.5" y="-14.5" width="25" height="29" rx="7.5" fill="#1e7fe0" stroke="#111" stroke-width="1.6"/><rect x="-8.25" y="-6.38" width="16.5" height="4.930000000000001" rx="1.5" fill="#14202e"/><rect x="-8.25" y="6.38" width="16.5" height="3.48" rx="1.5" fill="#14202e"/></g><g transform="translate(61 50) rotate(0)"><rect x="-12.5" y="-14.5" width="25" height="29" rx="7.5" fill="#f7b718" stroke="#111" stroke-width="1.6"/><rect x="-8.25" y="-6.38" width="16.5" height="4.930000000000001" rx="1.5" fill="#14202e"/><rect x="-8.25" y="6.38" width="16.5" height="3.48" rx="1.5" fill="#14202e"/></g><g transform="translate(61 82) rotate(0)"><rect x="-12.5" y="-14.5" width="25" height="29" rx="7.5" fill="#4caf3f" stroke="#111" stroke-width="1.6"/><rect x="-8.25" y="-6.38" width="16.5" height="4.930000000000001" rx="1.5" fill="#14202e"/><rect x="-8.25" y="6.38" width="16.5" height="3.48" rx="1.5" fill="#14202e"/></g><path d="M22 4V96" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="14 9"/>',
+    diagonal: '<rect width="100" height="100" rx="12" fill="#4a4e55"/><rect x="88" width="12" height="100" fill="#d5d3cc"/><g transform="translate(56 22) rotate(55)"><rect x="-10" y="-21" width="20" height="42" rx="6" fill="#1e7fe0" stroke="#111" stroke-width="1.6"/><rect x="-6.6000000000000005" y="-9.24" width="13.200000000000001" height="7.140000000000001" rx="1.5" fill="#14202e"/><rect x="-6.6000000000000005" y="9.24" width="13.200000000000001" height="5.04" rx="1.5" fill="#14202e"/></g><g transform="translate(56 52) rotate(55)"><rect x="-10" y="-21" width="20" height="42" rx="6" fill="#e23b30" stroke="#111" stroke-width="1.6"/><rect x="-6.6000000000000005" y="-9.24" width="13.200000000000001" height="7.140000000000001" rx="1.5" fill="#14202e"/><rect x="-6.6000000000000005" y="9.24" width="13.200000000000001" height="5.04" rx="1.5" fill="#14202e"/></g><g transform="translate(56 82) rotate(55)"><rect x="-10" y="-21" width="20" height="42" rx="6" fill="#4caf3f" stroke="#111" stroke-width="1.6"/><rect x="-6.6000000000000005" y="-9.24" width="13.200000000000001" height="7.140000000000001" rx="1.5" fill="#14202e"/><rect x="-6.6000000000000005" y="9.24" width="13.200000000000001" height="5.04" rx="1.5" fill="#14202e"/></g><path d="M22 37L88 -9M22 67L88 21M22 97L88 51M30 122L88 81" stroke="#fff" stroke-width="3" fill="none" />',
+    parada: '<rect width="100" height="100" rx="12" fill="#4a4e55"/><rect x="88" width="12" height="100" fill="#d5d3cc"/><g transform="translate(68 19) rotate(0)"><rect x="-11" y="-16" width="22" height="32" rx="6.6" fill="#8d949d" stroke="#111" stroke-width="1.6"/><rect x="-7.260000000000001" y="-7.04" width="14.520000000000001" height="5.44" rx="1.5" fill="#14202e"/><rect x="-7.260000000000001" y="7.04" width="14.520000000000001" height="3.84" rx="1.5" fill="#14202e"/></g><g transform="translate(68 81) rotate(0)"><rect x="-11" y="-16" width="22" height="32" rx="6.6" fill="#8d949d" stroke="#111" stroke-width="1.6"/><rect x="-7.260000000000001" y="-7.04" width="14.520000000000001" height="5.44" rx="1.5" fill="#14202e"/><rect x="-7.260000000000001" y="7.04" width="14.520000000000001" height="3.84" rx="1.5" fill="#14202e"/></g><g transform="translate(68 50) rotate(0)"><rect x="-11" y="-13" width="22" height="26" rx="6.6" fill="#8d949d" stroke="#111" stroke-width="1.6"/><rect x="-7.260000000000001" y="-5.72" width="14.520000000000001" height="4.42" rx="1.5" fill="#14202e"/><rect x="-7.260000000000001" y="5.72" width="14.520000000000001" height="3.12" rx="1.5" fill="#14202e"/></g><g transform="translate(27 50) rotate(0)"><rect x="-15" y="-29" width="30" height="58" rx="9" fill="#ffffff" stroke="#111" stroke-width="1.6"/><rect x="-9.9" y="-12.76" width="19.8" height="9.860000000000001" rx="1.5" fill="#14202e"/><rect x="-9.9" y="12.76" width="19.8" height="6.96" rx="1.5" fill="#14202e"/></g><path d="M48 4V96" stroke="#fff" stroke-width="3" fill="none" />' };
+  // 22 ejercicios. g: se enseñan de un toque. est: estacionamiento, con cronómetro
+  var EJ = [
+    { id: 'bateria', n: 'Batería', est: 1, t: [] }, { id: 'linea', n: 'Línea', est: 1, t: [] }, { id: 'diagonal', n: 'Diagonal', est: 1, t: [] }, { id: 'parada', n: 'Parada', est: 1, t: [] },
+    { id: 'jaula', n: 'Jaula', est: 1, t: ['jaula'] },
+    { id: 'stopD', n: 'Stop doble', t: ['stop doble'], g: 'stops' }, { id: 'stopI', n: 'Stop izquierda', t: ['stop simple izquierda'], g: 'stops' }, { id: 'stopR', n: 'Stop derecha', t: ['stop simple derecha'], g: 'stops' },
+    { id: 'ceda', n: 'Ceda', t: ['ceda', 'ceda difícil'], g: 'stops' }, { id: 'glorieta', n: 'Glorieta', t: ['glorieta'] }, { id: 'rampa', n: 'Rampa', t: ['rampa', 'P-16a'] },
+    { id: 'giroI', n: 'Giro izquierda', t: ['giro izquierda'], g: 'giros' }, { id: 'giroD', n: 'Giro derecha', t: ['giro derecha'], g: 'giros' },
+    { id: 'estrecho', n: 'Estrechamiento', t: ['estrechamiento'] }, { id: 'dosSentidos', n: 'Doble sentido', t: ['doble sentido'] },
+    { id: 'acel', n: 'Carril de aceleración', t: ['carril de aceleración'], g: 'carriles' }, { id: 'decel', n: 'Carril de deceleración', t: ['carril de deceleración'], g: 'carriles' },
+    { id: 'senCarril', n: 'Señales de carriles', t: ['S-50c', 'S-50d', 'S-52a'] }, { id: 'peatones', n: 'Paso de peatones', t: ['paso de peatones', 'P-20a'] },
+    { id: 'semaforo', n: 'Semáforo', t: ['semáforo'] }, { id: 'observacion', n: 'Observación (señales y líneas)', t: ['observación'] }, { id: 'distancias', n: 'Distancias laterales', t: ['distancias'] }
+  ];
+  function ejPorId(id) { for (var i = 0; i < EJ.length; i++) if (EJ[i].id === id) return EJ[i]; return null; }
+  function ejDeTipo(t) { for (var i = 0; i < EJ.length; i++) if (EJ[i].t.indexOf(t) >= 0) return EJ[i]; return null; }
+  function iconoEj(e, px) {
+    if (ICONOS_EJ[e.id]) return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 100 100" style="overflow:hidden;flex:none">' + ICONOS_EJ[e.id] + '</svg>';
+    var d = dibujoSenal({ tipo: e.t[0] }, Math.round(px * .62));
+    return '<span class="ejico" style="width:' + px + 'px">' + (d ? d.html : '') + '</span>';
+  }
+
+  /* ---- historial de cada ejercicio ---- */
+  // los estacionamientos salen de lo cronometrado; el primero es la enseñanza. Enseñar batería enseña la jaula
+  function estDe(a, tipo) { return (a.est || []).filter(function (e) { return e.tipo === tipo; }).sort(function (x, y) { return x.ts - y.ts; }); }
+  function historia(a, id, hasta) {
+    var ej = (a.ej || {})[id] || {}, x = ejPorId(id), ens = null, l, antes = function (r) { return !hasta || r.ts <= hasta; };
+    if (x.est) {
+      var t = estDe(a, id).filter(antes), bat = id === 'jaula' ? estDe(a, 'bateria').filter(antes)[0] : null;
+      if (bat && (!t.length || bat.ts < t[0].ts)) ens = bat.ts;
+      else if (t.length) { ens = t[0].ts; t = t.slice(1); }
+      l = t.map(function (e) { return { ts: e.ts, b: estBueno(e), fase: e.fase }; });
+    } else {
+      ens = ej.e && (!hasta || ej.e <= hasta) ? ej.e : null;
+      l = (ej.l || []).filter(antes);
+    }
+    var man = hasta ? null : ej.man;
+    if (id === 'jaula' && !man && !hasta && ((a.ej || {}).bateria || {}).man) man = 'e';
+    var dom = ej.dom && (!hasta || ej.dom <= hasta) ? ej.dom : (man === 'd' ? 1 : 0);
+    return { ens: ens, l: l, man: man, dom: dom };
+  }
+  function estadoEj(a, id, hasta) {
+    var h = historia(a, id, hasta), l = h.l, u = l[l.length - 1], fase = faseNum(a);
+    var dom = !!h.dom && !(u && !u.b && u.ts > h.dom);
+    var x = l.filter(function (e) { return e.fase === fase; }), anterior = false;
+    if (!x.length && u) { x = l.filter(function (e) { return e.fase === u.fase; }); anterior = true; }
+    var buenos = x.filter(function (e) { return e.b; }).length;
+    return {
+      ens: !!(h.ens || h.man || dom), dom: dom, reps: l.length, buenos: buenos, de: x.length, anterior: anterior,
+      pct: dom ? 1 : (x.length ? buenos / x.length : null),
+      otroDia: dom || l.some(function (e) { return !h.ens || claveDia(e.ts) !== claveDia(h.ens); }),
+      mal: !dom && !!(u && !u.b)
+    };
+  }
+  function cumpleEj(s, th) { return s.dom || (s.reps >= 3 && s.pct >= th); }
+
+  /* ---- zonas ---- */
+  function zonaExamen() { return ST.zonas.filter(function (z) { return z.tipo === 'examen'; })[0] || null; }
+  function subsExamen() { var x = zonaExamen(); return x ? ST.zonas.filter(function (z) { return z.padre === x.id; }).sort(porNombreZ) : []; }
+  function zonasTop() { return ST.zonas.filter(function (z) { return !z.padre && z.tipo !== 'examen'; }).sort(function (a, b) { return ordenZona(a) - ordenZona(b) || porNombreZ(a, b); }); }
+  function hijasDe(z) { return ST.zonas.filter(function (w) { return w.padre === z.id; }); }
+  function porNombreZ(a, b) { return a.nombre.localeCompare(b.nombre, 'es', { numeric: true }); }
+  function cualZona(re, no) { return zonasTop().filter(function (z) { return re.test(z.nombre) && (!no || !no.test(z.nombre)); })[0] || null; }
+  function z1() { return cualZona(/ermua/i); }
+  function z2() { return cualZona(/durango|glorieta/i); }
+  function z3() { return cualZona(/azkarate/i, /puerto/i); }
+  function esPV(z) { return /puerto viejo/i.test(z.nombre); }
+  // punto -> zona o subzona, calculado una vez
+  var cacheZona = null;
+  function puntosPorZona() {
+    var clave = (META.mapa ? META.mapa.fecha : 0) + ':' + ST.pois.length + ':' + ST.zonas.length;
+    if (cacheZona && cacheZona.clave === clave) return cacheZona.m;
+    var m = {};
+    ST.pois.forEach(function (q) {
+      if (q.lat == null) return;
+      var z = zonaDePunto(q);
+      if (z) (m[z.id] || (m[z.id] = [])).push(q);
+    });
+    cacheZona = { clave: clave, m: m };
+    return m;
+  }
+  function puntosDeZona(z, conHijas) {
+    var m = puntosPorZona(), l = (m[z.id] || []).slice();
+    if (conHijas) hijasDe(z).forEach(function (w) { l = l.concat(m[w.id] || []); });
+    return l;
+  }
+  // lo que hay que pasar para cumplir una zona: sus CheckPoints; la 3, además, los WPC de Exámenes
+  function obligados(z) {
+    var l = puntosDeZona(z, true).filter(function (q) { return q.paso; }), t = z3(), ex = zonaExamen();
+    if (t && t.id === z.id && ex) l = l.concat(puntosDeZona(ex, true).filter(function (q) { return q.wpc; }));
+    return l;
+  }
+  // el número de «Puerto Viejo N»: 1 y 3 van a Azkoitia; 2 y 4, a Elgoibar
+  function numeroPV(q) { var m = /puerto viejo\s+(\d+)/i.exec(q.nombre || ''); return m ? +m[1] : 0; }
+  function pasadoConSentido(q, pts) {
+    if (q.sentido == null) return poiPasado(q, pts);
+    var kx = Math.cos(q.lat * Math.PI / 180);
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i];
+      if (b.t - a.t > SALTO_MAX_MS || distSeg(q.lat, q.lng, a.la, a.lo, b.la, b.lo) > RADIO_PASO) continue;
+      var g = Math.atan2((b.lo - a.lo) * kx, b.la - a.la) * 180 / Math.PI, d = Math.abs(((g - q.sentido) % 360 + 540) % 360 - 180);
+      if (d <= 75) return true;
+    }
+    return false;
+  }
+  // qué puntos de paso ha pisado, con estas rutas (PV, además, en su sentido)
+  function pasadosDe(listas, ya) {
+    var r = ya || {};
+    ST.pois.forEach(function (q) {
+      if (r[q.id] || q.lat == null || !(q.paso || q.wpc)) return;
+      var pv = numeroPV(q) > 0;
+      if (listas.some(function (p) { return pv ? pasadoConSentido(q, p) : poiPasado(q, p); })) r[q.id] = true;
+    });
+    return r;
+  }
+  function sentidosPV(z, pas, hab) {
+    var l = puntosDeZona(z, true);
+    function hecho(n) { var p = l.filter(function (q) { return n.indexOf(numeroPV(q)) >= 0; }); return p.length > 0 && p.every(function (q) { return pas[q.id]; }); }
+    var az = hecho([1, 3]) || !!hab.pvAz, el = hecho([2, 4]), resto = l.filter(function (q) { return q.paso && !numeroPV(q); });
+    return { az: az, el: el, todo: az && el && resto.every(function (q) { return pas[q.id]; }) };
+  }
+  // los ejercicios que hay en una subzona, por el tipo de sus puntos
+  function ejDeZona(z) {
+    var v = {};
+    puntosDeZona(z).forEach(function (q) { var e = ejDeTipo(q.tipo); if (e) v[e.id] = true; });
+    return EJ.filter(function (e) { return v[e.id]; });
+  }
+  function condicionSub(a, s, pas, hasta) {
+    var cps = puntosDeZona(s).filter(function (q) { return q.paso; }), n = cps.length;
+    var faltanCp = Math.max(0, (n <= 3 ? n : Math.ceil(.7 * n)) - cps.filter(function (q) { return pas[q.id]; }).length);
+    var ejs = ejDeZona(s), faltanEj = [];
+    ejs.forEach(function (e) { var st = estadoEj(a, e.id, hasta); if (!(st.ens && st.otroDia) || st.mal) faltanEj.push(e); });
+    return { ok: (n + ejs.length > 0) && !faltanCp && !faltanEj.length, faltanCp: faltanCp, faltanEj: faltanEj };
+  }
+
+  /* ---- «mal»: nubla 3 subzonas ---- */
+  function alAzar(l, n) { var c = l.slice(), r = []; while (c.length && r.length < n) r.push(c.splice(Math.floor(Math.random() * c.length), 1)[0]); return r; }
+  function subDeSitio(lat, lng) { if (lat == null) return null; return subsExamen().filter(function (s) { return zonaContiene(s, lat, lng); })[0] || null; }
+  function subHabilitada(a, s) { return !!(((a.hab || {}).s || {})[s.id] || ((a.logros || {}).subs || {})[s.id]); }
+  function nublar(a, id, sub) {
+    var con = subsExamen().filter(function (s) { return ejDeZona(s).some(function (e) { return e.id === id; }); });
+    var donde = sub && con.filter(function (s) { return s.id === sub; })[0];
+    var desp = con.filter(function (s) { return subHabilitada(a, s) && (!donde || s.id !== donde.id); });
+    var l = (donde ? [donde].concat(alAzar(desp, 2)) : alAzar(desp, 3)).map(function (s) { return s.id; });
+    a.nub = (a.nub || []).filter(function (n) { return n.ej !== id; });
+    a.nub.push({ ej: id, subs: l, ts: Date.now() });
+  }
+  function recuperar(a, id) { a.nub = (a.nub || []).filter(function (n) { return n.ej !== id; }); }
+  // apunta un ejercicio: la primera vez es la enseñanza; después, bien o mal
+  function apuntarEj(a, id, bien, sub) {
+    var x = ejPorId(id), st = estadoEj(a, id), todos = a.ej || (a.ej = {}), ab = claseAbierta(), ahora = Date.now();
+    var ej = todos[id] || (todos[id] = { l: [] });
+    if (!st.ens) {
+      EJ.filter(function (e) { return e.id === id || (x.g && e.g === x.g); }).forEach(function (e) {
+        var o = todos[e.id] || (todos[e.id] = { l: [] });
+        if (!estadoEj(a, e.id).ens) { o.e = ahora; o.clase = ab ? ab.id : null; }
+      });
+      toast('Enseñado · ' + x.n + (x.g ? ' (y los de su grupo)' : ''));
+    } else {
+      (ej.l || (ej.l = [])).push({ ts: ahora, b: bien, fase: faseNum(a), clase: ab && ab.alumnoId === a.id ? ab.id : null, z: sub || null });
+      if (bien) recuperar(a, id);
+      else { delete ej.dom; if (ej.man === 'd') ej.man = 'e'; nublar(a, id, sub); }
+      toast('Anotado · ' + x.n + ': ' + (bien ? 'bien' : 'mal'));
+    }
+    sync('alumnos'); vibrar();
+  }
+
+  /* ---- preguntas y días hábiles ---- */
+  function habilesHasta(fecha) {
+    var f = fecha.split('-'), fin = new Date(+f[0], +f[1] - 1, +f[2], 12), d = new Date(); d.setHours(12, 0, 0, 0);
+    var n = 0;
+    while (d < fin && n < 40) { d.setDate(d.getDate() + 1); var s = d.getDay(); if (s && s !== 6) n++; }
+    return n;
+  }
+
+  /* ---- todo lo que sabe la app de un alumno ---- */
+  var PATRON_CORONA = ['muy densa', 'media', 'ligera', 'despejada'];
+  function calcularHab(a, listas) {
+    var hab = a.hab || {}, hz = hab.z || {}, pas = pasadosDe(listas), r = { pas: pas, zonas: {}, subs: {}, nubladas: {}, repetir: [] }, cambiado = false;
+    var logros = a.logros || (a.logros = { subs: {}, resto: 0 });
+    zonasTop().forEach(function (z) {
+      var o = { z: z, nivel: 0, faltan: [] };
+      if (esPV(z)) { o.pv = sentidosPV(z, pas, hab); o.nivel = hz[z.id] || o.pv.todo ? 3 : (o.pv.az || o.pv.el ? 2 : 0); }
+      else {
+        var ob = obligados(z);
+        o.faltan = ob.filter(function (q) { return !pas[q.id]; });
+        o.nivel = hz[z.id] || (ob.length && !o.faltan.length) ? 3 : 0;
+      }
+      r.zonas[z.id] = o;
+    });
+    function hecha(z) { return !!z && r.zonas[z.id].nivel === 3; }
+    if (hecha(z3())) [z2(), z1()].forEach(function (z) { if (z) r.zonas[z.id].nivel = 3; });
+    if (hecha(z2())) { var u = z1(); if (u) r.zonas[u.id].nivel = 3; }
+    r.z3 = hecha(z3());
+    // lo que se nubla por un «mal» sin recuperar
+    (a.nub || []).forEach(function (n) {
+      var st = estadoEj(a, n.ej);
+      if (!st.mal) return;
+      r.repetir.push({ ej: ejPorId(n.ej), subs: n.subs });
+      n.subs.forEach(function (s) { r.nubladas[s] = Math.min(r.nubladas[s] || 2, st.pct >= .5 ? 2 : 1); });
+    });
+    subsExamen().forEach(function (s) {
+      var c = condicionSub(a, s, pas);
+      if (!subHabilitada(a, s) && c.ok && !r.nubladas[s.id]) { logros.subs[s.id] = Date.now(); cambiado = true; }
+      var si = subHabilitada(a, s);
+      r.subs[s.id] = { s: s, hab: si, cond: c, nivel: si ? (r.nubladas[s.id] || 3) : (r.nubladas[s.id] || 0) };
+    });
+    // el resto de la zona de exámenes
+    var ex = zonaExamen(), cps = ex ? puntosDeZona(ex, true).filter(function (q) { return q.paso; }) : [];
+    var cpF = cps.length ? cps.filter(function (q) { return pas[q.id]; }).length / cps.length : 0;
+    var sts = EJ.map(function (e) { return estadoEj(a, e.id); });
+    function parte(fn) { return sts.filter(fn).length / sts.length; }
+    var ensF = parte(function (s) { return s.ens; }), f50 = parte(function (s) { return cumpleEj(s, .5); }), f70 = parte(function (s) { return cumpleEj(s, .7); });
+    var preg = PREGUNTAS.every(function (k) { return pdatos(a, k).e > 0; });
+    var nivel = f70 >= .9 && cpF >= .8 && preg ? 3 : (f50 >= .8 && cpF >= .6 ? 2 : (ensF >= .4 && cpF >= .4 ? 1 : 0));
+    if (nivel > (logros.resto || 0)) { logros.resto = nivel; cambiado = true; }
+    nivel = logros.resto || 0;
+    var dias = a.fechaExamen && a.estado !== 'apto' ? habilesHasta(a.fechaExamen) : null;
+    r.porFecha = dias != null && dias <= 6 && claveDia(Date.now()) <= a.fechaExamen && nivel < 2;
+    r.resto = r.porFecha ? 2 : nivel;
+    r.ensF = ensF; r.cpF = cpF;
+    // la corona, entre el límite de las zonas y el Área
+    var nSub = Object.keys(r.subs).filter(function (k) { return r.subs[k].hab && !r.nubladas[k]; }).length;
+    var tres = hecha(z1()) && hecha(z2()) && hecha(z3()), pv = zonasTop().filter(esPV)[0];
+    var est = ['bateria', 'linea', 'diagonal'].every(function (id) { return estadoEj(a, id).ens || ((hab.est || {})[id]); });
+    r.nSub = nSub;
+    r.corona = a.estado === 'apto' ? 3 : (tres ? (pv && r.zonas[pv.id].pv.az && nSub >= 10 && est ? 2 : 1) : 0);
+    if (cambiado) sync('alumnos');
+    return r;
+  }
+  function listasDe(a) {
+    var cl = ST.clases.filter(function (c) { return c.alumnoId === a.id && c.estado === 'hecha' && c.tipo !== 'examen'; });
+    var ab = claseAbierta();
+    if (ab && ab.alumnoId === a.id && ab.tipo !== 'examen' && cl.indexOf(ab) < 0) cl.push(ab);
+    return Promise.all(cl.map(function (c) { return puntosDeClase(c.id); })).then(function (ls) { return { clases: cl, listas: ls }; });
+  }
+
+  /* ---- nubes de tormenta ---- */
+  var NT = 512, texturas = {};
+  function ruidoN(sem) {
+    function azar(i, j) { var n = Math.imul(i + 1, 374761393) + Math.imul(j + 1, 668265263) + Math.imul(sem, 1442695041); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
+    return function (x, y, celdas) {
+      var fx = x * celdas / NT, fy = y * celdas / NT, i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j;
+      u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+      var i1 = (i + 1) % celdas, j1 = (j + 1) % celdas; i %= celdas; j %= celdas;
+      var a = azar(i, j), b = azar(i1, j), c = azar(i, j1), d = azar(i1, j1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    };
+  }
+  function suave(a, b, v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
+  // las elegidas en las muestras: 0 muy densa (A), 1 media (B), 2 blancas (C)
+  var NUBE_DE = [{ os: [52, 60, 74], cl: [132, 144, 160], a0: .86, a1: .95 }, { os: [88, 101, 119], cl: [164, 176, 191], a0: .70, a1: .85 }, { os: [96, 112, 134], cl: [255, 255, 255], a0: 0, a1: .97, d: .43 }];
+  function textura(n) {
+    if (texturas[n]) return texturas[n];
+    var p = NUBE_DE[n], c = document.createElement('canvas'); c.width = c.height = NT;
+    var x = c.getContext('2d'), im = x.createImageData(NT, NT), d = im.data, r1 = ruidoN(7), r2 = ruidoN(23), r3 = ruidoN(41);
+    function fbm(f, x, y) { return f(x, y, 4) * .5 + f(x, y, 9) * .26 + f(x, y, 19) * .14 + f(x, y, 41) * .07 + f(x, y, 83) * .03; }
+    for (var j = 0; j < NT; j++) for (var i = 0; i < NT; i++) {
+      var wx = (i + (fbm(r2, i, j) - .5) * 90 + NT) % NT, wy = (j + (fbm(r3, i, j) - .5) * 90 + NT) % NT;
+      var v = fbm(r1, wx, wy), luz = fbm(r1, (wx + 14) % NT, (wy + 18) % NT) - v;
+      var forma = p.d == null ? suave(.30, .72, v) : suave(p.d, p.d + .12, v);
+      var tono = Math.max(0, Math.min(1, p.d == null ? suave(.34, .70, v) + luz * 3.2 : suave(p.d - .02, p.d + .24, v) + luz * 4));
+      var o = (j * NT + i) * 4;
+      for (var q = 0; q < 3; q++) d[o + q] = p.os[q] + (p.cl[q] - p.os[q]) * tono;
+      d[o + 3] = 255 * (p.a0 + (p.a1 - p.a0) * forma);
+    }
+    x.putImageData(im, 0, 0);
+    return (texturas[n] = c);
+  }
+  // d: { area, corona, piezas: [{ anillos, nivel, sub }], cl: rutas, oculto }. Nivel 3 = despejado
+  var Nubes = window.L ? L.Layer.extend({
+    initialize: function (datos) { this._d = datos; },
+    onAdd: function (map) {
+      this._map = map;
+      if (!map.getPane('niebla')) { var p = map.createPane('niebla'); p.style.zIndex = 350; p.style.pointerEvents = 'none'; }
+      this._c = L.DomUtil.create('canvas', '', map.getPane('niebla'));
+      this._c.style.pointerEvents = 'none';
+      this._m = document.createElement('canvas'); this._t = document.createElement('canvas');
+      map.on('moveend zoomend resize', this.redibujar, this);
+      this.redibujar();
+    },
+    onRemove: function (map) { map.off('moveend zoomend resize', this.redibujar, this); L.DomUtil.remove(this._c); },
+    redibujar: function () {
+      var map = this._map, c = this._c, d = this._d;
+      if (!map || !c) return;
+      var s = map.getSize(), px = Math.round(s.x / 4), py = Math.round(s.y / 4), tl = map.containerPointToLayerPoint([-px, -py]);
+      L.DomUtil.setPosition(c, tl);
+      c.width = s.x + 2 * px; c.height = s.y + 2 * py;
+      if (d.oculto) return;
+      var ctx = c.getContext('2d'), m = this._m, t = this._t, W = c.width, H = c.height;
+      m.width = t.width = W; m.height = t.height = H;
+      var g = m.getContext('2d'), h = t.getContext('2d');
+      var o = map.getPixelOrigin().add(tl), ox = ((o.x % NT) + NT) % NT, oy = ((o.y % NT) + NT) % NT;
+      function trazo(x, anillo) {
+        anillo.forEach(function (p, i) { var q = map.latLngToLayerPoint(p); if (i) x.lineTo(q.x - tl.x, q.y - tl.y); else x.moveTo(q.x - tl.x, q.y - tl.y); });
+        x.closePath();
+      }
+      function nube(x, n) { x.save(); x.translate(-ox, -oy); x.fillStyle = x.createPattern(textura(n), 'repeat'); x.fillRect(0, 0, W + NT, H + NT); x.restore(); }
+      if (d.area && d.corona < 3) { ctx.save(); ctx.beginPath(); trazo(ctx, d.area); ctx.clip(); nube(ctx, d.corona); ctx.restore(); }
+      // primero las zonas y el terreno de exámenes; encima, las subzonas. Por tandas de la misma densidad
+      [false, true].forEach(function (sub) {
+        [3, 0, 1, 2].forEach(function (nivel) {
+          var l = d.piezas.filter(function (p) { return !!p.sub === sub && p.nivel === nivel; });
+          if (!l.length) return;
+          g.clearRect(0, 0, W, H); g.filter = 'blur(5px)'; g.fillStyle = '#000';
+          l.forEach(function (p) { g.beginPath(); p.anillos.forEach(function (a) { trazo(g, a); }); g.fill('evenodd'); });
+          g.filter = 'none';
+          ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(m, 0, 0); ctx.globalCompositeOperation = 'source-over';
+          if (nivel === 3) return;
+          h.clearRect(0, 0, W, H); nube(h, nivel);
+          h.globalCompositeOperation = 'destination-in'; h.drawImage(m, 0, 0); h.globalCompositeOperation = 'source-over';
+          ctx.drawImage(t, 0, 0);
+        });
+      });
+      // la carretera recorrida queda limpia
+      var mpp = 156543.03392 * Math.cos(map.getCenter().lat * Math.PI / 180) / Math.pow(2, map.getZoom()), w = Math.max(6, anchoF() / mpp);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+      (d.cl || []).forEach(function (pts) {
+        var prev = null;
+        pts.forEach(function (p) {
+          var q = map.latLngToLayerPoint([p.la, p.lo]);
+          if (prev && p.t - prev.t <= SALTO_MAX_MS) ctx.lineTo(q.x - tl.x, q.y - tl.y); else ctx.moveTo(q.x - tl.x, q.y - tl.y);
+          prev = p;
+        });
+      });
+      ctx.globalCompositeOperation = 'destination-out';
+      [[w + Math.min(18, w * 1.2), .25], [w + Math.min(9, w * .6), .4], [w, 1]].forEach(function (p) { ctx.lineWidth = p[0]; ctx.strokeStyle = 'rgba(0,0,0,' + p[1] + ')'; ctx.stroke(); });
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }) : null;
+  // pone las nubes, los rayos y las señales rojas de un alumno en un mapa
+  function ponerNubes(m, a, r, listas) {
+    var piezas = [], rayos = [], sinNada = !!a.aptoAntes;
+    if (!sinNada) {
+      zonasTop().forEach(function (z) {
+        var o = r.zonas[z.id];
+        [z].concat(hijasDe(z)).forEach(function (w) { piezas.push({ anillos: anillosZ(w), nivel: o.nivel, sub: w !== z }); });
+        if (o.nivel === 0) rayos.push(z);
+      });
+      var ex = zonaExamen();
+      if (ex) piezas.push({ anillos: anillosZ(ex), nivel: r.resto });
+      subsExamen().forEach(function (s) {
+        piezas.push({ anillos: anillosZ(s), nivel: r.subs[s.id].nivel, sub: true });
+        if (!r.subs[s.id].hab) rayos.push(s);
+      });
+    }
+    var datos = { area: META.area || null, corona: sinNada ? 3 : r.corona, piezas: piezas, cl: listas, oculto: !!a.sinNubes || sinNada };
+    var capa = new Nubes(datos).addTo(m), grupo = L.layerGroup().addTo(m);
+    function pintarRayos() {
+      grupo.clearLayers();
+      if (datos.oculto) return;
+      rayos.forEach(function (z) {
+        var an = anillosZ(z)[0]; if (!an) return;
+        var b = L.latLngBounds(an), ne = m.latLngToLayerPoint(b.getNorthEast()), so = m.latLngToLayerPoint(b.getSouthWest()), lado = Math.min(ne.x - so.x, so.y - ne.y);
+        if (lado < 14) return;
+        var al = Math.round(Math.max(9, Math.min(30, lado * .45))), an2 = Math.round(al * .71);
+        L.marker(b.getCenter(), { interactive: false, keyboard: false, zIndexOffset: -200, icon: L.divIcon({ className: 'rayo', iconSize: [an2, al], iconAnchor: [an2 / 2, al + 7], html: '<svg width="' + an2 + '" height="' + al + '" viewBox="0 0 24 34"><path d="M14 0L2 19H10L7 34L22 13H13L19 0Z" fill="#ffd60a" stroke="#7a5200" stroke-width="1.5"/></svg>' }) }).addTo(grupo);
+      });
+    }
+    m.whenReady(pintarRayos); m.on('zoomend', pintarRayos);
+    if (!sinNada) r.repetir.forEach(function (x) {
+      x.subs.forEach(function (id) {
+        var s = zonaPorId(id); if (!s) return;
+        puntosDeZona(s).filter(function (q) { var e = ejDeTipo(q.tipo); return e && e.id === x.ej.id; }).forEach(function (q) {
+          L.circleMarker([q.lat, q.lng], { radius: 14, color: '#ff1f1f', weight: 4, fillColor: '#ff1f1f', fillOpacity: .25, interactive: false, fijo: true }).addTo(m);
+        });
+      });
+    });
+    return { capa: capa, datos: datos, rayos: pintarRayos };
+  }
+  var nubesVivas = null;
+  function botonNubes(a) { return a.aptoAntes ? '' : '<button class="b chico centro" type="button" data-a="nubes" data-x="' + a.id + '">' + (a.sinNubes ? 'Ver las nubes' : 'Ocultar las nubes') + '</button>'; }
+  ACC.nubes = function (id, boton) {
+    var a = alumnoPorId(id); if (!a) return;
+    a.sinNubes = !a.sinNubes; sync('alumnos');
+    if (boton) boton.textContent = a.sinNubes ? 'Ver las nubes' : 'Ocultar las nubes';
+    if (nubesVivas) { nubesVivas.datos.oculto = a.sinNubes; nubesVivas.capa.redibujar(); nubesVivas.rayos(); }
+  };
+
+  /* ---- resumen de zonas de un alumno ---- */
+  function resumenHab(a, r) {
+    if (a.aptoAntes) return '<div class="ok-b">Ya era apto: sin nubes.</div>';
+    var h = '<h2>Zonas</h2>';
+    if (!ST.zonas.length) return h + '<div class="sub">Todavía no hay mapa. Mapa → Editar el mapa.</div>';
+    h += zonasTop().map(function (z) {
+      var o = r.zonas[z.id], t;
+      if (o.nivel === 3) t = '<b style="color:#7fe0a8">cumplida</b>';
+      else if (o.pv) t = o.pv.az ? '1 sentido: Azkoitia' : (o.pv.el ? '1 sentido: Elgoibar' : 'sin hacer');
+      else t = o.faltan.length ? (o.faltan.length === 1 ? 'falta ' : 'faltan ' + o.faltan.length + ': ') + o.faltan.slice(0, 5).map(function (q) { return esc(q.nombre); }).join(', ') + (o.faltan.length > 5 ? '…' : '') : 'sin CheckPoints';
+      return '<div class="li">' + esc(z.nombre) + '<div class="sub">' + t + '</div></div>';
+    }).join('');
+    var l = subsExamen(), si = l.filter(function (s) { return r.subs[s.id].hab; }).length;
+    if (zonaExamen()) {
+      h += '<details class="grupo"><summary>Exámenes: ' + si + ' de ' + l.length + ' subzonas</summary>' +
+        '<div class="sub">Resto de la zona: nube ' + PATRON_CORONA[r.resto] + (r.porFecha ? ' (por la fecha)' : '') + ' · ejercicios enseñados ' + Math.round(100 * r.ensF) + ' % · CheckPoints ' + Math.round(100 * r.cpF) + ' %</div>' +
+        l.map(function (s) {
+          var o = r.subs[s.id], c = o.cond, t = o.hab ? (r.nubladas[s.id] ? '<span style="color:#f5b041">nublada por un «mal»</span>' : '<b style="color:#7fe0a8">despejada</b>')
+            : [c.faltanCp ? plural(c.faltanCp, 'CheckPoint', 'CheckPoints') : '', c.faltanEj.map(function (e) { return e.n.toLowerCase(); }).join(', ')].filter(Boolean).join(' · ') || 'sin puntos';
+          return '<div class="li">' + esc(s.nombre) + '<div class="sub">' + (o.hab ? t : 'falta: ' + t) + '</div></div>';
+        }).join('') + '</details>';
+    }
+    h += '<div class="sub">Alrededor de las zonas: nube ' + PATRON_CORONA[r.corona] + '.</div>';
+    if (r.repetir.length) h += '<div class="aviso-b"><b>Repetir:</b> ' + r.repetir.map(function (x) { return esc(x.ej.n); }).join(', ') + '</div>';
+    return h;
+  }
+
+  /* ---- pantalla de ejercicios ---- */
+  var ejAl = null;
+  function textoEj(a, e) {
+    var s = estadoEj(a, e.id);
+    if (!s.ens) return 'sin enseñar';
+    var t = s.dom ? '<b style="color:#7fe0a8">dominado</b>' : 'enseñado' + (s.reps ? ' · ' + plural(s.reps, 'repetición', 'repeticiones') : '') +
+      (s.de ? ' · ' + s.buenos + ' de ' + s.de + ' bien' + (s.anterior ? ' (fase anterior)' : '') : '');
+    return t + (s.mal ? ' · <span style="color:#f5b041">repetir</span>' : '');
+  }
+  function filaEj(a, e, completa, sub) {
+    var s = estadoEj(a, e.id), h = '<div class="li ejf">' + iconoEj(e, 40) + '<div class="ejt"><b>' + e.n + '</b><div class="sub">' + textoEj(a, e) + '</div></div></div><div class="ejb">';
+    var x = e.id + '|' + (sub || '');
+    if (e.est) h += claseAbierta() && claseAbierta().alumnoId === a.id ? '<button type="button" data-a="ejCrono" data-x="' + e.id + '">Cronómetro</button>' : '';
+    else if (!s.ens) h += '<button type="button" class="ens" data-a="ejApunta" data-x="' + x + '|1">Enseñado</button>';
+    else h += '<button type="button" class="bien" data-a="ejApunta" data-x="' + x + '|1">BIEN</button><button type="button" class="mal" data-a="ejApunta" data-x="' + x + '|0">MAL</button>';
+    if (completa && s.ens) h += '<button type="button" data-a="ejDom" data-x="' + e.id + '">' + (s.dom ? 'Quitar dominado' : 'Dominado') + '</button>';
+    return h + '</div>';
+  }
+  function pantEjercicios() {
+    var a = alumnoPorId(ejAl);
+    if (!a) { raiz(pantAlumnos); return; }
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Ejercicios</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' +
+      EJ.map(function (e) { return filaEj(a, e, true, (claseAbierta() || {}).alumnoId === a.id ? subActual : null); }).join('') + '</div>';
+  }
+  ACC.ejercicios = function (id) { if ($("fNombre")) guardarFichaSilencioso(); ejAl = id; abrir(pantEjercicios); };
+  function repintarEj() { var y = window.scrollY; if (actual === pantEjercicios) pantEjercicios(); else pintarSubzona(true); window.scrollTo(0, y); }
+  ACC.ejApunta = function (x) {
+    var p = x.split('|'), a = alumnoPorId(actual === pantEjercicios ? ejAl : (claseAbierta() || {}).alumnoId);
+    if (!a) return;
+    apuntarEj(a, p[0], p[2] === '1', p[1] || null); repintarEj();
+  };
+  ACC.ejDom = function (id) {
+    var a = alumnoPorId(ejAl); if (!a) return;
+    var e = ejPorId(id), s = estadoEj(a, id);
+    preguntar({ txt: e.n + (s.dom ? ': quitar «Dominado».' : ': marcar como «Dominado». Cuenta como 100 % y deja de salir como pendiente.'), si: s.dom ? 'Quitar dominado' : 'Marcar dominado', fn: function () {
+      var o = (a.ej || (a.ej = {}))[id] || (a.ej[id] = { l: [] });
+      if (s.dom) { delete o.dom; if (o.man === 'd') o.man = 'e'; } else { o.dom = Date.now(); recuperar(a, id); }
+      sync('alumnos'); repintarEj();
+    } });
+  };
+  ACC.ejCrono = function (id) { abrir(pantEstTipos); ACC.estTipo(id); };
+
+  /* ---- en clase: al entrar en una subzona salen sus ejercicios ---- */
+  var subActual = null, subClase = null;
+  function mirarSubzona() {
+    var ab = claseAbierta();
+    if (!ab) { subActual = null; subClase = null; return; }
+    if (subClase !== ab.id) { subActual = null; subClase = ab.id; }
+    if (!fix || Date.now() - fix.t > 30000) return;
+    var s = subDeSitio(fix.lat, fix.lng);
+    if (s && s.id !== subActual) { subActual = s.id; vibrar(); pintarSubzona(); }
+  }
+  function pintarSubzona() {
+    var caja = $('subEj'), ab = claseAbierta();
+    if (!caja || !ab) return;
+    var a = alumnoPorId(ab.alumnoId), s = subActual && zonaPorId(subActual);
+    var h = s ? '<div class="subn">' + esc(s.nombre) + '</div>' + ejDeZona(s).map(function (e) { return filaEj(a, e, false, s.id); }).join('') : '';
+    caja.innerHTML = h + '<button class="b azul" type="button" data-a="ejercicios" data-x="' + a.id + '">' + (s ? 'Otro ejercicio' : 'Ejercicios') + '</button>';
+  }
+
+  /* ---- habilitar a mano (alumnos en curso) ---- */
+  function pantMano() {
+    var a = alumnoPorId(ejAl);
+    if (!a) { raiz(pantAlumnos); return; }
+    var hab = a.hab || {}, pv = zonasTop().filter(esPV)[0];
+    function marca(x, txt, si) { return '<label class="check"><input type="checkbox" class="mano" data-k="' + x + '"' + (si ? ' checked' : '') + '> ' + esc(txt) + '</label>'; }
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Habilitar a mano</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' +
+      '<h2>Zonas</h2>' + zonasTop().map(function (z) { return marca('z|' + z.id, z.nombre, (hab.z || {})[z.id]); }).join('') +
+      (pv ? marca('pv|1', 'Puerto Viejo, solo sentido Azkoitia', hab.pvAz) : '') +
+      '<details class="grupo"><summary>Subzonas de Exámenes (' + subsExamen().length + ')</summary>' + subsExamen().map(function (s) { return marca('s|' + s.id, s.nombre, (hab.s || {})[s.id]); }).join('') + '</details>' +
+      '<h2>Estacionamientos ya dados</h2>' + ['bateria', 'linea', 'diagonal'].map(function (id) { return marca('est|' + id, ejPorId(id).n + (id === 'bateria' ? ' (y jaula)' : ''), (hab.est || {})[id]); }).join('') +
+      '<h2>Ejercicios ya dados</h2>' + EJ.filter(function (e) { return !e.est || e.id === 'parada'; }).map(function (e) {
+        var m = ((a.ej || {})[e.id] || {}).man || '';
+        return '<div class="li ejf">' + iconoEj(e, 34) + '<div class="ejt">' + e.n + '</div></div><div class="ejb"><button type="button" class="' + (m === 'e' ? 'ens' : '') + '" data-a="manoEj" data-x="' + e.id + '|e">Enseñado</button><button type="button" class="' + (m === 'd' ? 'bien' : '') + '" data-a="manoEj" data-x="' + e.id + '|d">Dominado</button></div>';
+      }).join('') + '</div>';
+    [].forEach.call(document.querySelectorAll('input.mano'), function (i) {
+      i.addEventListener('change', function () {
+        var p = this.getAttribute('data-k').split('|'), h = a.hab || (a.hab = {});
+        if (p[0] === 'pv') h.pvAz = this.checked;
+        else {
+          (h[p[0]] || (h[p[0]] = {}))[p[1]] = this.checked;
+          if (p[0] === 'est') {
+            var o = (a.ej || (a.ej = {}))[p[1]] || (a.ej[p[1]] = { l: [] });
+            if (this.checked) o.man = o.man || 'e'; else delete o.man;
+          }
+        }
+        sync('alumnos');
+      });
+    });
+  }
+  ACC.aMano = function (id) { if ($("fNombre")) guardarFichaSilencioso(); ejAl = id; abrir(pantMano); };
+  ACC.manoEj = function (x, boton) {
+    var p = x.split('|'), a = alumnoPorId(ejAl); if (!a) return;
+    var o = (a.ej || (a.ej = {}))[p[0]] || (a.ej[p[0]] = { l: [] });
+    if (o.man === p[1]) delete o.man; else o.man = p[1];
+    sync('alumnos');
+    var b = boton.parentNode.querySelectorAll('button');
+    b[0].className = o.man === 'e' ? 'ens' : ''; b[1].className = o.man === 'd' ? 'bien' : '';
+  };
+
+  /* ---- alumno patrón ---- */
+  function sinExtremos(l) {
+    if (!l.length) return null;
+    var x = l.slice().sort(function (a, b) { return a - b; });
+    if (x.length >= 3) x = x.slice(1, -1);
+    return x.reduce(function (s, v) { return s + v; }, 0) / x.length;
+  }
+  function horasEnteras(h) { return h == null ? '—' : (h > 0 && h < .5 ? 'menos de 1 h' : Math.round(h) + ' h'); }
+  // recorre las clases de un alumno por orden: cuándo habilita cada zona y cuánto tiempo pasa dentro
+  function historiaAlumno(a) {
+    var cl = ST.clases.filter(function (c) { return c.alumnoId === a.id && c.estado === 'hecha' && !c.abierta && c.tipo !== 'examen'; })
+      .sort(function (x, y) { return (x.ini || Date.parse(x.fecha)) - (y.ini || Date.parse(y.fecha)); });
+    var desdeCero = !a.histHoras && !cl.some(function (c) { return c.fecha < DESDE_PATRON; });
+    var nuevas = desdeCero ? cl : cl.filter(function (c) { return c.fecha >= DESDE_PATRON; });
+    return Promise.all(nuevas.map(function (c) { return puntosDeClase(c.id); })).then(function (ls) {
+      var zonas = ST.zonas.map(function (z) {
+        var la = [], lo = [];
+        anillosZ(z).forEach(function (r) { r.forEach(function (p) { la.push(p[0]); lo.push(p[1]); }); });
+        return { z: z, la0: Math.min.apply(null, la), la1: Math.max.apply(null, la), lo0: Math.min.apply(null, lo), lo1: Math.max.apply(null, lo) };
+      }).sort(function (x, y) { var p = function (o) { return o.z.padre ? 0 : (o.z.tipo === 'examen' ? 2 : 1); }; return p(x) - p(y); });
+      var dentro = {}, hecho = {}, pas = {}, horas = 0, km = 0;
+      function zonaDe(p) {
+        for (var i = 0; i < zonas.length; i++) { var o = zonas[i]; if (p.la >= o.la0 && p.la <= o.la1 && p.lo >= o.lo0 && p.lo <= o.lo1 && zonaContiene(o.z, p.la, p.lo)) return o.z; }
+        return null;
+      }
+      nuevas.forEach(function (c, i) {
+        var pts = ls[i], fin = c.fin || (c.ini ? c.ini + c.min * 60000 : 0);
+        horas += (c.min || 0) / 60; km += kmLista(pts);
+        var total = fin && c.ini ? fin - c.ini : (c.min || 0) * 60000;
+        // todo el tiempo de la clase, repartido entre las zonas por donde pasa el coche
+        var trozos = pts.map(function (p, k) { var t0 = k ? p.t : (c.ini || p.t), t1 = k + 1 < pts.length ? pts[k + 1].t : Math.max(fin, p.t); return { p: p, d: Math.max(0, t1 - t0) }; });
+        var suma = trozos.reduce(function (s, x) { return s + x.d; }, 0) || 1;
+        trozos.forEach(function (x) { var z = zonaDe(x.p); if (z && !hecho[z.id]) dentro[z.id] = (dentro[z.id] || 0) + x.d / suma * total / 3600000; });
+        pasadosDe([pts], pas);
+        var corte = fin || Date.parse(c.fecha) + 86399000;
+        function anota(z) { if (!hecho[z.id]) hecho[z.id] = { horas: horas, dentro: dentro[z.id] || 0 }; }
+        zonasTop().forEach(function (z) {
+          if (esPV(z)) { if (sentidosPV(z, pas, {}).todo) anota(z); return; }
+          var ob = obligados(z); if (ob.length && ob.every(function (q) { return pas[q.id]; })) anota(z);
+        });
+        if (z3() && hecho[z3().id]) [z2(), z1()].forEach(function (z) { if (z) anota(z); });
+        if (z2() && hecho[z2().id] && z1()) anota(z1());
+        subsExamen().forEach(function (s) { if (condicionSub(a, s, pas, corte).ok) anota(s); });
+      });
+      var ejs = EJ.reduce(function (s, e) { var h = historia(a, e.id); return s + h.l.filter(function (x) { return claveDia(x.ts) >= DESDE_PATRON; }).length; }, 0);
+      var est = (a.est || []).filter(function (e) { return claveDia(e.ts) >= DESDE_PATRON; }).length;
+      return { desdeCero: desdeCero, clases: nuevas.length, horas: horas, km: km, hecho: hecho, ejs: ejs, est: est, zonas: Object.keys(dentro).length };
+    });
+  }
+  function pantPatron() {
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Alumno patrón</h2><div id="patron" class="sub">Calculando…</div></div>';
+    var al = ST.alumnos.filter(function (a) { return !a.prueba; }), l = [], i = 0;
+    function uno() {
+      if (actual !== pantPatron) return;
+      if (i < al.length) { historiaAlumno(al[i++]).then(function (r) { if (r.clases) l.push(r); setTimeout(uno, 0); }); return; }
+      var cero = l.filter(function (r) { return r.desdeCero; });
+      function med(k, lista) { var v = sinExtremos(lista.map(function (r) { return r[k]; })); return v == null ? '—' : Math.round(v); }
+      var h = '<div class="li">Con ' + plural(l.length, 'alumno', 'alumnos') + ' con clases desde el ' + fechaCorta(DESDE_PATRON) + ':<br>Horas: <b>' + med('horas', cero) + '</b> (solo los que empezaron de cero)<br>Zonas recorridas: <b>' + med('zonas', l) +
+        '</b><br>Ejercicios repetidos: <b>' + med('ejs', l) + '</b><br>Estacionamientos: <b>' + med('est', l) + '</b><br>Kilómetros: <b>' + med('km', l) + '</b></div><h2>Por zona</h2>';
+      h += zonasTop().concat(subsExamen()).map(function (z) {
+        var con = l.filter(function (r) { return r.hecho[z.id]; }), c0 = con.filter(function (r) { return r.desdeCero; });
+        if (!con.length) return '';
+        return '<div class="li">' + esc(z.nombre) + '<div class="sub">Hasta habilitarla: <b>' + horasEnteras(sinExtremos(c0.map(function (r) { return r.hecho[z.id].horas; }))) +
+          '</b> · dentro: <b>' + horasEnteras(sinExtremos(con.map(function (r) { return r.hecho[z.id].dentro; }))) + '</b> · ' + plural(con.length, 'alumno', 'alumnos') + '</div></div>';
+      }).join('') || '';
+      $('patron').className = ''; $('patron').innerHTML = h + '<div class="sub">Se quitan el mejor y el peor cuando hay 3 o más.</div>';
+    }
+    setTimeout(uno, 30);
+  }
+  pantPatron.sec = 'alumnos';
+  ACC.patron = function () { abrir(pantPatron); };
+
+  // v13, una sola vez: los que ya son aptos quedan sin nubes, y «Nube de distancia» pasa a «Distancia frontal»
+  function migrarV13() {
+    if (META.v13) return Promise.resolve();
+    ST.alumnos.forEach(function (a) {
+      if (a.estado === 'apto') a.aptoAntes = true;
+      if (a.preg && a.preg['Nube de distancia']) { a.preg['Distancia frontal'] = a.preg['Nube de distancia']; delete a.preg['Nube de distancia']; }
+      (a.pregLog || []).forEach(function (x) { if (x.k === 'Nube de distancia') x.k = 'Distancia frontal'; });
+    });
+    return sync('alumnos').then(function () { return metaSet('v13', { fecha: Date.now() }); })['catch'](errAlm);
+  }
+
+  window.__auto = { calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, get subActual() { return subActual; }, leerMapaTxt: leerMapaTxt, hayAviso: hayAviso, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
     puntosTodos: puntosTodos, alLeer: alLeer, abrirDB: abrirDB, poiPasado: poiPasado, poiCerca: poiCerca, porcZona: porcZona, unirVerts: unirVerts, waLink: waLink, kmLista: kmLista, parseKm: parseKm, importarZonasTxt: importarZonasTxt, get mp2() { return mp2; }, get va() { return va; }, pantZonas: pantZonas, pantVistaAlumno: pantVistaAlumno, pantVistaClase: pantVistaClase, mv: mv, zs: zs, raiz: raiz, cargarListaAlumnos: cargarListaAlumnos };
   if (!window.indexedDB) {
-    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v12.</div>');
+    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v13.</div>');
   } else {
-    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(migrarV11).then(cargarHoy).then(iniciar)['catch'](function (e) {
+    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(migrarV11).then(migrarV13).then(cargarHoy).then(iniciar)['catch'](function (e) {
       document.body.insertAdjacentHTML('afterbegin', '<div class="aviso-b">No se pudo abrir el guardado del móvil: ' + esc(String(e && e.message ? e.message : e)) + '</div>');
     });
   }
