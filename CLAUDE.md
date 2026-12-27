@@ -24,7 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
-- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
+- **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.

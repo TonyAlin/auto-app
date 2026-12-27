@@ -706,3 +706,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 09:33:** Tony envía captura del móvil: «Nombres puestos», 218 puntos, 200 CheckPoints y 9 WPC antes y ahora; copia descargada; 44 zonas.
 
 **27/12/2026, 09:36:** Tony: «ya he guardado el archivo y han llegado los dos al correo».
+
+**27/12/2026, 09:37:** Tony: «Creo que con esto he acabado el mapa de zonas y puntos».
