@@ -24,7 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido» y sin numerar.
-- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Falta revisar y numerar. «Subzona 36», borrada. Falta quitar el pico del límite de Exámenes (lo hace Tony).
+- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Falta revisar y numerar. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
@@ -32,8 +32,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
   3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). «Pero antes decidiremos todas»: la v12 espera a que la lista esté cerrada. En la v11, las señales nuevas salen como punto redondo, con su nombre.
   4. En fase de examen el mapa deja de salir despejado («Quitamos eso»). La v11 aún lo despeja.
   5. La app muestra CheckPoints y WPC como la página; el WPC se destapa al cumplir el nivel 3.
-  6. Quitar de la app los «puntos de referencia» («no hay ninguno asi que los quitamos de poder hacerlos»): hoy los crea «Toca y habla».
-  7. La app debe entender subzonas de cualquier zona, no solo de Exámenes.
+  6. La app debe entender subzonas de cualquier zona, no solo de Exámenes.
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
