@@ -714,3 +714,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 09:43:** Tony: «No he terminado con el tema de niveles y dominio. Si lo ves bien, hacemos la v12 con lo que ya tenemos o le preguntamos a chat que tenemos claro de niveles y dominio y lo incluimos». Claude propone v12 sin niveles; falta el «adelante».
 
 **27/12/2026, 09:46:** Tony: «Adelante v12. Pero antes pidamos a chat que me diga por donde estamos con el tema de niebla y niveles y que nos falta por aclarar». v12 sin niveles: lo aprobado y el mapa editable dentro de la app, aceptando que baje el porcentaje de Exámenes.
+
+**27/12/2026, 09:54:** v12 fabricada (v12-12) y publicada. Probada en ordenador con datos inventados; misma firma que la v11-11. Falta instalarla.

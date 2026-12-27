@@ -18,21 +18,18 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde está cada cosa
 - `www/index.html`: la app entera.
+- `www/mapa/index.html`: la página de zonas metida en la app. Es el mismo archivo que el de `gh-pages`: al cambiar uno, copiar al otro.
 - `.github/workflows/fabricar.yml`: fabrica y publica el archivo de instalación.
 - `LEEME.txt`: guía de instalación.
 - Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
-- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
+- En el móvil: AUTO v11 (v11-11) a falta de instalar la v12, instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
-- **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
-- **v12, en construcción («Adelante v12», 27/12),** sin niveles. Además de lo de abajo, el mapa editable dentro de la app («Llevar a la web» y «Traer de la web»):
-  1. Al tocar el nombre de una zona, zoom a esa zona.
-  2. En el mapa del alumno, lo pendiente en desplegables: cada zona se abre y dentro «Puntos pendientes»; Exámenes con sus subzonas dentro; grupo «Fuera de las zonas»; «Puntos ya pasados» cerrado al final.
-  3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). Lista cerrada el 27/12 («de momento no pongo mas»). En la v11, las señales nuevas salen como punto redondo, con su nombre.
-  4. En fase de examen el mapa deja de salir despejado («Quitamos eso»). La v11 aún lo despeja.
-  5. La app muestra CheckPoints y WPC como la página; el WPC se destapa al cumplir el nivel 3.
-  6. La app debe entender subzonas de cualquier zona, no solo de Exámenes.
+- Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
+- **v12 fabricada (v12-12, 27/12), sin instalar.** Probada solo en ordenador; misma firma que la v11. https://github.com/TonyAlin/auto-app/releases/download/v12-12/AUTO-v12.apk
+  - Antes: copia en el móvil. Después: Mapa → Editar el mapa → Traer de la web → el archivo de «Guardar archivo» (no el de «antes de nombres»).
+  - Lleva: editar el mapa en la app; todas las señales, CheckPoints y WPC; lo pendiente en desplegables por zona; zoom al tocar el nombre; subzonas de cualquier zona; el examen ya no despeja. Sin niveles ni niebla nueva (v13).
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
@@ -47,7 +44,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **Estacionamientos:** batería, línea, diagonal, parada (sin cronómetro) y jaula. Tipo → PARAR → fallos (bordillo, ejecución, señalización, lugar inapropiado, con ayuda) → BIEN o MAL. Más de 2:00 es mal. Objetivo de buenos: 50 % en circulación, 80 % en examen.
 
 **Mapa**
-- Sin pasar, niebla blanca media; pasado, niebla ligera. En la v11, en fase examen sale despejado (se va a quitar). Franja de 150 m a cada lado, un único ajuste para todos («si se limpia mucho, rebajamos a 100»).
+- Sin pasar, niebla blanca media; pasado, niebla ligera. Desde la v12, la fase de examen ya no despeja. Franja de 150 m a cada lado, un único ajuste para todos («si se limpia mucho, rebajamos a 100»).
 - Valores de la niebla (`DENSIDAD` y `QUITA_PASADO`): suave .50 y .75; **media .72 y .80**; densa .90 y .85.
 - Borde de zona: naranja, sin pisar; azul, ya pisada en parte.
 - Zoom, contando desde el máximo: los puntos desaparecen a los 5 clics; letreros de subzonas, a los 7; de zonas, a los 10.
@@ -108,11 +105,18 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - No se cierra la jornada con una clase abierta; el cronómetro arranca al tocar el tipo; «No se hizo» quita la hora de examen; los km de cada clase se calculan solos.
 - Jornada empezada sin km no propone km al terminar; mala señal es peor de ±50 m y no se guarda; punto extra en un giro si la línea se apartaría más de 4 m; flechas desde el zoom 14.
 - La ficha saca solo clases terminadas; «Datos de la autoescuela» está en Copias; «Vaciar todo» los borra.
+- v12: el botón «Importar el mapa» pasa a ser «Editar el mapa»; la primera vez pide el archivo de la web; el mapa se guarda al salir del editor; los puntos puestos en la app entran en el mapa y toman nombre; en las zonas solo sale «sin pasar» y «pasado».
 - v11: zonas y puntos de la página se ven en la app pero se cambian en la página; tras importar desaparecen «+ Zona» y el archivo antiguo; los puntos quedan por encima de los letreros; franja ajustable de 50 a 200 m; «Glorieta» e «Intersección» a la vista y el resto en «Estacionamientos y prácticas»; tras un examen hecho, el repaso queda abierto; a los estacionamientos antiguos, el punto del recorrido más cercano en la hora; lo dictado sobre un punto de la página se conserva al reimportar.
 - Página: botones de zona ya preparados, «Deshacer», asa para girar, huecos pequeños rellenos, un punto soltado en la niebla estira su zona; disco verde del motor; en un punto nuevo el desplegable de señales sale ya abierto; la «rampa» de antes es la subida (P-16b) y el «paso de peatones», el azul (S-13); un CheckPoint arrastrado de una subzona al terreno de Exámenes deja de serlo, con aviso, como al pasar a otra zona.
 
 ## Pruebas pendientes en el móvil
 **Hecho:** v11 instalada con los datos intactos; «Exportar para AUTO» e importar; señales, CheckPoints, sentidos y aviso al tocar un punto. Copia v11 hecha y recibida en el correo (25/12).
+
+**v12**
+- [ ] Instalar encima y datos intactos
+- [ ] Traer de la web y ver el mapa; cambiar algo y salir con «‹ AUTO»
+- [ ] Mapa del alumno: señales, CheckPoints, WPC, desplegables y zoom por nombre
+- [ ] «Llevar a la web»
 
 **v11**
 - [ ] Niebla y números en el mapa del alumno
