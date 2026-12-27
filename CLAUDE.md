@@ -24,11 +24,11 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
-- En el móvil: AUTO v11 (v11-11) a falta de instalar la v12, instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
+- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
-- **v12 fabricada (v12-12, 27/12), sin instalar.** Probada solo en ordenador; misma firma que la v11. https://github.com/TonyAlin/auto-app/releases/download/v12-12/AUTO-v12.apk
-  - Antes: copia en el móvil. Después: Mapa → Editar el mapa → Traer de la web → el archivo de «Guardar archivo» (no el de «antes de nombres»).
+- **v12 fabricada (v12-12, 27/12), no se instala** (decidido): la siguiente en el móvil será la v13, con los niveles y lo que haya hasta entonces. Probada solo en ordenador; misma firma que la v11. https://github.com/TonyAlin/auto-app/releases/download/v12-12/AUTO-v12.apk
+  - Al instalar la v13: copia antes. Después: Mapa → Editar el mapa → Traer de la web → el archivo de «Guardar archivo» (no el de «antes de nombres»).
   - Lleva: editar el mapa en la app; todas las señales, CheckPoints y WPC; lo pendiente en desplegables por zona; zoom al tocar el nombre; subzonas de cualquier zona; el examen ya no despeja. Sin niveles ni niebla nueva (v13).
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
