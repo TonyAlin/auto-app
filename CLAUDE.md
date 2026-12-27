@@ -24,7 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido» y sin numerar.
-- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Falta revisar y numerar. «Subzona 36» (grande, sobre Exámenes): sin confirmar si la ha borrado.
+- Zonas y puntos, «creo que he acabado». Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Falta revisar y numerar. «Subzona 36», borrada. Falta quitar el pico del límite de Exámenes (lo hace Tony).
 - **No importar en la app el mapa nuevo** hasta construir la niebla nueva: la zona es mucho más grande y baja el porcentaje pasado de cada alumno.
 - Aprobado para la próxima versión, sin «adelante»:
   1. Al tocar el nombre de una zona, zoom a esa zona.
@@ -32,6 +32,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
   3. La app dibuja todas las señales de la página («sí, que la v12 lleve también todos los dibujos»). «Pero antes decidiremos todas»: la v12 espera a que la lista esté cerrada. En la v11, las señales nuevas salen como punto redondo, con su nombre.
   4. En fase de examen el mapa deja de salir despejado («Quitamos eso»). La v11 aún lo despeja.
   5. La app muestra CheckPoints y WPC como la página; el WPC se destapa al cumplir el nivel 3.
+  6. Quitar de la app los «puntos de referencia» («no hay ninguno asi que los quitamos de poder hacerlos»): hoy los crea «Toca y habla».
+  7. La app debe entender subzonas de cualquier zona, no solo de Exámenes.
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
@@ -54,7 +56,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Las dictadas con «Toca y habla» se llaman «puntos de referencia». «CheckPoint» es el paso obligado (morado).
 
 **Página de zonas**
-- Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. **Zonas y Área fijadas:** con la casilla marcada no se mueven ni cambian; vienen marcadas, y las nuevas salen sin marcar. Con Exámenes fijada no salen «+ Subzona» ni «+ Crítica». **Informe de puntos** (en Zonas): puntos, CheckPoints, WPC y km² de cada zona y subzona. Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
+- Zonas como óvalos; todo lo que queda dentro del límite de Exámenes cuenta como Exámenes, con sus subzonas enteras encima; el límite es una línea de puntos: se toca para añadir uno, se arrastra para mover ese trozo, y el marcado se puede quitar. **Área AUTO:** otra línea igual, sin número ni terreno. **Zonas y Área fijadas:** con la casilla marcada no se mueven ni cambian; vienen marcadas, y las nuevas salen sin marcar. Con Exámenes fijada no salen «+ Subzona» ni «+ Crítica». **Informe de puntos** (en Zonas): puntos, CheckPoints, WPC y km² de cada zona y subzona, avisa de las que no tienen CheckPoint, y «Copiar informe» lo saca en texto con cada punto. **Subzonas:** una zona hecha con «+ Otra zona» que cae un 75 % o más dentro de otra mayor pasa a ser subzona suya (vale para cualquier zona). Las subzonas no coinciden con el límite, salvo donde sea también el de otra zona. Sin solapes.
 - Numeración: el 1 es Bossa y sigue el más cercano, zona por zona (1 Ermua-Eibar, 2 Glorietas de Durango, 3 Eibar-Azkarate, 4 Puerto Viejo, 5 Exámenes, 6 Elgeta, 7 Markina, 8 Mendaro-Deba y Urretxu la última). Nunca se renumera; lo nuevo sigue la cuenta.
 - Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado. **CheckPoint:** heptágono morado con un check; si lleva señal, se ve la señal con halo morado. **WPC:** marca aparte sobre cualquier punto; heptágono amarillo con W negra que tapa la señal o el CheckPoint hasta cumplir el nivel 3.
 
@@ -73,7 +75,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Nivel 3: cumplir Eibar-Azkarate más los WPC (CheckPoints y ejercicios especiales, por determinar; al alcanzar el nivel pasan a ser normales). Despeja del todo solo las zonas 1, 2 y 3. Sirve para valorar el pronóstico de horas. En Exámenes, lo no recorrido sigue muy denso (subzonas incluidas) y lo recorrido, densidad media; no se dan por hechas esas clases.
 - Nivel 4 en adelante, ver «Sin decidir». Los estacionamientos no destapan mapa.
 - «Clases extra» (Elgeta; Eibar-Arrate-Markina): destapan, no suben nivel. Zonas críticas: paso obligado y cuentan como nivel. Glorietas: avisar «mejorar entradas» con el motivo.
-- Zonas que no son de examen: solo 4, 6 o 10 CheckPoints, para trazar las rutas de paso que despejan la zona y suben nivel.
+- Cada zona y subzona, mínimo 1 CheckPoint; el número da igual. Trazan las rutas de paso que despejan la zona y suben nivel.
 - La jaula como punto sirve para validar zona; los estacionamientos no.
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.
@@ -126,6 +128,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 **Página de zonas**
 - [x] Informe de puntos (visto en el móvil, 27/12)
+- [ ] «+ Otra zona» hace subzonas; «Copiar informe» (probado solo en ordenador)
 - [ ] Zona fijada y Área fijada (probado solo en ordenador)
 - [ ] CheckPoint en heptágono y marcar WPC (probado solo en ordenador)
 - [ ] Señales nuevas y desplegable con dibujos (probado solo en ordenador)
