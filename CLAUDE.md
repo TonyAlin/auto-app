@@ -85,6 +85,9 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Se calcula solo, sin botones, con las clases de todos los alumnos. Por cada zona o subzona, promedio de lo que necesita un alumno hasta tenerla habilitada, quitando la mejor y la peor. En horas completas. Referencia de horas, zonas recorridas, ejercicios, estacionamientos y kilómetros.
 - **Tiempos:** la clase cuenta entera, de principio a fin, ida y vuelta. Se reparte entre las zonas y subzonas por donde pasa el coche, sin contar dos veces: en una subzona cuenta solo en la subzona. Lo habilitado a mano y las clases de examen no entran en el promedio. Se guardan 2 datos: horas acumuladas hasta habilitar cada una (no se suman entre sí) y tiempo dentro de cada una, sumando entradas y salidas.
 - Con menos de 3 alumnos, el promedio sale tal cual, sin aviso.
+- Se ve en la pantalla de Alumnos, con el resto de los alumnos.
+- Los alumnos de prueba no cuentan para nada: ni tiempos, ni recorridos, ni habilidades.
+- De los alumnos en curso cuentan solo los recorridos y clases nuevos, a partir del 27/12; nada anterior. (Preguntado: cómo entran en «horas hasta habilitar».)
 - **Sin cerrar (lo decide Tony):** condición para habilitar cada subzona (hay tiempo: tiene unos días antes de retomar las clases).
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.

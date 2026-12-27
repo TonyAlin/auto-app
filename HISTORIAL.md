@@ -736,3 +736,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 19:56:** Tony: «la subzona habilitada se despeja entera, y 1 rayo mas pequeño sobre las subzonas. No pongas rayos tan grandes. Que sean proporcionados a las zonas que tienen que cubrir, pero no tan grandes». Claude entiende 1 rayo en cada subzona sin habilitar y lo pone en la muestra.
 
 **27/12/2026, 19:59:** Tony: «escena vista, así me gusta el rayo».
+
+**27/12/2026, 20:24:** Tony, sobre el alumno patrón: «me parecen bien las dos. Va con el resto de los alumnos. Los alumnos de prueba no cuentan ni tiempos ni recorridos ni habilidades, ni nada. Y los alumnos que están en curso contarán solo los nuevos recorridos y clases de a partir de ahora, nada de lo anterior».
