@@ -30,6 +30,7 @@ Copiado del mensaje de Tony. «Si algo choca con lo que ya tienes, manda esto, p
 
 ## E) Pantallas
 - Pantalla común de ejercicio: enseñanza y después BIEN / MAL.
+- (Aclarado 28/12: los botones «Glorieta» e «Intersección» de la clase se quedan como están, con BIEN y MAL añadidos.)
 - Botones de la subzona hasta entrar en otra, más «Otro», que abre la lista completa.
 - Estacionamientos: el primer intento es enseñanza y no cuenta; límite 2:00; objetivo 50 % en circulación y 80 % en examen.
 - Preguntas: aviso 6 días hábiles antes.
