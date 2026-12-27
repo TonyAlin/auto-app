@@ -21,7 +21,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `www/mapa/index.html`: la página de zonas metida en la app. Es el mismo archivo que el de `gh-pages`: al cambiar uno, copiar al otro.
 - `.github/workflows/fabricar.yml`: fabrica y publica el archivo de instalación.
 - `LEEME.txt`: guía de instalación.
-- Rama `gh-pages`: la página de zonas (`index.html`), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
+- Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0008-CODE abierta, 25/12/2026; lo que se piense o valore, en AUT0008-A)
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
@@ -73,6 +73,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Carretera recorrida: limpia** (no en niebla ligera), unos 150 m a cada lado, aunque la zona no esté cumplida. La opción de 100 o 50 m sigue (sin probar).
 - **Clic de nubes:** por alumno, siempre disponible; muestra u oculta las nubes sin cambiar lo hecho.
 - **Nubes blancas (Tony):** restos de una tormenta que ya ha pasado, blancos y grisáceos, que no cubren todo; medio tapan y dejan ver el mapa en algunos sitios, y se ve su forma.
+- **Muestras de nubes** publicadas el 27/12 (muy densa, media y blancas, en A, B y C): falta que Tony elija.
 - **Exámenes, provisional:** nube densa y rayo, abriéndose por donde se pase.
 - **Pendiente, sin decidir:** Exámenes (se verá con las habilidades, incluido si al ser apto se despeja sola) y la condición de cada subzona.
 
@@ -82,7 +83,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **Alumno patrón (27/12; para la v13)**
 - Se calcula solo, sin botones, con las clases de todos los alumnos. Por cada zona o subzona, promedio de lo que necesita un alumno hasta tenerla habilitada, quitando la mejor y la peor. En horas completas. Referencia de horas, zonas recorridas, ejercicios, estacionamientos y kilómetros.
 - **Tiempos:** la clase cuenta entera, de principio a fin, ida y vuelta. Se reparte entre las zonas y subzonas por donde pasa el coche, sin contar dos veces: en una subzona cuenta solo en la subzona. Lo habilitado a mano y las clases de examen no entran en el promedio. Se guardan 2 datos: horas acumuladas hasta habilitar cada una (no se suman entre sí) y tiempo dentro de cada una, sumando entradas y salidas.
-- **Sin cerrar (lo decide Tony):** qué hacer con menos de 3 alumnos; condición para habilitar cada subzona.
+- Con menos de 3 alumnos, el promedio sale tal cual, sin aviso.
+- **Sin cerrar (lo decide Tony):** condición para habilitar cada subzona (hay tiempo: tiene unos días antes de retomar las clases).
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.
 

@@ -726,3 +726,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 16:36:** «Segunda parte, de Tony (27/12/2026). No construyas nada todavía»: alumno patrón (nombre decidido), tiempos, subzona Elgoibar dentro de Eibar-Azkarate («confirma dónde te consta»). Sobre aptos: «Es así». «Los alumnos en curso habilitar a mano las zonas. No son muchos y la mitad aun no estan en examen». «Batería y jaula es la misma clase de enseñanza. Si hago batería estoy hacienfo jaula a la vez».
 
 **27/12/2026, 16:46:** Tony confirma las 4: el tiempo de una subzona cuenta solo en ella («1, si»); lo habilitado a mano, fuera del promedio («eso es»); las clases de examen, también («eso es»); a mano marcará Puerto Viejo sentido Azkoitia y las clases de batería, línea y diagonal («4, si»).
+
+**27/12/2026, 16:56:** Tony: «sí, prepara las muestras de nubes, pero tenemos tiempo para decidir como habilitar las subzonas porque tengo unos dias antes de retomar las clases. Con menos de 3 alumnos, el promedio sale tal cual, sin el aviso». Pide que se le diga la regla provisional de Exámenes. Muestras publicadas en `nubes.html`.
