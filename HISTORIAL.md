@@ -744,3 +744,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 20:28:** Tony: «sí, me vale»: las «horas hasta habilitar» salen solo de los alumnos que empiecen desde cero.
 
 **27/12/2026, 20:37:** Tony: «Anotalo todo pendiente de implementar en la v13. Voy a resolver primero lo de habilitar las zonas y para eso tengo que completar ejercicios». Lista reunida en CLAUDE.md. Sin «adelante».
+
+**27/12/2026, 20:47:** Tony: «Valen todos los WPC de la zona de Exámenes, sean los que sean (puede que hoy coincida con 9). Para cumplir la zona 3 hay que pasar por sus CheckPoints y por esos WPC. Al cumplir la zona 3 se destapa la parte de los WPC, porque debajo hay CheckPoints y ejercicios». Pide la lista de lo que incluye la v12 y si las nubes A, B y C son muy densa, media y ligera.
