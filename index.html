@@ -71,6 +71,8 @@
   label.fijar input { width: 24px; height: 24px; margin: 0; flex: none; }
   .li.dentro { margin-left: 14px; width: calc(100% - 14px); }
   .ojo { color: #ffd24a; font-size: 13px; }
+  #barra.conauto button { padding: 9px 2px; font-size: 13px; min-width: 0; }
+  #barra #volver { flex: none; white-space: nowrap; padding: 9px 8px; }
 </style>
 </head>
 <body>
@@ -111,8 +113,13 @@
   var CLAVE = 'auto-zonas-v1';
 
   function vacio() { return { zonas: [], puntos: [], numerado: false, sig: 0, sigSub: 0, retirados: [], falta: {}, borrados: { pois: [], notas: [] } }; }
+  // metida en la app: AUTO guarda el mapa; en la web, el navegador
+  var AUTO = null;
+  try { if (window.parent !== window && window.parent.AUTO_MAPA) AUTO = window.parent.AUTO_MAPA; } catch (e) {}
+  // con un mapa ya en la app, no se toca nada hasta traer el archivo de la web
+  function esperaArchivo() { return !!AUTO && AUTO.hayMapa() && !E.zonas.length; }
   var E = vacio(), historia = [], pest = 'zonas', selZ = null, selP = null, poniendo = false, niebla = false;
-  try { var g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.zonas) E = g; } catch (e) {}
+  try { var g = AUTO ? AUTO.estado() : JSON.parse(localStorage.getItem(CLAVE)); if (g && g.zonas) E = g; } catch (e) {}
 
   function id(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -152,7 +159,7 @@
     $('msg').style.display = 'block';
     $('mSi').onclick = function () { $('msg').style.display = 'none'; si(); };
   }
-  function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { aviso('Este navegador no puede guardar solo. Usa «Guardar archivo».'); } }
+  function guardarLocal() { if (AUTO) { AUTO.guardar(E); return; } try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { aviso('Este navegador no puede guardar solo. Usa «Guardar archivo».'); } }
   function anotar() { historia.push(JSON.stringify(E)); if (historia.length > 30) historia.shift(); $('bDeshacer').disabled = false; }
   // zona por zona, por número; dentro de cada una, siempre el más cercano al último numerado. El 1 es Bossa.
   function numerarPuntos() {
@@ -431,7 +438,8 @@
 
   /* ---------- mapa ---------- */
   var mapa = L.map('mapa', { zoomControl: true }).setView([43.19, -2.48], 11);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
+  if (AUTO) L.tileLayer(AUTO.fondo, { maxZoom: 19, attribution: '© IGN' }).addTo(mapa);
+  else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
   var lienzo = L.svg({ padding: .5 });
   var cZonas = L.layerGroup().addTo(mapa), cAsas = L.layerGroup().addTo(mapa), cPuntos = L.layerGroup().addTo(mapa);
   var MUNDO = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
@@ -834,8 +842,13 @@
   function opciones(l, v) { return l.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
   function panel() {
     var h = '';
+    if (esperaArchivo()) pest = 'archivo';
     if (pest === 'zonas') h = panelZonas();
     else if (pest === 'puntos') h = panelPuntos();
+    else if (AUTO) h = '<h3>Archivo</h3>' + (esperaArchivo() ? '<div class="aviso">Para editar aquí, trae primero el mapa de la web: el archivo de «Guardar archivo».</div>' : '') +
+      boton('abrir', 'Traer de la web', '', 'li ok') +
+      '<div class="nota">Sustituye el mapa de la app por el del archivo.</div>' +
+      (E.zonas.length ? boton('guardar', 'Llevar a la web', '', 'li') + '<div class="nota">En la página: Archivo → Abrir archivo. Hazlo antes de trabajar allí, para no pisar cambios.</div>' + boton('niebla', niebla ? 'Quitar la niebla' : 'Ver con niebla', '', 'li') : '');
     else h = '<h3>Archivo</h3>' +
       boton('abrir', 'Abrir archivo', '', 'li') +
       '<div class="nota">Sirve para un archivo guardado aquí, una copia de AUTO (.autocopia) o el de zonas y puntos (.autozonas). De AUTO solo se leen los puntos. Nada sale de este aparato.</div>' +
@@ -1092,13 +1105,13 @@
   /* ---------- archivos ---------- */
   function hoy() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function bajar(nombre, obj) {
+    if (AUTO) { AUTO.compartir(nombre, JSON.stringify(obj)); return; }
     var url = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' })), a = document.createElement('a');
     a.href = url; a.download = nombre; document.body.appendChild(a); a.click();
     setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
     aviso('Descargado «' + esc(nombre) + '». Está en Descargas.');
   }
-  function exportar() {
-    if (!E.zonas.length) { aviso('Todavía no hay zonas.'); return; }
+  function objetoMapa() {
     var zonas = [], vacias = [];
     E.zonas.forEach(function (z) {
       var v = anillosDe(z);
@@ -1115,7 +1128,12 @@
       if (p.lat2 != null) { o.lat2 = p.lat2; o.lng2 = p.lng2; }
       pois.push(o);
     });
-    bajar('AUTO mapa ' + hoy() + '.automapa', { area: E.area ? E.area.pts : null, app: 'AUTO', tipo: 'mapa', v: 1, fecha: new Date().toISOString(), numerado: E.numerado, zonas: zonas, pois: pois, notas: notas, borrados: E.borrados });
+    return { obj: { area: E.area ? E.area.pts : null, app: 'AUTO', tipo: 'mapa', v: 1, fecha: new Date().toISOString(), numerado: E.numerado, zonas: zonas, pois: pois, notas: notas, borrados: E.borrados }, vacias: vacias };
+  }
+  function exportar() {
+    if (!E.zonas.length) { aviso('Todavía no hay zonas.'); return; }
+    var r = objetoMapa(), vacias = r.vacias;
+    bajar('AUTO mapa ' + hoy() + '.automapa', r.obj);
     var mas = (E.numerado ? '' : ' Van sin números.') + (vacias.length ? ' Sin terreno, no van: ' + vacias.join(', ') + '.' : '') + (Object.keys(E.falta).length ? ' Ojo: hay zonas sin CheckPoint.' : '');
     if (mas) $('msg').firstChild.textContent += mas;
   }
@@ -1138,6 +1156,12 @@
     });
     return 'De AUTO: ' + np + ' puntos y ' + nn + ' puntos de referencia.' + (rep ? ' Ya estaban: ' + rep + '.' : '');
   }
+  function sumarDeAuto() {
+    if (!AUTO || !E.zonas.length) return;
+    var antes = E.puntos.length;
+    traerDeAuto({ pois: AUTO.puntos() });
+    if (E.puntos.length !== antes) cambio();
+  }
   function leer(file) {
     return file.arrayBuffer().then(function (buf) {
       var u = new Uint8Array(buf);
@@ -1157,6 +1181,7 @@
       selZ = selP = null; cambio();
       var con = E.puntos.filter(function (p) { return p.lat != null; });
       if (con.length) mapa.fitBounds(L.latLngBounds(con.map(function (p) { return [p.lat, p.lng]; })).pad(.2), { maxZoom: 15 });
+      sumarDeAuto(); if (AUTO) irA('zonas');
       aviso(esc(msg));
     })['catch'](function (e) { aviso('No se pudo abrir: ' + esc(e.message || e) + '.'); });
   }
@@ -1167,6 +1192,14 @@
     E.numerado = false; E.sig = E.sigSub = E.sigP = 0; E.retirados = []; guardarLocal();
   }
   normaliza(); tamanos(); calcular(); pintar(); panel();
+  if (AUTO) {
+    var v = document.createElement('button'); v.type = 'button'; v.id = 'volver'; v.className = 'ok'; v.textContent = '‹ AUTO'; v.onclick = function () { AUTO.volver(); };
+    $('barra').insertBefore(v, $('barra').firstChild); $('barra').className = 'conauto';
+    sumarDeAuto();
+    var con = E.puntos.filter(function (p) { return p.lat != null; });
+    if (con.length) mapa.fitBounds(L.latLngBounds(con.map(function (p) { return [p.lat, p.lng]; })).pad(.1), { maxZoom: 15, animate: false });
+  }
+  window.EDITOR = { estado: function () { return E; }, mapa: function () { return objetoMapa().obj; } };
   window.PRUEBA = { estado: function () { return E; }, dueno: duenoEn, mapa: mapa, mover: function (i, ll) { moverPunto(punto(i), L.latLng(ll[0], ll[1])); }, anillos: function (i) { return anillosDe(zona(i)); } };
 })();
 </script>
