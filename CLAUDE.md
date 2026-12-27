@@ -73,7 +73,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Carretera recorrida: limpia** (no en niebla ligera), unos 150 m a cada lado, aunque la zona no esté cumplida. La opción de 100 o 50 m sigue (sin probar).
 - **Clic de nubes:** por alumno, siempre disponible; muestra u oculta las nubes sin cambiar lo hecho.
 - **Nubes blancas (Tony):** restos de una tormenta que ya ha pasado, blancos y grisáceos, que no cubren todo; medio tapan y dejan ver el mapa en algunos sitios, y se ve su forma.
-- **Muestras de nubes** publicadas el 27/12 (muy densa, media y blancas, en A, B y C): falta que Tony elija.
+- **Nubes elegidas (27/12, «Me gusta esa»):** muy densa **A**, media **B**, blancas **C** de `nubes.html` (ahí están los colores y opacidades).
 - **Exámenes, provisional:** nube densa y rayo, abriéndose por donde se pase.
 - **Pendiente, sin decidir:** Exámenes (se verá con las habilidades, incluido si al ser apto se despeja sola) y la condición de cada subzona.
 

@@ -730,3 +730,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **27/12/2026, 16:56:** Tony: «sí, prepara las muestras de nubes, pero tenemos tiempo para decidir como habilitar las subzonas porque tengo unos dias antes de retomar las clases. Con menos de 3 alumnos, el promedio sale tal cual, sin el aviso». Pide que se le diga la regla provisional de Exámenes. Muestras publicadas en `nubes.html`.
 
 **27/12/2026, 17:10:** Tony, con captura de «Todo junto»: «no veo o distingo ninguna zona de blancas para hacer la corona. No veo el contraste entre las 3». Cambiado en las muestras: blancas en jirones con sombra, media más gris, vista «Comparar» y corona a elegir en «Escena». La elección sigue sin hacer.
+
+**27/12/2026, 19:52:** Tony elige las nubes: muy densa A, media B, blancas C («Me gusta esa»).
