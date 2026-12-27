@@ -34,6 +34,7 @@ Copiado del mensaje de Tony. «Si algo choca con lo que ya tienes, manda esto, p
 - Botones de la subzona hasta entrar en otra, más «Otro», que abre la lista completa.
 - Estacionamientos: el primer intento es enseñanza y no cuenta; límite 2:00; objetivo 50 % en circulación y 80 % en examen.
 - Preguntas: aviso 6 días hábiles antes.
+- (Aclarado 28/12: los ejercicios de los alumnos en curso se marcan a mano, «Enseñado» o «Dominado», en la lista de los 22.)
 - Aptos: sin nubes ni corona (**aclarado 28/12: solo los que ya son aptos hoy**; quien apruebe después pierde la corona y lo no hecho sigue nublado). Se mantiene el botón de ocultar nubes y el marcado a mano de los alumnos en curso.
 - Decir «nubes», no «niebla». «Nube de distancia» pasa a «Distancia frontal».
 
