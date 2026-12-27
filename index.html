@@ -957,7 +957,6 @@
       h += '<h3>Zonas (' + E.zonas.length + ')</h3>' + E.zonas.slice().sort(function (a, b) { return a.num.localeCompare(b.num, 'es', { numeric: true }); }).map(function (w) {
         return boton('selZ', esc(nombreZ(w)) + ' <small>' + TIPOS[w.tipo] + '</small>', w.id, 'li');
       }).join('');
-      if (!E.numerado) h += boton('numerar', 'Ya están todas: numerar zonas y puntos', '', 'li ok') + '<div class="nota">Bossa será el punto 1; después, zona por zona, siempre el más cercano. Lo que añadas luego sigue la cuenta.</div>';
     }
     return h;
   }
