@@ -14,7 +14,7 @@
   button.on { background: #1f6feb; border-color: #1f6feb; }
   #mapa { flex: 1; min-height: 0; margin-top: 6px; background: #dfe5ea; }
   #pie { padding: 8px 10px; font-size: 14px; color: #b8c2cd; }
-  .rayo { filter: drop-shadow(0 0 5px #fff59d) drop-shadow(0 1px 2px #000); }
+  .rayo { filter: drop-shadow(0 0 3px #fff59d) drop-shadow(0 1px 2px #000); }
 </style>
 </head>
 <body>
@@ -77,10 +77,15 @@
     { n: 'Zona cumplida', t: null, p: ovalo(43.205, -2.480, .060, .032) },
     { n: 'Zona sin hacer', t: 'densa', p: ovalo(43.170, -2.610, .066, .042) },
     { n: 'Puerto Viejo, 1 sentido', t: 'blanca', p: ovalo(43.232, -2.360, .048, .028) },
-    { n: 'Zona sin hacer', t: 'densa', p: ovalo(43.158, -2.330, .060, .040) }
+    { n: 'Exámenes', t: 'densa', sinRayo: true, p: ovalo(43.165, -2.305, .072, .048) },
+    { t: 'densa', sub: true, p: ovalo(43.180, -2.330, .017, .010) },
+    { t: 'densa', sub: true, p: ovalo(43.182, -2.283, .013, .009) },
+    { t: 'densa', sub: true, p: ovalo(43.160, -2.300, .010, .007) },
+    { t: 'densa', sub: true, p: ovalo(43.148, -2.338, .020, .012) },
+    { n: 'Subzona habilitada', t: null, sub: true, p: ovalo(43.140, -2.272, .019, .011) }
   ];
   var RUTA = [[43.170, -2.69], [43.172, -2.61], [43.190, -2.55], [43.206, -2.48], [43.222, -2.42], [43.232, -2.36], [43.190, -2.34], [43.158, -2.33], [43.120, -2.36]];
-  var corona = 'media', vista = 'densa', letra = { densa: 'B', media: 'B', blanca: 'B' };
+  var corona = 'media', vista = 'densa', letra = { densa: 'A', media: 'B', blanca: 'C' };
   var mapa = L.map('mapa').setView([43.19, -2.47], 11);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
   var pane = mapa.createPane('nubes'); pane.style.zIndex = 350; pane.style.pointerEvents = 'none';
@@ -117,7 +122,7 @@
       });
       return;
     }
-    if (vista !== 'todo') { llenar(vista); if (vista === 'densa') rayo(mapa.getCenter()); return; }
+    if (vista !== 'todo') { llenar(vista); if (vista === 'densa') rayo(mapa.getCenter(), 26); return; }
     ctx.save(); ctx.beginPath(); camino(AREA); ctx.closePath(); ctx.clip(); llenar(corona); ctx.restore();
     Z.forEach(function (z) { dentro(z.t, z.p); });
     var mpp = 156543.03 * Math.cos(43.19 * Math.PI / 180) / Math.pow(2, mapa.getZoom()), w = Math.max(6, 300 / mpp);
@@ -126,13 +131,16 @@
     ctx.restore();
     Z.forEach(function (z) {
       var b = L.latLngBounds(z.p), c = b.getCenter();
+      // el rayo, a la medida de lo que cubre
+      var ne = mapa.latLngToLayerPoint(b.getNorthEast()), so = mapa.latLngToLayerPoint(b.getSouthWest()), lado = Math.min(ne.x - so.x, so.y - ne.y);
       L.polygon(z.p, { color: '#fff', weight: 1, opacity: .5, fill: false, interactive: false }).addTo(extras);
-      L.marker([b.getSouth(), c.lng], { interactive: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div style="transform:translate(-50%,0);white-space:nowrap;font-size:11px;font-weight:700;color:#ffd24a;background:#161b22cc;padding:2px 6px;border-radius:5px;width:max-content">' + z.n + '</div>' }) }).addTo(extras);
-      if (z.t === 'densa') rayo(c);
+      if (z.n) L.marker([b.getSouth(), c.lng], { interactive: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div style="transform:translate(-50%,0);white-space:nowrap;font-size:11px;font-weight:700;color:#ffd24a;background:#161b22cc;padding:2px 6px;border-radius:5px;width:max-content">' + z.n + '</div>' }) }).addTo(extras);
+      if (z.t === 'densa' && !z.sinRayo) rayo(c, Math.max(9, Math.min(30, lado * .55)));
     });
   }
-  function rayo(p) {
-    L.marker(p, { interactive: false, icon: L.divIcon({ className: 'rayo', iconSize: [34, 48], html: '<svg width="34" height="48" viewBox="0 0 24 34"><path d="M14 0L2 19H10L7 34L22 13H13L19 0Z" fill="#ffd60a" stroke="#7a5200" stroke-width="1"/></svg>' }) }).addTo(extras);
+  function rayo(p, alto) {
+    var an = Math.round(alto * .71); alto = Math.round(alto);
+    L.marker(p, { interactive: false, icon: L.divIcon({ className: 'rayo', iconSize: [an, alto], html: '<svg width="' + an + '" height="' + alto + '" viewBox="0 0 24 34"><path d="M14 0L2 19H10L7 34L22 13H13L19 0Z" fill="#ffd60a" stroke="#7a5200" stroke-width="1.5"/></svg>' }) }).addTo(extras);
   }
   var PIE = { densa: 'Zona sin hacer. Elige A, B o C.', media: 'Corona con las zonas 1, 2 y 3. Elige A, B o C.', blanca: 'Restos de tormenta. Elige A, B o C.', comparar: 'Las 3 elegidas, una encima de otra.', todo: 'Arriba eliges la corona. Con ruta recorrida; fuera del Área, limpio.' };
   function marcar() {
