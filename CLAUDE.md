@@ -64,20 +64,18 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 ## Decidido, sin construir
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
-- **Zona cumplida** (todas menos Exámenes): pasar por todos sus CheckPoints; Tony no valida. La 3, además, los 9 WPC. A medias cuenta como sin hacer.
-- **Sentido:** no cuenta, salvo en Puerto Viejo: puntos 1 y 3 un sentido, 2 y 4 el otro. 1 sentido hecho, nubes blancas; los 2, despejada.
-- **Nubes:** fuera del Área AUTO, siempre despejado. Zona sin hacer, nube muy densa y un rayo encima. Corona (del límite de las zonas al del Área): muy densa al empezar; media con las zonas 1, 2 y 3; ligera (nubes blancas) con otras 3; despejada con el alumno apto. Siendo apto, las zonas sin hacer siguen con nube y rayo.
-- **Carretera recorrida, como hoy:** unos 150 m a cada lado quedan hechos aunque la zona no esté cumplida. La opción de 100 o 50 m sigue (sin probar).
+- **Zona cumplida** (todas menos Exámenes): pasar por todos sus CheckPoints (**a 10 m, antes 30**; se mide hasta la línea de la ruta, que ya es así; Tony lo comprobará en los recorridos); Tony no valida. La 3, además, los 9 WPC. A medias cuenta como sin hacer.
+- **Sentido:** no cuenta, salvo en Puerto Viejo: puntos 1 y 3 sentido Azkoitia, 2 y 4 sentido Elgoibar. 1 sentido hecho, nubes blancas; los 2, despejada.
+- **Nubes:** fuera del Área AUTO, siempre despejado. Zona sin hacer, nube muy densa y un rayo encima. Corona (del límite de las zonas al del Área): muy densa al empezar; media con las zonas 1, 2 y 3; **ligera** (nubes blancas) cuando además hay Puerto Viejo sentido Azkoitia, 10 subzonas habilitadas cualesquiera (la condición de cada una, por definir) y dadas las clases de estacionamiento en batería, línea y diagonal (la de batería habilita también la jaula); despejada con el alumno apto.
+- **Alumnos de antes:** los ya aptos, sin nubes (solo ellos). Los que están en curso: Tony marca a mano zonas y subzonas de Exámenes.
+- **Carretera recorrida: limpia** (no en niebla ligera), unos 150 m a cada lado, aunque la zona no esté cumplida. La opción de 100 o 50 m sigue (sin probar).
 - **Clic de nubes:** por alumno, siempre disponible; muestra u oculta las nubes sin cambiar lo hecho.
 - **Nubes blancas (Tony):** restos de una tormenta que ya ha pasado, blancos y grisáceos, que no cubren todo; medio tapan y dejan ver el mapa en algunos sitios, y se ve su forma.
-- **Pendiente, sin decidir:** Exámenes (se verá con las habilidades, incluido si al ser apto se despeja sola).
+- **Exámenes, provisional:** nube densa y rayo, abriéndose por donde se pase.
+- **Pendiente, sin decidir:** Exámenes (se verá con las habilidades, incluido si al ser apto se despeja sola) y la condición de cada subzona.
 
-**Otras reglas anteriores (en duda desde el 27/12, preguntado)**
-- «Clases prácticas» en fase 1 y 2, cada ejercicio con su pantalla. Superado: 50 % de los puntos del recorrido y «bien»; con «mal», se repite.
-- La zona de la práctica pasa a niebla ligera aunque quede a medias.
-- «Clases extra» (Elgeta; Eibar-Arrate-Markina) destapan. Zonas críticas: paso obligado. Glorietas: avisar «mejorar entradas» con el motivo.
-- Cada zona y subzona, mínimo 1 CheckPoint. La jaula como punto sirve para validar zona; los estacionamientos no.
-- Estacionamientos: en cualquier sitio; quedan marcados en el mapa de cada alumno, con la suma de sus clases. No destapan mapa.
+**Reglas antiguas, anuladas (27/12):** práctica superada con 50 % y «bien», niebla ligera de la zona a medias, clases extra que destapan y zonas críticas como paso obligado. «Se verá con las habilidades».
+- Siguen: cada zona y subzona, mínimo 1 CheckPoint; estacionamientos en cualquier sitio, marcados en el mapa de cada alumno con la suma de sus clases.
 
 **Contadores y validación de zonas (idea, 24/12):** pasadas por CheckPoint y sentido, por clase, por alumno y por día. Zona sin ejercicios: basta el CheckPoint. Con ejercicios: CheckPoint, pasar 1 vez, y si lo requiere 2 con «bien» en la segunda. Misma pantalla para todos los stop, eligiendo cuál.
 
