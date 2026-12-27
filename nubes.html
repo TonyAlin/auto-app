@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muestras de nubes</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #0e1116; color: #eef2f6; }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  .fila { display: flex; gap: 6px; padding: 6px 6px 0; }
+  button { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 11px 2px; border-radius: 8px; border: 1px solid #3a4452; background: #222a35; color: #eef2f6; }
+  button.on { background: #1f6feb; border-color: #1f6feb; }
+  #mapa { flex: 1; min-height: 0; margin-top: 6px; background: #dfe5ea; }
+  #pie { padding: 8px 10px; font-size: 14px; color: #b8c2cd; }
+  .rayo { filter: drop-shadow(0 0 5px #fff59d) drop-shadow(0 1px 2px #000); }
+</style>
+</head>
+<body>
+<div class="fila" id="vistas">
+  <button data-v="densa" class="on">Muy densa</button><button data-v="media">Media</button><button data-v="blanca">Blancas</button><button data-v="todo">Todo junto</button>
+</div>
+<div class="fila" id="letras">
+  <button data-l="A">A</button><button data-l="B" class="on">B</button><button data-l="C">C</button>
+</div>
+<div id="mapa"></div>
+<div id="pie"></div>
+<script src="leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+  var N = 512, hechas = {};
+  // ruido que se repite sin junta: rejilla periódica
+  function ruido(sem) {
+    function azar(i, j) { var n = Math.imul(i + 1, 374761393) + Math.imul(j + 1, 668265263) + Math.imul(sem, 1442695041); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
+    return function (x, y, celdas) {
+      var fx = x * celdas / N, fy = y * celdas / N, i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j;
+      u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+      var i1 = (i + 1) % celdas, j1 = (j + 1) % celdas; i %= celdas; j %= celdas;
+      var a = azar(i, j), b = azar(i1, j), c = azar(i, j1), d = azar(i1, j1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    };
+  }
+  var r1 = ruido(7), r2 = ruido(23), r3 = ruido(41);
+  function fbm(f, x, y) { return f(x, y, 4) * .5 + f(x, y, 9) * .26 + f(x, y, 19) * .14 + f(x, y, 41) * .07 + f(x, y, 83) * .03; }
+  function suave(a, b, v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
+  // color oscuro y claro, opacidad mínima y máxima; en las blancas, desde qué valor hay jirón
+  var TIPOS = {
+    densa: { A: { os: [52, 60, 74], cl: [132, 144, 160], a0: .86, a1: .95 }, B: { os: [34, 40, 52], cl: [112, 122, 138], a0: .93, a1: .99 }, C: { os: [16, 20, 30], cl: [90, 98, 114], a0: .97, a1: 1 } },
+    media: { A: { os: [98, 112, 128], cl: [204, 213, 222], a0: .46, a1: .78 }, B: { os: [72, 85, 102], cl: [168, 180, 194], a0: .64, a1: .88 }, C: { os: [56, 67, 83], cl: [140, 152, 168], a0: .78, a1: .94 } },
+    blanca: { A: { os: [190, 198, 208], cl: [255, 255, 255], a0: 0, a1: .66, d: .50 }, B: { os: [164, 174, 188], cl: [255, 255, 255], a0: .04, a1: .80, d: .46 }, C: { os: [136, 148, 164], cl: [250, 251, 253], a0: .10, a1: .88, d: .40 } }
+  };
+  function textura(t, l) {
+    var k = t + l; if (hechas[k]) return hechas[k];
+    var p = TIPOS[t][l], c = document.createElement('canvas'); c.width = c.height = N;
+    var x = c.getContext('2d'), im = x.createImageData(N, N), d = im.data;
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) {
+      // se tuerce la posición para que salgan formas de nube y no manchas
+      var wx = (i + (fbm(r2, i, j) - .5) * 90 + N) % N, wy = (j + (fbm(r3, i, j) - .5) * 90 + N) % N;
+      var v = fbm(r1, wx, wy), luz = fbm(r1, (wx + 14) % N, (wy + 18) % N) - v;
+      var forma = p.d == null ? suave(.30, .72, v) : suave(p.d, p.d + .22, v);
+      var tono = Math.max(0, Math.min(1, suave(.34, .70, v) + luz * (p.d == null ? 3.2 : 1.6)));
+      var o = (j * N + i) * 4;
+      for (var q = 0; q < 3; q++) d[o + q] = p.os[q] + (p.cl[q] - p.os[q]) * tono;
+      d[o + 3] = 255 * (p.a0 + (p.a1 - p.a0) * forma);
+    }
+    x.putImageData(im, 0, 0);
+    return (hechas[k] = c);
+  }
+  // la escena de «Todo junto»: sitios de verdad, zonas inventadas
+  function ovalo(lat, lng, a, b) { var l = []; for (var i = 0; i < 24; i++) { var t = i * Math.PI / 12, f = 1 + .12 * Math.sin(3 * t + lat * 900); l.push([lat + b * f * Math.sin(t), lng + a * f * Math.cos(t)]); } return l; }
+  var AREA = [[43.27, -2.72], [43.29, -2.38], [43.25, -2.23], [43.13, -2.24], [43.09, -2.45], [43.12, -2.70]];
+  var Z = [
+    { n: 'Zona cumplida', t: null, p: ovalo(43.205, -2.480, .060, .032) },
+    { n: 'Zona sin hacer', t: 'densa', p: ovalo(43.170, -2.610, .066, .042) },
+    { n: 'Puerto Viejo, 1 sentido', t: 'blanca', p: ovalo(43.232, -2.360, .048, .028) },
+    { n: 'Zona sin hacer', t: 'densa', p: ovalo(43.158, -2.330, .060, .040) }
+  ];
+  var RUTA = [[43.170, -2.69], [43.172, -2.61], [43.190, -2.55], [43.206, -2.48], [43.222, -2.42], [43.232, -2.36], [43.190, -2.34], [43.158, -2.33], [43.120, -2.36]];
+  var vista = 'densa', letra = { densa: 'B', media: 'B', blanca: 'B' };
+  var mapa = L.map('mapa').setView([43.19, -2.47], 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
+  var pane = mapa.createPane('nubes'); pane.style.zIndex = 350; pane.style.pointerEvents = 'none';
+  var lienzo = L.DomUtil.create('canvas', '', pane), extras = L.layerGroup().addTo(mapa);
+  function pintar() {
+    var s = mapa.getSize(), mx = Math.round(s.x / 2), my = Math.round(s.y / 2), tl = mapa.containerPointToLayerPoint([-mx, -my]);
+    L.DomUtil.setPosition(lienzo, tl);
+    lienzo.width = s.x + 2 * mx; lienzo.height = s.y + 2 * my;
+    var ctx = lienzo.getContext('2d'), o = mapa.getPixelOrigin().add(tl), ox = ((o.x % N) + N) % N, oy = ((o.y % N) + N) % N;
+    function camino(pts) { pts.forEach(function (p, i) { var q = mapa.latLngToLayerPoint(p); if (i) ctx.lineTo(q.x - tl.x, q.y - tl.y); else ctx.moveTo(q.x - tl.x, q.y - tl.y); }); }
+    function llenar(tipo) {
+      ctx.save(); ctx.translate(-ox, -oy); ctx.fillStyle = ctx.createPattern(textura(tipo, letra[tipo]), 'repeat'); ctx.fillRect(0, 0, lienzo.width + N, lienzo.height + N); ctx.restore();
+    }
+    // los bordes de cada nube, difuminados: primero la silueta, luego la nube recortada con ella
+    function dentro(tipo, pts) {
+      var m = document.createElement('canvas'); m.width = lienzo.width; m.height = lienzo.height;
+      var g = m.getContext('2d'); g.filter = 'blur(6px)'; g.beginPath();
+      pts.forEach(function (p, i) { var q = mapa.latLngToLayerPoint(p); if (i) g.lineTo(q.x - tl.x, q.y - tl.y); else g.moveTo(q.x - tl.x, q.y - tl.y); });
+      g.closePath(); g.fill();
+      ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(m, 0, 0); ctx.restore();
+      if (!tipo) return;
+      var c = document.createElement('canvas'); c.width = lienzo.width; c.height = lienzo.height; var h = c.getContext('2d');
+      h.save(); h.translate(-ox, -oy); h.fillStyle = h.createPattern(textura(tipo, letra[tipo]), 'repeat'); h.fillRect(0, 0, c.width + N, c.height + N); h.restore();
+      h.globalCompositeOperation = 'destination-in'; h.drawImage(m, 0, 0);
+      ctx.drawImage(c, 0, 0);
+    }
+    extras.clearLayers();
+    if (vista !== 'todo') { llenar(vista); if (vista === 'densa') rayo(mapa.getCenter()); return; }
+    ctx.save(); ctx.beginPath(); camino(AREA); ctx.closePath(); ctx.clip(); llenar('media'); ctx.restore();
+    Z.forEach(function (z) { dentro(z.t, z.p); });
+    var mpp = 156543.03 * Math.cos(43.19 * Math.PI / 180) / Math.pow(2, mapa.getZoom()), w = Math.max(6, 300 / mpp);
+    ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); camino(RUTA);
+    [[w * 1.8, .25], [w * 1.4, .4], [w, 1]].forEach(function (p) { ctx.lineWidth = p[0]; ctx.strokeStyle = 'rgba(0,0,0,' + p[1] + ')'; ctx.stroke(); });
+    ctx.restore();
+    Z.forEach(function (z) {
+      var b = L.latLngBounds(z.p), c = b.getCenter();
+      L.polygon(z.p, { color: '#fff', weight: 1, opacity: .5, fill: false, interactive: false }).addTo(extras);
+      L.marker([b.getSouth(), c.lng], { interactive: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div style="transform:translate(-50%,0);white-space:nowrap;font-size:11px;font-weight:700;color:#ffd24a;background:#161b22cc;padding:2px 6px;border-radius:5px;width:max-content">' + z.n + '</div>' }) }).addTo(extras);
+      if (z.t === 'densa') rayo(c);
+    });
+  }
+  function rayo(p) {
+    L.marker(p, { interactive: false, icon: L.divIcon({ className: 'rayo', iconSize: [34, 48], html: '<svg width="34" height="48" viewBox="0 0 24 34"><path d="M14 0L2 19H10L7 34L22 13H13L19 0Z" fill="#ffd60a" stroke="#7a5200" stroke-width="1"/></svg>' }) }).addTo(extras);
+  }
+  var PIE = { densa: 'Zona sin hacer. Elige A, B o C.', media: 'Corona con las zonas 1, 2 y 3. Elige A, B o C.', blanca: 'Restos de tormenta. Elige A, B o C.', todo: 'Las 3 elegidas juntas, con una ruta recorrida. Fuera del Área, limpio.' };
+  function marcar() {
+    [].forEach.call(document.querySelectorAll('[data-v]'), function (b) { b.className = b.getAttribute('data-v') === vista ? 'on' : ''; });
+    document.getElementById('letras').style.visibility = vista === 'todo' ? 'hidden' : '';
+    [].forEach.call(document.querySelectorAll('[data-l]'), function (b) { b.className = b.getAttribute('data-l') === letra[vista] ? 'on' : ''; });
+    document.getElementById('pie').textContent = PIE[vista] + (vista === 'todo' ? ' (Muy densa ' + letra.densa + ', media ' + letra.media + ', blancas ' + letra.blanca + '.)' : '');
+    pintar();
+  }
+  document.addEventListener('click', function (e) {
+    var v = e.target.getAttribute('data-v'), l = e.target.getAttribute('data-l');
+    if (v) vista = v; else if (l && vista !== 'todo') letra[vista] = l; else return;
+    if (v === 'todo') mapa.fitBounds(AREA, { animate: false });
+    marcar();
+  });
+  mapa.on('moveend zoomend resize', pintar);
+  marcar();
+})();
+</script>
+</body>
+</html>
