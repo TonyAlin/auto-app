@@ -36,3 +36,8 @@ Para la próxima versión. **Sin «adelante».** «De momento, toma solo lo asen
 - Los planes de 2 y 1 clases llevan menos cosas a propósito: se quita lo que el alumno ya sabe («Mandos»).
 - **Firma:** de momento no se firma en el móvil. Casilla vacía; opción de imprimir las fichas el día antes del examen y firmarlas en papel.
 - **Modelo:** 11 filas, casillas fijas. La web de la DGT ha sufrido un ciberataque y no se puede descargar (dicho por Tony). Se trabaja con imágenes de fichas antiguas que él tiene (las tiene el chat).
+
+## Decidido (28/12/2026)
+- **Opción a:** el texto de la clase sale en la ficha porque la clase se ha dado, aunque falte algún CheckPoint o WPC. Las nubes se despejan cuando se completan los recorridos.
+- Lo normal es que queden completos en esas clases. Si no, se sigue en las siguientes, que llevarán su propio esquema (Tony lo está tratando en chat).
+- Criterio de Tony: ser lo más coherentes posible con lo que hace en clase, sin ser excesivamente rigurosos; son anotaciones suyas, la DGT no va a mirar ejercicio por ejercicio.

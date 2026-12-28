@@ -794,3 +794,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 21:58:** Tony pasa lo decidido en el chat sobre la ficha DGT y las primeras clases (guardado en `diseno/ficha-dgt.md`). Ejercicios, en estudio (26). Sin «adelante».
 
 **28/12/2026, 22:11:** Tony dicta las aclaraciones sobre las primeras clases y la ficha DGT (en `diseno/ficha-dgt.md`). Sin «adelante».
+
+**28/12/2026, 22:14:** Ficha DGT: Tony elige la opción a. «Vamos a intentar ser lo más coherentes posibles, pero tampoco vamos a ser excesivamente rigurosos».
