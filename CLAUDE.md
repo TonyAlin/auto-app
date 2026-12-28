@@ -70,7 +70,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Entra: la pantalla de informes, y lo pendiente o mejorable que salga de las pruebas de la v13. Los informes se debaten antes en AUT0009-A y vuelven a CODE.
 - Informes que nombra Tony: **obligatorios**, horas para la oficina y ficha DGT del alumno. Además: **medias de alumnos** (en Alumnos; por definir), **medias suyas** (en Hoy; todo el año, personal: trabajos, horas, km, incidencias, días trabajados) y **propuestos a examen**, con reservas, para la oficina.
 
-- **Informe de horas para la oficina** (28/12): lo definido en AUT0009-A, en `diseno/informe-horas.md`. Tony ha contestado casi todas las dudas; sin «adelante». Primer informe, a partir del 4/01/2027.
+- **Informe de horas para la oficina** (28/12): lo definido en AUT0009-A, en `diseno/informe-horas.md`. Sin dudas abiertas; sin «adelante». Primer informe, a partir del 4/01/2027.
 - Para más adelante (Tony, 28/12): sacar alumnos de la app a un archivo histórico, conservando las medias.
 
 ## Reglas de la v13

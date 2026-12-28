@@ -48,4 +48,10 @@ Para la próxima versión. **Sin «adelante».** «Antes de construir, di qué n
 - **Primer informe:** «a partir del 4 de enero, dinde pondré contadores a cero y empezamos ahi».
 - **Confirmado:** los alumnos de prueba no salen; las horas de Tony son la suma de las de los alumnos, exámenes incluidos; las horas cuentan para el alumno al facturarse y las debidas no suman otra vez.
 
-**Sin contestar:** si el sábado vale como día con hueco, qué pasa con los festivos, si las 10 h al día incluyen exámenes, qué se pone a cero el 4 de enero y la propuesta de la previsión de examen.
+**Cerrado (28/12):**
+- El sábado no vale como día con hueco para las horas de más.
+- Festivos: la app no los sabe; Tony cambia la fecha antes de enviar.
+- Las 10 h al día incluyen las de examen.
+- El 4 de enero se ponen a cero solo los contadores del informe (periodo y acumulado del mes). Las horas de cada alumno se quedan.
+- Previsión de examen: como las previstas de fin de mes. Lo ya enviado no vuelve a salir; las de más van en el informe y las de menos quedan debidas.
+- «NV» es una opción más al apuntar la clase. La avería no se marca: se baja el tiempo.

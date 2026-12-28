@@ -788,3 +788,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 17:24:** De AUT0009-A, «Informe de horas para la oficina, próxima versión. Antes de construir, di qué no está claro o qué choca con la app». Guardado en `diseno/informe-horas.md`. Claude contesta con dudas. Sin «adelante».
 
 **28/12/2026, 17:44:** Tony contesta las dudas del informe de horas (literal resumido en `diseno/informe-horas.md`). Sin «adelante».
+
+**28/12/2026, 17:46:** Tony cierra las dudas del informe de horas: «1, no. 2.vale. 3.si. 4 .si. 5. Si. Resto ok». Sin «adelante».
