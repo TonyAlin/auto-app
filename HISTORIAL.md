@@ -784,3 +784,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 07:33:** Tony: «adelante con las 4 señales en la página» (batería, línea, diagonal y parada en doble fila). Publicadas; sin versión nueva.
 
 **28/12/2026, 08:45:** Tony, v14: «vamos a empezar a hacer la V14 y valorar a ver qué cosas hay que meter», «hacer la página de informes o la pantalla de informes y todo aquello que vayamos viendo que tenemos pendiente». Informes: horas a la oficina y ficha DGT («Esos dos son los obligatorios»), medias de alumnos, medias suyas del año (en la pantalla de Hoy) y propuestos a examen con reservas. Se pasa a chat para debatir. Sin «adelante» para construir.
+
+**28/12/2026, 17:24:** De AUT0009-A, «Informe de horas para la oficina, próxima versión. Antes de construir, di qué no está claro o qué choca con la app». Guardado en `diseno/informe-horas.md`. Claude contesta con dudas. Sin «adelante».

@@ -70,6 +70,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Entra: la pantalla de informes, y lo pendiente o mejorable que salga de las pruebas de la v13. Los informes se debaten antes en AUT0009-A y vuelven a CODE.
 - Informes que nombra Tony: **obligatorios**, horas para la oficina y ficha DGT del alumno. Además: **medias de alumnos** (en Alumnos; por definir), **medias suyas** (en Hoy; todo el año, personal: trabajos, horas, km, incidencias, días trabajados) y **propuestos a examen**, con reservas, para la oficina.
 
+- **Informe de horas para la oficina** (28/12): lo definido en AUT0009-A, en `diseno/informe-horas.md`. Claude ha enviado sus dudas; sin «adelante».
+
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
