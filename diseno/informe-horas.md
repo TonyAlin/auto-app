@@ -35,3 +35,17 @@ Para la próxima versión. **Sin «adelante».** «Antes de construir, di qué n
 - Horas previstas hasta el día del examen más 1 h de examen, para facturarlas antes. Fecha y horas; desglose por días posible, no imprescindible.
 - No cierra periodo. Fechas o cantidad pueden cambiar.
 - **Pendiente:** cómo salen después en el informe del periodo las horas ya enviadas aquí, para no cobrarlas dos veces.
+
+## Respuestas de Tony a las dudas de CODE (28/12/2026)
+- **Fechas:** la clase lleva 1 fecha, la del informe (facturación), que es la que sale en la app y en la ficha DGT. Los recorridos guardan la fecha real.
+- **Envío:** botón «Dar por enviado» (vale). Lo enviado queda fijo, y el envío se puede deshacer.
+- **Previstas:** hay que enlazarlas con la clase real (vale). De momento las pone Tony a mano; la idea es hacer la agenda.
+- **Archivo histórico (abierto, para más adelante):** «aligerar los datos sacando alumnos de app para guardarlos en un archivo historico. Se preservan las medias».
+- **Avería:** no hace falta marcarla en la app. **NV:** se crea como una variante nueva.
+- **Tramos:** los de 30 minutos que ya tiene la app.
+- **Fecha de facturación de las horas de más:** «Desde el siguiente lunes». Las clases apuntadas después, con fecha de facturación.
+- **NV:** se cobran enteras. Si avisa con antelación, no se cobra.
+- **Primer informe:** «a partir del 4 de enero, dinde pondré contadores a cero y empezamos ahi».
+- **Confirmado:** los alumnos de prueba no salen; las horas de Tony son la suma de las de los alumnos, exámenes incluidos; las horas cuentan para el alumno al facturarse y las debidas no suman otra vez.
+
+**Sin contestar:** si el sábado vale como día con hueco, qué pasa con los festivos, si las 10 h al día incluyen exámenes, qué se pone a cero el 4 de enero y la propuesta de la previsión de examen.
