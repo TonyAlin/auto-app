@@ -64,6 +64,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## v13, construida (detalle de las reglas, más abajo y en `diseno/encargo-v13.md`)
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está; puntos de observación y distancias (tipos nuevos).
+- 28/12: en la página, además, batería, línea, diagonal y parada en doble fila (no son CheckPoint). En la app v13 se ven como punto redondo; el dibujo entra con la v14.
 
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
