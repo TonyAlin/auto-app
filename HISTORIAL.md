@@ -778,3 +778,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 00:57:** v13 fabricada (v13-13) y publicada; página con los tipos «observación» y «distancias». Probada en ordenador con datos inventados; misma firma que la v11-11. Falta instalarla.
 
 **28/12/2026, 07:21:** Tony cierra AUT0008-CODE: «Voy a pasarme a otro chat ya otro code AUT0009-[A, CODE] donde seguiremos tras instalar la v13 y hacer pruebas con el fin de preparar la v14».
+
+**28/12/2026, 07:24:** Tony abre AUT0009-CODE: «Voy a instalarla y a probarla con los 3 alumnos de prueba. El fin de esta sesión es preparar la v14». Normas: «Nunca reinstalar una anterior. Cualquier arreglo sale como v14, instalado encima y con copia antes», «No quites nada que funcione». Autoriza subir las notas a main y la página de zonas a gh-pages. Claude comprueba lo publicado: v13-13 lleva la misma firma que v11-11 y dentro va la misma app que hay en main; la página de zonas de la app y la de la web son iguales.

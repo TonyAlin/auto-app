@@ -23,12 +23,12 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `LEEME.txt`: guía de instalación.
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
-## Dónde estamos (AUT0008-CODE cerrada el 28/12/2026; sigue en AUT0009-CODE; lo que se piense o valore, en AUT0009-A)
-- Siguiente: Tony instala la v13 y prueba con los 3 alumnos de prueba, para preparar la v14. Sin «adelante» para la v14.
+## Dónde estamos (AUT0009-CODE, abierta el 28/12/2026; lo que se piense o valore, en AUT0009-A)
+- Siguiente: Tony instala la v13 y prueba con los 3 alumnos de prueba, para preparar la v14. Sin «adelante» para la v14. Nunca reinstalar una versión anterior: cualquier arreglo sale como v14, encima y con copia antes.
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
-- **v13 fabricada (v13-13, 28/12), sin instalar.** Probada solo en ordenador con datos inventados; misma firma que la v11. https://github.com/TonyAlin/auto-app/releases/download/v13-13/AUTO-v13.apk
+- **v13 fabricada (v13-13, 28/12), sin instalar.** Probada solo en ordenador con datos inventados; misma firma que la v11 (comprobada otra vez el 28/12 sobre los archivos publicados). https://github.com/TonyAlin/auto-app/releases/download/v13-13/AUTO-v13.apk
   - Al instalar: copia antes, instalar encima. Luego Mapa → Editar el mapa → Traer de la web → el último «Guardar archivo» (no el de «antes de nombres»).
   - Lleva lo de la v12 (la v12 no se instala) y todo el encargo `diseno/encargo-v13.md`.
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
