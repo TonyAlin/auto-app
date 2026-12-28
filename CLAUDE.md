@@ -66,6 +66,10 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está; puntos de observación y distancias (tipos nuevos).
 - 28/12: en la página, además, batería, línea, diagonal y parada en doble fila (no son CheckPoint). En la app v13 se ven como punto redondo; el dibujo entra con la v14.
 
+## v14, en preparación (28/12; sin «adelante»)
+- Entra: la pantalla de informes, y lo pendiente o mejorable que salga de las pruebas de la v13. Los informes se debaten antes en AUT0009-A y vuelven a CODE.
+- Informes que nombra Tony: **obligatorios**, horas para la oficina y ficha DGT del alumno. Además: **medias de alumnos** (en Alumnos; por definir), **medias suyas** (en Hoy; todo el año, personal: trabajos, horas, km, incidencias, días trabajados) y **propuestos a examen**, con reservas, para la oficina.
+
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
