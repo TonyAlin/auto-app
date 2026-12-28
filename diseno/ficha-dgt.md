@@ -21,3 +21,18 @@ Para la próxima versión. **Sin «adelante».** «De momento, toma solo lo asen
 
 ## Ejercicios (en estudio)
 - De 6 grupos y 45 enseñanzas; fuera el grupo más teórico; van por 26. Tony pasará el listado. Hasta entonces, no se toca la lista de 22 de la app.
+
+## Aclaraciones de Tony (28/12/2026)
+- **Liberar** = despejar sus zonas y dar por hechos sus ejercicios. No decide Tony si la clase salió bien: cuentan los recorridos. Ya estaba en las reglas (la zona 3 da la 2 y la 1; la 2 da la 1).
+- **Las 3 clases y sus zonas:** 1ª, Ermua-Eibar. 2ª, Glorietas de Durango. 3ª, Eibar-Azkarate más los WPC.
+- **Al empezar un alumno desde cero** (ya metidos sus datos), en su primera clase salen 3 botones y Tony toca uno:
+  - No ha cogido coche nunca: 3 clases, empieza en la 1ª.
+  - Sabe un poco: 2 clases, empieza en la de Glorietas y la usa para valorarle.
+  - Sabe conducir y quiere ir a examen cuanto antes: 1 clase, la de pronóstico.
+- La «clase de valoración» de la app es la de pronóstico.
+- El texto de «Ejercicio» de estas clases es el de la tabla; no hace falta poder cambiarlo.
+- Comprobaciones, Mandos, marchas, Velocidad y Adaptación al tráfico son solo texto de la ficha: no hace falta que sean ejercicios de la app. El ejercicio «Glorieta» de la app es aparte (mide la progresión).
+- «Preguntas de examen» cuenta como 1 de las 3, pero no en estas primeras clases; si cabe en la ficha, se verá más adelante.
+- Los planes de 2 y 1 clases llevan menos cosas a propósito: se quita lo que el alumno ya sabe («Mandos»).
+- **Firma:** de momento no se firma en el móvil. Casilla vacía; opción de imprimir las fichas el día antes del examen y firmarlas en papel.
+- **Modelo:** 11 filas, casillas fijas. La web de la DGT ha sufrido un ciberataque y no se puede descargar (dicho por Tony). Se trabaja con imágenes de fichas antiguas que él tiene (las tiene el chat).
