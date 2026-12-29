@@ -798,3 +798,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **28/12/2026, 22:14:** Ficha DGT: Tony elige la opción a. «Vamos a intentar ser lo más coherentes posibles, pero tampoco vamos a ser excesivamente rigurosos».
 
 **29/12/2026, 01:10:** Tony pasa lo decidido sobre clases, botones, ficha y ejercicios con puntos (literal en `diseno/clases.md`): «No cambies nada todavía. Dime qué has entendido y qué dudas tienes».
+
+**29/12/2026, 07:38:** Tony pide marcar en la página las entradas de sus recorridos: «De momento es solo para la página web. En la app no cambies nada todavía». Hecho y publicado.

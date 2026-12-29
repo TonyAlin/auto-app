@@ -77,6 +77,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 - **Plan de clases, botones y ejercicios** (29/12): lo decidido, en `diseno/clases.md`. Claude ha enviado sus dudas; sin «adelante».
 
+- **Entradas de recorridos, en la página** (29/12): puntos aparte, naranja (Azkoitia) y azul (Azpeitia), con número y nombre; no son CheckPoint ni van a AUTO. Cada recorrido son 2 cifras: la 1.ª, la entrada de Azkoitia; la 2.ª, la de Azpeitia; se empieza en Eibar o Elgoibar y se llega por Azkarate. **Ojo:** esto está solo en `gh-pages`; `www/mapa/index.html` va por detrás y hay que igualarlo cuando Tony dé «adelante» a la app.
+
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
