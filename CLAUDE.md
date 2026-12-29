@@ -75,6 +75,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 - **Ficha DGT y primeras clases** (28/12): lo acordado, en `diseno/ficha-dgt.md`. Lista de 26 ejercicios, aún en estudio; sin «adelante».
 
+- **Plan de clases, botones y ejercicios** (29/12): lo decidido, en `diseno/clases.md`. Claude ha enviado sus dudas; sin «adelante».
+
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
