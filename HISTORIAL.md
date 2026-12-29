@@ -820,3 +820,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **29/12/2026, 11:11:** v14 empezada en la rama (informe de horas, entradas en la app, chinchetas). Sin fabricar. Claude pregunta lo no definido.
 
 **29/12/2026, 11:24:** Tony contesta las 7 preguntas («La v14 la hacemos hoy») y pasa la foto del modelo en blanco (no se guarda: lleva nombre, DNI y sello). v14 construida y probada en ordenador con datos inventados.
+
+**29/12/2026, 12:45:** Abierta AUT0010-CODE. Tony: «v14 fabricada (v14-14). Voy a instalarla y probarla. Lo que salga va a la v15». «Ni versión nueva ni cambios en la app sin mi «adelante»». «Lo que no esté definido, pregúntame: no te lo inventes». «No quites nada que funcione». «Autorizo subir las notas a main y la página de zonas a gh-pages». Lo que se piense o valore, en AUT0010-A. Claude comprueba los archivos publicados v11, v13 y v14: misma firma; la v14 lleva lo mismo que `main`. Corregido en las notas: para traer el mapa a la v14 hace falta un «Guardar archivo» nuevo, porque las entradas se marcaron el 29/12, después del archivo del 27/12.

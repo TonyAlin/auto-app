@@ -23,14 +23,14 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `LEEME.txt`: guía de instalación.
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
-## Dónde estamos (AUT0009-CODE, abierta el 28/12/2026; lo que se piense o valore, en AUT0009-A)
-- Siguiente: cerrar AUT0009 y abrir AUT0010. Tony instala la v14 (con la v13 o la v11 puestas: encima y con copia antes). Nunca reinstalar una versión anterior: cualquier arreglo sale como v15, encima y con copia antes.
+## Dónde estamos (AUT0010-CODE, abierta el 29/12/2026; lo que se piense o valore, en AUT0010-A)
+- Siguiente: Tony instala y prueba la v14 (con la v13 o la v11 puestas: encima y con copia antes). Lo que salga va a la v15, con su «adelante». Nunca reinstalar una versión anterior: cualquier arreglo sale como v15, encima y con copia antes. No quitar nada que funcione.
+- **v14 fabricada (v14-14, 29/12), sin instalar.** Misma firma que la v11 y la v13, comprobada el 29/12 sobre los archivos publicados. https://github.com/TonyAlin/auto-app/releases/download/v14-14/AUTO-v14.apk
+  - Al instalar: copia antes, instalar encima. Luego, en la página, «Guardar archivo» **nuevo** (el del 27/12 no lleva las 13 entradas de recorridos, que son del 29/12), y en la app Mapa → Editar el mapa → Traer de la web → ese archivo → salir con «‹ AUTO».
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
-- **v13 fabricada (v13-13, 28/12), sin instalar.** Probada solo en ordenador con datos inventados; misma firma que la v11 (comprobada otra vez el 28/12 sobre los archivos publicados). https://github.com/TonyAlin/auto-app/releases/download/v13-13/AUTO-v13.apk
-  - Al instalar: copia antes, instalar encima. Luego Mapa → Editar el mapa → Traer de la web → el último «Guardar archivo» (no el de «antes de nombres»).
-  - Lleva lo de la v12 (la v12 no se instala) y todo el encargo `diseno/encargo-v13.md`.
+- La v12 y la v13 no hace falta instalarlas: la v14 lleva todo lo suyo (encargo de la v13 en `diseno/encargo-v13.md`).
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
 ## Cómo funciona hoy (decidido y construido)
@@ -155,14 +155,21 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 ## Pruebas pendientes en el móvil
 **Hecho:** v11 instalada con los datos intactos; «Exportar para AUTO» e importar; señales, CheckPoints, sentidos y aviso al tocar un punto. Copia v11 hecha y recibida en el correo (25/12).
 
-**v13**
-- [ ] Instalar encima y datos intactos; traer el mapa de la web
+**v14**
+- [ ] Instalar encima y datos intactos; traer el mapa de la web, con las 13 entradas
+- [ ] Informe de horas (antes del 4/01/2027) y previsión para examen, con alumnos de prueba
+- [ ] Ficha DGT calcada, en PDF
+- [ ] Elegir clase al empezar, 2 recorridos al azar y fijos
+- [ ] BIEN, MAL y SIN VALIDAR al pasar por un punto; jaula con cronómetro
+- [ ] Entradas y chinchetas en el mapa con el zoom
+
+**v13 (dentro de la v14)**
 - [ ] Mapa del alumno: nubes, rayos, corona, «Ocultar las nubes» y que no vaya lento
 - [ ] En clase: ejercicios al entrar en una subzona, «Otro», Glorieta e Intersección con BIEN y MAL
 - [ ] Habilitar a mano, Ejercicios, «Dominado» y alumno patrón
 - [ ] CheckPoints a 10 m en recorridos de verdad
 
-**v12 (dentro de la v13)**
+**v12 (dentro de la v14)**
 - [ ] Traer de la web y ver el mapa; cambiar algo y salir con «‹ AUTO»
 - [ ] Mapa del alumno: señales, CheckPoints, WPC, desplegables y zoom por nombre
 - [ ] «Llevar a la web»
