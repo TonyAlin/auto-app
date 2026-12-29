@@ -138,3 +138,5 @@ Texto literal. Donde choque con lo de arriba, manda esto.
 9. Los recorridos fijos 22, 42 y 37 cuentan como uno pulsado al azar: sus entradas quedan hechas y no salen en la clase siguiente.
 
 Aviso: no ajustes los recorridos a Observación, Caballito ni Urrestilla. Me desvío yo cuando toque.
+
+- **Decidido (29/12):** los recorridos fijos mandan siempre. La regla de no repetir entradas vale solo para los de azar; el azar de la clase 6 no saca las entradas 3 de Azkoitia ni 7 de Azpeitia, que van en el 37 de la clase 7.
