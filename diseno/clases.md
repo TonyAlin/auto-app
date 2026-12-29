@@ -141,3 +141,11 @@ Aviso: no ajustes los recorridos a Observación, Caballito ni Urrestilla. Me des
 
 - **Decidido (29/12):** los recorridos fijos mandan siempre. La regla de no repetir entradas vale solo para los de azar; el azar de la clase 6 no saca las entradas 3 de Azkoitia ni 7 de Azpeitia, que van en el 37 de la clase 7.
   - Visto y conforme: en la clase 6 de quien no sabe aparcar solo pueden salir el 24 y el 25 («Me parece bien así»).
+
+---
+
+# Clase no reglada (de Tony, 29/12/2026; para la v15, sin «adelante»)
+- Es el botón «Clases específicas», que hoy abre «En construcción». Nombre posible, dicho por él: «clase no reglada».
+- Una opción más junto a los botones de clase, optativa. Sin recorrido predefinido y sin ejercicios previstos: se trabaja cualquiera.
+- Ficha DGT: 3 ejercicios al azar de los hechos en esa clase.
+- Por confirmar: si gasta turno del plan de clases, y qué sale en la ficha con menos de 3 ejercicios hechos.
