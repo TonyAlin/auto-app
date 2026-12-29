@@ -2441,10 +2441,28 @@
     m.setView(L.latLngBounds(RECT).getCenter(), z, { animate: false });
     m.setMaxBounds(RECT);
   }
+  // v14: las entradas de recorridos, como los puntos: menguan y de lejos desaparecen
+  var COLOR_ENTRADA = { azkoitia: '#ff7a00', azpeitia: '#0057d9' };
+  function pintaEntradas(m) {
+    var g = L.layerGroup();
+    function pinta() {
+      g.clearLayers();
+      var z = m.getZoom();
+      if (z < ZOOM_PUNTOS) return;
+      var a = Math.max(16, Math.round(medida(z, true) * 1.9)), an = Math.round(a * .76);
+      (META.entradas || []).forEach(function (e) {
+        L.marker([e.lat, e.lng], { interactive: false, keyboard: false, zIndexOffset: 600, icon: L.divIcon({ className: '', iconSize: [an, a], iconAnchor: [an / 2, a],
+          html: '<svg width="' + an + '" height="' + a + '" viewBox="0 0 26 34" style="display:block;overflow:visible"><path d="M13 33C9 25 1 20 1 12.5A12 12 0 0 1 25 12.5C25 20 17 25 13 33Z" fill="' + COLOR_ENTRADA[e.ent] + '" stroke="#fff" stroke-width="2"/><text x="13" y="18" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="sans-serif">' + esc(e.num || '?') + '</text></svg>' }) }).addTo(g);
+      });
+    }
+    m.on('zoomend', pinta);
+    m.whenReady(function () { g.addTo(m); pinta(); });
+  }
   function crearMapa(id, op) {
     limpiarMapa();
     if (!window.L) { var a = $('mapaAviso'); if (a) a.innerHTML = '<div class="aviso-b">El mapa no se ha podido cargar.</div>'; return null; }
     var m = L.map(id, op || {});
+    pintaEntradas(m);
     var ign = L.tileLayer(IGN_URL, { maxZoom: 19, attribution: '© IGN' });
     var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
     var mal = 0;
@@ -3290,8 +3308,10 @@
     t.objectStore('meta').put({ k: 'mapa', v: marca });
     var limite = o.area && o.area.length > 2 ? o.area : null;
     t.objectStore('meta').put({ k: 'area', v: limite });
+    var entradas = o.entradas || [];
+    t.objectStore('meta').put({ k: 'entradas', v: entradas });
     finTx(t).then(function () {
-      META.area = limite; cacheZona = null;
+      META.area = limite; META.entradas = entradas; cacheZona = null;
       ST.zonas = zonas; ST.pois = pois; META.mapa = marca; mapaLeido = null;
       if (primera) entradas = [];
       metaSet('porAplicar', false);
@@ -3362,7 +3382,7 @@
     return {
       app: 'AUTO', v: 10, fecha: new Date().toISOString(),
       alumnos: ST.alumnos, clases: ST.clases, checkpoints: entradas, marcas: marcas, zonas: ST.zonas, pois: ST.pois, informes: ST.informes,
-      meta: { franja: META.franja || null, escuela: META.escuela || null, mapa: META.mapa || null, sigA: META.sigA || null, editor: META.editor || null, area: META.area || null },
+      meta: { franja: META.franja || null, escuela: META.escuela || null, mapa: META.mapa || null, sigA: META.sigA || null, editor: META.editor || null, area: META.area || null, entradas: META.entradas || null },
       puntos: codificarPuntos(pts, ST.clases)
     };
   }
@@ -3442,7 +3462,7 @@
     if (o.v >= 8) t.objectStore('meta').put({ k: 'v10', v: { fecha: Date.now(), movidas: 0 } });
     if (o.v >= 9) t.objectStore('meta').put({ k: 'v11', v: { fecha: Date.now() } });
     if (o.v >= 10) t.objectStore('meta').put({ k: 'v13', v: { fecha: Date.now() } });
-    ['franja', 'mapa', 'sigA', 'editor', 'area'].forEach(function (k) { if (o.meta && o.meta[k]) t.objectStore('meta').put({ k: k, v: o.meta[k] }); });
+    ['franja', 'mapa', 'sigA', 'editor', 'area', 'entradas'].forEach(function (k) { if (o.meta && o.meta[k]) t.objectStore('meta').put({ k: k, v: o.meta[k] }); });
     if (o.meta && o.meta.escuela) t.objectStore('meta').put({ k: 'escuela', v: o.meta.escuela });
     finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { cacheZona = null; }).then(migrarV13).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
       copiaLeida = null; pintarJornada(); pintarClasesHoy(); pintar(); pintarCopia(); pintarRuta();
