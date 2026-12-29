@@ -117,3 +117,24 @@ Texto literal. «Este bloque sustituye al anterior de respuestas.» Donde choque
 ## Clase 6 y repaso
 - Clase 6: la app pone al azar Cambios de sentido o Distancias laterales; el otro va en la clase 8.
 - Clases de repaso: salen 2 botones aleatorios, con las mismas reglas que en el curso.
+
+---
+
+# Respuestas a las 8 dudas (de Tony, 29/12/2026)
+
+Texto literal. Donde choque con lo de arriba, manda esto.
+
+1. «Sabe aparcar» se decide en el pronóstico. Las clases van en orden.
+   - No sabe: clase 4, Batería (recorrido fijo 22); clase 5, Línea (fijo 42); clase 6, 2 recorridos al azar; clase 7, con diagonal (fijo 37).
+   - Sabe: no hace la 4 ni la 5; la 6 y la 7 con 2 recorridos al azar, la 7 sin diagonal.
+   - Esa marca sustituye al botón «ya sabe aparcar» y cuenta para las nubes igual que él.
+2. «La otra»: las 2 entradas pulsadas no salen en la clase siguiente; pueden volver 2 clases después.
+3. «Hechas las fuertes»: cuando cada una ha salido al menos 1 vez.
+4. El % se queda como en la v13: a cero al cambiar de fase y la 1.ª vez no cuenta.
+5. No salen 3 clases pendientes. La clase va en orden y solo elijo donde hay varias opciones.
+6. Elgueta, Deba y Markina siguen igual: desde la clase 8, 1 vez cada una.
+7. El 61: 6 días hábiles antes, como las preguntas.
+8. Urrestilla: si hay menos de 2 ejercicios validados, el hueco queda en blanco.
+9. Los recorridos fijos 22, 42 y 37 cuentan como uno pulsado al azar: sus entradas quedan hechas y no salen en la clase siguiente.
+
+Aviso: no ajustes los recorridos a Observación, Caballito ni Urrestilla. Me desvío yo cuando toque.
