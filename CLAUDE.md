@@ -24,6 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0010-CODE, abierta el 29/12/2026; lo que se piense o valore, en AUT0010-A)
+- **Pruebas de la v14, en pausa** (29/12, «de momento no sigo probando nada»). Sin confirmar si está instalada ni si las entradas han cambiado.
 - Siguiente: Tony instala y prueba la v14 (con la v13 o la v11 puestas: encima y con copia antes). Lo que salga va a la v15, con su «adelante». Nunca reinstalar una versión anterior: cualquier arreglo sale como v15, encima y con copia antes. No quitar nada que funcione.
 - **v14 fabricada (v14-14, 29/12), sin instalar.** Misma firma que la v11 y la v13, comprobada el 29/12 sobre los archivos publicados. https://github.com/TonyAlin/auto-app/releases/download/v14-14/AUTO-v14.apk
   - Al instalar: copia antes, instalar encima. Luego, en la página, «Guardar archivo» **nuevo** (el del 27/12 no lleva las 13 entradas de recorridos, que son del 29/12), y en la app Mapa → Editar el mapa → Traer de la web → ese archivo → salir con «‹ AUTO».
