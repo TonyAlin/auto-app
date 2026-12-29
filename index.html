@@ -752,8 +752,46 @@
 
   /* ---------- puntos ---------- */
   function colorPunto(p) { if (p.paso) return '#8e2fd0'; return p.clase === 'nota' ? '#ffd24a' : (p.clase === 'nuevo' ? '#4fd1c5' : '#ffffff'); }
+  /* ---------- entradas de recorridos: aparte de los puntos; ni zonas, ni CheckPoints, ni AUTO ---------- */
+  var ENTRADAS = { azkoitia: ['Azkoitia', '#ff7a00'], azpeitia: ['Azpeitia', '#0057d9'] };
+  function entradas() { return E.entradas || (E.entradas = []); }
+  function entrada(i) { return (E.entradas || []).filter(function (w) { return w.id === i; })[0] || null; }
+  function iconoEntrada(e, sel) {
+    var a = sel ? 46 : 34, an = Math.round(a * .76);
+    return L.divIcon({ className: '', iconSize: [an, a], iconAnchor: [an / 2, a], html: '<svg width="' + an + '" height="' + a + '" viewBox="0 0 26 34" style="display:block;overflow:visible">' +
+      '<path d="M13 33C9 25 1 20 1 12.5A12 12 0 0 1 25 12.5C25 20 17 25 13 33Z" fill="' + ENTRADAS[e.ent][1] + '" stroke="' + (sel ? '#ffd24a' : '#fff') + '" stroke-width="' + (sel ? 3 : 2) + '"/>' +
+      '<text x="13" y="18" text-anchor="middle" font-size="' + (String(e.num).length > 1 ? 12 : 16) + '" font-weight="800" fill="#fff" font-family="sans-serif">' + esc(e.num || '?') + '</text></svg>' });
+  }
+  function pintarEntradas() {
+    (E.entradas || []).forEach(function (e) {
+      var sel = e.id === selP;
+      var m = L.marker([e.lat, e.lng], { draggable: sel, icon: iconoEntrada(e, sel), zIndexOffset: sel ? 950 : 600 }).addTo(cPuntos);
+      m.on('click', function () { selP = e.id; selZ = null; poniendo = false; irA('puntos'); });
+      m.on('dragend', function () { anotar(); var p = m.getLatLng(); e.lat = +p.lat.toFixed(6); e.lng = +p.lng.toFixed(6); cambio(); });
+    });
+  }
+  function entradasOrdenadas() {
+    return (E.entradas || []).slice().sort(function (a, b) { return a.ent.localeCompare(b.ent) || String(a.num || '~').localeCompare(String(b.num || '~'), 'es', { numeric: true }); });
+  }
+  function bola(e) { return '<span style="display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;background:' + ENTRADAS[e.ent][1] + '"></span>'; }
+  function filaEntrada(e) { return boton('selP', bola(e) + '<b>' + esc(e.num || '?') + '</b> ' + esc(e.nombre) + ' <small>' + ENTRADAS[e.ent][0] + '</small>', e.id, 'li'); }
+  function textoEntradas() {
+    var l = ['AUTO · Entradas de recorridos del ' + hoy(), 'Color · número · nombre'];
+    entradasOrdenadas().forEach(function (e) { l.push('- ' + (e.ent === 'azkoitia' ? 'Naranja (Azkoitia)' : 'Azul (Azpeitia)') + ' · ' + (e.num || 'sin número') + (e.nombre ? ' · ' + e.nombre : '')); });
+    return l.join('\n');
+  }
+  function panelEntrada(e) {
+    var otra = (E.entradas || []).some(function (w) { return w !== e && w.ent === e.ent && w.num && w.num === e.num; });
+    return boton('quitarSel', '← Todos los puntos') + '<h3>' + bola(e) + 'Entrada de ' + ENTRADAS[e.ent][0] + '</h3><div class="nota">Arrástrala en el mapa para moverla. No es CheckPoint y no va a AUTO.</div>' +
+      '<label>Número</label><input type="text" id="eNum" inputmode="numeric" maxlength="2" value="' + esc(e.num) + '">' +
+      (otra ? '<div class="aviso">⚠ Hay otra entrada de ' + ENTRADAS[e.ent][0] + ' con el ' + esc(e.num) + '.</div>' : '') +
+      '<label>Nombre (si quieres)</label><input type="text" id="eNombre" value="' + esc(e.nombre) + '">' +
+      boton('cambiaEntrada', 'Cambiar a ' + ENTRADAS[e.ent === 'azkoitia' ? 'azpeitia' : 'azkoitia'][0], e.id, 'li') +
+      boton('borrarE', 'Borrar esta entrada', e.id, 'li rojo');
+  }
   function pintarPuntos() {
     cPuntos.clearLayers();
+    pintarEntradas();
     E.puntos.forEach(function (p) {
       if (p.lat == null) return;
       var sel = p.id === selP;
@@ -788,6 +826,10 @@
   }
   function ponerPunto(ll) {
     anotar();
+    if (typeof poniendo === 'string') {   // entrada de recorrido
+      var e = { id: id('e'), ent: poniendo, num: '', nombre: '', lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6) };
+      entradas().push(e); poniendo = false; selP = e.id; selZ = null; pest = 'puntos'; cambio(); return;
+    }
     var p = { id: id('p'), clase: 'nuevo', nombre: 'Punto nuevo', tipo: 'sin clasificar', nota: '', lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), radio: 30, paso: false, creado: Date.now() };
     E.puntos.push(p); poniendo = false; selP = p.id; selZ = null; pest = 'puntos'; cambio();
   }
@@ -940,7 +982,7 @@
       $('msg').innerHTML = 'Mantén pulsado el texto, elige «Seleccionar todo» y «Copiar».<textarea readonly></textarea><div class="fila"><button type="button" data-a="cerrar">Entendido</button></div>';
       $('msg').querySelector('textarea').value = t; $('msg').style.display = 'block';
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { aviso('Informe copiado. Pégalo donde quieras.'); }, aMano); else aMano();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { aviso('Copiado. Pégalo donde quieras.'); }, aMano); else aMano();
   }
   function panelZonas() {
     var z = zona(selZ), h = '';
@@ -982,6 +1024,7 @@
   }
   function panelPuntos() {
     var p = punto(selP), h = '';
+    if (entrada(selP)) return panelEntrada(entrada(selP));
     if (p) {
       var z = p.lat == null ? null : zona(p.ancla || duenoEn(p.lat, p.lng));
       h += boton('quitarSel', '← Todos los puntos') + '<h3>' + (p.clase === 'nota' ? 'Punto de referencia («Toca y habla»)' : 'Punto' + (p.num ? ' ' + esc(p.num) : '')) + '</h3>' +
@@ -1004,7 +1047,10 @@
       h += boton('borrarP', 'Borrar', p.id, 'li rojo');
       return h;
     }
-    h += boton('poner', poniendo ? 'Toca el mapa donde va el punto…' : '+ Punto nuevo', '', 'li ok');
+    h += boton('poner', poniendo === true ? 'Toca el mapa donde va el punto…' : '+ Punto nuevo', '', 'li ok');
+    h += '<div class="fila">' + Object.keys(ENTRADAS).map(function (k) {
+      return '<button type="button" data-a="ponerEntrada" data-x="' + k + '" style="background:' + ENTRADAS[k][1] + ';color:#fff;font-weight:700">' + (poniendo === k ? 'Toca el mapa…' : '+ Entrada ' + ENTRADAS[k][0]) + '</button>'; }).join('') + '</div>';
+    if ((E.entradas || []).length) h += '<h3>Entradas de recorridos (' + E.entradas.length + ')</h3>' + entradasOrdenadas().map(filaEntrada).join('') + boton('copiarEntradas', 'Copiar listado de entradas', '', 'li ok');
     h += '<div class="nota">Toca un punto para cambiarlo. Redondo: punto del mapa. Heptágono morado: CheckPoint (paso obligado). Heptágono amarillo con W: WPC.</div>';
     if (!E.puntos.length) return h + '<div class="nota">Para traer los de AUTO: Archivo → Abrir archivo → tu copia.</div>';
     var sin = E.puntos.filter(function (w) { return w.lat == null; });
@@ -1037,12 +1083,16 @@
       anotar(); l.splice(selV, 1); z.pts = l; selV = null; cambio();
     },
     borrarArea: function () { preguntar('Borrar el Área AUTO. Las zonas se quedan.', 'Borrar el Área', function () { anotar(); delete E.area; selZ = null; cambio(); }); },
-    selP: function (x) { selP = x; pintar(); panel(); var p = punto(x); if (p.lat != null) mapa.setView([p.lat, p.lng], Math.max(mapa.getZoom(), 15)); },
+    selP: function (x) { selP = x; pintar(); panel(); var p = punto(x) || entrada(x); if (p.lat != null) mapa.setView([p.lat, p.lng], Math.max(mapa.getZoom(), 15)); },
     quitarSel: function () { selZ = selP = null; pintar(); panel(); },
     numerar: numerar,
     escala: function (x) { var z = zona(selZ); anotar(); if (z.pts) z.pts = z.pts.map(function (p) { return redondo([z.lat + (p[0] - z.lat) * +x, z.lng + (p[1] - z.lng) * +x]); }); z.a = Math.max(60, z.a * +x); z.b = Math.max(60, z.b * +x); cambio(); },
     borrarZ: function (x) { borrarZona(zona(x)); },
-    poner: function () { poniendo = !poniendo; panel(); pintarAsas(); },
+    poner: function () { poniendo = poniendo === true ? false : true; panel(); pintarAsas(); },
+    ponerEntrada: function (x) { poniendo = poniendo === x ? false : x; selP = selZ = null; panel(); pintarAsas(); },
+    copiarEntradas: function () { copiar(textoEntradas()); },
+    cambiaEntrada: function (x) { var e = entrada(x); anotar(); e.ent = e.ent === 'azkoitia' ? 'azpeitia' : 'azkoitia'; cambio(); },
+    borrarE: function (x) { var e = entrada(x); preguntar('Borrar la entrada ' + (e.num || '') + ' de ' + ENTRADAS[e.ent][0] + '.', 'Borrar', function () { anotar(); E.entradas.splice(E.entradas.indexOf(e), 1); selP = null; cambio(); }); },
     colocar: function (x) { moverPunto(punto(x), mapa.getCenter()); },
     paso: function (x) { var p = punto(x); anotar(); p.paso = !p.paso; if (p.paso) delete E.falta[p.ancla || duenoEn(p.lat, p.lng)]; cambio(); },
     tipo: function (x) {
@@ -1096,6 +1146,7 @@
       hijos(z).forEach(function (s) { s.num = s.num.replace(z.num + '.', v + '.'); });
       z.num = v; cambio();
     }
+    else if (entrada(selP) && (k === 'eNum' || k === 'eNombre')) { anotar(); entrada(selP)[k === 'eNum' ? 'num' : 'nombre'] = v; cambio(); }
     else if (p && (k === 'pNombre' || k === 'pNota')) { anotar(); p[k === 'pNombre' ? 'nombre' : 'nota'] = v; guardarLocal(); pintarPuntos(); }
   });
   $('tZonas').onclick = function () { pulsarPestana('zonas'); };
@@ -1105,7 +1156,7 @@
   $('bDeshacer').onclick = function () {
     if (!historia.length) return;
     E = JSON.parse(historia.pop()); $('bDeshacer').disabled = !historia.length;
-    selV = null; if (!elegida()) selZ = null; if (!punto(selP)) selP = null;
+    selV = null; if (!elegida()) selZ = null; if (!punto(selP) && !entrada(selP)) selP = null;
     $('msg').style.display = 'none'; cambio();
   };
 
@@ -1182,7 +1233,8 @@
       if (!o || o.app !== 'AUTO') throw new Error('no es un archivo de AUTO ni de esta página');
       anotar();
       var msg;
-      if (o.tipo === 'pagina-zonas') { E = Object.assign(vacio(), o.estado); msg = 'Abierto: ' + E.zonas.length + ' zonas y ' + E.puntos.length + ' puntos.'; }
+      if (o.tipo === 'pagina-zonas') { var habia = E.entradas; E = Object.assign(vacio(), o.estado); if (!E.entradas && habia) E.entradas = habia;   // un archivo sin entradas no las borra
+        msg = 'Abierto: ' + E.zonas.length + ' zonas y ' + E.puntos.length + ' puntos.'; }
       else if (o.tipo === 'mapa') throw new Error('ese es el archivo para AUTO; para seguir aquí abre el de «Guardar archivo»');
       else msg = traerDeAuto(o);
       selZ = selP = null; cambio();
