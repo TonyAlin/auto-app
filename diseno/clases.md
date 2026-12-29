@@ -62,3 +62,58 @@ Texto literal. «Esto es lo decidido. No cambies nada todavía.» Amplía `ficha
 ## Repaso (si tras el curso no hay fecha)
 - Botones con los recorridos 24, 35, 42, Zumarraga 6 y San Antonio 3, menos el último hecho, hasta completar los 5.
 - La app propone: 1 ejercicio al azar de los ya hechos (de una lista filtrada que haré), 1 estacionamiento y 1 CheckPoint pasado, al azar y no hecho en las 2 últimas clases.
+
+---
+
+# Respuestas y cambios (de Tony, 29/12/2026)
+
+Texto literal. «Este bloque sustituye al anterior de respuestas.» Donde choque con lo de arriba, manda esto.
+
+## Recorridos
+- El número del botón son 2 dígitos: 1º entrada en Azkoitia, 2º entrada en Azpeitia. Las entradas no son CheckPoints. El recorrido se da por hecho al pasar por sus puntos.
+- Siempre salen 2 botones aleatorios, también en las clases 10, 12 y Observación. Los ejercicios no están ligados al recorrido.
+- Desaparecen como botones propios Zumarraga 6, San Antonio 3 y la ruta 22/44.
+- Azkoitia: entradas 2, 3 y 4 con el doble de probabilidad que 1 y 5.
+- Azpeitia: entradas 2, 4, 5 y 7 con el doble que 6 y 3. La 3, como máximo 2 veces en el curso.
+- 61 (Azkoitia 6, Azpeitia 1) es el antiguo recorrido 11. Esas 2 entradas solo se usan ahí.
+- Se empieza por las entradas fuertes. Hechas esas, entran también las demás, con la mitad de probabilidad.
+- Al pulsar un botón, sus 2 entradas no salen en la clase siguiente. Sí pueden salir en la otra.
+- Caballito y Urrestilla son subzonas, no entradas.
+
+## Validar
+- Al pasar por el punto, hasta llegar al siguiente. Botones: BIEN, MAL, SIN VALIDAR (ni hecho ni enseñado).
+- BIEN: Repetir o Dominado. MAL: motivo según ejercicio (listas por hacer).
+- Al finalizar salen solo los no marcados. Todo marcado antes de la siguiente clase.
+- Solo se validan los de la clase y los anteriores sin dominar.
+- Pantalla con todos los ejercicios y su estado; un dominado puede volver a la lista.
+- % = Bien / (Bien + Mal), con todo el historial.
+
+## Celda Ejercicio (máximo 3 nombres)
+1. Comprobaciones, Mandos, marchas 1ª y 2ª
+2. Glorietas, marchas 3ª y 4ª
+3. (pronóstico) Velocidad, Adaptación al tráfico
+4. Batería (incluye jaula), Paso de peatones, Giros
+5. Línea (solo tras Batería), Estrechamiento, Señales de carriles
+6. Cambios de sentido o Distancias laterales, Montaña, estacionamiento
+7. Intersecciones (cubre Stop, Ceda y Semáforo), diagonal, Doble Stop
+8. Cambios de sentido o Distancias laterales (el que falte), parada, Adelantamientos
+9. Retrovisores, Cambios de carril, estacionamiento
+10. Montaña, estacionamiento, Doble sentido
+11. (Caballito o Urrestilla) En Caballito, carriles de aceleración/deceleración, marchas 5ª, estacionamiento. En Urrestilla, estacionamiento y los 2 ejercicios validados ese día con peor % (si empatan, al azar)
+12. estacionamiento, Rampa
+13. la otra de Caballito/Urrestilla
+
+## Alumno que ya sabe aparcar
+- Botón «ya sabe aparcar»: salta las clases 4 y 5 y cuenta para las nubes.
+- En su ficha, Señales de carriles sustituye a Retrovisores (clase 9). El resto de ejercicios de las clases 4 y 5 no sale en la ficha.
+
+## Otras
+- Estacionamiento en la celda: el que menos veces haya salido en la ficha; empate: batería, jaula, línea, parada, diagonal.
+- El botón 61 sale 6 días antes del examen, con aviso; yo decido cuándo. Celda: Motor, preguntas de examen y estacionamiento.
+- Antes del 61 son 14 clases (con Observación), no 13.
+- En alumnos a medias marco a mano las clases hechas.
+- Observación: hay 3 puntos y basta pasar por 1. No son CheckPoints obligatorios.
+
+## Clase 6 y repaso
+- Clase 6: la app pone al azar Cambios de sentido o Distancias laterales; el otro va en la clase 8.
+- Clases de repaso: salen 2 botones aleatorios, con las mismas reglas que en el curso.

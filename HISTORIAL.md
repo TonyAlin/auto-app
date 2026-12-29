@@ -808,3 +808,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **29/12/2026, 09:09:** Tony, sobre las chinchetas: «Que hagan lo mismo que los puntos». Pasa el listado de sus 13 entradas (en `diseno/entradas.md`).
 
 **29/12/2026, 09:14:** Tony confirma 56 y 23: «Caballito y urrestilla son subzonas. No son entradas». Avisa de una modificación.
+
+**29/12/2026, 09:53:** Tony pasa respuestas y cambios sobre recorridos, validación, celda Ejercicio y clases (literal al final de `diseno/clases.md`). «No cambies nada de la app todavía».
