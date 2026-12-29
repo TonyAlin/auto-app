@@ -818,3 +818,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **29/12/2026, 11:07:** Tony: «adelante con la v14» (informe de horas, ficha DGT, plan de clases con recorridos, validación y celda «Ejercicio», entradas en la app y chinchetas con zoom). «El informe de horas tiene que estar en mi móvil antes del 4/01/2027». «Lo que no esté definido… pregúntame antes». Después, AUT0010; lo nuevo, a la v15.
 
 **29/12/2026, 11:11:** v14 empezada en la rama (informe de horas, entradas en la app, chinchetas). Sin fabricar. Claude pregunta lo no definido.
+
+**29/12/2026, 11:24:** Tony contesta las 7 preguntas («La v14 la hacemos hoy») y pasa la foto del modelo en blanco (no se guarda: lleva nombre, DNI y sello). v14 construida y probada en ordenador con datos inventados.

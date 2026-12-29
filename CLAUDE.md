@@ -24,7 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0009-CODE, abierta el 28/12/2026; lo que se piense o valore, en AUT0009-A)
-- Siguiente: Tony instala la v13 y prueba con los 3 alumnos de prueba, para preparar la v14. Sin «adelante» para la v14. Nunca reinstalar una versión anterior: cualquier arreglo sale como v14, encima y con copia antes.
+- Siguiente: cerrar AUT0009 y abrir AUT0010. Tony instala la v14 (con la v13 o la v11 puestas: encima y con copia antes). Nunca reinstalar una versión anterior: cualquier arreglo sale como v14, encima y con copia antes.
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
@@ -66,26 +66,14 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está; puntos de observación y distancias (tipos nuevos).
 - 28/12: en la página, además, batería, línea, diagonal y parada en doble fila (no son CheckPoint). En la app v13 se ven como punto redondo; el dibujo entra con la v14.
 
-## v14, en construcción («adelante» el 29/12; el informe de horas, en el móvil antes del 4/01/2027)
-- Entra: la pantalla de informes, y lo pendiente o mejorable que salga de las pruebas de la v13. Los informes se debaten antes en AUT0009-A y vuelven a CODE.
-- Informes que nombra Tony: **obligatorios**, horas para la oficina y ficha DGT del alumno. Además: **medias de alumnos** (en Alumnos; por definir), **medias suyas** (en Hoy; todo el año, personal: trabajos, horas, km, incidencias, días trabajados) y **propuestos a examen**, con reservas, para la oficina.
-
-- **Informe de horas para la oficina** (28/12): lo definido en AUT0009-A, en `diseno/informe-horas.md`. Sin dudas abiertas; sin «adelante». Primer informe, a partir del 4/01/2027.
-- Para más adelante (Tony, 28/12): sacar alumnos de la app a un archivo histórico, conservando las medias.
-
-- **Ficha DGT y primeras clases** (28/12): lo acordado, en `diseno/ficha-dgt.md`. Lista de 26 ejercicios, aún en estudio; sin «adelante».
-
-- **Plan de clases, botones y ejercicios** (29/12): lo decidido, en `diseno/clases.md`. Claude ha enviado sus dudas; sin «adelante».
-
-- **Entradas de recorridos, en la página** (29/12): puntos aparte, naranja (Azkoitia) y azul (Azpeitia), con número y nombre; no son CheckPoint. **Deben pasar a la app** en la próxima versión (Tony, 29/12). Cada recorrido son 2 cifras: la 1.ª, la entrada de Azkoitia; la 2.ª, la de Azpeitia; se empieza en Eibar o Elgoibar y se llega por Azkarate. **Ojo:** esto está solo en `gh-pages`; `www/mapa/index.html` va por detrás y hay que igualarlo cuando Tony dé «adelante» a la app.
-
-- **Para el siguiente cambio** (29/12): las chinchetas de las entradas hacen lo mismo que los puntos con el zoom (menguan y de lejos desaparecen). Listado de entradas, en `diseno/entradas.md`.
-
-**v14, por dónde va (29/12).** En la rama `claude/amazing-noether-0b9l90`, **no en `main`** (allí no se ha fabricado nada):
-- Hecho y probado solo en ordenador: informe de horas, entradas de recorridos en la app y chinchetas como los puntos (la página, ya publicada).
-- Falta: ficha DGT, plan de clases con recorridos, validación y celda «Ejercicio».
-- Pendiente de Tony: listas de motivos del «MAL»; qué nombres son solo texto de ficha; imágenes del modelo; celda y lista filtrada del repaso; previsión de examen en v14 o v15.
-- Al subir a `main` la v14, el último mensaje no puede llevar «[skip ci]».
+## v14, construida (29/12; probada solo en ordenador, sin instalar)
+- **Informes** (botón «INFORMES»): horas para la oficina (`diseno/informe-horas.md`; primer informe, a partir del 4/01/2027) y previsión de horas para examen (salen las previstas hasta el examen más 1 h; lo enviado no vuelve a salir).
+- **Ficha DGT:** modelo calcado, A4, 11 filas y casillas fijas; «Ejercicio» sale solo (`diseno/ficha-dgt.md`, `diseno/clases.md`). Sin logos, DNI, firmas ni sello.
+- **Plan de clases y recorridos** (`diseno/clases.md`, `diseno/entradas.md`): al empezar se elige la clase; desde la 4, 2 recorridos al azar (fijos 22, 42 y 37; 61 antes del examen).
+- **Validación:** al pasar a 10 m de un punto, BIEN, MAL (sin motivo) o SIN VALIDAR. La jaula, con cronómetro. Sustituye a los botones por subzona de la v13.
+- **Entradas de recorridos** en el mapa de la app; chinchetas como los puntos.
+- **Para la v15:** listas de motivos del «MAL», lista filtrada del repaso. Todo lo nuevo que salga va a la v15.
+- Informes aún sin construir: medias de alumnos, medias de Tony, propuestos a examen.
 
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
@@ -151,6 +139,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Por comprobar: AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung; uso comercial y geolocalización de trabajadores.
 
 ## Puesto por Claude, sin revisar por Tony
+- v14, informe: «Incluir las previstas» sale marcado; «Probar con los alumnos de prueba»; en el PDF, E = examen y NV = no vino; NV es una casilla en la clase; las horas debidas se descuentan solas de la clase siguiente.
+- v14, clases: Elgueta, Deba y Markina sin recorrido; «Cambios de sentido» solo como texto; la clase de Glorietas valida también las glorietas; «hechas las fuertes» se cuenta sobre las de los 2 pueblos juntas; alumnos con clases o horas anteriores siguen el plan completo salvo lo que Tony marque en «Habilitar a mano».
 - v13: sin enseñar, un solo botón «Enseñado» (después, BIEN y MAL). «Dominado» cuenta como enseñado y repetido; «Enseñado» a mano solo como enseñado.
 - v13: lo que se gana (subzona despejada, nivel del resto de Exámenes) no se pierde salvo por un «mal»; lo de los 6 días hábiles no se guarda. Una subzona sin CheckPoints ni ejercicios no se despeja sola.
 - v13: en Puerto Viejo, sin flechas, pasar por 1 y 3 cuenta como Azkoitia en cualquier dirección; con flechas se mira el sentido (±75°).
