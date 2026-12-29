@@ -145,7 +145,7 @@ Aviso: no ajustes los recorridos a Observación, Caballito ni Urrestilla. Me des
 ---
 
 # Clase no reglada (de Tony, 29/12/2026; para la v15, sin «adelante»)
-- Es el botón «Clases específicas», que hoy abre «En construcción». Nombre posible, dicho por él: «clase no reglada».
+- Es el botón «Clases específicas», que hoy abre «En construcción». Pasa a llamarse «Clase no reglada».
 - Una opción más junto a los botones de clase, optativa. Sin recorrido predefinido y sin ejercicios previstos: se trabaja cualquiera.
 - Ficha DGT: 3 ejercicios al azar de los hechos en esa clase.
-- Por confirmar: si gasta turno del plan de clases, y qué sale en la ficha con menos de 3 ejercicios hechos.
+- **Confirmado (29/12, «Sí a las 3»):** se llama «Clase no reglada»; no gasta turno del plan (si tocaba la 6, la siguiente sigue siendo la 6); con menos de 3 ejercicios hechos, en la ficha van solo esos.
