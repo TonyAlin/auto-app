@@ -79,7 +79,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 - **Entradas de recorridos, en la página** (29/12): puntos aparte, naranja (Azkoitia) y azul (Azpeitia), con número y nombre; no son CheckPoint. **Deben pasar a la app** en la próxima versión (Tony, 29/12). Cada recorrido son 2 cifras: la 1.ª, la entrada de Azkoitia; la 2.ª, la de Azpeitia; se empieza en Eibar o Elgoibar y se llega por Azkarate. **Ojo:** esto está solo en `gh-pages`; `www/mapa/index.html` va por detrás y hay que igualarlo cuando Tony dé «adelante» a la app.
 
-- **Para el siguiente cambio** (29/12): las chinchetas de las entradas menguan con el zoom, como los puntos.
+- **Para el siguiente cambio** (29/12): las chinchetas de las entradas hacen lo mismo que los puntos con el zoom (menguan y de lejos desaparecen). Listado de entradas, en `diseno/entradas.md`.
 
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**

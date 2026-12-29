@@ -804,3 +804,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **29/12/2026, 08:44:** Tony, sobre las entradas de recorridos: «Si deben pasar al app cuando la recarguemos». Para la próxima versión; la app, sin tocar.
 
 **29/12/2026, 08:54:** Tony: «Anota para el siguiente cambio que las chinchetas tambien tienen que menguar con el zoom como hacemos con los puntos».
+
+**29/12/2026, 09:09:** Tony, sobre las chinchetas: «Que hagan lo mismo que los puntos». Pasa el listado de sus 13 entradas (en `diseno/entradas.md`).
