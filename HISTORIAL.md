@@ -802,3 +802,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **29/12/2026, 07:38:** Tony pide marcar en la página las entradas de sus recorridos: «De momento es solo para la página web. En la app no cambies nada todavía». Hecho y publicado.
 
 **29/12/2026, 08:44:** Tony, sobre las entradas de recorridos: «Si deben pasar al app cuando la recarguemos». Para la próxima versión; la app, sin tocar.
+
+**29/12/2026, 08:54:** Tony: «Anota para el siguiente cambio que las chinchetas tambien tienen que menguar con el zoom como hacemos con los puntos».
