@@ -24,7 +24,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0009-CODE, abierta el 28/12/2026; lo que se piense o valore, en AUT0009-A)
-- Siguiente: cerrar AUT0009 y abrir AUT0010. Tony instala la v14 (con la v13 o la v11 puestas: encima y con copia antes). Nunca reinstalar una versión anterior: cualquier arreglo sale como v14, encima y con copia antes.
+- Siguiente: cerrar AUT0009 y abrir AUT0010. Tony instala la v14 (con la v13 o la v11 puestas: encima y con copia antes). Nunca reinstalar una versión anterior: cualquier arreglo sale como v15, encima y con copia antes.
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
