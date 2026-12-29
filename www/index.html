@@ -190,6 +190,7 @@
   .ejb button.mal { background: #a5342a; }
   #subEj .subn { font-size: 19px; font-weight: 700; margin: 10px 0 4px; color: #ffd24a; }
   .rayo { filter: drop-shadow(0 0 3px #fff59d) drop-shadow(0 1px 2px #000); }
+  button.dia { border: 0; border-radius: 8px; padding: 6px 8px; margin: 2px 0; background: #2a3441; color: #fff; font-size: 15px; }
   /* ---------- v11 ---------- */
   #boton { height: 15vh; min-height: 86px; font-size: 24px; padding: 8px; border-radius: 20px; }
   #boton small { font-size: 14px; margin-top: 4px; }
@@ -885,7 +886,7 @@
   function faseNum(a) { return a.estado === 'fase1' ? 1 : (a.estado === 'fase2' ? 2 : (a.estado === 'fase3' ? 3 : 0)); }
   function horasDe(a) {
     var m = 0;
-    for (var i = 0; i < ST.clases.length; i++) { var c = ST.clases[i]; if (c.alumnoId === a.id && c.estado === 'hecha' && !c.abierta) m += c.min; }
+    for (var i = 0; i < ST.clases.length; i++) { var c = ST.clases[i]; if (c.alumnoId === a.id && (c.informeId || (c.estado === 'hecha' && !c.abierta))) m += factDe(c); }
     return (a.histHoras || 0) + m / 60;
   }
   function nomFase(n) { return n === 1 ? 'fase manejo' : (n === 2 ? 'fase circulación' : (n === 3 ? 'fase examen' : 'sin fase')); }
@@ -938,6 +939,16 @@
   function fechaCorta(f) { var p = f.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
 
   function abrirClase(al, prevMin, ms, kmIni) {
+    var p = previstaDe(al, claveDia(ms));
+    if (p) {
+      var antes = JSON.stringify(p);
+      p.antes = antes; p.estado = 'hecha'; p.ini = ms; p.fin = null; p.abierta = true; p.prevMin = prevMin; p.min = prevMin; p.manual = false;
+      if (kmIni != null) p.kmIni = kmIni;
+      p.estadoPrevio = al.estado; p.faseAnteriorPrevia = al.faseAnterior || null;
+      if (al.estado === 'no_empezado') al.estado = 'fase1';
+      recalc(al); p.fase = faseNum(al); claseAct = p.id;
+      return p;
+    }
     var c = {
       id: nuevoId('c'), alumnoId: al.id, estado: 'hecha', tipo: 'practica', fecha: claveDia(ms),
       prevMin: prevMin, min: prevMin, ini: ms, fin: null, fase: 0, manual: false, informeId: null, nota: '', kmIni: kmIni == null ? null : kmIni, kmFin: null,
@@ -1002,6 +1013,7 @@
       ab.min = (fl && fl.cierre) ? fl.cierre.min : ab.prevMin;
       if (fl && fl.cierre && fl.cierre.ejer != null) ab.ejer = fl.cierre.ejer.trim();
       m.cerrada = ab.id; claseAct = null;
+      aplicarDeuda(ab);
       if (ab.kmIni != null) puntosDeClase(ab.id).then(function (pts) { ab.kmFin = Math.round(ab.kmIni + kmLista(pts)); sync('clases'); });
       var alc = alumnoPorId(ab.alumnoId);
       if (recalc(alc)) sync('alumnos');
@@ -1039,6 +1051,7 @@
         var al = alumnoPorId(c.alumnoId);
         if (al) { al.estado = c.estadoPrevio; al.faseAnterior = c.faseAnteriorPrevia; recalc(al); sync('alumnos'); }
         ST.clases = ST.clases.filter(function (x) { return x.id !== c.id; });
+        if (c.antes) ST.clases.push(JSON.parse(c.antes));   // era una prevista: vuelve a serlo
         puntosDeClases([c.id], false);
         claseAct = null;
       }
@@ -1525,6 +1538,7 @@
       '<label class="check"><input type="checkbox" id="fPrueba"' + (fa.prueba ? ' checked' : '') + '> Alumno de prueba</label>';
     if (!nuevo) {
       h += '<div class="li">Horas: <b>' + hTxt(horasDe(fa)) + '</b>' + (fa.histHoras ? ' (' + hTxt(fa.histHoras) + ' anteriores a la app)' : '') +
+        (deudaDe(fa) ? '<br><b>Horas debidas: ' + hInf(deudaDe(fa)) + ' h</b>' : '') +
         (fa.estado === 'apto' && fa.histExamenes > 0 ? '<br><b>Apto a la ' + fa.histExamenes + '</b>' : (fa.histExamenes > 0 ? '<br>Exámenes realizados: ' + fa.histExamenes : '')) +
         (fa.fechaExamen ? '<br>' + (fa.estado === 'apto' ? 'Fecha del examen: ' : 'Próximo examen: ') + fechaCorta(fa.fechaExamen) : '') +
         (fa.faseAnterior && (fa.estado === 'baja' || fa.estado === 'pendiente') ? '<br>Estaba en ' + ESTADOS[fa.faseAnterior] : '') + '</div>';
@@ -1683,7 +1697,7 @@
   function leerClase() {
     if (!cd || !$('cFecha')) return;
     if (!cd.informeId) cd.fecha = $('cFecha').value || cd.fecha;
-    cd.estado = $('cEstado').value; cd.tipo = $('cTipo').value; cd.valoracion = $('cValor').checked;
+    cd.estado = $('cEstado').value; cd.tipo = $('cTipo').value; cd.valoracion = $('cValor').checked; cd.nv = $('cNv').checked;
     cd.fase = parseInt($('cFase').value, 10) || 0; cd.nota = $('cNota').value; cd.priv = $('cPriv').value; cd.ejer = $('cEjer').value;
     cd.kmIni = parseKm($('cKmIni').value); cd.kmFin = parseKm($('cKmFin').value);
   }
@@ -1696,9 +1710,10 @@
     O().innerHTML = '<div class="pant">' + atras() + '<h2>' + (nueva ? 'Clase nueva' : 'Clase') + '</h2><div class="gt">' + esc(nombreAl(al)) + '</div>' +
       '<div class="sub">' + real + '</div>' +
       '<label>Fecha de la clase' + (c.informeId ? ' (ya está en un informe: no se puede cambiar)' : '') + '</label><input type="date" id="cFecha" value="' + c.fecha + '"' + (c.informeId ? ' disabled' : '') + '>' +
-      '<label>Tiempo que cuenta</label><div class="paso"><button type="button" data-a="cmin" data-x="-30">−</button><div class="v">' + durTxt(c.min) + '</div><button type="button" data-a="cmin" data-x="30">+</button></div>' +
-      '<label>Estado</label><select id="cEstado">' + ['prevista', 'hecha', 'anulada'].map(function (e) { return '<option' + (e === c.estado ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select>' +
-      '<label>Tipo</label><select id="cTipo">' + [['practica', 'Práctica'], ['examen', 'Examen']].map(function (e) { return '<option value="' + e[0] + '"' + (e[0] === c.tipo ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select>' +
+      '<label>' + (c.informeId ? 'Tiempo dado (cobrado y fijo: ' + hInf(c.fact || 0) + ' h)' : 'Tiempo que cuenta') + '</label><div class="paso"><button type="button" data-a="cmin" data-x="-30">−</button><div class="v">' + durTxt(c.min) + '</div><button type="button" data-a="cmin" data-x="30">+</button></div>' +
+      '<label>Estado</label><select id="cEstado"' + (c.informeId && c.estado !== 'prevista' ? ' disabled' : '') + '>' + ['prevista', 'hecha', 'anulada'].map(function (e) { return '<option' + (e === c.estado ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select>' +
+      '<label>Tipo</label><select id="cTipo"' + (c.informeId ? ' disabled' : '') + '>' + [['practica', 'Práctica'], ['examen', 'Examen']].map(function (e) { return '<option value="' + e[0] + '"' + (e[0] === c.tipo ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select>' +
+      '<label class="check"><input type="checkbox" id="cNv"' + (c.nv ? ' checked' : '') + (c.informeId ? ' disabled' : '') + '> NV: no vino sin avisar (se cobra)</label>' +
       '<label class="check"><input type="checkbox" id="cValor"' + (c.valoracion ? ' checked' : '') + '> Clase de valoración</label>' +
       '<label>Fase del alumno al dar la clase</label><select id="cFase">' + [0, 1, 2, 3].map(function (n) { return '<option value="' + n + '"' + (n === c.fase ? ' selected' : '') + '>' + nomFase(n) + '</option>'; }).join('') + '</select>' +
       '<label>Km del coche al empezar</label><input type="text" inputmode="numeric" id="cKmIni" value="' + (c.kmIni != null ? c.kmIni : '') + '">' +
@@ -1710,7 +1725,7 @@
       (nueva ? '' : '<button class="b azul" type="button" data-a="verClase" data-x="' + c.id + '">Ver la ruta de esta clase en el mapa</button>') +
       '<button class="b ok" type="button" data-a="guardarClase">' + (nueva ? 'Guardar clase' : 'Guardar cambios') + '</button>' +
       (nueva ? '' : '<div class="sub">La clase ya se guardó sola al terminarla. Este botón solo guarda lo que cambies en esta pantalla.</div>') +
-      (nueva || c.abierta ? '' : '<button class="b rojo" type="button" data-a="borrarClase">Quitar esta clase</button>') + '</div>';
+      (nueva || c.abierta || c.informeId ? '' : '<button class="b rojo" type="button" data-a="borrarClase">Quitar esta clase</button>') + '</div>';
     if (c.id) puntosDeClase(c.id).then(function (p) { var e = $('cPuntos'); if (e) e.textContent = p.length + ' puntos de ruta ligados a esta clase · ' + kmTxt(kmLista(p)) + ' km de ruta según la app.'; });
   }
   ACC.clase = function (id) { abrir(function () { pantClase(id, false); }); };
@@ -1718,6 +1733,7 @@
   ACC.guardarClase = function () {
     leerClase();
     if (cd.id === null) { cd.id = nuevoId('c'); ST.clases.push(cd); }
+    aplicarDeuda(cd);
     sync('clases'); toast(cd.id ? 'Guardado.' : 'Clase guardada.');
     if (recalc(alumnoPorId(cd.alumnoId))) sync('alumnos');
     pintarClasesHoy();
@@ -2229,7 +2245,7 @@
     var f = function () { O().innerHTML = '<div class="pant">' + atras() + '<h2>' + titulo + '</h2><div class="aviso-b">En construcción.</div></div>'; };
     return f;
   }
-  $('informes').addEventListener('click', function () { abrir(construccion('Informes')); });
+  $('informes').addEventListener('click', function () { abrir(pantInformes); });
   ACC.especificas = function () { abrir(construccion('Clases específicas')); };
   $('agenda').addEventListener('click', function () { abrir(construccion('Agenda')); });
   ACC.simulacro = function () { abrir(construccion('Simulacro de examen')); };
@@ -3570,7 +3586,7 @@
   }
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   function km6(n) { return n == null ? '' : (n < 1000000 ? ('00000' + n).slice(-6) : String(n)); }
-  function clasesDeFicha(a) { return clasesDe(a.id).filter(function (c) { return c.estado === 'hecha' && !c.abierta; }).reverse(); }
+  function clasesDeFicha(a) { return clasesDe(a.id).filter(function (c) { return (c.informeId || (c.estado === 'hecha' && !c.abierta)) && factDe(c) > 0; }).reverse(); }
 
   // devuelve el PDF como cadena de bytes
   function pdfFicha(a) {
@@ -3632,8 +3648,11 @@
     clasesDeFicha(a).forEach(function (c) {
       var f = c.fecha.split('-'), ejer = c.ejer || (c.tipo === 'examen' ? 'Examen' : '');
       if ((a.pregLog || []).some(function (x) { return x.clase === c.id; })) ejer = ejer ? ejer + ' · Preguntas de examen' : 'Preguntas de examen';
-      var celdas = [[f[2] + '/' + f[1] + '/' + f[0].slice(2)], [String(Math.round(c.min / 6) / 10).replace('.', ',')],
-        partirLineas(ejer, 8, COLS[2][0] - 6), [km6(c.kmIni)], [km6(c.kmFin)],
+      if (c.nv) ejer = 'NV';
+      // horas cobradas sin dar: los km son los de la clase en que se recuperaron
+      var kmc = c.kmIni != null ? c : (ST.clases.filter(function (x) { return (x.cubre || []).some(function (k) { return k.id === c.id; }); })[0] || c);
+      var celdas = [[f[2] + '/' + f[1] + '/' + f[0].slice(2)], [String(Math.round(factDe(c) / 6) / 10).replace('.', ',')],
+        partirLineas(ejer, 8, COLS[2][0] - 6), [km6(kmc.kmIni)], [km6(kmc.kmFin)],
         partirLineas(c.nota, 8, COLS[5][0] - 6), [], []];
       var lineas = Math.max(1, celdas[2].length, celdas[5].length);
       // una observación muy larga no puede ser más alta que la tabla
@@ -4371,7 +4390,7 @@
   function horasEnteras(h) { return h == null ? '—' : (h > 0 && h < .5 ? 'menos de 1 h' : Math.round(h) + ' h'); }
   // recorre las clases de un alumno por orden: cuándo habilita cada zona y cuánto tiempo pasa dentro
   function historiaAlumno(a) {
-    var cl = ST.clases.filter(function (c) { return c.alumnoId === a.id && c.estado === 'hecha' && !c.abierta && c.tipo !== 'examen'; })
+    var cl = ST.clases.filter(function (c) { return c.alumnoId === a.id && c.estado === 'hecha' && !c.abierta && c.tipo !== 'examen' && !c.ajusteDe && !c.nv; })
       .sort(function (x, y) { return (x.ini || Date.parse(x.fecha)) - (y.ini || Date.parse(y.fecha)); });
     var desdeCero = !a.histHoras && !cl.some(function (c) { return c.fecha < DESDE_PATRON; });
     var nuevas = desdeCero ? cl : cl.filter(function (c) { return c.fecha >= DESDE_PATRON; });
@@ -4444,7 +4463,221 @@
     return sync('alumnos').then(function () { return metaSet('v13', { fecha: Date.now() }); })['catch'](errAlm);
   }
 
-  window.__auto = { calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, get subActual() { return subActual; }, leerMapaTxt: leerMapaTxt, hayAviso: hayAviso, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
+  /* ================= v14: informe de horas para la oficina ================= */
+  var INICIO_INFORMES = '2027-01-04';   // el primer informe cuenta desde aquí
+  // minutos que se facturan por una clase (lo enviado queda fijo)
+  function factDe(c) {
+    if (c.informeId) return c.fact || 0;
+    if ((c.estado === 'hecha' && !c.abierta) || c.estado === 'prevista') return Math.max(0, c.min - (c.deuda || 0));
+    return 0;
+  }
+  function cubierto(c) {
+    var s = 0;
+    ST.clases.forEach(function (x) { (x.cubre || []).forEach(function (k) { if (k.id === c.id) s += k.min; }); });
+    return s;
+  }
+  // horas cobradas y aún sin dar
+  function faltaDe(c) {
+    if (!c.informeId || c.ajusteDe || c.nv || c.abierta) return 0;
+    if (c.estado === 'prevista' && c.fecha >= claveDia(Date.now())) return 0;
+    return Math.max(0, (c.fact || 0) - (c.estado === 'hecha' ? c.min : 0) - cubierto(c));
+  }
+  function deudaDe(a) { return ST.clases.reduce(function (s, c) { return s + (c.alumnoId === a.id ? faltaDe(c) : 0); }, 0); }
+  // una clase nueva de quien tiene horas debidas las recupera: no se cobran otra vez
+  function aplicarDeuda(c) {
+    delete c.deuda; delete c.cubre;
+    if (c.informeId || c.ajusteDe || c.nv || c.tipo === 'examen' || c.estado !== 'hecha' || c.abierta) return;
+    var quedan = c.min, cubre = [];
+    ST.clases.filter(function (x) { return x.alumnoId === c.alumnoId && x !== c; }).sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; }).forEach(function (x) {
+      var f = Math.min(quedan, faltaDe(x));
+      if (f > 0) { cubre.push({ id: x.id, min: f }); quedan -= f; }
+    });
+    if (cubre.length) { c.cubre = cubre; c.deuda = c.min - quedan; }
+  }
+  // clase prevista que pasa a ser la clase real: primero la ya cobrada; si no, la de hoy
+  function previstaDe(al, hoy) {
+    var l = ST.clases.filter(function (c) { return c.alumnoId === al.id && c.estado === 'prevista' && c.tipo !== 'examen'; }).sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
+    return l.filter(function (c) { return c.informeId; })[0] || l.filter(function (c) { return c.fecha === hoy; })[0] || null;
+  }
+
+  function diaMas(f, n) { var p = f.split('-'); return claveDia(new Date(+p[0], +p[1] - 1, +p[2] + n, 12).getTime()); }
+  function diaSemana(f) { var p = f.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12).getDay(); }
+  function siguienteLunes(f) { var d = diaMas(f, 1); while (diaSemana(d) !== 1) d = diaMas(d, 1); return d; }
+  function ultimoEnvio() { var l = ST.informes.slice().sort(function (a, b) { return a.ts - b.ts; }); return l[l.length - 1] || null; }
+  // primer día hábil (lunes a viernes) con hueco: 2 h por alumno y 10 h en total
+  function colocar(ocupa, alumno, min, desde, entera) {
+    var d = desde, trozos = [], quedan = min;
+    for (var i = 0; i < 120 && quedan > 0; i++, d = diaMas(d, 1)) {
+      var s = diaSemana(d); if (s === 0 || s === 6) continue;
+      var o = ocupa[d] || (ocupa[d] = { total: 0, al: {} }), hueco = Math.min(120 - (o.al[alumno] || 0), 600 - o.total);
+      var toma = entera ? (hueco >= Math.min(quedan, 120) ? quedan : 0) : Math.min(quedan, Math.max(0, hueco));
+      if (toma > 0) { o.total += toma; o.al[alumno] = (o.al[alumno] || 0) + toma; trozos.push({ fecha: d, min: toma }); quedan -= toma; }
+    }
+    return trozos;
+  }
+  function calcularInforme(conPrev, prueba) {
+    var hoy = claveDia(Date.now()), ini = prueba ? '0000' : INICIO_INFORMES, ult = ultimoEnvio();
+    var p = hoy.split('-'), finMes = claveDia(new Date(+p[0], +p[1], 0, 12).getTime());
+    var de = {}; ST.alumnos.forEach(function (a) { if (!!a.prueba === !!prueba) de[a.id] = a; });
+    var mias = ST.clases.filter(function (c) { return de[c.alumnoId]; });
+    var filas = [], tarde = [], ocupa = {};
+    function ocupar(f, al, min) { var o = ocupa[f] || (ocupa[f] = { total: 0, al: {} }); o.total += min; o.al[al] = (o.al[al] || 0) + min; }
+    function fila(c, fecha, min, extra) {
+      filas.push({ c: c.id, a: c.alumnoId, f: fecha, min: min, ex: c.tipo === 'examen', nv: !!c.nv && !extra, prev: c.estado === 'prevista', antes: c.fecha, extra: !!extra });
+    }
+    mias.forEach(function (c) {
+      var min = factDe(c);
+      if (c.informeId) { if (min) ocupar(c.fecha, c.alumnoId, min); return; }
+      if (!min || c.fecha < ini || c.fecha > finMes) return;
+      if (c.estado === 'prevista' && !(conPrev && c.fecha >= hoy)) return;
+      if (ult && c.estado === 'hecha' && c.fecha < ult.dia) { tarde.push(c); return; }   // apuntada después de enviar
+      ocupar(c.fecha, c.alumnoId, min); fila(c, c.fecha, min);
+    });
+    var desde = siguienteLunes(ult ? ult.dia : hoy);
+    tarde.forEach(function (c) { colocar(ocupa, c.alumnoId, factDe(c), desde, true).forEach(function (t) { fila(c, t.fecha, t.min); }); });
+    // lo dado de más sobre lo ya cobrado
+    mias.forEach(function (c) {
+      if (!c.informeId || c.ajusteDe || c.estado !== 'hecha' || c.abierta || c.fecha < ini) return;
+      var mas = c.min - (c.fact || 0) - (c.extraFact || 0);
+      if (mas > 0) colocar(ocupa, c.alumnoId, mas, desde).forEach(function (t) { fila(c, t.fecha, t.min, true); });
+    });
+    filas.sort(function (x, y) { return cmpAl(de[x.a], de[y.a]) || (x.f < y.f ? -1 : (x.f > y.f ? 1 : 0)); });
+    var total = filas.reduce(function (s, f) { return s + f.min; }, 0), mes = hoy.slice(0, 7), acum = 0;
+    mias.forEach(function (c) { if (c.informeId && c.fecha.slice(0, 7) === mes && c.fecha >= ini) acum += c.fact || 0; });
+    filas.forEach(function (f) { if (f.f.slice(0, 7) === mes) acum += f.min; });
+    var alumnos = [];
+    filas.forEach(function (f) {
+      var u = alumnos[alumnos.length - 1];
+      if (!u || u.id !== f.a) alumnos.push(u = { id: f.a, nombre: nombreAl(de[f.a]), dias: [], total: 0 });
+      u.dias.push(f); u.total += f.min;
+    });
+    return { dia: hoy, desde: ult ? ult.dia : null, filas: filas, alumnos: alumnos, total: total, mes: mes, acum: acum, prueba: !!prueba };
+  }
+
+  function hInf(min) { return String(min / 60).replace('.', ','); }
+  function diaCorto(f) { var p = f.split('-'); return (+p[2]) + '/' + (+p[1]); }
+  function textoDia(f) { return diaCorto(f.f) + ' (' + hInf(f.min) + (f.ex ? ' E' : '') + (f.nv ? ' NV' : '') + ')'; }
+  function nomMes(m) { var p = m.split('-'); return MESES[+p[1] - 1] + ' de ' + p[0]; }
+  function armarPdf(paginas) {
+    var objs = ['<< /Type /Catalog /Pages 2 0 R >>', null,
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids = [];
+    paginas.forEach(function (p) {
+      var cuerpo = p.join('\n'), id = objs.length + 1;
+      objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (id + 1) + ' 0 R >>');
+      objs.push('<< /Length ' + cuerpo.length + ' >>\nstream\n' + cuerpo + '\nendstream');
+      kids.push(id + ' 0 R');
+    });
+    objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+    var out = '%PDF-1.4\n', pos = [];
+    objs.forEach(function (o, i) { pos.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+    var xref = out.length;
+    out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + pos.map(function (n) { return ('000000000' + n).slice(-10) + ' 00000 n \n'; }).join('') +
+      'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+    return out;
+  }
+  function pdfHoras(inf, enviado) {
+    var paginas = [], ops = [], y = 60, E = META.escuela || {};
+    function txt(x, yy, t, s, neg) { ops.push('BT /' + (neg ? 'F2' : 'F1') + ' ' + t + ' Tf ' + x + ' ' + (842 - yy) + ' Td (' + pdfCadena(String(s)) + ') Tj ET'); }
+    function hueco(n) { if (y + n > 800) { paginas.push(ops); ops = []; y = 60; } }
+    txt(40, y, 16, 'Informe de horas', true); txt(400, y, 10, fechaCorta(inf.dia)); y += 18;
+    txt(40, y, 10, [E.prof, E.den].filter(Boolean).join(' · ')); y += 14;
+    txt(40, y, 10, (inf.desde ? 'Desde el envío del ' + fechaCorta(inf.desde) : 'Primer envío') + (enviado ? '' : ' · PARCIAL, sin enviar')); y += 24;
+    inf.alumnos.forEach(function (a) {
+      var lineas = partirLineas(a.dias.map(textoDia).join(', '), 10, 425);
+      hueco(18 + lineas.length * 13);
+      txt(40, y, 11, a.nombre, true); txt(505, y, 11, hInf(a.total) + ' h', true); y += 14;
+      lineas.forEach(function (l) { txt(52, y, 10, l); y += 13; });
+      y += 6;
+    });
+    hueco(70);
+    ops.push('0.8 w 40 ' + (842 - y) + ' m 555 ' + (842 - y) + ' l S'); y += 18;
+    txt(40, y, 12, 'Total del periodo', true); txt(505, y, 12, hInf(inf.total) + ' h', true); y += 17;
+    txt(40, y, 12, 'Acumulado de ' + nomMes(inf.mes), true); txt(505, y, 12, hInf(inf.acum) + ' h', true); y += 20;
+    txt(40, y, 8, 'Entre paréntesis, horas. E: examen. NV: no vino.');
+    paginas.push(ops);
+    return armarPdf(paginas);
+  }
+  var ultimoInformePdf = null;
+  function compartirPdf(nombre, bytes) {
+    ultimoInformePdf = { nombre: nombre, bytes: bytes };
+    function fallo(err) { var t = String(err && err.message ? err.message : err); toast(/cancel/i.test(t) ? 'Has cancelado.' : 'No se pudo preparar el PDF (' + t + ').', true); }
+    if (NATIVO && Ficheros && Compartir) {
+      Ficheros.writeFile({ path: nombre, data: btoa(bytes), directory: 'CACHE' }).then(function (f) { return Compartir.share({ title: nombre, files: [f.uri], dialogTitle: 'Enviar el informe' }); })['catch'](fallo);
+      return;
+    }
+    var u = new Uint8Array(bytes.length);
+    for (var i = 0; i < bytes.length; i++) u[i] = bytes.charCodeAt(i) & 255;
+    var url = URL.createObjectURL(new Blob([u], { type: 'application/pdf' })), l = document.createElement('a');
+    l.href = url; l.download = nombre; document.body.appendChild(l); l.click();
+    setTimeout(function () { document.body.removeChild(l); URL.revokeObjectURL(url); }, 1500);
+  }
+
+  var inf = { prev: true, prueba: false };
+  function pantInformes() {
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Informes</h2><button class="b azul" type="button" data-a="horas">Horas para la oficina</button></div>';
+  }
+  ACC.informes = function () { abrir(pantInformes); };
+  ACC.horas = function () { inf = { prev: true, prueba: false }; abrir(pantHoras); };
+  function pantHoras() {
+    var r = calcularInforme(inf.prev, inf.prueba), ult = ultimoEnvio(), hoy = claveDia(Date.now());
+    var hayPrueba = ST.alumnos.some(function (a) { return a.prueba; });
+    var hayPrev = ST.clases.some(function (c) { return c.estado === 'prevista' && !c.informeId && c.fecha >= hoy; });
+    var debidas = ST.alumnos.filter(function (a) { return !!a.prueba === inf.prueba && deudaDe(a) > 0; }).sort(cmpAl);
+    var h = '<div class="pant">' + atras() + '<h2>Horas para la oficina</h2><div class="sub">' + (ult ? 'Último envío: ' + fechaCorta(ult.dia) + '.' : 'Todavía no has enviado ninguno. Cuenta desde el ' + fechaCorta(INICIO_INFORMES) + '.') + '</div>';
+    if (hayPrev) h += '<label class="check"><input type="checkbox" id="iPrev"' + (inf.prev ? ' checked' : '') + '> Incluir las previstas hasta fin de mes</label>';
+    if (hayPrueba) h += '<label class="check"><input type="checkbox" id="iPrueba"' + (inf.prueba ? ' checked' : '') + '> Probar con los alumnos de prueba (no se puede dar por enviado)</label>';
+    h += r.alumnos.map(function (a) {
+      return '<div class="li"><b>' + esc(a.nombre) + '</b> · ' + hInf(a.total) + ' h<div class="sub">' + a.dias.map(function (f) {
+        return '<button type="button" class="dia" data-a="clase" data-x="' + f.c + '">' + textoDia(f) + (f.prev ? ' prevista' : '') + (f.extra ? ' de más' : '') + '</button>';
+      }).join(' ') + '</div></div>';
+    }).join('') || '<div class="sub">No hay horas pendientes de enviar.</div>';
+    h += '<div class="li">Total del periodo: <b>' + hInf(r.total) + ' h</b><br>Acumulado de ' + nomMes(r.mes) + ': <b>' + hInf(r.acum) + ' h</b></div>';
+    if (debidas.length) h += '<div class="aviso-b"><b>Horas debidas (cobradas y sin dar)</b><br>' + debidas.map(function (a) { return esc(nombreAl(a)) + ': ' + hInf(deudaDe(a)) + ' h'; }).join('<br>') + '</div>';
+    if (r.filas.length) h += '<button class="b azul" type="button" data-a="horasPdf">Sacar PDF</button>';
+    if (r.filas.length && !inf.prueba) h += '<button class="b ok" type="button" data-a="horasEnviado">Dar por enviado</button>';
+    if (ult) h += '<button class="b chico centro" type="button" data-a="horasRepetir">Sacar otra vez el PDF enviado</button><button class="b chico centro" type="button" data-a="horasDeshacer">Deshacer el último envío</button>';
+    O().innerHTML = h + '</div>';
+    var p = $('iPrev'), q = $('iPrueba');
+    if (p) p.addEventListener('change', function () { inf.prev = this.checked; pantHoras(); });
+    if (q) q.addEventListener('change', function () { inf.prueba = this.checked; pantHoras(); });
+  }
+  ACC.horasPdf = function () { var r = calcularInforme(inf.prev, inf.prueba); compartirPdf('Horas ' + r.dia + ' parcial.pdf', pdfHoras(r, false)); };
+  function enviarInforme() {
+    var r = calcularInforme(inf.prev, false), id = nuevoId('i');
+    r.filas.forEach(function (f, i) {
+      var c = clasePorId(f.c);
+      if (f.extra) {
+        c.extraFact = (c.extraFact || 0) + f.min;
+        var n = { id: nuevoId('c') + i, alumnoId: c.alumnoId, estado: 'hecha', tipo: c.tipo, fecha: f.f, prevMin: f.min, min: f.min, fact: f.min, ajusteDe: c.id, ini: null, fin: null, fase: c.fase, manual: true, informeId: id, nota: '', kmIni: c.kmIni, kmFin: c.kmFin, abierta: false };
+        ST.clases.push(n); f.nueva = n.id;
+      } else { c.fecha = f.f; c.informeId = id; c.fact = f.min; }
+    });
+    ST.informes.push({ id: id, ts: Date.now(), dia: r.dia, datos: r });
+    sync('clases'); sync('informes');
+  }
+  ACC.horasEnviado = function () {
+    var r = calcularInforme(inf.prev, false);
+    preguntar({ txt: 'Se dan por enviadas ' + hInf(r.total) + ' horas. Sus fechas y horas cobradas quedan fijas.', si: 'Dar por enviado', fn: function () { enviarInforme(); toast('Enviado. El siguiente empieza ahora.'); pantHoras(); } });
+  };
+  ACC.horasRepetir = function () { var u = ultimoEnvio(); if (u) compartirPdf('Horas ' + u.dia + '.pdf', pdfHoras(u.datos, true)); };
+  function deshacerInforme() {
+    var u = ultimoEnvio(); if (!u) return;
+    u.datos.filas.forEach(function (f) {
+      var c = clasePorId(f.c);
+      if (f.nueva) { ST.clases = ST.clases.filter(function (x) { return x.id !== f.nueva; }); if (c) c.extraFact = Math.max(0, (c.extraFact || 0) - f.min); return; }
+      if (c && c.informeId === u.id) { delete c.informeId; delete c.fact; c.fecha = f.antes; }
+    });
+    ST.clases.filter(function (c) { return c.cubre; }).forEach(aplicarDeuda);
+    ST.informes = ST.informes.filter(function (x) { return x !== u; });
+    sync('clases'); sync('informes');
+  }
+  ACC.horasDeshacer = function () {
+    var u = ultimoEnvio(); if (!u) return;
+    preguntar({ txt: 'Se deshace el envío del ' + fechaCorta(u.dia) + ': sus horas vuelven a estar sin enviar.', si: 'Deshacer el envío', rojo: true, fn: function () { deshacerInforme(); toast('Envío deshecho.'); pantHoras(); } });
+  };
+
+  window.__auto = { calcularInforme: calcularInforme, enviarInforme: enviarInforme, deshacerInforme: deshacerInforme, deudaDe: deudaDe, aplicarDeuda: aplicarDeuda, factDe: factDe, horasDe: horasDe, abrirClase: abrirClase, pdfHoras: pdfHoras, clasesDeFicha: clasesDeFicha, calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, get subActual() { return subActual; }, leerMapaTxt: leerMapaTxt, hayAviso: hayAviso, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
     puntosTodos: puntosTodos, alLeer: alLeer, abrirDB: abrirDB, poiPasado: poiPasado, poiCerca: poiCerca, porcZona: porcZona, unirVerts: unirVerts, waLink: waLink, kmLista: kmLista, parseKm: parseKm, importarZonasTxt: importarZonasTxt, get mp2() { return mp2; }, get va() { return va; }, pantZonas: pantZonas, pantVistaAlumno: pantVistaAlumno, pantVistaClase: pantVistaClase, mv: mv, zs: zs, raiz: raiz, cargarListaAlumnos: cargarListaAlumnos };
   if (!window.indexedDB) {
     $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v13.</div>');
