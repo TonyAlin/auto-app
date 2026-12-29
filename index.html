@@ -757,7 +757,7 @@
   function entradas() { return E.entradas || (E.entradas = []); }
   function entrada(i) { return (E.entradas || []).filter(function (w) { return w.id === i; })[0] || null; }
   function iconoEntrada(e, sel) {
-    var a = sel ? 46 : 34, an = Math.round(a * .76);
+    var a = sel ? 46 : Math.max(16, Math.round(medida(true) * 1.9)), an = Math.round(a * .76);
     return L.divIcon({ className: '', iconSize: [an, a], iconAnchor: [an / 2, a], html: '<svg width="' + an + '" height="' + a + '" viewBox="0 0 26 34" style="display:block;overflow:visible">' +
       '<path d="M13 33C9 25 1 20 1 12.5A12 12 0 0 1 25 12.5C25 20 17 25 13 33Z" fill="' + ENTRADAS[e.ent][1] + '" stroke="' + (sel ? '#ffd24a' : '#fff') + '" stroke-width="' + (sel ? 3 : 2) + '"/>' +
       '<text x="13" y="18" text-anchor="middle" font-size="' + (String(e.num).length > 1 ? 12 : 16) + '" font-weight="800" fill="#fff" font-family="sans-serif">' + esc(e.num || '?') + '</text></svg>' });
@@ -765,6 +765,7 @@
   function pintarEntradas() {
     (E.entradas || []).forEach(function (e) {
       var sel = e.id === selP;
+      if (!sel && mapa.getZoom() < 15) return;   // como los puntos
       var m = L.marker([e.lat, e.lng], { draggable: sel, icon: iconoEntrada(e, sel), zIndexOffset: sel ? 950 : 600 }).addTo(cPuntos);
       m.on('click', function () { selP = e.id; selZ = null; poniendo = false; irA('puntos'); });
       m.on('dragend', function () { anotar(); var p = m.getLatLng(); e.lat = +p.lat.toFixed(6); e.lng = +p.lng.toFixed(6); cambio(); });
@@ -1186,7 +1187,7 @@
       if (p.lat2 != null) { o.lat2 = p.lat2; o.lng2 = p.lng2; }
       pois.push(o);
     });
-    return { obj: { area: E.area ? E.area.pts : null, app: 'AUTO', tipo: 'mapa', v: 1, fecha: new Date().toISOString(), numerado: E.numerado, zonas: zonas, pois: pois, notas: notas, borrados: E.borrados }, vacias: vacias };
+    return { obj: { entradas: E.entradas || [], area: E.area ? E.area.pts : null, app: 'AUTO', tipo: 'mapa', v: 1, fecha: new Date().toISOString(), numerado: E.numerado, zonas: zonas, pois: pois, notas: notas, borrados: E.borrados }, vacias: vacias };
   }
   function exportar() {
     if (!E.zonas.length) { aviso('Todavía no hay zonas.'); return; }
