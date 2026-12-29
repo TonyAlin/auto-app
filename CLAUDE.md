@@ -81,6 +81,12 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 - **Para el siguiente cambio** (29/12): las chinchetas de las entradas hacen lo mismo que los puntos con el zoom (menguan y de lejos desaparecen). Listado de entradas, en `diseno/entradas.md`.
 
+**v14, por dónde va (29/12).** En la rama `claude/amazing-noether-0b9l90`, **no en `main`** (allí no se ha fabricado nada):
+- Hecho y probado solo en ordenador: informe de horas, entradas de recorridos en la app y chinchetas como los puntos (la página, ya publicada).
+- Falta: ficha DGT, plan de clases con recorridos, validación y celda «Ejercicio».
+- Pendiente de Tony: listas de motivos del «MAL»; qué nombres son solo texto de ficha; imágenes del modelo; celda y lista filtrada del repaso; previsión de examen en v14 o v15.
+- Al subir a `main` la v14, el último mensaje no puede llevar «[skip ci]».
+
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
 - **Desaparecen los niveles.** Se mantiene: cumplir la zona 3 (Eibar-Azkarate) da la 2 y la 1; cumplir la 2 (Glorietas) da la 1 (Ermua-Eibar).
