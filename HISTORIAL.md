@@ -850,3 +850,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 14:50:** Tony, sobre las propuestas y preguntas de la v16: «Anotalo, pero vamos viendo. No lo tengo claro. Y los motivos tampoco el cuando ponerlo». Se lleva a AUT0011-A 3 temas: MAL, bloques de ejercicios y «Toca y habla». Sin decidir.
 
 **30/12/2026, 16:29:** Tony, con captura de Alumnos en la v15 (16:28): «No veo a los alumnos Z patrón». Claude lo comprueba en el programa: se hicieron como pantalla aparte (botón «Alumnos patrón»), no como fichas en la lista. Apuntado para la v16 en `diseno/encargo-v16.md`; dónde salen, sin confirmar.
+
+**30/12/2026, 16:39:** Tony, con captura de «Alumnos patrón» (16:30: sin Excel, 97 alumnos sin tipo, 76 con horas hasta apto, mediana 33,5 h): «Porque necesito el excel?». Comprobado: ahí no hace falta. Para la v16, propuesto quitar ese aviso y dejar el Excel solo en «Medias». Sin aprobar.
