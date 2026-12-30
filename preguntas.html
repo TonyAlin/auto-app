@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1116">
+<title>AUTO · Preguntas de examen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 640px; padding: 14px 14px 110px; background: #0e1116; color: #e8edf2; font: 18px/1.4 system-ui, -apple-system, Roboto, sans-serif; overflow-wrap: anywhere; }
+  h1 { font-size: 22px; margin: 4px 0 12px; }
+  h2 { font-size: 20px; margin: 26px 0 8px; }
+  h2 span { color: #9aa6b2; font-weight: 400; }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { min-height: 48px; border: 0; border-radius: 12px; background: #2a323d; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+  button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #8fc3ff; outline-offset: 2px; }
+  textarea { display: block; width: 100%; min-height: 84px; background: #161b22; border: 1px solid #3a4553; border-radius: 12px; padding: 12px; resize: vertical; }
+  textarea::placeholder { color: #9aa6b2; }
+  .caja, .li { background: #1a2028; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .sub { color: #9aa6b2; font-size: 15px; margin: 6px 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chips button { min-height: 44px; padding: 8px 14px; font-weight: 500; }
+  .chips button.on { background: #2a6096; font-weight: 700; }
+  .fila { display: flex; gap: 8px; margin-top: 10px; }
+  .fila > * { flex: 1; min-width: 0; }
+  .ok { background: #1f7f4f; } .azul { background: #2a6096; } .oyendo { background: #a33327; }
+  .txt { white-space: pre-wrap; }
+  .fila select { flex: 1.5; }
+  select { min-height: 48px; background: #2a323d; border: 0; border-radius: 12px; padding: 8px 10px; }
+  #pie { position: fixed; left: 0; right: 0; bottom: 0; background: #0e1116; border-top: 1px solid #2a323d; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+  #pie .fila { max-width: 612px; margin: 0 auto; }
+  #aviso { position: fixed; left: 14px; right: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); max-width: 612px; margin: 0 auto; background: #f0f4f8; color: #10151b; border-radius: 12px; padding: 10px 14px; display: none; align-items: center; justify-content: space-between; gap: 10px; }
+  #aviso.ver { display: flex; }
+  #aviso button { flex: none; white-space: nowrap; background: #cfdae5; min-height: 44px; }
+  #aviso button[hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Preguntas de examen</h1>
+<div class="caja">
+  <textarea id="nueva" aria-label="Pregunta nueva" placeholder="Escribe la pregunta. Si pones varias, una en cada línea."></textarea>
+  <div class="chips" id="chipsNueva" role="group" aria-label="Grupo"></div>
+  <div class="fila"><button type="button" id="dictar">Dictar</button><button type="button" id="guardar" class="ok">Guardar</button></div>
+</div>
+<div id="lista"></div>
+<div id="aviso" role="status"><span id="avisoTxt"></span><button type="button" id="deshacer" hidden>Deshacer</button></div>
+<div id="pie"><div class="fila"><button type="button" id="copiar" class="azul">Copiar listado</button><button type="button" id="archivo">Guardar archivo</button></div></div>
+<script>
+(function () {
+  'use strict';
+  var CLAVE = 'auto-preguntas-examen-v1';
+  var GRUPOS = ['Luces', 'Limpias', 'A/C', 'Motor', 'Cuadro', 'Documentación', 'Varios'];
+  // las 19 de la app AUTO v15
+  var INICIO = ['Ajuste cinturón', 'Bloqueo volante', 'Chaleco - V16', 'Claxon', 'Combustible', 'Cuadro A/C', 'Cuenta revoluciones', 'Distintivo ambiental', 'Documentación', 'ITV',
+    'Limpias', 'Luces', 'Motor – capó', 'Distancia frontal', 'P de freno de mano', 'Ruedas – presiones', 'SOS', 'Tapa combustible', 'Temperatura motor'];
+  function $(i) { return document.getElementById(i); }
+  function nid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function leer() {
+    try { var o = JSON.parse(localStorage.getItem(CLAVE)); if (o && Array.isArray(o.l)) return o; } catch (e) {}
+    return null;
+  }
+  // l: preguntas; b: lo que está a medio escribir; g: grupo elegido; e: pregunta que se está editando
+  var D = leer() || { l: INICIO.map(function (t) { return { id: nid(), t: t, g: '' }; }), b: '', g: '', e: null };
+  function guarda() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(D)); return true; }
+    catch (e) { aviso('No se ha podido guardar en este móvil. Copia el listado ahora.'); return false; }
+  }
+  var reloj = null, vuelta = null;
+  function aviso(t, deshacer) {
+    $('avisoTxt').textContent = t; $('aviso').className = 'ver';
+    vuelta = deshacer || null; $('deshacer').hidden = !vuelta;
+    clearTimeout(reloj); reloj = setTimeout(function () { $('aviso').className = ''; vuelta = null; }, deshacer ? 8000 : 3500);
+  }
+  $('deshacer').onclick = function () { if (vuelta) { D.l = JSON.parse(vuelta); guarda(); pinta(); aviso('Recuperado.'); } };
+  function lineas(t) { return t.split('\n').map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean); }
+  function el(tag, clase, txt) { var e = document.createElement(tag); if (clase) e.className = clase; if (txt != null) e.textContent = txt; return e; }
+  function boton(txt, fn, clase) { var b = el('button', clase, txt); b.type = 'button'; b.onclick = fn; return b; }
+  function chips(caja, sel, fn) {
+    caja.textContent = '';
+    GRUPOS.forEach(function (g) { var b = boton(g, function () { fn(g); }, g === sel ? 'on' : ''); b.setAttribute('aria-pressed', g === sel); caja.appendChild(b); });
+  }
+  function pintaNueva() { chips($('chipsNueva'), D.g, function (g) { D.g = D.g === g ? '' : g; guarda(); pintaNueva(); }); }
+  function ficha(p) {
+    var d = el('div', 'li');
+    if (D.e && D.e.id === p.id) {
+      var t = el('textarea'); t.value = D.e.t; t.id = 'editando'; t.setAttribute('aria-label', 'Corregir la pregunta');
+      t.oninput = function () { D.e.t = t.value; guarda(); };
+      d.appendChild(t);
+      d.appendChild(el('div', 'sub', 'Para desglosarla, pon una pregunta en cada línea.'));
+      var f = el('div', 'fila');
+      f.appendChild(boton('Dejar como estaba', function () { D.e = null; guarda(); pinta(); }));
+      f.appendChild(boton('Guardar', function () {
+        var ls = lineas(t.value), i = D.l.indexOf(p);
+        if (!ls.length) { aviso('Está vacía. Para quitarla, usa «Borrar».'); return; }
+        var antes = JSON.stringify(D.l), nuevas = ls.map(function (x, k) { return { id: k ? nid() : p.id, t: x, g: p.g }; });
+        D.l.splice.apply(D.l, [i, 1].concat(nuevas)); D.e = null;
+        if (guarda()) aviso(ls.length > 1 ? 'Desglosada en ' + ls.length + ' preguntas.' : 'Corregida.', antes);
+        pinta();
+      }, 'ok'));
+      d.appendChild(f);
+      return d;
+    }
+    d.appendChild(el('div', 'txt', p.t));
+    function pon(g) { var antes = JSON.stringify(D.l); p.g = g; if (guarda()) aviso('«' + p.t + '» → ' + (g || 'Sin grupo'), antes); pinta(); }
+    var f2 = el('div', 'fila');
+    if (!p.g) { var c = el('div', 'chips'); chips(c, '', pon); d.appendChild(c); }
+    else {
+      var s = el('select'); s.setAttribute('aria-label', 'Grupo de «' + p.t + '»');
+      GRUPOS.concat(['']).forEach(function (g) { var o = el('option', '', g || 'Sin grupo'); o.value = g; o.selected = g === p.g; s.appendChild(o); });
+      s.onchange = function () { pon(s.value); };
+      f2.appendChild(s);
+    }
+    f2.appendChild(boton('Editar', function () { D.e = { id: p.id, t: p.t }; guarda(); pinta(); var x = $('editando'); x.focus(); x.setSelectionRange(x.value.length, x.value.length); }));
+    f2.appendChild(boton('Borrar', function () {
+      var antes = JSON.stringify(D.l); D.l.splice(D.l.indexOf(p), 1);
+      if (guarda()) aviso('Borrada: «' + p.t + '»', antes);
+      pinta();
+    }));
+    d.appendChild(f2);
+    return d;
+  }
+  function pinta() {
+    var y = window.scrollY, L = $('lista'); L.textContent = '';
+    [''].concat(GRUPOS).forEach(function (g) {
+      var l = D.l.filter(function (p) { return p.g === g; });
+      if (!g && !l.length) return;
+      var h = el('h2', '', (g || 'Sin grupo') + ' '); h.appendChild(el('span', '', '(' + l.length + ')')); L.appendChild(h);
+      if (!g) L.appendChild(el('div', 'sub', 'Toca el grupo de cada una.'));
+      l.forEach(function (p) { L.appendChild(ficha(p)); });
+    });
+    window.scrollTo(0, y);
+  }
+  $('nueva').value = D.b || '';
+  $('nueva').oninput = function () { D.b = this.value; guarda(); };
+  $('guardar').onclick = function () {
+    if (rec) { alCerrar = guardarNueva; rec.stop(); setTimeout(function () { if (alCerrar && rec) rec.onend(); }, 1500); return; }
+    guardarNueva();
+  };
+  function guardarNueva() {
+    var ls = lineas($('nueva').value);
+    if (!ls.length) { aviso('Escribe o dicta antes la pregunta.'); return; }
+    var antes = JSON.stringify(D.l), b = D.b;
+    ls.forEach(function (t) { D.l.push({ id: nid(), t: t, g: D.g }); });
+    D.b = '';
+    if (!guarda()) { D.l = JSON.parse(antes); D.b = b; return; }
+    $('nueva').value = '';
+    aviso((ls.length > 1 ? ls.length + ' guardadas en ' : 'Guardada en ') + (D.g || 'Sin grupo') + '.', antes);
+    pinta();
+  }
+  /* dictado: con el micrófono del navegador; se añade a lo ya escrito */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, alCerrar = null;
+  $('dictar').onclick = function () {
+    if (rec) { rec.stop(); return; }
+    if (!SR) { aviso('Este navegador no dicta. Usa el micrófono del teclado.'); $('nueva').focus(); return; }
+    var base = $('nueva').value.replace(/\s+$/, ''), fallo = '', oido = false;
+    var r = new SR(); r.lang = 'es-ES'; r.interimResults = true; r.continuous = false;
+    r.onresult = function (ev) {
+      if (rec !== r) return;
+      var t = ''; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+      t = t.trim(); if (!t) return;
+      oido = true; t = t.charAt(0).toUpperCase() + t.slice(1);
+      $('nueva').value = (base ? base + '\n' : '') + t; D.b = $('nueva').value; guarda();
+    };
+    r.onerror = function (ev) { fallo = ev.error; };
+    r.onend = function () {
+      if (rec !== r) return;
+      rec = null; $('dictar').textContent = 'Dictar'; $('dictar').className = '';
+      var fn = alCerrar; alCerrar = null;
+      if (fallo === 'not-allowed' || fallo === 'service-not-allowed') aviso('Falta el permiso del micrófono para esta página.');
+      else if (fallo === 'network') aviso('El dictado necesita conexión a internet.');
+      else if (!oido && !fn) aviso('No te he oído. Toca «Dictar» y habla.');
+      if (fn) fn();
+    };
+    try { r.start(); rec = r; $('dictar').textContent = 'Escuchando… (toca para parar)'; $('dictar').className = 'oyendo'; }
+    catch (e) { aviso('No he podido abrir el micrófono.'); }
+  };
+  function listado() {
+    var s = 'PREGUNTAS DE EXAMEN (' + D.l.length + ')\n';
+    GRUPOS.concat(['']).forEach(function (g) {
+      var l = D.l.filter(function (p) { return p.g === g; });
+      if (!l.length) return;
+      s += '\n' + (g || 'Sin grupo').toUpperCase() + ' (' + l.length + ')\n' + l.map(function (p) { return '- ' + p.t; }).join('\n') + '\n';
+    });
+    return s;
+  }
+  function copiaVieja(t) {
+    var x = el('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} x.remove(); return ok;
+  }
+  $('copiar').onclick = function () {
+    var t = listado(), bien = function () { aviso('Listado copiado: ' + D.l.length + ' preguntas.'); }, mal = function () { if (copiaVieja(t)) bien(); else aviso('No se ha podido copiar. Usa «Guardar archivo».'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(bien, mal); else mal();
+  };
+  $('archivo').onclick = function () {
+    var a = el('a'), u = URL.createObjectURL(new Blob(['\ufeff' + listado()], { type: 'text/plain;charset=utf-8' }));
+    a.href = u; a.download = 'preguntas-examen.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
+    aviso('Archivo guardado en Descargas.');
+  };
+  // si está abierta en 2 pestañas, las 2 enseñan lo mismo
+  window.addEventListener('storage', function (e) { if (e.key === CLAVE) { var o = leer(); if (o) { D = o; $('nueva').value = D.b || ''; pintaNueva(); pinta(); } } });
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+  guarda(); pintaNueva(); pinta();
+})();
+</script>
+</body>
+</html>
