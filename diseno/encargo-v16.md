@@ -1,0 +1,29 @@
+# Encargo de la v16 (se va llenando en AUT0011-CODE)
+
+**Sin «adelante». Nada construido.** Idea general (Tony, 30/12/2026): «limpiando pantallas»; «un app mucho mas agil y práctica sin quitar datos». Se juntan las mejoras y se hacen todas a la vez.
+
+## De Tony (30/12/2026)
+1. **BIEN y MAL.** En los ejercicios se ven solo BIEN y MAL. Al tocar MAL se abren los motivos.
+2. **Motivos.** Donde aún no hay lista, se dicta o se escribe el motivo. Con suficientes, se recopilan todos y pasan a ser opciones para elegir.
+3. **Glorieta e Intersección** dejan de estar sueltos en la pantalla de la clase: son redundantes.
+4. **Un desplegable** con Preguntas, Simulacro y Ejercicios. En Ejercicios, todos, «quizas» con botones por grupos.
+5. **«Toca y habla»:** no le ve utilidad práctica ahora. Se valora en AUT0011-A. No tocar.
+
+## Propuesto por Claude, sin aprobar
+- MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
+- Grupos (los 22 ejercicios de hoy):
+  - Estacionamientos (5): batería, línea, diagonal, parada, jaula
+  - Stops y ceda (4): stop doble, izquierda y derecha, ceda
+  - Glorieta y giros (3): glorieta, giro izquierda, giro derecha
+  - Carriles (3): aceleración, deceleración, señales de carriles
+  - Vía y entorno (7): rampa, estrechamiento, doble sentido, paso de peatones, semáforo, observación, distancias laterales
+- Los motivos que ya existen se quedan como opciones: los 5 de estacionamiento, y «muy despacio», «muy deprisa» y «sin ceder el paso» en glorieta, stops y ceda.
+- Lo ya anotado se conserva.
+
+## Preguntas abiertas
+- Hoy se puede guardar un estacionamiento BIEN con fallos marcados (p. ej. «con ayuda»). Si los motivos solo salen con MAL, eso ya no se podría anotar. ¿Vale así?
+- Hoy «muy despacio», «muy deprisa» y «sin ceder el paso» se apuntan sin contar como MAL. Como motivos, contarían como MAL. ¿Vale?
+- ¿Valen los 5 grupos?
+
+## Venía de antes
+- Excel cerrado a fin de año, revisar `faltas-v15.md`, quitar la pantalla de un solo uso, y lo que falle en la prueba de la v15.

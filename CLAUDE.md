@@ -24,13 +24,13 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0011-CODE abierta el 30/12/2026; lo que se piense o valore, en AUT0011-A)
-- **AUT0011: mejoras en las visualizaciones** (Tony, 30/12). Cuáles, por decir.
-- **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. Sin instalar. Ver «v15, construida».
-- **Siguiente:** Tony la instala encima (con copia antes) y sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
+- **AUT0011: mejoras en las visualizaciones** (Tony, 30/12). Limpiar pantallas: app «mucho mas agil y práctica sin quitar datos». Se apuntan en `diseno/encargo-v16.md` y se hacen todas juntas en la v16. Sin «adelante». «Toca y habla», a valorar en AUT0011-A: no tocar.
+- **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. **Instalada en el móvil** (se ve en sus capturas del 30/12); datos intactos, sin confirmar. Ver «v15, construida».
+- **Siguiente:** Tony sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
 - **v16 ya apuntado:** Excel cerrado a fin de año (hojas, columnas y cálculos); revisar la tabla `diseno/faltas-v15.md`; quitar la pantalla de un solo uso.
-- **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** motivos del «MAL», repaso filtrado, firmas, DNI, sello, copia cifrada, archivo histórico.
+- **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, DNI, sello, copia cifrada, archivo histórico.
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
-- En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
+- En el móvil: AUTO v15. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
 - La v12 y la v13 no hace falta instalarlas: la v14 lleva todo lo suyo (encargo de la v13 en `diseno/encargo-v13.md`).
@@ -78,7 +78,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Para la v15:** listas de motivos del «MAL», lista filtrada del repaso. Todo lo nuevo que salga va a la v15.
 - Informes aún sin construir: medias de alumnos, medias de Tony, propuestos a examen.
 
-## v15, construida (30/12; probada solo en ordenador, sin instalar)
+## v15, construida (30/12; instalada, probada solo en ordenador)
 Encargo y 18 respuestas en `diseno/encargo-v15.md` (las respuestas mandan).
 - **Simulacro** (en la clase, «Estacionamientos y prácticas»): 8 grupos, faltas de `diseno/faltas-v15.md`, cronómetro, varios por clase, horas que faltan. Cada falta cuenta como MAL y quita «Dominado».
 - **Clase no reglada:** opción junto a las clases; no gasta turno. El botón «Clases específicas» de Alumnos, quitado.
