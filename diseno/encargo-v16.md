@@ -22,10 +22,14 @@
    - Aptos: edad a mano, sin fecha de nacimiento.
    - Fichas nuevas: Tony pregunta la fecha de nacimiento en la primera clase.
    - En curso: campo de fecha abierto, y aviso al iniciar la siguiente clase para que la pregunte.
+   - Aprobado («Sí a las dos»):
+     - Fecha de nacimiento: la app calcula sola la edad al día de la primera clase que tenga registrada. Si empezó antes de usar la app, saldrá algo mayor. Una edad ya escrita a mano se conserva hasta que haya fecha.
+     - El aviso sale en cada clase hasta que se rellene, sin impedir empezar; en los exámenes no sale.
+9. **Género (30/12).** Hay muchos mal propuestos (nombres en euskera y árabes; Maddi es mujer). En las fichas nuevas queda abierto para que Tony lo corrija.
+   - Causa, comprobada en el programa: salvo una lista corta, si el nombre acaba en «a» propone mujer y, si no, hombre.
 
 ## Propuesto por Claude, sin aprobar
-- Fecha de nacimiento: la app calcula sola la edad al día de la primera clase que tenga registrada. Si empezó antes de usar la app, saldrá algo mayor. Una edad ya escrita a mano se conserva hasta que haya fecha.
-- El aviso sale en cada clase hasta que se rellene, sin impedir empezar; en los exámenes no sale.
+- Género: si el nombre no es seguro, dejarlo en blanco en vez de suponer «hombre»; añadir nombres en euskera y árabes; y si Tony ya ha puesto el género a alguien con ese nombre, proponer el mismo.
 - Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
 - MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
 - Grupos (los 22 ejercicios de hoy):
