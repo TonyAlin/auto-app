@@ -854,3 +854,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 16:39:** Tony, con captura de «Alumnos patrón» (16:30: sin Excel, 97 alumnos sin tipo, 76 con horas hasta apto, mediana 33,5 h): «Porque necesito el excel?». Comprobado: ahí no hace falta. Para la v16, propuesto quitar ese aviso y dejar el Excel solo en «Medias». Sin aprobar.
 
 **30/12/2026, 16:44:** Tony, sobre el Excel: «Anótalo para v16 y seguimos con otra cosa. Asi me da tiempo a revisar rl Excel y dejarlo preparado para el día 4». «Hoy recojo el coche del taller y ya apunto los km bien y todo lo que necesito de las revisiones anteriores». Pide qué preguntar en el taller: Claude le da la lista según la pantalla de Mantenimiento.
+
+**30/12/2026, 17:05:** Tony: «Se entiende que la edad es la de cuando inicia las clases. No voy a preguntar fecha de nacimiento» y «no me inquieta si es algo mayor o menor». «Pero para las fichas nuevas, le preguntaré la fecha de nacimiento rn la primera clase». El campo de fecha, abierto para los que están en curso, «con un aviso de cuando inicie la siguiente clase con ellos para que se lo pregunte». Apuntado para la v16.

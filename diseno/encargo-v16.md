@@ -18,7 +18,14 @@
    - Que ningún alumno salga repetido al cargar el Excel, aunque esté escrito distinto que en la app.
    - Tony revisa el Excel y lo deja preparado para el 4/01/2027. Hasta entonces no se carga en el móvil.
 
+8. **Edad y fecha de nacimiento (30/12).** La edad es la que tenía al empezar las clases; vale aproximada.
+   - Aptos: edad a mano, sin fecha de nacimiento.
+   - Fichas nuevas: Tony pregunta la fecha de nacimiento en la primera clase.
+   - En curso: campo de fecha abierto, y aviso al iniciar la siguiente clase para que la pregunte.
+
 ## Propuesto por Claude, sin aprobar
+- Fecha de nacimiento: la app calcula sola la edad al día de la primera clase que tenga registrada. Si empezó antes de usar la app, saldrá algo mayor. Una edad ya escrita a mano se conserva hasta que haya fecha.
+- El aviso sale en cada clase hasta que se rellene, sin impedir empezar; en los exámenes no sale.
 - Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
 - MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
 - Grupos (los 22 ejercicios de hoy):
