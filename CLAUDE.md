@@ -141,7 +141,7 @@ Encargo y 18 respuestas en `diseno/encargo-v15.md` (las respuestas mandan).
 - Qué puntos son «ejercicio», texto de los botones de glorietas, el resto de ejercicios, si el porcentaje sube al destapar y si debe medirse solo sobre las calles.
 - Tiempo: fuera de momento. Era MET Norway, con condiciones sin aceptar (https://api.met.no/doc/TermsOfService), citando la fuente.
 - Agenda con WhatsApp, cancelaciones, ejercicios clave por alumno.
-- Repositorio público o privado. **Riesgo sin resolver:** la clave de firma está en el repositorio público. Propuesto por Claude (30/12), sin aprobar: el actual, a privado, y las webs a otro repositorio público; antes de guardar DNI con la v16.
+- Repositorio público o privado. **Riesgo sin resolver:** la clave de firma está en el repositorio público. El 30/12 Tony dice que no a pasarlo a privado antes de la v16. No insistir salvo que haya algo nuevo.
 
 ## Ideas apuntadas, sin fecha
 - Mapa: colores por tipo, espejos y entrada/salida de glorieta, mapa sin internet.
