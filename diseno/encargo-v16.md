@@ -27,9 +27,10 @@
      - El aviso sale en cada clase hasta que se rellene, sin impedir empezar; en los exámenes no sale.
 9. **Género (30/12).** Hay muchos mal propuestos (nombres en euskera y árabes; Maddi es mujer). En las fichas nuevas queda abierto para que Tony lo corrija.
    - Causa, comprobada en el programa: salvo una lista corta, si el nombre acaba en «a» propone mujer y, si no, hombre.
+   - Aprobado («Sí a las tres»): si el nombre no es seguro, en blanco; añadir nombres en euskera y árabes; si Tony ya ha puesto el género a alguien con ese nombre, proponer el mismo.
+   - Nombres unisex (Tony: «ten en cuenta que hay nombres unisex»): siempre en blanco. También si Tony ha puesto los 2 géneros a un mismo nombre (esto último, detalle de Claude).
 
 ## Propuesto por Claude, sin aprobar
-- Género: si el nombre no es seguro, dejarlo en blanco en vez de suponer «hombre»; añadir nombres en euskera y árabes; y si Tony ya ha puesto el género a alguien con ese nombre, proponer el mismo.
 - Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
 - MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
 - Grupos (los 22 ejercicios de hoy):

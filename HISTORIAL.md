@@ -858,3 +858,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 17:05:** Tony: «Se entiende que la edad es la de cuando inicia las clases. No voy a preguntar fecha de nacimiento» y «no me inquieta si es algo mayor o menor». «Pero para las fichas nuevas, le preguntaré la fecha de nacimiento rn la primera clase». El campo de fecha, abierto para los que están en curso, «con un aviso de cuando inicie la siguiente clase con ellos para que se lo pregunte». Apuntado para la v16.
 
 **30/12/2026, 17:16:** Tony: «Sí a las dos, anótalo para v16» (edad calculada con la fecha y aviso en cada clase hasta rellenarla). «Y veo m7chos géneros equivocados. Maddi es mujer. Aqui tenemos nombres arabes y en euskera, que te confunden. Dejalo abierto en fichas nuevas para que yo lo pueda corregir en cado de error». Apuntado para la v16.
+
+**30/12/2026, 17:18:** Tony, sobre el género: «Sí a las tres, anótalo para v16, pero ten en cuenta que hay nombres unisex». Los unisex, en blanco.
