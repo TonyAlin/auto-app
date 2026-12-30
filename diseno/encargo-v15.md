@@ -70,3 +70,41 @@ Haz solo lo que pone aquí. Si algo no está claro o falta, pregúntame. No inve
 - Ver los km que me duran ruedas y zapatas. El embrague también se anota.
 - Último: 206.696 km, ruedas delanteras y zapatas delanteras y traseras.
 - Poder meter a mano los anteriores (ruedas traseras, embrague).
+
+---
+
+# Respuestas a las 18 dudas (de Tony, 30/12/2026). Donde choquen con lo de arriba, mandan
+
+Texto literal. **Sin «adelante».**
+
+1. Adjunto el PDF de criterios de la DGT (diciembre 2026). Saca tú el texto literal y la letra de cada falta, sin resumir. Si alguna no aparece o el número o el apartado no coinciden, dímelo. Antes de construir, enséñame la tabla falta-ejercicio. B1 sale como "Preguntas de examen", L (leve), sin texto de la DGT.
+2. Adjunto el Excel como PROVISIONAL (copia subida el 17/12). En la v16 te paso el cerrado a fin de año y ahí se revisan hojas, columnas y cálculos. En la v15 deja preparado todo lo que se pueda adelantar. AUTO lee los alumnos de ese Excel, que elijo una vez en el móvil. Sus nombres no van a GitHub.
+3. Último mantenimiento: 23/12/2026, 206.696 km, ruedas delanteras y zapatas delanteras y traseras. Que yo pueda corregirlo.
+4. Sí: las 6 fichas patrón sustituyen al "Alumno patrón".
+5. Las 3 opciones de la primera clase pasan a llamarse Normal, Experimentado y Padre. Se pregunta una sola vez.
+6. No presentado sin justificar: gasta convocatoria, cobra la hora de examen y suma como examen hecho.
+7. El simulacro es una clase normal y cuenta todo. El estacionamiento cronometrado cuenta BIEN o MAL. Las faltas cuentan como MAL (ya no es solo quitar "Dominado"). Los ejercicios hechos se validan al final de la clase, como siempre: BIEN, MAL o Sin validar. El examen real no cuenta.
+8. El sentido sale del recorrido grabado (de dónde viene y a dónde va). Sin puntos cardinales.
+9. Propuestos a examen (sustituye al punto 5 del bloque):
+- Bloques de arriba abajo: Examen (cupo variable), Reservas (máximo 3), Posibles (5) y En curso (todos los demás).
+- Además, un bloque "Examinándose, pendiente de nota": los del examen anterior aún sin examinar o sin nota que, si suspenden, llegan por plazos.
+- Fila estrecha: nombre y, si es dudoso por plazos (margen de unos 2 días hábiles), asterisco en el nombre.
+- Se mueven arrastrando. El orden de arriba abajo es la prioridad. No se ordena por horas. Las tasas no filtran.
+- Si meto a uno en una posición, los de encima no se mueven y los de debajo bajan en cascada; si un bloque está lleno, el último baja al siguiente. Los huecos que deje al mover a mano los relleno yo.
+- Quien no llega por plazos (contando que saliera no apto en lo pendiente) va al final de la pantalla, en gris, como "No llega". No va a examen ni sale en el PDF.
+- Al poner notas: el apto desaparece. Si estaba en Examen, sube el primer reserva y el primer posible pasa a reserva (si no hay reserva, sube el primer posible). Si estaba en Reservas, sube el primer posible. El no apto que llega se queda donde está.
+- La pantalla se puede cambiar, aunque el PDF esté mandado, hasta que ponga nueva fecha de examen.
+10. Botón "Confirmado":
+- Antes de pulsarlo no cambia ninguna ficha. Después, cada cambio se aplica al momento y siempre puedo revertirlo.
+- La fecha de examen pasa sola a la ficha solo de los que están en Examen, y entran en fase examen (ya no la pongo alumno por alumno). Si saco a uno, vuelve a la fase anterior, sin fecha. A quien ya estaba en fase examen no le cambia.
+- PDF: fecha de examen y cupo; Examen y Reservas, con número de orden, nombre y apellidos. El asterisco sale con la nota "atención, alumno dudoso por plazos".
+11. Sin festivos. Se queda como está.
+12. La app calcula las convocatorias; las corrijo en la pantalla de un solo uso y después en la ficha. En la primera clase me pregunta cuántas convocatorias teóricas lleva el alumno.
+13. Las horas que cuentan son las que paso a la oficina. Las perdidas por avería no se pasan: son información solo mía.
+14. 1.540 h sin agosto.
+15. Edades: 18-22, 23-28, 29-32, 33-42, 43-52, 53 en adelante. En cada grupo, mediana de horas y número de alumnos.
+16. Ficha DGT con simulacro y menos de 2 ejercicios: "Simulacro" y solo los hechos.
+17. Cada mediana dice cuántos alumnos tiene. Arriba y destacada, la mediana del total de alumnos. Las horas de clase por apto y los exámenes por apto pasan de media a mediana. Horas por día, km por día y % de aptos se quedan como están.
+18. Las 6 fichas patrón no cuentan en ningún total ni salen al empezar una clase.
+
+NUEVO. Haré una prueba con mi coche particular y un alumno de prueba de 0 h. Al elegir un alumno de prueba se ven el recorrido y los km de la clase, pero no suman a los km del coche de autoescuela, ni a horas, informes ni contadores de pasadas.
