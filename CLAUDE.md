@@ -23,7 +23,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `LEEME.txt`: guía de instalación.
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
-## Dónde estamos (AUT0010-CODE, abierta el 29/12/2026; lo que se piense o valore, en AUT0010-A)
+## Dónde estamos (AUT0010-CODE cerrada el 30/12/2026; sigue AUT0011-CODE, y lo que se piense o valore, en AUT0011-A)
+- **AUT0011: mejoras en las visualizaciones** (Tony, 30/12). Cuáles, por decir.
 - **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. Sin instalar. Ver «v15, construida».
 - **Siguiente:** Tony la instala encima (con copia antes) y sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
 - **v16 ya apuntado:** Excel cerrado a fin de año (hojas, columnas y cálculos); revisar la tabla `diseno/faltas-v15.md`; quitar la pantalla de un solo uso.
@@ -62,7 +63,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 **Preguntas de examen:** «Explicada» y «Repaso» con contador, mínimo 1 y 1; «Deshacer»; aviso 5 días antes; el repaso, después del aviso y solo en las explicadas; tras «No apto», nuevo aviso y Tony decide. «Foto», 1 vez o ninguna, no se guarda. En la ficha DGT, solo «Preguntas de examen». Lista abierta: faltan por dictar.
 
-**En la clase:** botones «Glorieta» e «Intersección» (muy despacio, muy deprisa, sin ceder el paso); «Clase de valoración»; pronóstico de horas, se guarda 1 vez y no se cambia. «Simulacro de examen» y «Agenda», en construcción.
+**En la clase:** botones «Glorieta» e «Intersección» (muy despacio, muy deprisa, sin ceder el paso); «Clase de valoración»; pronóstico de horas, se guarda 1 vez y no se cambia. «Agenda», en construcción. El simulacro, en la v15.
 
 ## v13, construida (detalle de las reglas, más abajo y en `diseno/encargo-v13.md`)
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está; puntos de observación y distancias (tipos nuevos).

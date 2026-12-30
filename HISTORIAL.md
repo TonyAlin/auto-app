@@ -840,3 +840,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 11:23:** v15 construida: simulacro, clase no reglada, contadores de pasadas, 6 alumnos patrón, medias, propuestos a examen, horas/bolsa/taller, mantenimiento, datos de alumnos y exclusión de los alumnos de prueba. Probada en ordenador con datos inventados y leyendo el Excel provisional (74 aprobados; 72 aptos de 161 presentados); paso copia, vaciado y restauración. En el Excel, 1 examen figura con año 2027 (27-04-2027), sin tocar. Se sube a `main` para fabricar.
 
 **30/12/2026, 11:33:** Tony manda 2 capturas (11:31 y 11:32), sin texto: el editor del mapa dentro de la app (pestaña Archivo, con «Traer de la web») y la página de zonas en la pestaña Archivo. Se deduce que ya tiene instalada una versión con editor (v12 o posterior); sin confirmar que sea la v15.
+
+**30/12/2026, 14:15:** Tony: «Vamos a ir haciendo mejoras en las visualizaciones. Nos pasamos a sesion chat y code AUT0011». Se cierra AUT0010-CODE. Sin confirmar que la v15 esté instalada y probada, ni el mapa con las entradas traído.
