@@ -31,6 +31,8 @@
    - Nombres unisex (Tony: «ten en cuenta que hay nombres unisex»): siempre en blanco. También si Tony ha puesto los 2 géneros a un mismo nombre (esto último, detalle de Claude).
 
 ## Propuesto por Claude, sin aprobar
+- En los que están en curso, el aviso de la fecha de nacimiento pide también las veces del teórico, si faltan (de ahí salen las convocatorias que quedan).
+- «Dejarlo como está» no se entiende bien en «Datos de los alumnos»: que diga «Seguir más tarde».
 - Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
 - MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
 - Grupos (los 22 ejercicios de hoy):

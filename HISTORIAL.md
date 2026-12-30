@@ -860,3 +860,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 17:16:** Tony: «Sí a las dos, anótalo para v16» (edad calculada con la fecha y aviso en cada clase hasta rellenarla). «Y veo m7chos géneros equivocados. Maddi es mujer. Aqui tenemos nombres arabes y en euskera, que te confunden. Dejalo abierto en fichas nuevas para que yo lo pueda corregir en cado de error». Apuntado para la v16.
 
 **30/12/2026, 17:18:** Tony, sobre el género: «Sí a las tres, anótalo para v16, pero ten en cuenta que hay nombres unisex». Los unisex, en blanco.
+
+**30/12/2026, 17:23:** Tony manda captura de «Datos de los alumnos» (17:23), sin texto: tipo, género y edad ya puestos en los que se ven; en curso, falta el teórico. Tiene abierta la pregunta «Terminado / Dejarlo como está». Claude recomienda «Dejarlo como está» si faltan teóricos, y hacer copia.
