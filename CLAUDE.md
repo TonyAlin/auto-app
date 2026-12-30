@@ -23,7 +23,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `LEEME.txt`: guía de instalación.
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
-## Dónde estamos (AUT0010-CODE cerrada el 30/12/2026; sigue AUT0011-CODE, y lo que se piense o valore, en AUT0011-A)
+## Dónde estamos (AUT0011-CODE abierta el 30/12/2026; lo que se piense o valore, en AUT0011-A)
 - **AUT0011: mejoras en las visualizaciones** (Tony, 30/12). Cuáles, por decir.
 - **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. Sin instalar. Ver «v15, construida».
 - **Siguiente:** Tony la instala encima (con copia antes) y sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
