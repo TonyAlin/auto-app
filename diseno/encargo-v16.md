@@ -41,7 +41,8 @@
 13. **Qué se pregunta (30/12).**
     - En curso: la fecha de nacimiento se pregunta aunque ya tenga edad a mano. Una vez puesta, no se vuelve a preguntar.
     - Ficha nueva: nombre, 2 apellidos, población donde le recoge, DNI, disponibilidad horaria y teléfono (por si luego se usa WhatsApp), más la fecha de nacimiento y las veces del teórico.
-    - La dirección exacta no se pregunta.
+    - La dirección exacta no se pregunta. La población es donde le recoge («la población es donde le recojo»): un solo campo.
+    - **DNI y copia cifrada, las 2 en la v16** («Mete las dos en la v16»). La contraseña se pone una vez en la app y solo se pide al recuperar (decidido el 23/12). La copia cifrada va antes que guardar ningún DNI.
     - Tony hará una ficha ficticia con la v16 para ver si falta alguna pregunta.
 
 ## Propuesto por Claude, sin aprobar
@@ -60,8 +61,7 @@
 - Lo ya anotado se conserva.
 
 ## Preguntas abiertas
-- DNI: Tony decidió tener la copia cifrada antes de guardar DNI. ¿Entran las 2 cosas en la v16, o el DNI espera?
-- Población donde le recoge: ¿es también la que va en la ficha DGT, o puede ser otra?
+- ¿El DNI sale impreso en la ficha DGT? (Hasta ahora, decidido sin DNI.)
 - Hoy se puede guardar un estacionamiento BIEN con fallos marcados (p. ej. «con ayuda»). Si los motivos solo salen con MAL, eso ya no se podría anotar. ¿Vale así?
 - Hoy «muy despacio», «muy deprisa» y «sin ceder el paso» se apuntan sin contar como MAL. Como motivos, contarían como MAL. ¿Vale?
 - ¿Valen los 5 grupos?
