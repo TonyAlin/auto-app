@@ -26,7 +26,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 ## Dónde estamos (AUT0010-CODE, abierta el 29/12/2026; lo que se piense o valore, en AUT0010-A)
 - **Pruebas de la v14, en pausa** (29/12, «de momento no sigo probando nada»). Sin confirmar si está instalada ni si las entradas han cambiado.
 - **Prioridad de Tony (29/12): «acabar el app en bruto y luego pulir sobre la marcha».**
-  - **v15 (la quiere hoy; sin «adelante» todavía):** simulacro de examen, informes que faltan, contadores de pasadas por los puntos (hacen falta para los informes) y «Clase no reglada» (el botón «Clases específicas»; definida en `diseno/clases.md`). Simulacro, contadores e informes se están definiendo en AUT0010-A; se espera el bloque de Tony.
+  - **v15 (la quiere hoy; sin «adelante» todavía):** simulacro de examen, informes que faltan, contadores de pasadas por los puntos (hacen falta para los informes) y «Clase no reglada» (el botón «Clases específicas»; definida en `diseno/clases.md`). Encargo completo en `diseno/encargo-v15.md` (30/12); dudas de CODE por contestar. Faltan el Excel y los criterios de la DGT.
   - **Aparcado:** tiempo («no me urge»). **Más adelante:** agenda, con las clases empezadas y la app probada; antes solo si le sobra tiempo.
   - **Resto, sin fecha («no me preocupa mucho»):** motivos del «MAL», repaso filtrado, firmas, DNI, sello y copia cifrada, archivo histórico de alumnos.
 - Siguiente: Tony instala y prueba la v14 (con la v13 o la v11 puestas: encima y con copia antes). Lo que salga va a la v15, con su «adelante». Nunca reinstalar una versión anterior: cualquier arreglo sale como v15, encima y con copia antes. No quitar nada que funcione.
