@@ -34,13 +34,20 @@
 11. **Estacionamientos y ejercicios en el mapa del alumno (30/12).** Se marcan donde se hicieron. Al tocar: bien o mal, la media o mediana que corresponda, la diferencia con su alumno patrón y el tiempo, si es cronometrado.
     - Comprobado: el estacionamiento se guarda con su sitio, pero ningún mapa lo dibuja. Ya estaba decidido el 27/12 y no se construyó. Los hechos hasta ahora saldrán, si había GPS.
     - Los demás ejercicios guardan la hora y la subzona, no el sitio exacto: para los ya hechos se puede sacar de la ruta por la hora; desde la v16, guardarlo.
-12. **Mi mapa del día (30/12).** Los puntos y ejercicios pasados y las veces de ese día. Botón desplegable con la información del día bien ordenada. Sin medias.
-    - Comprobado: hoy no existe esa pantalla. En Mapa solo hay ruta de una clase, mapa de un alumno y «Zonas y puntos».
+12. **Mi mapa del día = el «Mapa de la ruta» de Hoy, que YA EXISTE** (Claude se equivocó al decir que no). Se mejora ese; no se hace otra pantalla.
+    - La ruta de todo el día, con un color distinto por clase: hasta 10 colores, con mucho contraste entre sí y los 5 primeros los que más (lo normal son 5 clases).
+    - Los puntos y ejercicios pasados y las veces de ese día. Botón desplegable con la información del día bien ordenada. Sin medias.
+    - Comprobado, hoy: todas las clases en verde, examen en morado, trayecto en azul, descanso en naranja; salen las marcas de jornada y los puntos de referencia, no los puntos pasados ni los ejercicios. Solo enseña el día de hoy. Las clases de prueba también se ven.
+13. **Qué se pregunta (30/12).**
+    - En curso: la fecha de nacimiento se pregunta aunque ya tenga edad a mano. Una vez puesta, no se vuelve a preguntar.
+    - Ficha nueva: nombre, 2 apellidos, población donde le recoge, DNI, disponibilidad horaria y teléfono (por si luego se usa WhatsApp), más la fecha de nacimiento y las veces del teórico.
+    - La dirección exacta no se pregunta.
+    - Tony hará una ficha ficticia con la v16 para ver si falta alguna pregunta.
 
 ## Propuesto por Claude, sin aprobar
-- Datos emergentes: fecha de nacimiento, veces del teórico, tipo y género. Si ya tiene edad a mano, no se pregunta la fecha.
+- Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.
 - Mapa del alumno: color verde si está bien, rojo si está mal y azul la enseñanza. Porcentaje de bien del alumno y, en los tiempos, mediana. Sin patrón con datos, «todavía sin datos». Vale en «Ruta de la clase» y en «Mapa de un alumno».
-- Mi mapa del día: botón en Mapa, con el día de hoy y flechas para ir a otros. Desplegable en este orden: jornada (horas, clases, km), alumnos, estacionamientos (bien y mal por tipo), ejercicios (bien y mal) y puntos pasados con las veces. Los alumnos de prueba, solo si ese día no hubo otros, marcados como prueba.
+- Mapa del día: el morado sigue para el examen; el trayecto pasa de azul a gris fino para dejar los colores a las clases. Muestra de los 10 colores antes de construir. Desplegable: jornada (horas, clases, km), alumnos con su color, estacionamientos (bien y mal por tipo), ejercicios (bien y mal) y puntos pasados con las veces.
 - Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
 - MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
 - Grupos (los 22 ejercicios de hoy):
@@ -53,6 +60,8 @@
 - Lo ya anotado se conserva.
 
 ## Preguntas abiertas
+- DNI: Tony decidió tener la copia cifrada antes de guardar DNI. ¿Entran las 2 cosas en la v16, o el DNI espera?
+- Población donde le recoge: ¿es también la que va en la ficha DGT, o puede ser otra?
 - Hoy se puede guardar un estacionamiento BIEN con fallos marcados (p. ej. «con ayuda»). Si los motivos solo salen con MAL, eso ya no se podría anotar. ¿Vale así?
 - Hoy «muy despacio», «muy deprisa» y «sin ceder el paso» se apuntan sin contar como MAL. Como motivos, contarían como MAL. ¿Vale?
 - ¿Valen los 5 grupos?
