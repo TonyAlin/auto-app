@@ -24,15 +24,23 @@
    - En curso: campo de fecha abierto, y aviso al iniciar la siguiente clase para que la pregunte.
    - Aprobado («Sí a las dos»):
      - Fecha de nacimiento: la app calcula sola la edad al día de la primera clase que tenga registrada. Si empezó antes de usar la app, saldrá algo mayor. Una edad ya escrita a mano se conserva hasta que haya fecha.
-     - El aviso sale en cada clase hasta que se rellene, sin impedir empezar; en los exámenes no sale.
+     - Se pregunta en cada clase hasta que se rellene, sin impedir empezar; en los exámenes no. (La forma, en el punto 10.)
 9. **Género (30/12).** Hay muchos mal propuestos (nombres en euskera y árabes; Maddi es mujer). En las fichas nuevas queda abierto para que Tony lo corrija.
    - Causa, comprobada en el programa: salvo una lista corta, si el nombre acaba en «a» propone mujer y, si no, hombre.
    - Aprobado («Sí a las tres»): si el nombre no es seguro, en blanco; añadir nombres en euskera y árabes; si Tony ya ha puesto el género a alguien con ese nombre, proponer el mismo.
    - Nombres unisex (Tony: «ten en cuenta que hay nombres unisex»): siempre en blanco. También si Tony ha puesto los 2 géneros a un mismo nombre (esto último, detalle de Claude).
+10. **Datos que faltan, al empezar la clase (30/12).** Sustituye al aviso: pantallas emergentes, una por dato («de este alumno te falta el dato tal»). Tony lo apunta o lo deja para otro momento, y sale el siguiente. Incluye al menos la edad (fecha de nacimiento) y las veces del teórico, y «si falta algun dato». El botón de dejarlo dice «Seguir más tarde» (aprobado).
+    - Tony ya ha dado a «Terminado» en «Datos de los alumnos».
+11. **Estacionamientos y ejercicios en el mapa del alumno (30/12).** Se marcan donde se hicieron. Al tocar: bien o mal, la media o mediana que corresponda, la diferencia con su alumno patrón y el tiempo, si es cronometrado.
+    - Comprobado: el estacionamiento se guarda con su sitio, pero ningún mapa lo dibuja. Ya estaba decidido el 27/12 y no se construyó. Los hechos hasta ahora saldrán, si había GPS.
+    - Los demás ejercicios guardan la hora y la subzona, no el sitio exacto: para los ya hechos se puede sacar de la ruta por la hora; desde la v16, guardarlo.
+12. **Mi mapa del día (30/12).** Los puntos y ejercicios pasados y las veces de ese día. Botón desplegable con la información del día bien ordenada. Sin medias.
+    - Comprobado: hoy no existe esa pantalla. En Mapa solo hay ruta de una clase, mapa de un alumno y «Zonas y puntos».
 
 ## Propuesto por Claude, sin aprobar
-- En los que están en curso, el aviso de la fecha de nacimiento pide también las veces del teórico, si faltan (de ahí salen las convocatorias que quedan).
-- «Dejarlo como está» no se entiende bien en «Datos de los alumnos»: que diga «Seguir más tarde».
+- Datos emergentes: fecha de nacimiento, veces del teórico, tipo y género. Si ya tiene edad a mano, no se pregunta la fecha.
+- Mapa del alumno: color verde si está bien, rojo si está mal y azul la enseñanza. Porcentaje de bien del alumno y, en los tiempos, mediana. Sin patrón con datos, «todavía sin datos». Vale en «Ruta de la clase» y en «Mapa de un alumno».
+- Mi mapa del día: botón en Mapa, con el día de hoy y flechas para ir a otros. Desplegable en este orden: jornada (horas, clases, km), alumnos, estacionamientos (bien y mal por tipo), ejercicios (bien y mal) y puntos pasados con las veces. Los alumnos de prueba, solo si ese día no hubo otros, marcados como prueba.
 - Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
 - MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
 - Grupos (los 22 ejercicios de hoy):
