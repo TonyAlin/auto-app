@@ -11,7 +11,10 @@
 4. **Un desplegable** con Preguntas, Simulacro y Ejercicios. En Ejercicios, todos, «quizas» con botones por grupos.
 5. **«Toca y habla»:** no le ve utilidad práctica ahora. Se valora en AUT0011-A. No tocar.
 
+6. **Alumnos patrón:** «No veo a los alumnos Z patrón» en la lista de Alumnos. En la v15 solo están en el botón «Alumnos patrón» (al final de Alumnos y en Informes); ni en la lista ni en el buscador.
+
 ## Propuesto por Claude, sin aprobar
+- Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
 - MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
 - Grupos (los 22 ejercicios de hoy):
   - Estacionamientos (5): batería, línea, diagonal, parada, jaula
