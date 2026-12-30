@@ -146,7 +146,7 @@ Encargo y 18 respuestas en `diseno/encargo-v15.md` (las respuestas mandan).
 ## Ideas apuntadas, sin fecha
 - Mapa: colores por tipo, espejos y entrada/salida de glorieta, mapa sin internet.
 - Clase: aviso de cercanía para validar, ejercicios acumulados, comprobaciones con coche parado, pantalla sin bajar, clases específicas, plantillas de curso, borrar alumno sin clases.
-- Jornada y examen: repartir la diferencia de km, aviso de jornada abierta, alarma de GPS perdido, «No molestar» en examen, total de estacionamientos del día.
+- Jornada y examen: repartir la diferencia de km (a la v16, 30/12), aviso de jornada abierta, alarma de GPS perdido, «No molestar» en examen, total de estacionamientos del día.
 - Informes: semanal de oficina, propuestos a examen en el orden de Tony, horas por mes y año, bolsa de horas, medias y nota de examen.
 - Copias: autoguardado, notificación, envío automático a correo y WhatsApp, copia solo de novedades.
 - Por comprobar: AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung; uso comercial y geolocalización de trabajadores.
