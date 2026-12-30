@@ -47,6 +47,7 @@
 
 14. **Km del coche al empezar y al terminar la jornada (30/12).** Al iniciar sale una pantalla con los últimos km apuntados, para ajustarlos. Al terminar, la misma, para ajustar lo que dice la app. La diferencia se reparte en proporción entre los recorridos hechos con los alumnos.
     - Comprobado: las 2 pantallas ya existen. La de inicio propone los últimos apuntados. La de final propone los de inicio y pone debajo «Según la app deberían ser…»: hay que cambiarla para que salga ya puesta la cifra de la app.
+    - **Decidido («Sí, cada recorrido su parte»):** la diferencia se reparte en proporción a los km de cada tramo: clases, exámenes y trayectos.
     - El reparto no se ha hecho en ninguna versión: era una idea sin fecha. La diferencia se guarda, pero los km de cada clase no se corrigen.
 
 ## Propuesto por Claude, sin aprobar
@@ -66,7 +67,6 @@
 - Lo ya anotado se conserva.
 
 ## Preguntas abiertas
-- Diferencia de km: ¿toda a las clases, o a cada tramo su parte (clases, exámenes y trayectos)? Claude propone lo segundo. Ejemplo del 22/12: clase 55, examen 30,2 y resto 92,9.
 - ¿El DNI sale impreso en la ficha DGT? (Hasta ahora, decidido sin DNI.)
 - Hoy se puede guardar un estacionamiento BIEN con fallos marcados (p. ej. «con ayuda»). Si los motivos solo salen con MAL, eso ya no se podría anotar. ¿Vale así?
 - Hoy «muy despacio», «muy deprisa» y «sin ceder el paso» se apuntan sin contar como MAL. Como motivos, contarían como MAL. ¿Vale?
