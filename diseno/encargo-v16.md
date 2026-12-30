@@ -3,6 +3,8 @@
 **Sin «adelante». Nada construido.** Idea general (Tony, 30/12/2026): «limpiando pantallas»; «un app mucho mas agil y práctica sin quitar datos». Se juntan las mejoras y se hacen todas a la vez.
 
 ## De Tony (30/12/2026)
+**En el aire (Tony, 30/12):** «vamos viendo. No lo tengo claro. Y los motivos tampoco el cuando ponerlo». El MAL y sus motivos, los bloques de ejercicios y «Toca y habla» se valoran en AUT0011-A. Lo de abajo es punto de partida, no decisión.
+
 1. **BIEN y MAL.** En los ejercicios se ven solo BIEN y MAL. Al tocar MAL se abren los motivos.
 2. **Motivos.** Donde aún no hay lista, se dicta o se escribe el motivo. Con suficientes, se recopilan todos y pasan a ser opciones para elegir.
 3. **Glorieta e Intersección** dejan de estar sueltos en la pantalla de la clase: son redundantes.
