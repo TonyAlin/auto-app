@@ -874,3 +874,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 23:46:** Tony: «cuando de inicio de jornada, me salte una pantalla para introducir los km ddl coche partiendo de los últimos que se tenga apuntados. Y cuando de final de jornada me salte la misma osntalla para ajustar lo que dice el app»; «que la diferencia repercuta proporcionalmente entre los recorridos realizados con los alumnos». Comprobado: las pantallas existen; al terminar no propone la cifra de la app y el reparto nunca se construyó. Apuntado para la v16.
 
 **30/12/2026, 23:49:** Tony, sobre la diferencia de km: «Sí, cada recorrido su parte, anótalo para v16». Se reparte entre clases, exámenes y trayectos, en proporción a sus km.
+
+**30/12/2026, 23:53:** La web de preguntas da error 404 en el móvil de Tony (23:51): GitHub la tiene en cola. Tony: «Habrá que pasar el app a privado?». Claude: no tiene que ver con el error; lo recomienda por la clave de firma, con las webs en otro repositorio público. Sin decidir.
