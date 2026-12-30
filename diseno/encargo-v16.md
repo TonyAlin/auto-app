@@ -13,11 +13,12 @@
 
 6. **Alumnos patrón:** «No veo a los alumnos Z patrón» en la lista de Alumnos. En la v15 solo están en el botón «Alumnos patrón» (al final de Alumnos y en Informes); ni en la lista ni en el buscador.
 
-7. **Excel en «Alumnos patrón»:** «Porque necesito el excel?» Comprobado en el programa: ahí no hace falta, los aptos ya están en la app con sus horas y exámenes.
+7. **Excel en «Alumnos patrón»:** «Porque necesito el excel?» Comprobado en el programa: ahí no hace falta, los aptos ya están en la app con sus horas y exámenes. **Para la v16 («Anótalo para v16», 30/12):**
+   - Quitar el aviso «Falta el Excel» de «Alumnos patrón» y «Datos de los alumnos»; dejarlo solo en «Medias» (% de aptos por fecha de examen).
+   - Que ningún alumno salga repetido al cargar el Excel, aunque esté escrito distinto que en la app.
+   - Tony revisa el Excel y lo deja preparado para el 4/01/2027. Hasta entonces no se carga en el móvil.
 
 ## Propuesto por Claude, sin aprobar
-- Quitar el aviso «Falta el Excel» de «Alumnos patrón» y «Datos de los alumnos»; dejarlo solo en «Medias» (% de aptos por fecha de examen).
-- Revisar: al cargar el Excel, un alumno escrito distinto que en la app saldría 2 veces.
 - Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
 - MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
 - Grupos (los 22 ejercicios de hoy):

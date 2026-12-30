@@ -852,3 +852,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 16:29:** Tony, con captura de Alumnos en la v15 (16:28): «No veo a los alumnos Z patrón». Claude lo comprueba en el programa: se hicieron como pantalla aparte (botón «Alumnos patrón»), no como fichas en la lista. Apuntado para la v16 en `diseno/encargo-v16.md`; dónde salen, sin confirmar.
 
 **30/12/2026, 16:39:** Tony, con captura de «Alumnos patrón» (16:30: sin Excel, 97 alumnos sin tipo, 76 con horas hasta apto, mediana 33,5 h): «Porque necesito el excel?». Comprobado: ahí no hace falta. Para la v16, propuesto quitar ese aviso y dejar el Excel solo en «Medias». Sin aprobar.
+
+**30/12/2026, 16:44:** Tony, sobre el Excel: «Anótalo para v16 y seguimos con otra cosa. Asi me da tiempo a revisar rl Excel y dejarlo preparado para el día 4». «Hoy recojo el coche del taller y ya apunto los km bien y todo lo que necesito de las revisiones anteriores». Pide qué preguntar en el taller: Claude le da la lista según la pantalla de Mantenimiento.
