@@ -836,3 +836,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 11:05:** Tony contesta las 18 dudas de la v15 y añade la prueba con su coche particular (literal en `diseno/encargo-v15.md`). Adjunta el PDF de criterios de la DGT (diciembre 2026) y el Excel provisional del 17/12 (no van al repositorio). Sin «adelante».
 
 **30/12/2026, 11:12:** **«Adelante» a la v15.** Tony: «De momento usa esa tabla y ya la revisaremos en v16. Quiero hacer ya la v15 para salir con mi coche. Lo wue no sa haga bien o quede pendiente lo revisamos en v16». La tabla `diseno/faltas-v15.md` vale de momento. Claude empieza a construir.
+
+**30/12/2026, 11:23:** v15 construida: simulacro, clase no reglada, contadores de pasadas, 6 alumnos patrón, medias, propuestos a examen, horas/bolsa/taller, mantenimiento, datos de alumnos y exclusión de los alumnos de prueba. Probada en ordenador con datos inventados y leyendo el Excel provisional (74 aprobados; 72 aptos de 161 presentados); paso copia, vaciado y restauración. En el Excel, 1 examen figura con año 2027 (27-04-2027), sin tocar. Se sube a `main` para fabricar.

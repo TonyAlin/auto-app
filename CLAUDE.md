@@ -24,14 +24,11 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0010-CODE, abierta el 29/12/2026; lo que se piense o valore, en AUT0010-A)
-- **Pruebas de la v14, en pausa** (29/12, «de momento no sigo probando nada»). Sin confirmar si está instalada ni si las entradas han cambiado.
-- **Prioridad de Tony (29/12): «acabar el app en bruto y luego pulir sobre la marcha».**
-  - **v15 (la quiere hoy):** simulacro de examen, informes que faltan, contadores de pasadas por los puntos (hacen falta para los informes) y «Clase no reglada» (el botón «Clases específicas»; definida en `diseno/clases.md`). Encargo y respuestas a las 18 dudas en `diseno/encargo-v15.md` (30/12; las respuestas mandan). Recibidos los criterios DGT (diciembre 2026) y el Excel provisional del 17/12. **«Adelante» dado (30/12): construyendo.** La tabla `diseno/faltas-v15.md` vale de momento; se revisa en la v16, como lo que quede mal o pendiente. Tony quiere salir con su coche particular y un alumno de prueba.
-  - **Aparcado:** tiempo («no me urge»). **Más adelante:** agenda, con las clases empezadas y la app probada; antes solo si le sobra tiempo.
-  - **Resto, sin fecha («no me preocupa mucho»):** motivos del «MAL», repaso filtrado, firmas, DNI, sello y copia cifrada, archivo histórico de alumnos.
-- Siguiente: Tony instala y prueba la v14 (con la v13 o la v11 puestas: encima y con copia antes). Lo que salga va a la v15, con su «adelante». Nunca reinstalar una versión anterior: cualquier arreglo sale como v15, encima y con copia antes. No quitar nada que funcione.
-- **v14 fabricada (v14-14, 29/12), sin instalar.** Misma firma que la v11 y la v13, comprobada el 29/12 sobre los archivos publicados. https://github.com/TonyAlin/auto-app/releases/download/v14-14/AUTO-v14.apk
-  - Al instalar: copia antes, instalar encima. Luego, en la página, «Guardar archivo» **nuevo** (el del 27/12 no lleva las 13 entradas de recorridos, que son del 29/12), y en la app Mapa → Editar el mapa → Traer de la web → ese archivo → salir con «‹ AUTO».
+- **v15 construida y subida (30/12)**, con su «adelante». Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. Sin instalar. Ver «v15, construida».
+- **Siguiente:** Tony la instala encima (con copia antes) y sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
+- **v16 ya apuntado:** Excel cerrado a fin de año (hojas, columnas y cálculos); revisar la tabla `diseno/faltas-v15.md`; quitar la pantalla de un solo uso.
+- **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** motivos del «MAL», repaso filtrado, firmas, DNI, sello, copia cifrada, archivo histórico.
+- Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
 - En el móvil: AUTO v11 (v11-11), instalada encima, datos intactos y mapa de la página importado. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
@@ -79,6 +76,15 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Entradas de recorridos** en el mapa de la app; chinchetas como los puntos.
 - **Para la v15:** listas de motivos del «MAL», lista filtrada del repaso. Todo lo nuevo que salga va a la v15.
 - Informes aún sin construir: medias de alumnos, medias de Tony, propuestos a examen.
+
+## v15, construida (30/12; probada solo en ordenador, sin instalar)
+Encargo y 18 respuestas en `diseno/encargo-v15.md` (las respuestas mandan).
+- **Simulacro** (en la clase, «Estacionamientos y prácticas»): 8 grupos, faltas de `diseno/faltas-v15.md`, cronómetro, varios por clase, horas que faltan. Cada falta cuenta como MAL y quita «Dominado».
+- **Clase no reglada:** opción junto a las clases; no gasta turno. El botón «Clases específicas» de Alumnos, quitado.
+- **Informes:** propuestos a examen (arrastrando, «Confirmado», PDF), medias, 6 alumnos patrón (sustituyen a «Alumno patrón»), horas/bolsa/taller, pasadas por los puntos (con mapa), mantenimiento, datos de los alumnos (un solo uso).
+- **Excel:** se elige en el móvil (Medias, Patrones o Datos) y queda dentro de la app y de sus copias. Nunca en GitHub.
+- **Alumnos de prueba:** no suman a km del coche, horas, informes ni pasadas; tampoco los trayectos ni los km de una jornada en la que solo hay clases de prueba.
+- Convocatorias, plazos y «No presentado sin justificar».
 
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
@@ -144,6 +150,10 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Por comprobar: AUTO no sale en «Aplicaciones sin autoinactivación» de Samsung; uso comercial y geolocalización de trabajadores.
 
 ## Puesto por Claude, sin revisar por Tony
+- v15, pasadas: 2 sentidos por punto según el rumbo (±90°), nombrados «desde X hacia Y».
+- v15, bolsa: lo cobrado sale propuesto como 140 o las hechas (lo que sea más); en agosto, 140 más lo trabajado. 2025 y 2026, a mano.
+- v15, patrones: el tipo se toma de la primera clase; género propuesto por el nombre; «No llega» y asterisco con margen de 2 días hábiles o menos.
+- v15, «No presentado justificado» es el botón de antes («no se hizo»).
 - v14, informe: «Incluir las previstas» sale marcado; «Probar con los alumnos de prueba»; en el PDF, E = examen y NV = no vino; NV es una casilla en la clase; las horas debidas se descuentan solas de la clase siguiente.
 - v14, clases: Elgueta, Deba y Markina sin recorrido; «Cambios de sentido» solo como texto; la clase de Glorietas valida también las glorietas; «hechas las fuertes» se cuenta sobre las de los 2 pueblos juntas; alumnos con clases o horas anteriores siguen el plan completo salvo lo que Tony marque en «Habilitar a mano».
 - v13: sin enseñar, un solo botón «Enseñado» (después, BIEN y MAL). «Dominado» cuenta como enseñado y repetido; «Enseñado» a mano solo como enseñado.
@@ -160,7 +170,13 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 ## Pruebas pendientes en el móvil
 **Hecho:** v11 instalada con los datos intactos; «Exportar para AUTO» e importar; señales, CheckPoints, sentidos y aviso al tocar un punto. Copia v11 hecha y recibida en el correo (25/12).
 
-**v14**
+**v15**
+- [ ] Instalar encima, datos intactos; traer el mapa de la web con las entradas
+- [ ] Jornada y clase con alumno de prueba en su coche: recorrido y km de la clase, sin sumar en nada
+- [ ] Elegir el Excel; medias (74 aprobados, 72 de 161 aptos) y patrones
+- [ ] Simulacro; arrastrar en Propuestos; horas y bolsa; pasadas; mantenimiento
+
+**v14 (dentro de la v15)**
 - [ ] Instalar encima y datos intactos; traer el mapa de la web, con las 13 entradas
 - [ ] Informe de horas (antes del 4/01/2027) y previsión para examen, con alumnos de prueba
 - [ ] Ficha DGT calcada, en PDF
