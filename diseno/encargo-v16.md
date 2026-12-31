@@ -61,6 +61,7 @@
     - Por comprobar al construirlo: que de verdad sobreviva a desinstalar o borrar datos. Con el DNI dentro, va cifrada.
 
 ## Propuesto por Claude, sin aprobar
+- Registro fuera de la base de datos de cuándo arranca la app y si la encuentra vacía o recién creada, para saber la próxima vez cuándo pasó.
 - Por la incidencia del 31/12 (causa sin saber): la app pide a Android que conserve sus datos (hoy no lo pide; por comprobar que sirva), y si arranca vacía ofrece recuperar la copia guardada.
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.

@@ -38,7 +38,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - La v12 y la v13 no hace falta instalarlas: la v14 lleva todo lo suyo (encargo de la v13 en `diseno/encargo-v13.md`).
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
-**Incidencia (31/12, 15:07): la app del móvil apareció vacía** (0 alumnos, sin ninguna copia registrada). Causa sin saber. Copia del 30/12 a las 11:29: probada en ordenador, entra entera (100 alumnos, 19 clases, 13 entradas). No lleva lo escrito después (tipo, género y edad). **Resuelta:** recuperada esa copia el 31/12 (100 alumnos, 24 en curso). Falta volver a rellenar tipo, género y edad antes de quitar esa pantalla en la v16.
+**Incidencia (31/12, 15:07): la app del móvil apareció vacía** (0 alumnos, sin ninguna copia registrada). Causa sin saber. Copia del 30/12 a las 11:29: probada en ordenador, entra entera (100 alumnos, 19 clases, 13 entradas). No lleva lo escrito después (tipo, género y edad). Tony: no hizo nada raro y le sobra memoria. Mientras no se sepa: copia enviada tras cada jornada. **Datos recuperados:** esa copia, el 31/12 (100 alumnos, 24 en curso). Falta volver a rellenar tipo, género y edad antes de quitar esa pantalla en la v16.
 
 ## Cómo funciona hoy (decidido y construido)
 **Alumnos, horas, jornada**
