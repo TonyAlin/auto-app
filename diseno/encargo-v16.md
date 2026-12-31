@@ -52,6 +52,10 @@
 
 15. **Preguntas de examen: cuándo salen, sorteo, gestión y listado (31/12).** Todo en `diseno/preguntas-v16.md`, que sustituye a las reglas de puntos por grupo. La web del listado todavía enseña las antiguas.
 
+16. **Resto de lo decidido (31/12).**
+    - Quitar la pantalla de un solo uso de tipo, género, edad y convocatorias. La ficha de cada alumno conserva esos campos.
+    - Cargar el Excel cerrado de fin de año cuando Tony lo pase. Los nombres no van a GitHub.
+
 ## Propuesto por Claude, sin aprobar
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.

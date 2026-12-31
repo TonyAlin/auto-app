@@ -890,3 +890,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 09:54:** Tony trae «AUTO v16 · Preguntas de examen» (cuándo salen, sorteo, gestión y listado) y pide: «Hazme preguntas para aclarar». Guardado literal en `diseno/preguntas-v16.md`, con las 7 preguntas de Claude.
 
 **31/12/2026, 09:58:** Tony contesta las dudas de las preguntas de examen: «Sí a todas, menos la 4, en los exámenes ninguna pero en los simulacros al iniciar el cronometro de simulacro sale una pregunta, y la de la web se puede eliminar para no dejar basura en git anótalo para v16». La web no se borra todavía.
+
+**31/12/2026, 10:06:** Tony, «AUTO v16 · Resto de lo decidido»: «Quitar la pantalla de un solo uso para tipo, género, edad y convocatorias» y «Cargar el Excel cerrado de fin de año cuando te lo pase. Los nombres no van a GitHub». «Yo sigo en chat para decidir mas cosas para la v16».
