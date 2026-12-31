@@ -56,6 +56,9 @@
     - Quitar la pantalla de un solo uso de tipo, género, edad y convocatorias. La ficha de cada alumno conserva esos campos.
     - Cargar el Excel cerrado de fin de año cuando Tony lo pase. Los nombres no van a GitHub.
 
+17. **Copia automática al cerrar la jornada (31/12, «Sí, apúntala para v16»).** Además de la que se comparte, la app guarda sola una copia en una carpeta del móvil que no se borre con la app, sin tocar nada. Motivo: el 31/12 la app apareció vacía y la última copia a mano era de las 11:29 del 30/12.
+    - Por comprobar al construirlo: que de verdad sobreviva a desinstalar o borrar datos. Con el DNI dentro, va cifrada.
+
 ## Propuesto por Claude, sin aprobar
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.
