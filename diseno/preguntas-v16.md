@@ -29,11 +29,14 @@ Puntos = (cómo va + extra) × importancia. Más puntos, más opciones de salir.
 - **Documentación:** Distintivo ambiental H, Permiso de circulación N, ITV H, Seguro N, Ficha técnica N.
 - **Varios:** Ajuste cinturón, Bloqueo volante, Chaleco H, V-16.
 
-## Preguntas de Claude (31/12), sin contestar
-1. ¿Se quitan «Repaso» y su aviso de antes del examen?
-2. Lo ya marcado en las preguntas antiguas que ahora se desglosan (Luces, Limpias, Documentación, Cuadro A/C): ¿se pierde o pasa a las nuevas?
-3. ¿Se puede saltar una pregunta?
-4. ¿Salen también tras la parada y la jaula?
-5. ¿3.ª clase o pronóstico, lo que llegue antes? ¿Los que ya van más avanzados, desde su próxima clase?
-6. La misma pregunta a 2 alumnos el mismo día de examen: ¿suma 1 o 2?
-7. ¿Se actualiza la web con este listado o se deja?
+## Respuestas de Tony (31/12)
+«Sí a todas, menos la 4, en los exámenes ninguna pero en los simulacros al iniciar el cronometro de simulacro sale una pregunta, y la de la web se puede eliminar para no dejar basura en git».
+1. «Repaso» y su aviso antes del examen, fuera. La pantalla de preguntas se queda para consultar y marcar a mano.
+2. Las marcadas en Luces, Limpias, Documentación y Cuadro A/C empiezan de cero; las demás se conservan.
+3. Se puede saltar con «Ahora no», sin apuntar nada.
+4. **No** tras la parada ni la jaula: solo tras batería, línea y diagonal (lectura de Claude).
+5. Desde la 3.ª clase o la de pronóstico, la que llegue antes; los más avanzados, desde su próxima clase. En los exámenes, ninguna. **En los simulacros, 1 pregunta al iniciar el cronómetro del simulacro.**
+6. La misma pregunta a 2 alumnos el mismo día suma 2.
+7. **Eliminar la web de preguntas** (`preguntas.html`, en `gh-pages`), con la v16.
+
+Dicho por Claude y sin objeción: «bien» o «mal» desde la 2.ª vez que sale; las «explicadas» no cuentan para «muy fallada».

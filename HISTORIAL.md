@@ -888,3 +888,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 09:25:** Tony: «Sí, va por alumno, anótalo para v16. Lo de muy fallada lo vemos luego. Ya tengo la lista pero voy a chat a analizarla».
 
 **31/12/2026, 09:54:** Tony trae «AUTO v16 · Preguntas de examen» (cuándo salen, sorteo, gestión y listado) y pide: «Hazme preguntas para aclarar». Guardado literal en `diseno/preguntas-v16.md`, con las 7 preguntas de Claude.
+
+**31/12/2026, 09:58:** Tony contesta las dudas de las preguntas de examen: «Sí a todas, menos la 4, en los exámenes ninguna pero en los simulacros al iniciar el cronometro de simulacro sale una pregunta, y la de la web se puede eliminar para no dejar basura en git anótalo para v16». La web no se borra todavía.
