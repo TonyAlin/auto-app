@@ -50,13 +50,7 @@
     - **Decidido («Sí, cada recorrido su parte»):** la diferencia se reparte en proporción a los km de cada tramo: clases, exámenes y trayectos.
     - El reparto no se ha hecho en ninguna versión: era una idea sin fecha. La diferencia se guarda, pero los km de cada clase no se corrigen.
 
-15. **Prioridad de cada pregunta en el sorteo (31/12).** Puntos = (cómo va + extra) × grupo. Cuantos más puntos, más opciones de salir.
-    - Cómo va: nueva (nunca ha salido) 7; mal la última vez 5; explicada y sin contestar 3; bien la última vez 1.
-    - Extra: muy fallada por los alumnos, +2.
-    - Grupo: Luces, Limpias y A/C × 6; Varios × 4; Motor × 3; Cuadro × 2; Documentación × 1.
-    - Cada vez que una pregunta caiga en examen, suma 1 al número de su grupo (una de Motor pasa de × 3 a × 4). Hay que apuntar las que caen tras cada examen.
-    - **«Cómo va» es de cada alumno** («Sí, va por alumno», 31/12). Para eso la app tendrá que anotar bien o mal en las preguntas, además de «Explicada» y «Repaso».
-    - Hecho en la web del listado: puntos de partida (7 × grupo) y apuntar examen. La app no se ha tocado.
+15. **Preguntas de examen: cuándo salen, sorteo, gestión y listado (31/12).** Todo en `diseno/preguntas-v16.md`, que sustituye a las reglas de puntos por grupo. La web del listado todavía enseña las antiguas.
 
 ## Propuesto por Claude, sin aprobar
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
@@ -75,7 +69,6 @@
 - Lo ya anotado se conserva.
 
 ## Preguntas abiertas
-- Sorteo: ¿qué es «muy fallada», y lo marcas tú o lo calcula la app? («lo vemos luego», 31/12).
 - ¿El DNI sale impreso en la ficha DGT? (Hasta ahora, decidido sin DNI.)
 - Hoy se puede guardar un estacionamiento BIEN con fallos marcados (p. ej. «con ayuda»). Si los motivos solo salen con MAL, eso ya no se podría anotar. ¿Vale así?
 - Hoy «muy despacio», «muy deprisa» y «sin ceder el paso» se apuntan sin contar como MAL. Como motivos, contarían como MAL. ¿Vale?

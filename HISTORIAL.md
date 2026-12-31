@@ -886,3 +886,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 08:50:** Tony: «No veo el total de preguntas que llevo y me gustaria ver una pantalla con el desglose por grupos», y trae «AUTO · Prioridad de cada pregunta» (puntos, grupos y apuntar lo que cae en examen; literal resumido en `diseno/encargo-v16.md`, punto 15). Hecho en la web, probado solo en ordenador, con lo escrito antes conservado. Puesto por Claude: el +1 es solo para la pregunta que cae; se cuenta 1 por cada vez que se guarda un examen.
 
 **31/12/2026, 09:25:** Tony: «Sí, va por alumno, anótalo para v16. Lo de muy fallada lo vemos luego. Ya tengo la lista pero voy a chat a analizarla».
+
+**31/12/2026, 09:54:** Tony trae «AUTO v16 · Preguntas de examen» (cuándo salen, sorteo, gestión y listado) y pide: «Hazme preguntas para aclarar». Guardado literal en `diseno/preguntas-v16.md`, con las 7 preguntas de Claude.

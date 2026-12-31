@@ -29,6 +29,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. **Instalada en el móvil** (se ve en sus capturas del 30/12); datos intactos, sin confirmar. Ver «v15, construida».
 - **Siguiente:** Tony sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
 - **v16 ya apuntado:** Excel cerrado a fin de año (hojas, columnas y cálculos); revisar la tabla `diseno/faltas-v15.md`; quitar la pantalla de un solo uso.
+- **Preguntas de examen (31/12), para la v16:** reglas, sorteo y listado de 53 en `diseno/preguntas-v16.md`. Sin «adelante»; faltan las respuestas a 7 dudas.
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico. **DNI y copia cifrada:** a la v16 (30/12).
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
 - En el móvil: AUTO v15. El mapa de la página, «mas o menos definido».
