@@ -904,3 +904,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 15:31:** Tony pregunta por qué no quedó nada al cerrar la jornada y si fueron los alumnos de prueba. Comprobado en ordenador con su copia: jornada con alumno de prueba, clase y batería; al cerrar sale la copia con todo y los datos siguen al reabrir. El menú de compartir del móvil no se puede probar aquí. A las 17:39 del 30/12 los datos seguían en la app: el vaciado fue después y su causa sigue sin saberse.
 
 **31/12/2026, 15:42:** Tony, sobre la app vacía: «no hice nada raro. y me queda mas que memoria suficiente. como no sea que borra memorias or si solo, no lo entiendo». Causa sin saber. Propuesto para la v16: un registro de arranques para verlo la próxima vez.
+
+**31/12/2026, 15:44:** Tony, sobre pedir a Android que conserve los datos, ofrecer recuperar si sale vacía y el registro de arranques: «si, apuntalo todo». A la v16.

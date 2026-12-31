@@ -60,9 +60,12 @@
 17. **Copia automática al cerrar la jornada (31/12, «Sí, apúntala para v16»).** Además de la que se comparte, la app guarda sola una copia en una carpeta del móvil que no se borre con la app, sin tocar nada. Motivo: el 31/12 la app apareció vacía y la última copia a mano era de las 11:29 del 30/12.
     - Por comprobar al construirlo: que de verdad sobreviva a desinstalar o borrar datos. Con el DNI dentro, va cifrada.
 
+18. **Proteger los datos (31/12, «si, apuntalo todo»).** Por la app que apareció vacía, causa sin saber.
+    - La app pide a Android que conserve sus datos (hoy no lo pide; por comprobar que sirva).
+    - Si arranca vacía, ofrece recuperar la copia guardada.
+    - Registro aparte de cuándo se abre la app y si la encuentra vacía o recién creada.
+
 ## Propuesto por Claude, sin aprobar
-- Registro fuera de la base de datos de cuándo arranca la app y si la encuentra vacía o recién creada, para saber la próxima vez cuándo pasó.
-- Por la incidencia del 31/12 (causa sin saber): la app pide a Android que conserve sus datos (hoy no lo pide; por comprobar que sirva), y si arranca vacía ofrece recuperar la copia guardada.
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.
 - Mapa del alumno: color verde si está bien, rojo si está mal y azul la enseñanza. Porcentaje de bien del alumno y, en los tiempos, mediana. Sin patrón con datos, «todavía sin datos». Vale en «Ruta de la clase» y en «Mapa de un alumno».
