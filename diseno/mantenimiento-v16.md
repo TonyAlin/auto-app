@@ -64,7 +64,11 @@ Desde cero en 2027. Taller: propone 8 h por día laborable, editable. Pinchazo: 
 ## SIN CONTROL
 Gasoil.
 
-## Dudas de Claude (31/12), sin contestar
+## Contestado (31/12)
+- El mantenimiento del 24/01/2025 (107.160) no se añade: «no lo recuerdo».
+- Ruedas, pastillas y distribución sin «próximo»: avisan de revisarlas a la vista, «echar un vistazo cada 10.000 km aprox».
+
+## Dudas de Claude (31/12); queda la 3
 1. El Excel tiene un mantenimiento el 24/01/2025 a los 107.160 km que no está en esta lista.
 2. ¿Avisan también ruedas, pastillas delanteras y distribución, que no tienen «próximo»?
 3. «Página»: entendida como pantalla dentro de la app.

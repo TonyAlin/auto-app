@@ -67,6 +67,11 @@
 
 19. **Mantenimiento del coche (31/12).** Estadísticas, historial, pendientes y avisos: todo en `diseno/mantenimiento-v16.md`.
 
+20. **Dos fallos vistos el 31/12.**
+    - En «Datos de los alumnos» el género propuesto se veía puesto pero no se guardaba. Copia del 31/12: 19 guardados (los que Tony cambió) y 78 sin guardar. En la v16, guardar en esos 78 la misma propuesta que Tony vio, antes de cambiar la regla del género.
+    - En «Copias», «Última copia» no se actualiza hasta salir y volver a entrar.
+
+
 ## Propuesto por Claude, sin aprobar
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.

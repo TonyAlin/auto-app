@@ -29,4 +29,4 @@
 - «Las horas al año las he apuntado a mano». Lectura de Claude: valen los 2 totales del año, sin desglose por meses.
 - Los mantenimientos los trata en AUT0011-A.
 - Respuesta posterior (31/12): el 7 de agosto hubo un examen que no había apuntado («Aprobaron  de los 3 que presenté», sin la cifra). Los nombres distintos ya los tiene corregidos. El ficticio, pasado a prueba. El alumno con examen de menos tiene solo 1: lo corrige él en el Excel. Del examen del 19/01 no se carga nada.
-- Sin confirmar: cuántos aprobaron el 7/08 y el año (parece 2026, con 2).
+- El 7/08/2026 aprobaron 2 («Si fueron 2»): así cuadran los 76.
