@@ -13,7 +13,7 @@
 ## Cruce con la copia del 30/12
 - 2 aprobados escritos distinto en la app: al cargar el Excel saldrían repetidos. 2 en curso, igual.
 - En la app hay 1 alumno ficticio sin marcar como de prueba (cuenta en los totales).
-- 2 aprobados con 2 h menos en la app que en el Excel; 1 alumno en curso con 1 examen menos en la app.
+- 1 alumno en curso con 1 examen menos en la app. (Las horas de los aprobados cuadran: la app suma las de sus clases a las anteriores.)
 - Lista de aprobados (76) frente a resumen de exámenes (74): el 8/09/2026 hay 7 en la lista y 5 en el resumen; 14/05 y 17/06 se cruzan en 1.
 - Un examen fechado el 27/04/2027 (parece 2026).
 - El Excel no trae tipo, género ni edad.
@@ -22,3 +22,10 @@
 1. Nombres escritos distinto: ¿manda el Excel o la app? 2. Ficticio: ¿se borra? 3. Horas y exámenes que no cuadran: ¿manda el Excel?
 4. Examen del 19/01 y reservas: ¿se cargan en la app? 5. Horas por meses de 2025 y 2026. 6. Aprobados 76 frente a 74, y el año del 27/04.
 7. Mantenimientos: qué se cambió el 24/01/2025 y qué es el de 172.000 km sin fecha.
+
+## Contestado por Tony (31/12)
+- 76 frente a 74: «no se que pasa. O me he saltado algun examen sin apuntar o tengo aprobados repetidos». Comprobado: no hay aprobados repetidos.
+- **Para la app:** inicio del coche el 15/10/2024 con 96.377 km («Anota para el app los km de cuando empecé en octubre de 24»).
+- «Las horas al año las he apuntado a mano». Lectura de Claude: valen los 2 totales del año, sin desglose por meses.
+- Los mantenimientos los trata en AUT0011-A.
+- Siguen sin contestar: nombres distintos, alumno ficticio, examen de menos, lista del 19/01 y año del examen del 27/04.

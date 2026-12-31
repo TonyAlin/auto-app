@@ -908,3 +908,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 15:44:** Tony, sobre pedir a Android que conserve los datos, ofrecer recuperar si sale vacía y el registro de arranques: «si, apuntalo todo». A la v16.
 
 **31/12/2026, 15:59:** Tony pasa el Excel corregido («Sustituye al provisional»): «Extrae lo que necesites para la v16 y dime qué has cogido y qué dudas tienes. No construyas todavía la v16. Los nombres de alumnos no van a GitHub». Resumen sin nombres en `diseno/excel-v16.md`.
+
+**31/12/2026, 16:09:** Tony: «Lo de los 76 y 74 no se que pasa. O me he saltado algun examen sin apuntar o tengo aprobados repetidos. Anota para el app los km de cuando empecé en octubre de 24. Las horas al año las he apuntado a mano. Los mantenimientos los estoy tratando en chat».
