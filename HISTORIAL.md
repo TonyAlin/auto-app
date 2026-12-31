@@ -878,3 +878,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 23:53:** La web de preguntas da error 404 en el móvil de Tony (23:51): GitHub la tiene en cola. Tony: «Habrá que pasar el app a privado?». Claude: no tiene que ver con el error; lo recomienda por la clave de firma, con las webs en otro repositorio público. Sin decidir.
 
 **30/12/2026, 23:54:** Tony, sobre pasar el repositorio a privado antes de la v16: «No». Sigue público.
+
+**31/12/2026, 07:00:** La web de preguntas, publicada por GitHub a las 00:42 (31/12), tras más de 1 hora en su cola. Sin probar aún en el móvil de Tony.
