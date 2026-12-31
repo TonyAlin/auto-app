@@ -882,3 +882,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 07:00:** La web de preguntas, publicada por GitHub a las 00:42 (31/12), tras más de 1 hora en su cola. Sin probar aún en el móvil de Tony.
 
 **31/12/2026, 08:21:** La web de preguntas abre y guarda en el móvil de Tony (captura de las 8:18: ya no queda nada en «Sin grupo» y hay preguntas suyas en Luces). El dictado, sin confirmar. Falta que traiga el listado.
+
+**31/12/2026, 08:50:** Tony: «No veo el total de preguntas que llevo y me gustaria ver una pantalla con el desglose por grupos», y trae «AUTO · Prioridad de cada pregunta» (puntos, grupos y apuntar lo que cae en examen; literal resumido en `diseno/encargo-v16.md`, punto 15). Hecho en la web, probado solo en ordenador, con lo escrito antes conservado. Puesto por Claude: el +1 es solo para la pregunta que cae; se cuenta 1 por cada vez que se guarda un examen.
