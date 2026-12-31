@@ -880,3 +880,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **30/12/2026, 23:54:** Tony, sobre pasar el repositorio a privado antes de la v16: «No». Sigue público.
 
 **31/12/2026, 07:00:** La web de preguntas, publicada por GitHub a las 00:42 (31/12), tras más de 1 hora en su cola. Sin probar aún en el móvil de Tony.
+
+**31/12/2026, 08:21:** La web de preguntas abre y guarda en el móvil de Tony (captura de las 8:18: ya no queda nada en «Sin grupo» y hay preguntas suyas en Luces). El dictado, sin confirmar. Falta que traiga el listado.
