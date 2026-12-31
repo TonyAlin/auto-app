@@ -892,3 +892,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 09:58:** Tony contesta las dudas de las preguntas de examen: «Sí a todas, menos la 4, en los exámenes ninguna pero en los simulacros al iniciar el cronometro de simulacro sale una pregunta, y la de la web se puede eliminar para no dejar basura en git anótalo para v16». La web no se borra todavía.
 
 **31/12/2026, 10:06:** Tony, «AUTO v16 · Resto de lo decidido»: «Quitar la pantalla de un solo uso para tipo, género, edad y convocatorias» y «Cargar el Excel cerrado de fin de año cuando te lo pase. Los nombres no van a GitHub». «Yo sigo en chat para decidir mas cosas para la v16».
+
+**31/12/2026, 15:07:** Tony: «Algo ha fallado. No tengo alumnos. La última copia que tengo es esta. No se a que hora». La app (v15) sale vacía: 0 alumnos, «todavía no has hecho ninguna copia». La copia es del 30/12 a las 11:29; probada en ordenador, se importa entera (100 alumnos, 19 clases, 12.387 puntos de ruta). No lleva tipo, género ni edad (escritos después). Causa sin saber; «Vaciar TODO» no parece, porque conserva la fecha de la última copia. El archivo no va a GitHub.

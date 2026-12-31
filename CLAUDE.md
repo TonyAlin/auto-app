@@ -38,6 +38,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - La v12 y la v13 no hace falta instalarlas: la v14 lleva todo lo suyo (encargo de la v13 en `diseno/encargo-v13.md`).
 - Visto en capturas, sin revisar: al acercar mucho, los bordes de las subzonas se cruzan y ensucian el mapa.
 
+**Incidencia (31/12, 15:07): la app del móvil apareció vacía** (0 alumnos, sin ninguna copia registrada). Causa sin saber. Copia del 30/12 a las 11:29: probada en ordenador, entra entera (100 alumnos, 19 clases, 13 entradas). No lleva lo escrito después (tipo, género y edad). Pendiente: que Tony busque una copia posterior y la recupere.
+
 ## Cómo funciona hoy (decidido y construido)
 **Alumnos, horas, jornada**
 - Los datos viven en el móvil. El Excel, la agenda y la ficha DGT siguen en paralelo hasta probar la app.
