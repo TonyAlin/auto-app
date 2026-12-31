@@ -55,7 +55,7 @@
 16. **Resto de lo decidido (31/12).**
     - Quitar la pantalla de un solo uso de tipo, género, edad y convocatorias. La ficha de cada alumno conserva esos campos.
     - **Ojo (31/12):** lo que Tony rellenó en esa pantalla se perdió. Antes de quitarla, confirmar que la ha vuelto a rellenar.
-    - Cargar el Excel cerrado de fin de año cuando Tony lo pase. Los nombres no van a GitHub.
+    - Cargar el Excel cerrado de fin de año cuando Tony lo pase. Los nombres no van a GitHub. **Recibido el 31/12:** ver `diseno/excel-v16.md`.
 
 17. **Copia automática al cerrar la jornada (31/12, «Sí, apúntala para v16»).** Además de la que se comparte, la app guarda sola una copia en una carpeta del móvil que no se borre con la app, sin tocar nada. Motivo: el 31/12 la app apareció vacía y la última copia a mano era de las 11:29 del 30/12.
     - Por comprobar al construirlo: que de verdad sobreviva a desinstalar o borrar datos. Con el DNI dentro, va cifrada.

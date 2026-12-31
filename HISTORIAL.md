@@ -906,3 +906,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 15:42:** Tony, sobre la app vacía: «no hice nada raro. y me queda mas que memoria suficiente. como no sea que borra memorias or si solo, no lo entiendo». Causa sin saber. Propuesto para la v16: un registro de arranques para verlo la próxima vez.
 
 **31/12/2026, 15:44:** Tony, sobre pedir a Android que conserve los datos, ofrecer recuperar si sale vacía y el registro de arranques: «si, apuntalo todo». A la v16.
+
+**31/12/2026, 15:59:** Tony pasa el Excel corregido («Sustituye al provisional»): «Extrae lo que necesites para la v16 y dime qué has cogido y qué dudas tienes. No construyas todavía la v16. Los nombres de alumnos no van a GitHub». Resumen sin nombres en `diseno/excel-v16.md`.
