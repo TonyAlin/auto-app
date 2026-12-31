@@ -68,7 +68,10 @@ Gasoil.
 - El mantenimiento del 24/01/2025 (107.160) no se añade: «no lo recuerdo».
 - Ruedas, pastillas y distribución sin «próximo»: avisan de revisarlas a la vista, «echar un vistazo cada 10.000 km aprox».
 
-## Dudas de Claude (31/12); queda la 3
+- La «página» es la pantalla «Mantenimiento del coche» que ya existe («Tenemos esta pagina prevista»): se amplía.
+- En la v16 el historial de arriba entra cargado, sin repetir el 23/12; Tony no tiene que escribirlo.
+
+## Dudas de Claude (31/12), ya contestadas
 1. El Excel tiene un mantenimiento el 24/01/2025 a los 107.160 km que no está en esta lista.
 2. ¿Avisan también ruedas, pastillas delanteras y distribución, que no tienen «próximo»?
 3. «Página»: entendida como pantalla dentro de la app.
