@@ -21,7 +21,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `www/mapa/index.html`: la página de zonas metida en la app. Es el mismo archivo que el de `gh-pages`: al cambiar uno, copiar al otro.
 - `.github/workflows/fabricar.yml`: fabrica y publica el archivo de instalación.
 - `LEEME.txt`: guía de instalación.
-- **Web de preguntas de examen** (30/12): https://tonyalin.github.io/auto-app/preguntas.html (`preguntas.html`, en `gh-pages`). Solo para hacer el listado; no cambia la app. Lo escrito se queda en el navegador donde se escribe. Desde el 31/12: total, «Ver por grupos», puntos de cada pregunta y «Apuntar examen». Los exámenes apuntados también están solo en ese navegador. Pendiente: que Tony traiga el listado.
+- **Web de preguntas de examen** (30/12): https://tonyalin.github.io/auto-app/preguntas.html (`preguntas.html`, en `gh-pages`). Solo para hacer el listado; no cambia la app. Lo escrito se queda en el navegador donde se escribe. Desde el 31/12: total, «Ver por grupos», puntos de cada pregunta y «Apuntar examen». Los exámenes apuntados también están solo en ese navegador. Tony ya tiene la lista (31/12) y la analiza en AUT0011-A; pendiente de que la traiga.
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0011-CODE abierta el 30/12/2026; lo que se piense o valore, en AUT0011-A)
