@@ -898,3 +898,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 15:11:** Tony: «La copia es de las 11:29. Pero yo cerre jornada mucho mas tarde». Al cerrar la jornada se abre sola la copia: buscar esa en correo, WhatsApp, Drive y Descargas.
 
 **31/12/2026, 15:15:** Tony, sobre la copia automática al cerrar la jornada: «Sí, apúntala para v16».
+
+**31/12/2026, 15:24:** Copia del 30/12 recuperada en el móvil (captura: 100 alumnos, 24 en curso). Lo de tipo, género y edad hay que rellenarlo otra vez.
