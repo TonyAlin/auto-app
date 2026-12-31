@@ -916,3 +916,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 16:49:** Tony: «1. Si fueron 2. 2. No añadas 107.000 porque no lo recuerdo. 3.si avisa revisar con la vista, echar un vistazo cada 10.000 km aprox. 4. No se a que te refieres». Y «He detectado un problema. He actualizado lo generos, hago la copia, pero mira las pantallas. Y yo no puedo leer la copia». Comprobada la copia (16:42): 100 alumnos, 19 clases, 12.387 puntos, tipo en 79, edad en 77, género guardado solo en 19.
 
 **31/12/2026, 16:52:** Tony, con captura de «Mantenimiento del coche» de la v15: «Tenemos esta pagina prevista». Es la pantalla donde van las estadísticas del coche.
+
+**31/12/2026, 00:39:** Tony, con el dibujo de rebasar obstáculos: «Añade en la web del mapa dos señales nuevas para poder poner puntos: 1. Rebasar obstáculos. 2. Dirección prohibida (señal de entrada prohibida, R-101). Cada una corresponde a un ejercicio nuevo de la app». Publicadas en `gh-pages`, probadas solo en ordenador.
