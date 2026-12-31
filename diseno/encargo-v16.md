@@ -65,6 +65,8 @@
     - Si arranca vacía, ofrece recuperar la copia guardada.
     - Registro aparte de cuándo se abre la app y si la encuentra vacía o recién creada.
 
+19. **Mantenimiento del coche (31/12).** Estadísticas, historial, pendientes y avisos: todo en `diseno/mantenimiento-v16.md`.
+
 ## Propuesto por Claude, sin aprobar
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.

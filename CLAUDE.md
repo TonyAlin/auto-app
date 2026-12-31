@@ -30,6 +30,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Siguiente:** Tony sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
 - **v16 ya apuntado:** Excel cerrado a fin de año (hojas, columnas y cálculos); revisar la tabla `diseno/faltas-v15.md`; quitar la pantalla de un solo uso.
 - **Preguntas de examen (31/12), para la v16:** reglas, sorteo y listado de 53 en `diseno/preguntas-v16.md`. Dudas contestadas el 31/12. Sin «adelante». Con la v16 se elimina la web de preguntas (`preguntas.html`).
+- **Mantenimiento del coche (31/12), para la v16:** `diseno/mantenimiento-v16.md`. Sin «adelante».
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico. **DNI y copia cifrada:** a la v16 (30/12).
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
 - En el móvil: AUTO v15. El mapa de la página, «mas o menos definido».
