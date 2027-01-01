@@ -35,7 +35,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **v16-16 instalada el 1/01:** copia en Documentos/AUTO funcionando; «conservar datos: no» (Android no lo concede).
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico.
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
-- En el móvil: AUTO v17 (instalada; datos intactos, sin confirmar). El mapa de la página, «mas o menos definido».
+- En el móvil: AUTO v17 (instalada; siguen todos los alumnos). **Abierto (1/01):** Tony no ve las rutas de las clases; falta que mire una clase práctica en «Ver la ruta de una clase». El mapa del alumno no pinta línea (solo limpia la carretera) y los exámenes no llevan ruta. El mapa de la página, «mas o menos definido».
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
 - La v12 y la v13 no hace falta instalarlas: la v14 lleva todo lo suyo (encargo de la v13 en `diseno/encargo-v13.md`).
