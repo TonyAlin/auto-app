@@ -14,6 +14,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - «si la diseña un tuercebotas como yo, no puede ser compleja»
 - Simplificar: «Cuantos menos botones tenga que dar o cuanto menos tenga que escribir, más claro y más fácil de manejar».
 - Sin preguntas en negativo y con botones que digan lo que hacen.
+- **Al valorar pantallas de AUTO (1/01/2027):** «actúa como experto en UX/UI: la uso en el coche, así que prima menos toques y lo automático. Sin jerga. Propón solo sobre lo que estemos tratando; decido yo». Excepción (propuesta de Claude, aprobada): si hay riesgo de perder datos o algo que impida seguir, avisar.
 - **Apuntar en el momento (regla de Tony, 22/12/2026, 04:10):** cada decisión, hecho, prueba o pendiente, en el momento, «por si cambio de sesión o se compacta», y se sube a GitHub. Desde la separación: lo que queda vigente, aquí (sustituyendo a lo que deja de valer); la anotación con fecha, hora y frase literal, al final de `HISTORIAL.md`. Subir solo archivos `.md` no fabrica versión.
 
 ## Dónde está cada cosa
