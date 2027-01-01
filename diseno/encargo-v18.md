@@ -46,3 +46,16 @@ LO HABLADO HOY
 PREGUNTAR ANTES DE HACERLO: «Dominado» en el sorteo · corregir puntos del mapa con «Toca y habla» · comparar sus clases con los recorridos de examen.
 
 MAPAS: ve los de IGN menos precisos que el otro para poner puntos, aunque traen más información; el otro marca flechas de sentido erróneas. No sabe si quitar IGN. El selector de capas no se cierra al elegir y tapa el mapa.
+
+## Respuestas de Tony (01/01/2027, 21:20) y «adelante»
+«Yo te dejo haciéndolo y ya está.»
+- **Dominado:** entra en el sorteo; con menos opciones que uno que sale mal, pero que salga. «Forzar a que los dominados salgan una vez por clase».
+- **Corregir puntos: fuera de la v18.** Primero comprobar que la app recoge bien los puntos (10 m) y, con el tiempo, mirar por dónde no ha pasado nunca.
+- **Exámenes:** como están: no toca el móvil, modo avión, km repartidos entre los alumnos, 1 h cada uno, sin recorrido por alumno; motivos del suspenso, cuando sepa las notas. La comparación con recorridos de examen, sin aclarar: fuera hasta que conteste.
+- Pantallas de coche, enteras. Listas, informes y fichas se desplazan (informes de un folio y PDF, ya se hablará).
+- Claro, oscuro o automático (amanecer y anochecer), a elegir.
+- GPS: verde hasta 10 m; amarillo hasta 100 m. Ha bajado la franja de las nubes a 100 m.
+- Mapa por defecto: OpenStreetMap; IGN si lo elige.
+- Botón grande: Iniciar jornada, Iniciar clase, Volver a la clase o Final de examen. «Terminar jornada»: rojo, pequeño, con jornada y sin clase, **2 toques** (no mantener pulsado).
+- Km: como en la v17 (al empezar, los últimos; al terminar, se confirman y se reparten). Más adelante, ajustar cada 15 días o entre exámenes.
+- «Cuidado con lo que tú defines».

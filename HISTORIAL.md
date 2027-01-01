@@ -988,3 +988,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 20:35:** Tony (dictado): en la prueba a pie la ruta grabó bien y las nubes se limpiaron; de momento, nada más que anotar. Quiere pantallas simplificadas y no estar pendiente del teléfono en clase, salvo al principio, al final y en los estacionamientos. Pide resumen de la v18 entera y la recomendación de Claude para hacerla en 2, para pasarlo al chat. El día 4 empieza a probar en serio. La causa de la app vacía sigue sin saberse.
 
 **01/01/2027, 21:05:** Tony: «Haz la v18 completa, de una vez» (en `diseno/encargo-v18.md`). Quiere ver las pantallas antes de probar, quizá esta noche. «Dime qué dudas tienes [...] y te doy el adelante».
+
+**01/01/2027, 21:20:** Tony contesta las dudas de la v18 (en `diseno/encargo-v18.md`): «Yo te dejo haciéndolo y ya está». Claude lo toma como «adelante».
