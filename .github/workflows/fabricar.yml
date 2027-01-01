@@ -90,7 +90,7 @@ jobs:
       - name: Poner el número de versión
         run: |
           G=android/app/build.gradle
-          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"15.${{ github.run_number }}\"/" $G
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"16.${{ github.run_number }}\"/" $G
           grep -q "versionCode ${{ github.run_number }}" $G
           grep -n "version" $G
 
@@ -107,5 +107,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v15.apk
-          gh release create "v15-${{ github.run_number }}" AUTO-v15.apk --title "AUTO v15 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v15.apk en el móvil."
+          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v16.apk
+          gh release create "v16-${{ github.run_number }}" AUTO-v16.apk --title "AUTO v16 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v16.apk en el móvil."

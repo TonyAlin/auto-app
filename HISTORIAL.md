@@ -932,3 +932,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 01:30:** Tony: «Si a las 3 preguntas, pero no suman como alumnos. Esto es, si tengo 100 alumnos, ni los de prueba ni los z pueden considerarse como alumnos. Mañana te paso el Excel nuevo, pero ya esta. Adelante con la v16?». Claude lo toma como pregunta y pide el «adelante» claro.
 
 **01/01/2027, 01:33:** Tony: «Adelante en 2 entregas». v16: proteger y arreglar. v17: el resto. Claude empieza la v16.
+
+**01/01/2027, 01:35:** v16 construida (copia en Documentos/AUTO al guardar y al cerrar la jornada, guarda las 15 últimas; aviso de app vacía con recuperar; registro de arranques; géneros; «Última copia»). Probada en ordenador con la copia del 31/12 y un móvil simulado: 78 géneros rellenados, recuperación tras vaciar. Sin probar en móvil real: escribir en Documentos, si Android acepta conservar los datos y la recuperación.

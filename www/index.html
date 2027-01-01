@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
-<title>AUTO-v15</title>
+<title>AUTO-v16</title>
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -238,13 +238,14 @@
 </head>
 <body>
 
-<h1 id="h1">AUTO-v15 · Mapa, zonas y alumnos</h1>
+<h1 id="h1">AUTO-v16 · Mapa, zonas y alumnos</h1>
 
 <div id="hoy">
 <div id="gps" class="bad"><span class="dot"></span><span id="gpsTxt">Buscando el GPS…</span></div>
 <div id="ruta"><span id="rutaTxt">Ruta: esperando GPS…</span></div>
 <div id="fondo"><span id="fondoTxt">Segundo plano: comprobando…</span><button id="ajustes" class="sec" type="button" style="display:none">Ajustes</button></div>
 <div id="copia"></div>
+<div id="vacia" style="display:none"></div>
 
 <div id="jornada">
   <div class="estado" id="jEstado">Sin jornada</div>
@@ -424,7 +425,8 @@
   function abrirDB() {
     return new Promise(function (ok, ko) {
       var rq = indexedDB.open('auto-v5', 1);
-      rq.onupgradeneeded = function () {
+      rq.onupgradeneeded = function (ev) {
+        if (!ev.oldVersion) baseNueva = true;
         var d = rq.result;
         d.createObjectStore('meta', { keyPath: 'k' });
         NOMBRES_ST.forEach(function (n) { d.createObjectStore(n, { keyPath: 'id' }); });
@@ -908,6 +910,16 @@
         if (mejor) { e.lat = mejor[1]; e.lng = mejor[2]; e.porRuta = true; }
       });
     })).then(function () { return faltan.length ? sync('alumnos') : null; }).then(function () { return metaSet('v11', { fecha: Date.now() }); })['catch'](errAlm);
+  }
+  // v16, una sola vez: el género que se veía en «Datos de los alumnos» y no se guardaba
+  function migrarV16() {
+    if (META.v16 || !META.unaVez) return Promise.resolve();
+    var n = 0;
+    ST.alumnos.forEach(function (a) {
+      if (a.prueba || a.genero || (a.creado && claveDia(a.creado) > META.unaVez)) return;
+      a.genero = generoDe(a.nombre); if (a.genero) n++;
+    });
+    return (n ? sync('alumnos') : Promise.resolve()).then(function () { return metaSet('v16', { fecha: Date.now(), generos: n }); })['catch'](errAlm);
   }
   function faseNum(a) { return a.estado === 'fase1' ? 1 : (a.estado === 'fase2' ? 2 : (a.estado === 'fase3' ? 3 : 0)); }
   function horasDe(a) {
@@ -1397,7 +1409,7 @@
     pararCrono(); devolverHabla(); cerrarDlg();
     document.body.classList.remove('escribe');
     limpiarMapa();
-    if (!actual) { $('hoy').style.display = ''; O().style.display = 'none'; pintarClasesHoy(); pintarJornada(); }
+    if (!actual) { $('hoy').style.display = ''; O().style.display = 'none'; pintarClasesHoy(); pintarJornada(); pintarVacia(); }
     else { $('hoy').style.display = 'none'; O().style.display = 'block'; actual(); window.scrollTo(0, 0); }
     var n = !actual ? 'hoy' : (actual.sec || (actual === pantAlumnos ? 'alumnos' : (actual === pantCopias ? 'copias' : '')));
     var bs = document.querySelectorAll('#nav button');
@@ -3389,7 +3401,7 @@
       (ultimaCopia ? ' (última copia: ' + fechaTxt(new Date(ultimaCopia)) + ' ' + hmTxt(new Date(ultimaCopia)) + ')' : ' (todavía no has hecho ninguna copia)');
   }
   setInterval(pintarCopia, 60000);
-  function copiaHecha() { ultimaCopia = Date.now(); nPend = 0; metaSet('copia', ultimaCopia); pintarCopia(); pintar(); }
+  function copiaHecha() { ultimaCopia = Date.now(); nPend = 0; metaSet('copia', ultimaCopia); pintarCopia(); pintar(); if (actual === pantCopias) { var y = window.scrollY; pantCopias(); window.scrollTo(0, y); } }
 
   function b64(u8) { var s = '', n = 0x8000; for (var i = 0; i < u8.length; i += n) s += String.fromCharCode.apply(null, u8.subarray(i, i + n)); return btoa(s); }
   function gzip(txt) {
@@ -3443,8 +3455,93 @@
       return Promise.all(l.map(function (n) { return Ficheros.deleteFile({ path: n, directory: 'CACHE' })['catch'](function () {}); }));
     })['catch'](function () {});
   }
+  /* ---------- v16: copia que queda en el móvil (Documentos/AUTO), registro de arranques y app vacía ---------- */
+  var CARPETA = 'AUTO', GUARDAR = 15, CLAVE_REG = 'auto-registro';
+  var baseNueva = false, conservar = 'no disponible';
+  function esCopia(n) { return /^AUTO copia .*\.autocopia$/.test(n); }
+  function copiasDelMovil() {   // las que esta instalación puede leer, la más nueva la primera
+    if (!NATIVO || !Ficheros || !Ficheros.readdir) return Promise.resolve([]);
+    return Ficheros.readdir({ path: CARPETA, directory: 'DOCUMENTS' }).then(function (r) {
+      return ((r && r.files) || []).map(function (f) { return typeof f === 'string' ? f : f.name; }).filter(esCopia).sort().reverse();
+    })['catch'](function () { return []; });
+  }
+  function copiaEnMovil(r) {
+    if (!NATIVO || !Ficheros || !ST.alumnos.length) return Promise.resolve(false);   // una app vacía no guarda nada
+    var d = new Date(), nombre = 'AUTO copia ' + claveDia(d.getTime()) + ' ' + dos(d.getHours()) + dos(d.getMinutes()) + dos(d.getSeconds()) + '.autocopia';
+    var o = { path: CARPETA + '/' + nombre, directory: 'DOCUMENTS', recursive: true, data: r.gz ? b64(r.gz) : r.txt };
+    if (!r.gz) o.encoding = 'utf8';
+    return Ficheros.writeFile(o).then(function () {
+      metaSet('copiaMovil', { ts: Date.now(), ok: true });
+      return copiasDelMovil().then(function (l) {
+        return Promise.all(l.slice(GUARDAR).map(function (n) { return Ficheros.deleteFile({ path: CARPETA + '/' + n, directory: 'DOCUMENTS' })['catch'](function () {}); }));
+      }).then(function () { return true; });
+    })['catch'](function (e) {
+      metaSet('copiaMovil', { ts: Date.now(), ok: false, err: String(e && e.message ? e.message : e) });
+      toast('OJO: la copia NO ha quedado guardada en el móvil. Envíatela.', true);
+      return false;
+    });
+  }
+  function textoCopiaMovil() {
+    var c = META.copiaMovil;
+    if (!c) return 'En el móvil (Documentos/AUTO): todavía ninguna';
+    var cuando = fechaTxt(new Date(c.ts)) + ' ' + hmTxt(new Date(c.ts));
+    return c.ok ? 'En el móvil (Documentos/AUTO): ' + cuando : '<span style="color:#ffd24a">En el móvil NO se pudo guardar (' + cuando + '): ' + esc(c.err || '') + '</span>';
+  }
+  function registrar() {
+    var d = new Date(), linea = fechaTxt(d) + ' ' + hmTxt(d) + ' · AUTO-v16 · ' + ST.alumnos.length + ' alumnos · ' + ST.clases.length + ' clases' +
+      (baseNueva ? ' · BASE RECIÉN CREADA' : '') + (!ST.alumnos.length ? ' · VACÍA' : '') + ' · conservar datos: ' + conservar;
+    try { var l = leer(CLAVE_REG, []); l.push(linea); localStorage.setItem(CLAVE_REG, JSON.stringify(l.slice(-200))); } catch (e) {}
+    if (!NATIVO || !Ficheros || !Ficheros.appendFile) return;
+    var o = { path: CARPETA + '/AUTO registro.txt', directory: 'DOCUMENTS', data: linea + '\n', encoding: 'utf8', recursive: true };
+    Ficheros.appendFile(o)['catch'](function () {   // tras reinstalar, el de antes ya no es nuestro: se abre otro
+      o.path = CARPETA + '/AUTO registro ' + claveDia(d.getTime()) + '.txt';
+      return Ficheros.appendFile(o);
+    })['catch'](function () {});
+  }
+  function protegerYRegistrar() {
+    var p = navigator.storage && navigator.storage.persist ? navigator.storage.persist().then(function (ok) { conservar = ok ? 'sí' : 'no'; }) : Promise.resolve();
+    p['catch'](function () {}).then(registrar);
+  }
+  function pantRegistro() {
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Registro de arranques</h2><div class="sub">Cada vez que se abre AUTO, el último arriba.</div><div id="regTxt" class="sub">Leyendo…</div></div>';
+    var local = leer(CLAVE_REG, []);
+    function pinta(l) { var e = $('regTxt'); if (e) e.innerHTML = l.slice(-60).reverse().map(function (x) { return '<div class="li">' + esc(x) + '</div>'; }).join('') || 'Nada apuntado todavía.'; }
+    if (!NATIVO || !Ficheros || !Ficheros.readFile) { pinta(local); return; }
+    Ficheros.readFile({ path: CARPETA + '/AUTO registro.txt', directory: 'DOCUMENTS', encoding: 'utf8' }).then(function (r) {
+      var l = String(r.data || '').split('\n').filter(Boolean); pinta(l.length >= local.length ? l : local);
+    })['catch'](function () { pinta(local); });
+  }
+  pantRegistro.sec = 'copias';
+  ACC.registro = function () { abrir(pantRegistro); };
+  function pintarVacia() {
+    var box = $('vacia');
+    if (ST.alumnos.length || ST.clases.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = '';
+    box.innerHTML = '<div class="aviso-b"><b>La app está vacía.</b> Si antes tenías alumnos, recupera una copia antes de seguir.</div><div id="vaciaMovil"></div>' +
+      '<button class="b" type="button" data-v="archivo">Elegir un archivo de copia</button>';
+    copiasDelMovil().then(function (l) {
+      var e = $('vaciaMovil'); if (!e || !l.length) return;
+      var m = /(\d{4})-(\d\d)-(\d\d) (\d\d)(\d\d)/.exec(l[0]);
+      e.innerHTML = '<button class="b ok" type="button" data-v="movil" data-n="' + esc(l[0]) + '">Recuperar la copia guardada en el móvil' + (m ? ' (' + m[3] + '/' + m[2] + ' a las ' + m[4] + ':' + m[5] + ')' : '') + '</button>';
+    });
+  }
+  function recuperarDelMovil(nombre) {
+    Ficheros.readFile({ path: CARPETA + '/' + nombre, directory: 'DOCUMENTS' }).then(function (r) {
+      var t = atob(r.data), u = new Uint8Array(t.length);
+      for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i);
+      return leerCopiaFichero(new Blob([u]));
+    }).then(function (o) { copiaLeida = o; abrir(pantRestaurar); })['catch'](function (e) { toast('No se pudo leer la copia: ' + (e && e.message ? e.message : e), true); });
+  }
+  $('vacia').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-v]') : null;
+    if (!b) return;
+    if (b.getAttribute('data-v') === 'movil') recuperarDelMovil(b.getAttribute('data-n'));
+    else { modoFichero = 'copia'; $('fichero').click(); }
+  });
+
   var ultimoArchivo = null;   // para las pruebas en ordenador
   function hacerCopia(auto) {
+    var enMovil = false;
     toast('Preparando la copia…');
     return puntosTodos().then(function (pts) {
       var obj = construirCopia(pts), txt = JSON.stringify(obj);
@@ -3454,7 +3551,7 @@
       var resumen = ST.alumnos.length + ' alumnos, ' + ST.clases.length + ' clases, ' + r.n + ' puntos de ruta y ' + entradas.length + ' puntos de referencia';
       ultimoArchivo = { nombre: nombre, gz: r.gz, txt: r.txt };
       if (NATIVO && Ficheros && Compartir) {
-        return borrarCopiasViejas().then(function () {
+        return copiaEnMovil(r).then(function (v) { enMovil = v; return borrarCopiasViejas(); }).then(function () {
           return Ficheros.writeFile(r.gz ? { path: nombre, data: b64(r.gz), directory: 'CACHE' } : { path: nombre, data: r.txt, directory: 'CACHE', encoding: 'utf8' });
         }).then(function (f) {
           return Compartir.share({ title: nombre, files: [f.uri], dialogTitle: 'Envía la copia a tu correo y al WhatsApp del trabajo' });
@@ -3473,7 +3570,7 @@
       return true;
     })['catch'](function (err) {
       var t = String(err && err.message ? err.message : err);
-      if (/cancel/i.test(t)) toast('Has cancelado: la copia NO se ha guardado.', true);
+      if (/cancel/i.test(t)) toast(enMovil ? 'No la has enviado. En el móvil sí ha quedado guardada (Documentos/AUTO).' : 'Has cancelado: la copia NO se ha guardado.', true);
       else toast('No se pudo preparar la copia (' + t + ').', true);
       return false;
     });
@@ -3515,7 +3612,7 @@
     ['franja', 'mapa', 'sigA', 'editor', 'area', 'entradas'].forEach(function (k) { if (o.meta && o.meta[k]) t.objectStore('meta').put({ k: k, v: o.meta[k] }); });
     if (o.meta && o.meta.escuela) t.objectStore('meta').put({ k: 'escuela', v: o.meta.escuela });
     META_V15.forEach(function (k) { if (o.meta && o.meta.v15 && o.meta.v15[k]) t.objectStore('meta').put({ k: k, v: o.meta.v15[k] }); });
-    finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { cacheZona = null; }).then(migrarV13).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
+    finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { cacheZona = null; }).then(migrarV13).then(migrarV16).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
       copiaLeida = null; pintarJornada(); pintarClasesHoy(); pintar(); pintarCopia(); pintarRuta();
       toast('Copia importada: ' + ST.alumnos.length + ' alumnos y ' + ST.clases.length + ' clases.');
       raiz(pantCopias);
@@ -3571,12 +3668,13 @@
   function pantCopias() {
     O().innerHTML = '<div class="pant"><h2>Copias y ajustes</h2>' +
       '<div class="li">' + ST.alumnos.length + ' alumnos · ' + ST.clases.length + ' clases · ' + entradas.length + ' puntos de referencia<br>' +
-      (ultimaCopia ? 'Última copia: ' + fechaTxt(new Date(ultimaCopia)) + ' ' + hmTxt(new Date(ultimaCopia)) : 'Todavía no hay ninguna copia') + '</div>' +
+      (ultimaCopia ? 'Última copia enviada: ' + fechaTxt(new Date(ultimaCopia)) + ' ' + hmTxt(new Date(ultimaCopia)) : 'Todavía no has enviado ninguna copia') + '<br>' + textoCopiaMovil() + '</div>' +
       '<button class="b ok" type="button" data-a="copiaYa">Guardar copia ahora</button>' +
-      '<div class="sub">Se abre el menú de compartir con el archivo ya puesto: elige tu correo o el WhatsApp del trabajo. Esto mismo se abre solo al terminar la jornada.</div>' +
+      '<div class="sub">Se abre el menú de compartir con el archivo ya puesto: elige tu correo o el WhatsApp del trabajo. Esto mismo se abre solo al terminar la jornada. Además, cada copia queda guardada en el móvil, en Documentos/AUTO.</div>' +
       '<button class="b" type="button" data-a="escuela">Datos de la autoescuela (para la ficha)</button>' +
       '<button class="b" type="button" data-a="csv">Exportar la ruta y los puntos de referencia a Excel (CSV)</button>' +
       '<button class="b" type="button" data-a="importarAlumnos">Cargar lista de alumnos (CSV)</button>' +
+      '<button class="b" type="button" data-a="registro">Registro de arranques</button>' +
       '<details style="margin-top:48px"><summary>Zona delicada</summary><button class="b" type="button" data-a="importarCopia">Importar copia (reemplaza todo)</button>' +
       '<button class="b rojo" type="button" data-a="vaciar">Vaciar TODO el móvil (después de la copia)</button></details></div>';
   }
@@ -3907,6 +4005,7 @@
     pintarPantalla();
     pintarFondo();
     render();
+    protegerYRegistrar();
     pedirAvisos().then(arrancarGps);   // primero el permiso del aviso, después el de la ubicación
     mantenerPantalla();
     if (!NATIVO && !SR) mensaje('Este navegador no dicta por voz. Abre la página en Chrome.', true);
@@ -6084,9 +6183,9 @@
   window.__auto = { cargarExcel: cargarExcel, personas: personas, calcularPasadas: calcularPasadas, meter: meter, prop: prop, plazo: plazo, datosBolsa: datosBolsa, alumnos: function () { return ST.alumnos; }, clases: function () { return ST.clases; }, meta: function () { return META; }, FALTAS: FALTAS, opciones: opciones, elegirClase: elegirClase, ofertaRec: ofertaRec, ejerciciosDeFicha: ejerciciosDeFicha, nombresClase: nombresClase, pendientesDe: pendientesDe, pdfFicha: pdfFicha, datosPrevision: datosPrevision, enviarPrevision: enviarPrevision, deshacerPrevision: deshacerPrevision, registrarExamen: registrarExamen, get punto() { return punto; }, calcularInforme: calcularInforme, enviarInforme: enviarInforme, deshacerInforme: deshacerInforme, deudaDe: deudaDe, aplicarDeuda: aplicarDeuda, factDe: factDe, horasDe: horasDe, abrirClase: abrirClase, pdfHoras: pdfHoras, clasesDeFicha: clasesDeFicha, calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, leerMapaTxt: leerMapaTxt, hayAviso: hayAviso, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
     puntosTodos: puntosTodos, alLeer: alLeer, abrirDB: abrirDB, poiPasado: poiPasado, poiCerca: poiCerca, porcZona: porcZona, unirVerts: unirVerts, waLink: waLink, kmLista: kmLista, parseKm: parseKm, importarZonasTxt: importarZonasTxt, get mp2() { return mp2; }, get va() { return va; }, pantZonas: pantZonas, pantVistaAlumno: pantVistaAlumno, pantVistaClase: pantVistaClase, mv: mv, zs: zs, raiz: raiz, cargarListaAlumnos: cargarListaAlumnos };
   if (!window.indexedDB) {
-    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v15.</div>');
+    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v16.</div>');
   } else {
-    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(migrarV11).then(migrarV13).then(cargarHoy).then(iniciar)['catch'](function (e) {
+    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(migrarV11).then(migrarV13).then(migrarV16).then(cargarHoy).then(iniciar)['catch'](function (e) {
       document.body.insertAdjacentHTML('afterbegin', '<div class="aviso-b">No se pudo abrir el guardado del móvil: ' + esc(String(e && e.message ? e.message : e)) + '</div>');
     });
   }
