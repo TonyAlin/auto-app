@@ -1000,3 +1000,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 23:32:** Empieza AUT0013-CODE. Tony: «Lo siguiente es la v19: mejorar la interfaz». «Ni versión nueva ni cambios en la app sin mi "adelante"». «Lo que no esté definido, pregúntame». «Autorizo subir las notas a main y la página de zonas a gh-pages». v18-18 fabricada, instalación sin confirmar. Claude ha leído entero CLAUDE.md y `diseno/traspaso-aut0013.md` (main). Nada construido.
 
 **01/01/2027, 23:33:** Tony: «Sí, la v18 ya está instalada». Sin confirmar: datos intactos ni copia previa.
+
+**02/01/2027, 00:19:** Tony enseña 3 imágenes del logo (tortuga): 1, iconos azul y negro; 2, sobre camiseta blanca y azul marino; 3, plana a 3 colores. Pregunta: «Que dos imagenes resultan mejor para dia y noche y sustituir al logo?». Claude recomienda (sin aprobar): dentro de la app, la 2 (día la de fondo blanco, noche la de fondo marino); icono del móvil, la azul de la 1.
