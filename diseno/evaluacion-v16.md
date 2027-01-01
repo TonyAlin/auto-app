@@ -27,6 +27,6 @@ Quitar el sistema actual de la app y sustituirlo por este, manteniendo los motiv
 - Duda 3 («si»): MAL 5, sin evaluar 3, BIEN 1; críticos 3, semáforo 2, normales 1.
 - Duda 4 («si»): la pantalla final se puede dejar para luego; quedan sin evaluar.
 - Duda 1 («El resto de acuerdo»): cada pasada por el punto cuenta como enseñado la primera vez y como repetición otro día; el % de bien sale solo de lo marcado al final de la clase. Las reglas de las nubes, igual, con «todas las preguntas enseñadas» sobre las 53 nuevas.
-- Duda 5: **4 ejercicios** en el aviso de fase examen.
+- Duda 5: **3 ejercicios** (los que peor lleva) en el aviso de fase examen. Antes dijo 4; corregido: «con los 3 qud peor lleva. No 4».
 
 No quedan dudas abiertas.

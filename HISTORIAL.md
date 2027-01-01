@@ -924,3 +924,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 01:09:** Tony, a las dudas de la evaluación: «1, recuerdame como se despejaban las nubes. 2. Ok 3, si 4, si».
 
 **01/01/2027, 01:12:** Tony: «Duda 5, 4 ejercicios. El resto de acuerdo».
+
+**01/01/2027, 01:14:** Tony: «Fase examen , aviso al principio con los 3 qud peor lleva. No 4. Repasamos los tenemos para v16».
