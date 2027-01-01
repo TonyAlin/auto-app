@@ -962,3 +962,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 09:26:** Contestado, sin cambiar la app. Prueba en ordenador (móvil simulado, alumno inventado): al terminar la clase se escribe la copia en Documentos/AUTO. Leído en el programa: sin comprobación del archivo, aviso sin motivo, fallos anteriores a escribir en silencio; «Vaciar TODO» e importar conservan la fecha de la última copia, así que no explican la app vacía del 31/12. Drive, visto solo por búsqueda (permiso drive.file, cliente Android con nombre de paquete y huella de la firma).
 
 **01/01/2027, 09:32:** Tony: «Apunta lo del registro de arranques para la v18. De momento no guardamos nada en drive. Veo mucho lio y con las copias enviadas por mail debería de ser suficiente». Sin «adelante»: nada construido.
+
+**01/01/2027, 09:34:** Tony: «El otro dia entró una actualizacion de Samsung que me obligó a apagar y encender el móvil». Fecha por confirmar.
