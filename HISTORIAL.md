@@ -938,3 +938,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 01:37:** v16-16 fabricada y publicada; firma comprobada, igual que la v15. Pendiente: Tony la instala encima, con copia antes.
 
 **01/01/2027, 01:43:** Tony: «sí, apúntala para v17. Y es suficiente con tener 3 copias de seguridad guardadas? Para que quieto 15? Que vaya borrando las mas antiguas».
+
+**01/01/2027, 01:47:** Tony instala la v16 y manda 2 capturas. A las 1:46 la copia queda enviada y guardada en Documentos/AUTO, con 100 alumnos y 19 clases. Escribir en Documentos, probado en el móvil real.
