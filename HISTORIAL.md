@@ -998,3 +998,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, noche:** Tony enseña un logo suyo (una tortuga) y pregunta si gusta. Después: «Nos vamos a la sesion 13 para continuar con la siguiente versión que básicamente es mejorar la interfaz». Se cierra AUT0012-CODE; traspaso en `diseno/traspaso-aut0013.md`.
 
 **01/01/2027, 23:32:** Empieza AUT0013-CODE. Tony: «Lo siguiente es la v19: mejorar la interfaz». «Ni versión nueva ni cambios en la app sin mi "adelante"». «Lo que no esté definido, pregúntame». «Autorizo subir las notas a main y la página de zonas a gh-pages». v18-18 fabricada, instalación sin confirmar. Claude ha leído entero CLAUDE.md y `diseno/traspaso-aut0013.md` (main). Nada construido.
+
+**01/01/2027, 23:33:** Tony: «Sí, la v18 ya está instalada». Sin confirmar: datos intactos ni copia previa.

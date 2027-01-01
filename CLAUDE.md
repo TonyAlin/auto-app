@@ -36,7 +36,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **v16-16 instalada el 1/01:** copia en Documentos/AUTO funcionando; «conservar datos: no» (Android no lo concede).
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico.
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
-- En el móvil: AUTO v17 como mínimo; **v18-18 fabricada, sin confirmar que esté instalada**.
+- En el móvil: AUTO v17 como mínimo; **v18-18 instalada** (dicho por Tony el 1/01).
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
 - La v12 y la v13 no hace falta instalarlas: la v14 lleva todo lo suyo (encargo de la v13 en `diseno/encargo-v13.md`).
@@ -106,7 +106,7 @@ https://github.com/TonyAlin/auto-app/releases/download/v17-17/AUTO-v17.apk (mism
 - Copia al acabar cada clase; en el móvil, 3.
 - La web de preguntas, eliminada de `gh-pages` el 1/01.
 
-## v18, construida (1/01/2027; fabricada v18-18, sin instalar; probada solo en ordenador)
+## v18, construida (1/01/2027; fabricada v18-18, instalada el 1/01; probada solo en ordenador)
 https://github.com/TonyAlin/auto-app/releases/download/v18-18/AUTO-v18.apk (misma firma que la v17, comprobada sobre el archivo publicado).
 Encargo y respuestas en `diseno/encargo-v18.md`.
 - «Hoy»: Ajustes, GPS (verde ≤10 m, amarillo ≤100, rojo; la ruta se sigue descartando a más de 50 m), botón grande (Iniciar jornada / Iniciar clase / Volver a la clase / Final de examen), horas y km en clase de hoy y del mes (botón «Más»: día, semana, meses, año), clases de hoy, Informes, Agenda y «Terminar jornada» (2 toques).
