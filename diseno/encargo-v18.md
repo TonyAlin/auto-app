@@ -30,3 +30,19 @@ ESTILO (provisional)
 - Principal con jornada abierta: «Iniciar clase» (hoy «Inicio de clase»); durante la clase, «Volver a la clase»; en examen, «Final de examen».
 - Sin colocar en el encargo: inicio y fin de clase y de examen, «Volver a la clase», deshacer la última marca, aviso de copia pendiente, app vacía y recuperar, segundo plano y permisos, mensajes de confirmación, «Escribir en vez de hablar», datos de la jornada en curso.
 - Reparto propuesto: v18 con copias, registro, rutas, «Dominado» (si se define) y «Hoy» en oscuro; v19 con el estilo en el resto, la variante clara y corregir puntos.
+
+## Encargo completo (de Tony, 01/01/2027, 21:05). «Haz la v18 completa, de una vez»
+El «adelante» lo da cuando estén resueltas las dudas.
+
+LO YA APUNTADO: «Hoy» nueva y estilo nuevo en todas las pantallas, claro u oscuro según la hora · km a Informes con aviso · estacionamientos PARAR, BIEN y MAL, motivos al dar MAL, «Con ayuda» es MAL · Agenda con festivos 2027 · rutas en verde en el mapa del alumno · copias (6, fecha y hora, comprobar y decir por qué fallan, no enviar si está vacía, avisar al cambiar la contraseña) · registro de arranques.
+
+LO HABLADO HOY
+- Intentar que cada pantalla quepa entera, sin desplazar. Sin desplegables: cada botón abre su pantalla.
+- «Volver» siempre del mismo color, distinto al de entrar. Colores, los que vea Claude; morado no, de momento.
+- «Hoy»: Ajustes; GPS visible con color (verde, amarillo, rojo) y exactitud; un botón grande que cambia; horas y km en clase del día y del mes, con botón a día, semana, meses y año; clases de hoy; Informes y Agenda.
+- «Iniciar clase» abre la pantalla del alumno; al finalizar, vuelve a «Hoy». Cómo aparece «Terminar jornada», lo define Claude.
+- El aviso de pantalla encendida, a Ajustes. «Toca y habla», solo en Mapa, sin borrarlo.
+
+PREGUNTAR ANTES DE HACERLO: «Dominado» en el sorteo · corregir puntos del mapa con «Toca y habla» · comparar sus clases con los recorridos de examen.
+
+MAPAS: ve los de IGN menos precisos que el otro para poner puntos, aunque traen más información; el otro marca flechas de sentido erróneas. No sabe si quitar IGN. El selector de capas no se cierra al elegir y tapa el mapa.

@@ -986,3 +986,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 20:28:** Tony ha ordenado documentos en el PC y tiene el Drive con sitio de sobra (2 capturas: 1,25 GB de 15). Ha probado la app por la mañana, ha cerrado jornada y la copia está en Gmail. Pregunta por dónde vamos. Drive para la app sigue descartado.
 
 **01/01/2027, 20:35:** Tony (dictado): en la prueba a pie la ruta grabó bien y las nubes se limpiaron; de momento, nada más que anotar. Quiere pantallas simplificadas y no estar pendiente del teléfono en clase, salvo al principio, al final y en los estacionamientos. Pide resumen de la v18 entera y la recomendación de Claude para hacerla en 2, para pasarlo al chat. El día 4 empieza a probar en serio. La causa de la app vacía sigue sin saberse.
+
+**01/01/2027, 21:05:** Tony: «Haz la v18 completa, de una vez» (en `diseno/encargo-v18.md`). Quiere ver las pantallas antes de probar, quizá esta noche. «Dime qué dudas tienes [...] y te doy el adelante».
