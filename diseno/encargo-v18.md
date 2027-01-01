@@ -20,7 +20,7 @@ CAMBIOS DE SITIO (no se pierde ninguna función)
 - «Mapa de la ruta»: a «Mapa».
 - Pantalla encendida: a Ajustes.
 - Km del coche: a Informes, con aviso si no cuadran.
-- Agenda: oculta, sin borrarla.
+- Agenda: oculta, sin borrarla. **Corregido (01/01/2027, 13:02):** el botón Agenda se ve y lleva a una pantalla con el calendario (`calendario-2027.md`); la agenda en sí no se trabaja de momento.
 
 ESTILO (provisional)
 - Moderno: 3D suave, efecto cristal sin perder contraste, borde neón, letra grande, animación mínima.
