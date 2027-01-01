@@ -2,7 +2,7 @@
   "name": "auto-app",
   "version": "17.0.0",
   "private": true,
-  "description": "AUTO-v17 - ruta y puntos de referencia de clase",
+  "description": "AUTO-v18 - ruta y puntos de referencia de clase",
   "dependencies": {
     "@capacitor-community/background-geolocation": "^2.0.0",
     "@capacitor-community/keep-awake": "^9.0.0",

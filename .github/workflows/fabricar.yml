@@ -107,5 +107,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v17.apk
-          gh release create "v17-${{ github.run_number }}" AUTO-v17.apk --title "AUTO v17 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v17.apk en el móvil."
+          cp android/app/build/outputs/apk/debug/app-debug.apk AUTO-v18.apk
+          gh release create "v18-${{ github.run_number }}" AUTO-v18.apk --title "AUTO v18 (versión ${{ github.run_number }})" --notes "Archivo de instalación para Android. Descarga AUTO-v18.apk en el móvil."

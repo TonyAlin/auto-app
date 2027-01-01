@@ -26,12 +26,9 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0012-CODE abierta el 1/01/2027; lo que se piense o valore, en AUT0012-A)
 - **Traspaso:** `diseno/traspaso-aut0012.md` (qué se hizo, qué falta, qué hace y qué no la app).
-- **Siguiente versión (v18), sin «adelante»:** AUT0012 empieza por **las copias y la clave**; después, **mejorar el ejercicio «Dominado»** (tiene que entrar en el sorteo); app más ágil e intuitiva; «Toca y habla».
-- **v18, pantallas (1/01; «NO CONSTRUYAS TODAVÍA»):** nueva «Hoy», «Toca y habla» y mapa de la ruta a «Mapa», km a Informes, Ajustes, botón Agenda a la vista, estilo nuevo oscuro y claro. En `diseno/encargo-v18.md`, con lo contestado.
-- **Regla para las pantallas (Tony, 1/01):** en clase, el teléfono solo al principio, al final (anotar fallos) y en los estacionamientos; el resto, sin estar pendiente. Pide ver qué iría en la v18 si va de una vez o en 2 (v18 y v19), para pasarlo al chat; sin decidir.
-- **v18, estacionamientos (1/01, sin «adelante»):** fuera los fallos de la pantalla del cronómetro; salen en otra pantalla al dar MAL, y después la pregunta. Sustituye a «como están» del 1/01 a las 01:26. «Con ayuda» es MAL: «el alumno tiene que aparcar solo».
-- **v18, calendario (1/01, sin «adelante»):** festivos 2027 para consultar, en un desplegable dentro de Agenda; en `diseno/calendario-2027.md`. Se abre con el botón **Agenda**, que lleva a una pantalla con el calendario; la agenda en sí no se trabaja de momento.
-- **Copias, decidido para la v18 (1/01, sin «adelante»: «apuntar; no construyas todavía»):** al cerrar jornada, copia sola en el móvil y envío por correo o WhatsApp como ahora. En el móvil, las 6 últimas (contando las de fin de clase). Nombre con fecha y hora, también el enviado. Comprobar que se ha guardado; si no (también al acabar clase), avisar y decir por qué. Una app vacía no guarda ni borra las anteriores. **Drive, descartado de momento** (1/01: «Veo mucho lio y con las copias enviadas por mail debería de ser suficiente»). Con el móvil vacío sigue la oferta de recuperar, que ya existe. El registro de arranques apuntará además la fecha de instalación y la versión del navegador interno de Android. Al cambiar la contraseña, avisar de que las copias anteriores siguen con la antigua.
+- **v18 (1/01, adelante de Tony: «Yo te dejo haciéndolo»):** construida; ver «v18, construida». Probada solo en ordenador.
+- **Fuera de la v18:** corregir puntos con «Toca y habla» (primero ver si la app recoge bien los puntos a 10 m y, con el tiempo, por dónde no pasa nunca); comparar clases con recorridos de examen (sin aclarar si la quiere); estilo nuevo en el editor del mapa.
+- **Regla para las pantallas (Tony, 1/01):** en clase, el teléfono solo al principio, al final (anotar fallos) y en los estacionamientos.
 - **Copias, lo visto al contestar (1/01):** la copia de fin de clase de la v17 se guarda (probado solo en ordenador, móvil simulado); la v16 no la hace. No comprueba el archivo, el aviso no dice el motivo y, si falla antes de escribir, no avisa. Con la app vacía, la de cierre de jornada aún se ofrece a enviar. App vacía del 31/12: se borró o se rehízo toda la base («Vaciar TODO» e importar, descartados); causa sin saber. La actualización de Samsung (29/12, 21:27), descartada: la app tenía datos después.
 - Tony quiere probar antes del 4/01, sin obligación: lleva en paralelo su sistema antiguo, aunque sea todo 2027.
 - **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. **Instalada en el móvil** (se ve en sus capturas del 30/12); datos intactos, sin confirmar. Ver «v15, construida».
@@ -39,7 +36,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **v16-16 instalada el 1/01:** copia en Documentos/AUTO funcionando; «conservar datos: no» (Android no lo concede).
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico.
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
-- En el móvil: AUTO v17 (instalada; siguen todos los alumnos). Las rutas de las clases prácticas se ven en «Ver la ruta de una clase» (móvil, 1/01). El mapa del alumno no pinta línea; **para la v18 (aprobado, sin «adelante»):** pintar en verde en el mapa del alumno las rutas de todas sus clases.
+- En el móvil: AUTO v17 (instalada; siguen todos los alumnos); la v18, sin instalar. Las rutas de las clases prácticas se ven en «Ver la ruta de una clase» (móvil, 1/01). El mapa del alumno no pinta línea; **para la v18 (aprobado, sin «adelante»):** pintar en verde en el mapa del alumno las rutas de todas sus clases.
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
 - La v12 y la v13 no hace falta instalarlas: la v14 lleva todo lo suyo (encargo de la v13 en `diseno/encargo-v13.md`).
@@ -108,6 +105,15 @@ https://github.com/TonyAlin/auto-app/releases/download/v17-17/AUTO-v17.apk (mism
 - Coche: historial cargado, lo que toca, avisos (lunes a miércoles) y pinchazos. Reglas en `diseno/mantenimiento-v16.md`.
 - Copia al acabar cada clase; en el móvil, 3.
 - La web de preguntas, eliminada de `gh-pages` el 1/01.
+
+## v18, construida (1/01/2027; probada solo en ordenador)
+Encargo y respuestas en `diseno/encargo-v18.md`.
+- «Hoy»: Ajustes, GPS (verde ≤10 m, amarillo ≤100, rojo; la ruta se sigue descartando a más de 50 m), botón grande (Iniciar jornada / Iniciar clase / Volver a la clase / Final de examen), horas y km en clase de hoy y del mes (botón «Más»: día, semana, meses, año), clases de hoy, Informes, Agenda y «Terminar jornada» (2 toques).
+- Claro u oscuro según el sol, o fijo (Ajustes). «Volver», siempre verde azulado. Sin desplegables: cada botón abre su pantalla.
+- A Ajustes: pantalla encendida, permisos, deshacer la última marca. A Mapa: «Mi ruta de hoy», «Toca y habla» (con escribir y puntos de referencia). A Informes: Km del coche (aviso si pasa de 15 km o 25 %).
+- Estacionamientos: PARAR, BIEN, MAL; motivos solo con MAL. «Dominado»: 1 de los 4 del final de clase. Km del examen, repartidos entre los alumnos. Rutas en verde en el mapa del alumno. Agenda con festivos 2027.
+- Copias: 6 en el móvil, comprobadas, con hora en el nombre; sin copia si está vacía; aviso al cambiar contraseña. Registro con navegador interno y fecha del primer arranque (no la de instalación).
+- Mapas: OpenStreetMap por defecto.
 
 ## Puesto por Claude en la v17, sin revisar por Tony
 - Sorteo de ejercicios: los «Dominado» no entran; en examen, uno fallado por la mayoría de alumnos suma 2.
