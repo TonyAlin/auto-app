@@ -1056,7 +1056,8 @@
       if (ab.kmIni != null) puntosDeClase(ab.id).then(function (pts) { ab.kmFin = Math.round(ab.kmIni + kmLista(pts)); sync('clases'); });
       var alc = alumnoPorId(ab.alumnoId);
       if (recalc(alc)) sync('alumnos');
-      if (tipo !== 'fin_jornada') setTimeout(copiaSoloMovil, 1500);
+      ultimaPasada = registrarPasadas(ab);
+      if (tipo !== 'fin_jornada') ultimaPasada.then(function () { setTimeout(copiaSoloMovil, 1500); });
     }
     if (fl && fl.alumnoId && tipo === 'inicio_clase') {
       var al = alumnoPorId(fl.alumnoId);
@@ -1955,7 +1956,8 @@
     raiz(null);
     if (ab && ab.plan) { var al = alumnoPorId(ab.alumnoId); if (ab.plan === 'urrestilla') peoresDe(al, ab);
       if (ab.plan === 'pronostico' && !al.confirmado) { confId = al.id; abrir(pantConfirmar); }
-      if (pendientesDe(al, ab).length) abrirMarcar(ab); }
+    }
+    if (ab) ultimaPasada.then(function () { if (actual === null && pendientesDe(alumnoPorId(ab.alumnoId), ab).length) abrirMarcar(ab); });
   };
 
   /* ---- km del coche: solo al iniciar y al terminar la jornada ---- */
@@ -2014,11 +2016,9 @@
     var a = alumnoPorId(ab.alumnoId);
     O().innerHTML = '<div class="pant"><div class="gt" style="margin-top:4px">' + esc(nombreAl(a)) + '</div>' +
       '<div class="sub">' + ESTADOS[a.estado] + ' · ' + hTxt(horasDe(a)) + ' hechas' + examenesTxt(a) + '<br>Clase desde las ' + hmTxt(new Date(ab.ini)) + ' · prevista ' + durTxt(ab.prevMin) + ' (hasta las ' + hmTxt(new Date(ab.ini + ab.prevMin * 60000)) + ')' + (a.pronostico ? '<br>Pronóstico: <b>' + hTxt(a.pronostico) + '</b>' : '') + '</div>' +
-      noAptosTxt(a, false) + avisoPreg(a) +
+      noAptosTxt(a, false) + avisoPeores(a) + avisoPreg(a) +
       '<div id="gpsClase" class="li" style="font-size:17px;line-height:1.4;padding:10px 14px"></div>' +
       '<div id="planClase"></div>' +
-      '<div class="fila2"><button class="b azul centro" type="button" data-a="via" data-x="glorieta">Glorieta</button><button class="b azul centro" type="button" data-a="via" data-x="interseccion">Intersección</button></div>' +
-      '<div id="viaOp"></div>' +
       '<div id="subEj"></div>' +
       '<details id="practicas"><summary>Estacionamientos y prácticas</summary>' +
       '<button class="b azul" type="button" data-a="estac">Estacionamiento</button>' +
@@ -2182,46 +2182,6 @@
   var VIA_F = [['despacio', 'Muy despacio'], ['deprisa', 'Muy deprisa'], ['ceder', 'Sin ceder el paso']];
   var viaSel = null;
   function nomVia(f) { if (f === 'bien' || f === 'mal') return f; for (var i = 0; i < VIA_F.length; i++) if (VIA_F[i][0] === f) return VIA_F[i][1].toLowerCase(); return f; }
-  // la hora y el sitio son los del primer toque: es cuando ha pasado
-  ACC.via = function (t) {
-    viaSel = { tipo: t, ts: Date.now(), p: puntoAhora() };
-    $('viaOp').innerHTML = '<div class="li"><b>' + VIAS[t] + '</b>' + VIA_F.map(function (f) { return '<button class="b rojo centro" type="button" data-a="viaF" data-x="' + f[0] + '">' + f[1] + '</button>'; }).join('') +
-      '<div class="fila2"><button class="b ok bm" type="button" data-a="viaBM" data-x="1">BIEN</button><button class="b rojo bm" type="button" data-a="viaBM" data-x="0">MAL</button></div>' +
-      '<button class="b chico centro" type="button" data-a="viaNo">Cerrar sin apuntar</button></div>';
-  };
-  ACC.viaNo = function () { viaSel = null; $('viaOp').innerHTML = ''; };
-  ACC.viaF = function (f) {
-    var ab = claseAbierta(); if (!ab || !viaSel) return;
-    var a = alumnoPorId(ab.alumnoId), p = viaSel.p;
-    (a.vias || (a.vias = [])).push({ id: nuevoId('g'), ts: viaSel.ts, tipo: viaSel.tipo, f: f, clase: ab.id, fase: faseNum(a), lat: p ? p.lat : null, lng: p ? p.lng : null });
-    sync('alumnos'); vibrar(); toast('Anotado · ' + VIAS[viaSel.tipo] + ': ' + nomVia(f));
-    ACC.viaNo();
-    var r = $('viaRes'); if (r) r.outerHTML = viaResumen(a);
-  };
-  function guardaVia(a, ab, f) {
-    var p = viaSel.p;
-    (a.vias || (a.vias = [])).push({ id: nuevoId('g'), ts: viaSel.ts, tipo: viaSel.tipo, f: f, clase: ab.id, fase: faseNum(a), lat: p ? p.lat : null, lng: p ? p.lng : null });
-  }
-  function cerrarVia(a) { ACC.viaNo(); var r = $('viaRes'); if (r) r.outerHTML = viaResumen(a); pintarPunto(); }
-  ACC.viaBM = function (v) {
-    var ab = claseAbierta(); if (!ab || !viaSel) return;
-    var a = alumnoPorId(ab.alumnoId), bien = v === '1';
-    if (viaSel.tipo === 'interseccion') {   // hay que decir qué había: cuenta para ese ejercicio
-      $('viaOp').innerHTML = '<div class="li"><b>Intersección · ' + (bien ? 'bien' : 'mal') + '</b>' + ['stopI', 'stopR', 'stopD', 'ceda'].map(function (id) {
-        return '<button class="b azul centro" type="button" data-a="viaStop" data-x="' + id + '|' + v + '">' + ejPorId(id).n + '</button>'; }).join('') +
-        '<button class="b chico centro" type="button" data-a="viaNo">Cerrar sin apuntar</button></div>';
-      return;
-    }
-    var sd = viaSel.p ? subDeSitio(viaSel.p.lat, viaSel.p.lng) : null;
-    guardaVia(a, ab, bien ? 'bien' : 'mal');
-    apuntarEj(a, 'glorieta', bien, sd ? sd.id : null); cerrarVia(a);
-  };
-  ACC.viaStop = function (x) {
-    var ab = claseAbierta(); if (!ab || !viaSel) return;
-    var a = alumnoPorId(ab.alumnoId), p = x.split('|'), bien = p[1] === '1', sd = viaSel.p ? subDeSitio(viaSel.p.lat, viaSel.p.lng) : null;
-    guardaVia(a, ab, bien ? 'bien' : 'mal');
-    apuntarEj(a, p[0], bien, sd ? sd.id : null); cerrarVia(a);
-  };
   function viaResumen(a) {
     var l = a.vias || [];
     var h = Object.keys(VIAS).map(function (t) {
@@ -2339,7 +2299,7 @@
   // rectángulo de trabajo: Bermeo (norte), Zarautz (este), Beasain (sureste), Murgia (oeste)
   var RECT = [[42.96, -2.88], [43.43, -2.16]];
   var TIPOS_POI = ['stop simple izquierda', 'stop simple derecha', 'stop doble', 'ceda', 'giro izquierda', 'giro derecha', 'jaula', 'doble sentido', 'glorieta', 'P-1', 'P-1a', 'P-1b', 'P-1c', 'P-1d', 'P-2',
-    'semáforo', 'paso de peatones', 'P-20a', 'rampa', 'P-16a', 'estrechamiento', 'carril de aceleración', 'carril de deceleración', 'S-52a', 'S-50c', 'S-50d', 'observación', 'distancias', 'motor', 'sin clasificar', 'CheckPoint', 'otro', 'dictado'];
+    'semáforo', 'paso de peatones', 'P-20a', 'rampa', 'P-16a', 'estrechamiento', 'rebasar obstáculos', 'dirección prohibida', 'carril de aceleración', 'carril de deceleración', 'S-52a', 'S-50c', 'S-50d', 'observación', 'distancias', 'motor', 'sin clasificar', 'CheckPoint', 'otro', 'dictado'];
   function esCarril(q) { return /^carril/.test(q.tipo || ''); }
   function dibujaCarril(q, capaD) { if (esCarril(q) && q.lat2 != null) L.polyline([[q.lat, q.lng], [q.lat2, q.lng2]], { color: '#38d6d6', weight: 6, opacity: .9, interactive: false, poi: true }).addTo(capaD); }
   // un carril cuenta como pasado si se pasa por el inicio y por el final
@@ -2405,6 +2365,8 @@
     'carril de aceleración': [24, 26, 1.6, azul('<path d="M5.8 1.6V24.4" stroke="#fff" stroke-width="1.1" stroke-dasharray="3 1.65"/>' + raya('M12.1 .8V5.6Q12.1 7.2 13.4 8.3L17 11.2Q20.6 14 22.5 17.8', 1.1) + '<path d="M12.1 9.3V24" stroke="#fff" stroke-width="1" stroke-dasharray="2.4 1.4"/><path d="M13.4 12.4L17.4 14L16.2 14.8L20.2 19.7L18.3 21L14.9 15.6L13.9 16.4Z" fill="#fff"/>')],
     'carril de deceleración': [24, 26, 1.6, azul('<path d="M5.8 1.6V24.4" stroke="#fff" stroke-width="1.1" stroke-dasharray="3 1.65"/>' + raya('M11.8 .8V15Q16 9.4 23.6 7.4M16 25.4Q18 20 23.6 18', 1.1) + '<path d="M13.1 16.4V24" stroke="#fff" stroke-width="1" stroke-dasharray="2.3 1.5"/><path d="M22.4 12.4L18.6 13.4L19.6 14.4L15.7 18L17.2 19.5L20.5 15.4L21.4 16.4Z" fill="#fff"/>')],
     'semáforo': [24, 26, 1.6, azul('<rect x="7.2" y="2.6" width="9.6" height="20.8" rx="1.6" fill="#000" stroke="#fff" stroke-width=".9"/><circle cx="12" cy="6.7" r="2.9" fill="#ff1a12"/><circle cx="12" cy="13" r="2.9" fill="#ffe100"/><circle cx="12" cy="19.3" r="2.9" fill="#0cb457"/>')],
+    'dirección prohibida': [26, 26, 1.6, '<circle cx="13" cy="13" r="12.4" fill="#cc1018" stroke="#fff" stroke-width="1.2"/><rect x="5" y="10.7" width="16" height="4.6" fill="#fff"/>'],
+    'rebasar obstáculos': [140, 80, 2.1, '<rect width="140" height="80" rx="8" fill="#fff" stroke="#00418c" stroke-width="3"/><image x="4" y="4" width="132" height="72" href="data:image/png;base64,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"/>'],
     'estrechamiento': [26, 23, 1.75, TRI +
       '<g fill="#111"><path d="M10.3 10.6H12.1V13.4L10.7 15.8V19.3H8.8V15.4L10.3 12.9Z"/><path d="M15.7 10.6H13.9V13.4L15.3 15.8V19.3H17.2V15.4L15.7 12.9Z"/></g>'],
     'S-50c': [24, 36, 1.5, placa(24, 36) + raya('M4.6 34V5M12 34V5M12 23.2L19.6 16V5', 1.7) + subeA(4.6, 2, 2.2) + subeA(12, 2, 2.2) + subeA(19.6, 2, 2.2) + v70(4.6, 11.5, 3.5) + v70(12, 11.5, 3.5)],
@@ -4054,7 +4016,8 @@
     { id: 'stopD', n: 'Stop doble', t: ['stop doble'], g: 'stops' }, { id: 'stopI', n: 'Stop izquierda', t: ['stop simple izquierda'], g: 'stops' }, { id: 'stopR', n: 'Stop derecha', t: ['stop simple derecha'], g: 'stops' },
     { id: 'ceda', n: 'Ceda', t: ['ceda', 'ceda difícil'], g: 'stops' }, { id: 'glorieta', n: 'Glorieta', t: ['glorieta'] }, { id: 'rampa', n: 'Rampa', t: ['rampa', 'P-16a'] },
     { id: 'giroI', n: 'Giro izquierda', t: ['giro izquierda'], g: 'giros' }, { id: 'giroD', n: 'Giro derecha', t: ['giro derecha'], g: 'giros' },
-    { id: 'estrecho', n: 'Estrechamiento', t: ['estrechamiento'] }, { id: 'dosSentidos', n: 'Doble sentido', t: ['doble sentido'] },
+    { id: 'estrecho', n: 'Estrechamiento', t: ['estrechamiento'] }, { id: 'dosSentidos', n: 'Posición correcta de carril en giro', t: ['doble sentido'] },
+    { id: 'rebasar', n: 'Rebasar obstáculos', t: ['rebasar obstáculos'] }, { id: 'dirPro', n: 'Dirección prohibida', t: ['dirección prohibida'] },
     { id: 'acel', n: 'Carril de aceleración', t: ['carril de aceleración'], g: 'carriles' }, { id: 'decel', n: 'Carril de deceleración', t: ['carril de deceleración'], g: 'carriles' },
     { id: 'senCarril', n: 'Señales de carriles', t: ['S-50c', 'S-50d', 'S-52a'] }, { id: 'peatones', n: 'Paso de peatones', t: ['paso de peatones', 'P-20a'] },
     { id: 'semaforo', n: 'Semáforo', t: ['semáforo'] }, { id: 'observacion', n: 'Observación (señales y líneas)', t: ['observación'] }, { id: 'distancias', n: 'Distancias laterales', t: ['distancias'] }
@@ -4071,7 +4034,7 @@
   // los estacionamientos salen de lo cronometrado; el primero es la enseñanza. Enseñar batería enseña la jaula
   function estDe(a, tipo) { return (a.est || []).filter(function (e) { return e.tipo === tipo; }).sort(function (x, y) { return x.ts - y.ts; }); }
   function historia(a, id, hasta) {
-    var ej = (a.ej || {})[id] || {}, x = ejPorId(id), ens = null, l, antes = function (r) { return !hasta || r.ts <= hasta; };
+    var ej = (a.ej || {})[id] || {}, x = ejPorId(id), ens = null, l, p = [], antes = function (r) { return !hasta || r.ts <= hasta; };
     if (x.est) {
       var t = estDe(a, id).filter(antes), bat = id === 'jaula' ? estDe(a, 'bateria').filter(antes)[0] : null;
       if (bat && (!t.length || bat.ts < t[0].ts)) ens = bat.ts;
@@ -4080,11 +4043,13 @@
     } else {
       ens = ej.e && (!hasta || ej.e <= hasta) ? ej.e : null;
       l = (ej.l || []).filter(antes);
+      p = (ej.p || []).filter(antes);
+      if (!ens && p.length) ens = p[0].ts;
     }
     var man = hasta ? null : ej.man;
     if (id === 'jaula' && !man && !hasta && ((a.ej || {}).bateria || {}).man) man = 'e';
     var dom = ej.dom && (!hasta || ej.dom <= hasta) ? ej.dom : (man === 'd' ? 1 : 0);
-    return { ens: ens, l: l, man: man, dom: dom };
+    return { ens: ens, l: l, p: p, man: man, dom: dom };
   }
   function estadoEj(a, id, hasta) {
     var h = historia(a, id, hasta), l = h.l, u = l[l.length - 1], fase = faseNum(a);
@@ -4092,10 +4057,13 @@
     var x = l.filter(function (e) { return e.fase === fase; }), anterior = false;
     if (!x.length && u) { x = l.filter(function (e) { return e.fase === u.fase; }); anterior = true; }
     var buenos = x.filter(function (e) { return e.b; }).length;
+    var dias = {};
+    l.forEach(function (e) { dias[claveDia(e.ts)] = 1; });
+    var solas = h.p.filter(function (e) { var d = claveDia(e.ts); if (dias[d] || (h.ens && d === claveDia(h.ens))) return false; dias[d] = 1; return true; });
     return {
-      ens: !!(h.ens || h.man || dom), dom: dom, reps: l.length, buenos: buenos, de: x.length, anterior: anterior,
+      ens: !!(h.ens || h.man || dom), dom: dom, reps: l.length + solas.length, buenos: buenos, de: x.length, anterior: anterior,
       pct: dom ? 1 : (x.length ? buenos / x.length : null),
-      otroDia: dom || l.some(function (e) { return !h.ens || claveDia(e.ts) !== claveDia(h.ens); }),
+      otroDia: dom || l.concat(h.p).some(function (e) { return !h.ens || claveDia(e.ts) !== claveDia(h.ens); }),
       mal: !dom && !!(u && !u.b)
     };
   }
@@ -4893,7 +4861,7 @@
       case 'inter': return sabe(a) ? ['Intersecciones', 'Doble Stop'] : ['Intersecciones', 'diagonal', 'Doble Stop'];
       case 'c8': return [SENT[v], 'parada', 'Adelantamientos'];
       case 'retro': return [sabe(a) ? 'Señales de carriles' : 'Retrovisores', 'Cambios de carril', '#est'];
-      case 'montana': return ['Montaña', '#est', 'Doble sentido'];
+      case 'montana': return ['Montaña', '#est', 'Posición en giro'];
       case 'caballito': return ['Carriles de aceleración y deceleración', 'marchas 5ª', '#est'];
       case 'urrestilla': return ['#est'].concat(peoresDe(a, c));
       case 'rampa': return ['#est', 'Rampa'];
@@ -5062,76 +5030,111 @@
     Object.keys(m).forEach(function (k) { if (estadoEj(a, k).dom || (ejPorId(k).est && k !== 'jaula')) delete m[k]; });
     return m;
   }
-  function mirarPunto() {
-    var ab = claseAbierta();
-    if (!ab) { punto = previo = puntoClase = null; return; }
-    if (puntoClase !== ab.id) { punto = previo = null; puntoClase = ab.id; }
-    if (!fix || Date.now() - fix.t > 30000 || fix.acc > 50) return;
-    var ahora = { la: fix.lat, lo: fix.lng, t: fix.t }, ant = previo && ahora.t - previo.t <= SALTO_MAX_MS ? previo : ahora;
-    previo = ahora;
-    var a = alumnoPorId(ab.alumnoId), vale = permitidos(a, ab), mejor = null, dm = RADIO_PASO;
-    ST.pois.forEach(function (q) {
-      if (q.lat == null || (punto && punto.poi === q.id)) return;
-      var e = ejDeTipo(q.tipo); if (!e || !vale[e.id]) return;
-      var d = distSeg(q.lat, q.lng, ant.la, ant.lo, ahora.la, ahora.lo);
-      if (d <= dm) { dm = d; mejor = { poi: q.id, ej: e.id, nombre: q.nombre }; }
-    });
-    if (!mejor) return;
-    punto = mejor;
-    var v = ab.vistos || (ab.vistos = []); if (v.indexOf(mejor.ej) < 0) { v.push(mejor.ej); sync('clases'); }
-    vibrar(); pintarPunto();
-  }
-  function botonesVal(a, c, e) {
-    if (e.est) return '<div class="ejb"><button type="button" data-a="ejCrono" data-x="' + e.id + '">Cronómetro</button></div>';
-    var m = (c.val || {})[e.id], x = c.id + '|' + e.id;
-    var h = '<div class="ejb">' + [['b', 'BIEN', 'bien'], ['m', 'MAL', 'mal'], ['s', 'SIN VALIDAR', '']].map(function (b) {
-      return '<button type="button" class="' + (m === b[0] || !m ? b[2] : '') + (m === b[0] ? ' puesto' : '') + '" data-a="val" data-x="' + x + '|' + b[0] + '">' + (m === b[0] ? '✓ ' : '') + b[1] + '</button>';
-    }).join('') + '</div>';
-    if (m === 'b') { var s = estadoEj(a, e.id); h += '<div class="ejb"><button type="button" data-a="valDom" data-x="' + x + '|0"' + (s.dom ? '' : ' class="ens"') + '>Repetir</button><button type="button" data-a="valDom" data-x="' + x + '|1"' + (s.dom ? ' class="bien puesto"' : '') + '>Dominado</button></div>'; }
-    return h;
-  }
-  function fichaEj(a, c, e, sitio) {
-    return '<div class="li ejf">' + iconoEj(e, 40) + '<div class="ejt"><b>' + esc(ejN(e, a)) + '</b><div class="sub">' + (sitio ? esc(sitio) + ' · ' : '') + textoEj(a, e) + '</div></div></div>' + botonesVal(a, c, e);
-  }
+  var ultimaPasada = Promise.resolve();
+  function mirarPunto() {}   // v17: al pasar ya no sale nada; las pasadas se anotan al terminar la clase
   function pintarPunto() {
     var caja = $('subEj'), ab = claseAbierta();
-    if (!caja || !ab) return;
-    var a = alumnoPorId(ab.alumnoId);
-    caja.innerHTML = (punto ? fichaEj(a, ab, ejPorId(punto.ej), punto.nombre) : '') + '<button class="b azul" type="button" data-a="ejercicios" data-x="' + a.id + '">Ejercicios</button>';
+    if (caja && ab) caja.innerHTML = '<button class="b azul" type="button" data-a="ejercicios" data-x="' + ab.alumnoId + '">Ejercicios</button>';
   }
-  ACC.val = function (x) {
-    var p = x.split('|'), c = clasePorId(p[0]); if (!c) return;
-    var a = alumnoPorId(c.alumnoId), v = c.val || (c.val = {}), antes = v[p[1]];
-    if (antes === p[2]) return;
-    v[p[1]] = p[2];
-    if (p[2] !== 's') {
-      var s = punto && punto.ej === p[1] ? poiPorId(punto.poi) : null, sd = s ? subDeSitio(s.lat, s.lng) : null;
-      apuntarEj(a, p[1], p[2] === 'b', sd ? sd.id : null);
+  /* ---- v17: evaluación al final de la clase ---- */
+  var CRITICOS = { stopD: 3, glorieta: 3, giroI: 3, distancias: 3, semaforo: 2 };
+  function ultimaNota(a, id) { var l = historia(a, id).l; return l.length ? l[l.length - 1] : null; }
+  function muyFallado(id) {   // entre todos los alumnos: mal más de la mitad, con 5 o más veces
+    var n = 0, m = 0;
+    ST.alumnos.forEach(function (a) { if (a.prueba) return; (((a.ej || {})[id] || {}).l || []).forEach(function (e) { n++; if (!e.b) m++; }); });
+    return n >= 5 && m > n / 2;
+  }
+  function pesoEj(a, id, fase) {
+    var u = ultimaNota(a, id), como = u ? (u.b ? 1 : 5) : 3;
+    if (fase === 3) { if (como === 5) como = 10; else if (muyFallado(id)) como += 2; }
+    return como * (CRITICOS[id] || 1);
+  }
+  function sortear(a, ids, fase, n) {
+    var l = ids.map(function (k) { return [k, pesoEj(a, k, fase)]; }), out = [];
+    while (l.length && out.length < n) {
+      var t = l.reduce(function (s, x) { return s + x[1]; }, 0), r = Math.random() * t, i = 0;
+      while (i < l.length - 1 && r >= l[i][1]) { r -= l[i][1]; i++; }
+      out.push(l.splice(i, 1)[0][0]);
     }
-    sync('clases');
-    if (actual === pantMarcar) pantMarcar(); else pintarPunto();
-  };
-  ACC.valDom = function (x) {
-    var p = x.split('|'), c = clasePorId(p[0]); if (!c) return;
-    var a = alumnoPorId(c.alumnoId), o = (a.ej || (a.ej = {}))[p[1]] || (a.ej[p[1]] = { l: [] });
-    if (p[2] === '1') { o.dom = Date.now(); recuperar(a, p[1]); } else { delete o.dom; if (o.man === 'd') o.man = 'e'; }
-    sync('alumnos');
-    if (actual === pantMarcar) pantMarcar(); else pintarPunto();
-  };
+    return out;
+  }
+  function registrarPasadas(c) {
+    if (!c || c.tipo === 'examen') return Promise.resolve();
+    return puntosDeClase(c.id).then(function (pts) {
+      var a = alumnoPorId(c.alumnoId); if (!a) return;
+      var vistos = {};
+      ST.pois.forEach(function (q) {
+        var e = ejDeTipo(q.tipo);
+        if (!e || e.est || vistos[e.id] || q.lat == null || !pasadoEn(q, pts)) return;
+        vistos[e.id] = q;
+      });
+      var ids = Object.keys(vistos), todos = a.ej || (a.ej = {});
+      ids.forEach(function (k) {
+        var o = todos[k] || (todos[k] = { l: [] }), q = vistos[k], sd = subDeSitio(q.lat, q.lng);
+        var p = (o.p || (o.p = [])).filter(function (x) { return x.clase !== c.id; });
+        p.push({ ts: c.ini || Date.now(), clase: c.id, poi: q.id, z: sd ? sd.id : null });
+        o.p = p.sort(function (x, y) { return x.ts - y.ts; });
+      });
+      c.vistos = ids;
+      if (c.fase >= 2) c.sorteo = sortear(a, ids.filter(function (k) { return !estadoEj(a, k).dom; }), c.fase, 4);
+      sync('alumnos'); sync('clases');
+    })['catch'](errAlm);
+  }
+  // los 3 que peor lleva, para avisar al empezar en fase examen
+  function peores3(a) {
+    return EJ.filter(function (e) { return !e.est; }).map(function (e) {
+      var l = historia(a, e.id).l, m = l.filter(function (x) { return !x.b; }).length, u = l[l.length - 1];
+      return { e: e, m: m, pc: l.length ? m / l.length : 0, ult: u && !u.b ? 1 : 0 };
+    }).filter(function (x) { return x.m && !estadoEj(a, x.e.id).dom; }).sort(function (x, y) { return y.ult - x.ult || y.pc - x.pc || y.m - x.m; }).slice(0, 3);
+  }
+  function avisoPeores(a) {
+    if (faseNum(a) !== 3) return '';
+    var l = peores3(a);
+    return l.length ? '<div class="aviso-b"><b>Lo que peor lleva</b><br>' + l.map(function (x) { return esc(ejN(x.e, a)); }).join('<br>') + '</div>' : '';
+  }
+  function notaClase(a, c, id, v, motivo) {   // v: 'b' o 'm'; se puede cambiar de opinión
+    var todos = a.ej || (a.ej = {}), o = todos[id] || (todos[id] = { l: [] });
+    o.l = (o.l || []).filter(function (e) { return !(e.fin && e.clase === c.id); });
+    if (id === 'glorieta') a.vias = (a.vias || []).filter(function (x) { return !(x.fin && x.clase === c.id); });
+    var pas = (o.p || []).filter(function (x) { return x.clase === c.id; })[0], z = pas ? pas.z : null, q = pas ? poiPorId(pas.poi) : null;
+    o.l.push({ ts: Date.now(), b: v === 'b', fase: c.fase || faseNum(a), clase: c.id, z: z, fin: true });
+    if (v === 'b') recuperar(a, id); else { delete o.dom; if (o.man === 'd') o.man = 'e'; nublar(a, id, z); }
+    if (id === 'glorieta') (a.vias || (a.vias = [])).push({ id: nuevoId('g'), ts: Date.now(), tipo: 'glorieta', f: v === 'b' ? 'bien' : motivo, clase: c.id, fase: c.fase, lat: q ? q.lat : null, lng: q ? q.lng : null, fin: true });
+    (c.val || (c.val = {}))[id] = v;
+    sync('alumnos'); sync('clases'); vibrar();
+  }
   // lo que quedó sin marcar en una clase
   function pendientesDe(a, c) {
-    if (!c || !c.plan) return [];
-    var l = ejDeClase(a, c).concat(c.vistos || []), v = c.val || {}, ya = {};
-    return l.filter(function (k) { if (ya[k]) return false; ya[k] = true; var e = ejPorId(k); return e && !v[k] && !e.est && !estadoEj(a, k).dom; });   // los estacionamientos van con cronómetro
+    if (!a || !c || !c.sorteo) return [];
+    return c.sorteo.filter(function (k) { return ejPorId(k) && !(c.val || {})[k]; });
   }
-  var marcarId = null, marcarLista = [];
+  var marcarId = null, pideMotivo = false;
   function pantMarcar() {
     var c = clasePorId(marcarId); if (!c) { raiz(null); return; }
-    var a = alumnoPorId(c.alumnoId), quedan = pendientesDe(a, c);
-    O().innerHTML = '<div class="pant">' + atras() + '<h2>Sin marcar</h2><div class="gt">' + esc(nombreAl(a)) + '</div><div class="sub">Clase del ' + fechaCorta(c.fecha) + '. ' + (quedan.length ? 'Quedan ' + quedan.length + '.' : 'Todo marcado.') + '</div>' +
-      marcarLista.map(function (k) { return fichaEj(a, c, ejPorId(k)); }).join('') + '<button class="b ok" type="button" data-a="volver">Listo</button></div>';
+    var a = alumnoPorId(c.alumnoId), v = c.val || {};
+    O().innerHTML = '<div class="pant"><h2>Fin de clase</h2><div class="gt">' + esc(nombreAl(a)) + '</div><div class="sub">Clase del ' + fechaCorta(c.fecha) + '</div>' +
+      c.sorteo.map(function (k) {
+        var e = ejPorId(k), x = c.id + '|' + k;
+        return '<div class="li ejf">' + iconoEj(e, 40) + '<div class="ejt"><b>' + esc(ejN(e, a)) + '</b></div></div><div class="ejb">' +
+          [['b', 'BIEN', 'bien'], ['m', 'MAL', 'mal']].map(function (b) { var on = v[k] === b[0] || (k === 'glorieta' && pideMotivo && b[0] === 'm'); return '<button type="button" class="' + (on || !v[k] ? b[2] : '') + (on ? ' puesto' : '') + '" data-a="val" data-x="' + x + '|' + b[0] + '">' + (on ? '✓ ' : '') + b[1] + '</button>'; }).join('') + '</div>' +
+          (k === 'glorieta' && pideMotivo ? '<div class="sub">¿Qué ha fallado?</div>' + VIA_F.map(function (f) { return '<button class="b rojo centro" type="button" data-a="valMot" data-x="' + x + '|' + f[0] + '">' + f[1] + '</button>'; }).join('') : '');
+      }).join('') +
+      '<button class="b ok" type="button" data-a="finListo" style="margin-top:18px">Listo</button>' +
+      (pendientesDe(a, c).length ? '<button class="b chico centro" type="button" data-a="finListo">Dejar para luego</button>' : '') + '</div>';
   }
-  function abrirMarcar(c) { marcarId = c.id; marcarLista = pendientesDe(alumnoPorId(c.alumnoId), c); abrir(pantMarcar); }
+  ACC.finListo = function () { volver(); copiaSoloMovil(); };
+  ACC.val = function (x) {
+    var p = x.split('|'), c = clasePorId(p[0]); if (!c) return;
+    var y = window.scrollY;
+    if (p[1] === 'glorieta' && p[2] === 'm') pideMotivo = true;
+    else { if (p[1] === 'glorieta') pideMotivo = false; notaClase(alumnoPorId(c.alumnoId), c, p[1], p[2]); }
+    pantMarcar(); window.scrollTo(0, y);
+  };
+  ACC.valMot = function (x) {
+    var p = x.split('|'), c = clasePorId(p[0]); if (!c) return;
+    var y = window.scrollY; pideMotivo = false; notaClase(alumnoPorId(c.alumnoId), c, p[1], 'm', p[2]); pantMarcar(); window.scrollTo(0, y);
+  };
+  function abrirMarcar(c) { marcarId = c.id; pideMotivo = false; abrir(pantMarcar); }
   ACC.marcar = function (id) { var c = clasePorId(id); if (c) abrirMarcar(c); };
 
   /* ---- alumnos a medias: clases ya hechas ---- */
@@ -6212,7 +6215,7 @@
   ACC.cocheIni = function () { metaSet('cocheIni', { f: $('ciF').value, km: parseKm($('ciK').value) }); tocar(); toast('Guardado.'); pantMant(); };
   var META_V15 = ['hist', 'prop', 'bolsa', 'taller', 'mant', 'cocheIni', 'unaVez'];
 
-  window.__auto = { cargarExcel: cargarExcel, personas: personas, calcularPasadas: calcularPasadas, meter: meter, prop: prop, plazo: plazo, datosBolsa: datosBolsa, alumnos: function () { return ST.alumnos; }, clases: function () { return ST.clases; }, meta: function () { return META; }, FALTAS: FALTAS, opciones: opciones, elegirClase: elegirClase, ofertaRec: ofertaRec, ejerciciosDeFicha: ejerciciosDeFicha, nombresClase: nombresClase, pendientesDe: pendientesDe, pdfFicha: pdfFicha, datosPrevision: datosPrevision, enviarPrevision: enviarPrevision, deshacerPrevision: deshacerPrevision, registrarExamen: registrarExamen, get punto() { return punto; }, calcularInforme: calcularInforme, enviarInforme: enviarInforme, deshacerInforme: deshacerInforme, deudaDe: deudaDe, aplicarDeuda: aplicarDeuda, factDe: factDe, horasDe: horasDe, abrirClase: abrirClase, pdfHoras: pdfHoras, clasesDeFicha: clasesDeFicha, calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, leerMapaTxt: leerMapaTxt, hayAviso: hayAviso, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
+  window.__auto = { cargarExcel: cargarExcel, personas: personas, calcularPasadas: calcularPasadas, meter: meter, prop: prop, plazo: plazo, datosBolsa: datosBolsa, pesoEj: pesoEj, sortear: sortear, peores3: peores3, nueva: function () { return ultimaPasada; }, alumnos: function () { return ST.alumnos; }, clases: function () { return ST.clases; }, meta: function () { return META; }, FALTAS: FALTAS, opciones: opciones, elegirClase: elegirClase, ofertaRec: ofertaRec, ejerciciosDeFicha: ejerciciosDeFicha, nombresClase: nombresClase, pendientesDe: pendientesDe, pdfFicha: pdfFicha, datosPrevision: datosPrevision, enviarPrevision: enviarPrevision, deshacerPrevision: deshacerPrevision, registrarExamen: registrarExamen, get punto() { return punto; }, calcularInforme: calcularInforme, enviarInforme: enviarInforme, deshacerInforme: deshacerInforme, deudaDe: deudaDe, aplicarDeuda: aplicarDeuda, factDe: factDe, horasDe: horasDe, abrirClase: abrirClase, pdfHoras: pdfHoras, clasesDeFicha: clasesDeFicha, calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, leerMapaTxt: leerMapaTxt, hayAviso: hayAviso, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
     puntosTodos: puntosTodos, alLeer: alLeer, abrirDB: abrirDB, poiPasado: poiPasado, poiCerca: poiCerca, porcZona: porcZona, unirVerts: unirVerts, waLink: waLink, kmLista: kmLista, parseKm: parseKm, importarZonasTxt: importarZonasTxt, get mp2() { return mp2; }, get va() { return va; }, pantZonas: pantZonas, pantVistaAlumno: pantVistaAlumno, pantVistaClase: pantVistaClase, mv: mv, zs: zs, raiz: raiz, cargarListaAlumnos: cargarListaAlumnos };
   if (!window.indexedDB) {
     $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v16.</div>');
