@@ -976,3 +976,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 10:00:** Tony: «Sí, apúntalo para la v18. Y voy a salir a hacer un paseo probando hoy con uno de los de prueba. El prueba C perdimos todos sus datos. Había ido a deba para probar limpiar nubes y todo. Hoy haré pruebas andando de paseo».
 
 **01/01/2027, 11:24:** Tony encarga las pantallas de la v18 (literal en `diseno/encargo-v18.md`): «NO CONSTRUYAS TODAVÍA; primero dime cuánto trabajo es».
+
+**01/01/2027, 11:54:** Tony, con captura de «Línea» en la v17 (alumno de prueba): «El boton de los errores habíamos comentado que no apareciera en esta pantalla sino que al dar mal se abre una pantalla para indicar el motivo». Consta en `diseno/preguntas-v16.md` (31/12); el 1/01 a las 01:26 dijo que los estacionamientos siguen como están, y así se construyó. Para la v18.
