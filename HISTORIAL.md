@@ -1006,3 +1006,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **02/01/2027, 00:26:** Tony manda el logo con su nombre: «Pon el logo en el icono del móvil y en «Hoy», pero no landaigo sino esta de tony». Preparado en la rama, sin fabricar (juntar cambios en la v19). Icono con fondo azul, propuesto por Claude.
 
 **02/01/2027, 00:50:** Tony: «El icono en azul, y seguimos con la v19». No se fabrica todavía.
+
+**02/01/2027, 00:51:** Tony enseña otro logo (tortuga con palmera, sol y olas, sin letras; fondos blanco, marino y azul): «Valora estas». Claude lo valora; nada decidido ni cambiado.
