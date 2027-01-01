@@ -1002,3 +1002,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 23:33:** Tony: «Sí, la v18 ya está instalada». Sin confirmar: datos intactos ni copia previa.
 
 **02/01/2027, 00:19:** Tony enseña 3 imágenes del logo (tortuga): 1, iconos azul y negro; 2, sobre camiseta blanca y azul marino; 3, plana a 3 colores. Pregunta: «Que dos imagenes resultan mejor para dia y noche y sustituir al logo?». Claude recomienda (sin aprobar): dentro de la app, la 2 (día la de fondo blanco, noche la de fondo marino); icono del móvil, la azul de la 1.
+
+**02/01/2027, 00:26:** Tony manda el logo con su nombre: «Pon el logo en el icono del móvil y en «Hoy», pero no landaigo sino esta de tony». Preparado en la rama, sin fabricar (juntar cambios en la v19). Icono con fondo azul, propuesto por Claude.
