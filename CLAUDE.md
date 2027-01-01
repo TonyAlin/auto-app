@@ -21,12 +21,11 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `www/mapa/index.html`: la página de zonas metida en la app. Es el mismo archivo que el de `gh-pages`: al cambiar uno, copiar al otro.
 - `.github/workflows/fabricar.yml`: fabrica y publica el archivo de instalación.
 - `LEEME.txt`: guía de instalación.
-- **Web de preguntas de examen** (30/12): https://tonyalin.github.io/auto-app/preguntas.html (`preguntas.html`, en `gh-pages`). Solo para hacer el listado; no cambia la app. Lo escrito se queda en el navegador donde se escribe. Desde el 31/12: total, «Ver por grupos», puntos de cada pregunta y «Apuntar examen». Los exámenes apuntados también están solo en ese navegador. Tony ya tiene la lista (31/12) y la analiza en AUT0011-A; pendiente de que la traiga.
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0011-CODE abierta el 30/12/2026; lo que se piense o valore, en AUT0011-A)
 - **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. **Instalada en el móvil** (se ve en sus capturas del 30/12); datos intactos, sin confirmar. Ver «v15, construida».
-- **v17 (1/01/2027, «Vamos a por la v17»):** el resto del encargo. Construida en la rama; pruebas finales en curso, sin fabricar; ver «v17, construida». «Toca y habla», v18.
+- **v17 (1/01/2027, «Vamos a por la v17»):** el resto del encargo. Fabricada v17-17, sin instalar; ver «v17, construida». «Toca y habla», v18.
 - **v16-16 instalada el 1/01:** copia en Documentos/AUTO funcionando; «conservar datos: no» (Android no lo concede).
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico. **DNI y copia cifrada:** a la v16 (30/12).
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
@@ -89,7 +88,8 @@ Encargo y 18 respuestas en `diseno/encargo-v15.md` (las respuestas mandan).
 - **Alumnos de prueba:** no suman a km del coche, horas, informes ni pasadas; tampoco los trayectos ni los km de una jornada en la que solo hay clases de prueba.
 - Convocatorias, plazos y «No presentado sin justificar».
 
-## v17, construida (1/01/2027; pruebas finales en curso, sin fabricar)
+## v17, construida (1/01/2027; fabricada v17-17, probada solo en ordenador, sin instalar)
+https://github.com/TonyAlin/auto-app/releases/download/v17-17/AUTO-v17.apk (misma firma que la v16).
 - Ejercicios: 24. Nuevos «Rebasar obstáculos» y «Dirección prohibida»; «Posición correcta de carril en giro» sustituye a «Doble sentido». Cada pasada cuenta como enseñado o repetido.
 - Datos que faltan, uno por pantalla al empezar la clase. Fecha de nacimiento, DNI (impreso en la ficha DGT), población de recogida. Contraseña de copias obligatoria antes de guardar un DNI.
 - 7 alumnos Z en la lista y el buscador, con mapa «a las x horas». Ni ellos ni los de prueba cuentan como alumnos.
@@ -97,7 +97,7 @@ Encargo y 18 respuestas en `diseno/encargo-v15.md` (las respuestas mandan).
 - Km: al terminar la jornada sale la cifra de la app y la diferencia se reparte.
 - Coche: historial cargado, lo que toca, avisos (lunes a miércoles) y pinchazos. Reglas en `diseno/mantenimiento-v16.md`.
 - Copia al acabar cada clase; en el móvil, 3.
-- La web de preguntas se elimina al fabricar (pendiente).
+- La web de preguntas, eliminada de `gh-pages` el 1/01.
 
 ## Puesto por Claude en la v17, sin revisar por Tony
 - Sorteo de ejercicios: los «Dominado» no entran; en examen, uno fallado por la mayoría de alumnos suma 2.

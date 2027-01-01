@@ -944,3 +944,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 01:48:** Registro de arranques en el móvil (captura): «01/01/2027 01:40 · 100 alumnos · 19 clases · conservar datos: no». Android no ha aceptado. La protección real es la copia en Documentos, que sí funciona.
 
 **01/01/2027, 01:50:** Tony: «Es 1 de enero. Hoy no se duerme. Vamos a por la v17». Plan en `diseno/plan-v17.md`.
+
+**01/01/2027, 02:13:** v17-17 construida y fabricada (todo el encargo salvo «Toca y habla»); firma comprobada, igual que la v16. Web de preguntas eliminada. Probada en ordenador con la copia del 31/12 y un móvil simulado, incluida la actualización desde la v16. Sin probar en el móvil real.

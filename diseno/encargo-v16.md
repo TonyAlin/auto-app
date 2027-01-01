@@ -1,6 +1,6 @@
 # Encargo de la v16 (se va llenando en AUT0011-CODE)
 
-**«Adelante en 2 entregas» (1/01/2027). v16:** puntos 17, 18 y 20 (copia automática, proteger los datos y los 2 fallos). **v17:** todo lo demás («Toca y habla» pasa a la v18). **v16 instalada y v17 construida en la rama el 1/01, sin fabricar.** Idea general (Tony, 30/12/2026): «limpiando pantallas»; «un app mucho mas agil y práctica sin quitar datos». Se juntan las mejoras y se hacen todas a la vez.
+**«Adelante en 2 entregas» (1/01/2027). v16:** puntos 17, 18 y 20 (copia automática, proteger los datos y los 2 fallos). **v17:** todo lo demás («Toca y habla» pasa a la v18). **v16 instalada; v17-17 fabricada el 1/01, sin instalar.** Idea general (Tony, 30/12/2026): «limpiando pantallas»; «un app mucho mas agil y práctica sin quitar datos». Se juntan las mejoras y se hacen todas a la vez.
 
 ## De Tony (30/12/2026)
 **Cerrado el 1/01/2027** (lo anterior sobre motivos, grupos y «Toca y habla», en `HISTORIAL.md`).
