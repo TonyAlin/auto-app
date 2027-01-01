@@ -966,3 +966,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 09:34:** Tony: «El otro dia entró una actualizacion de Samsung que me obligó a apagar y encender el móvil». Fecha por confirmar.
 
 **01/01/2027, 09:35:** Captura de Tony: «Última actualización correcta, 29 de diciembre de 2026 a las 21:27», de seguridad (modelo SM-A366B). La app tenía datos después (30/12, 11:29 y 17:39): no explica la app vacía del 31/12.
+
+**01/01/2027, 09:45:** Tony: «Corrige en tus notas «Editar el mapa»: está hecho. Y la v17 ya está instalada». Sin confirmar que los datos sigan intactos.
