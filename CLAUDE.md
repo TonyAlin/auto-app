@@ -26,7 +26,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 ## Dónde estamos (AUT0012-CODE abierta el 1/01/2027; lo que se piense o valore, en AUT0012-A)
 - **Traspaso:** `diseno/traspaso-aut0012.md` (qué se hizo, qué falta, qué hace y qué no la app).
 - **Siguiente versión (v18), sin «adelante»:** AUT0012 empieza por **las copias y la clave**; después, **mejorar el ejercicio «Dominado»** (tiene que entrar en el sorteo); app más ágil e intuitiva; «Toca y habla».
-- **Visto en las copias de la v17, sin decidir:** 2 copias por clase en circulación y examen (las 3 del móvil cubren poco más de 1 clase); la enviada no lleva la hora en el nombre; al cambiar la contraseña, las copias anteriores siguen con la antigua.
+- **Visto en las copias de la v17, sin decidir (se tratan en el chat; Code espera):** 2 copias por clase en circulación y examen (las 3 del móvil cubren poco más de 1 clase); la enviada no lleva la hora en el nombre; al cambiar la contraseña, las copias anteriores siguen con la antigua.
 - Tony quiere probar antes del 4/01, sin obligación: lleva en paralelo su sistema antiguo, aunque sea todo 2027.
 - **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. **Instalada en el móvil** (se ve en sus capturas del 30/12); datos intactos, sin confirmar. Ver «v15, construida».
 - **v17 (1/01/2027, «Vamos a por la v17»):** el resto del encargo. Fabricada v17-17, sin instalar; ver «v17, construida». «Toca y habla», v18.

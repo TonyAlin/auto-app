@@ -952,3 +952,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 08:45:** Tony, al abrir AUT0012-A: «Redacta ti el de AUT0012-Code y anota ya que tenemos que mejorar lo del ejercicio dominado. Empezamos por las copias y la clave».
 
 **01/01/2027, 08:46:** Tony abre AUT0012-CODE. Orden: copias y clave («Explícame cómo funcionan hoy y escucha qué quiero cambiar antes de proponer»); «Dominado» («tiene que entrar en el sorteo»); después, app más ágil y «Toca y habla». Autoriza subir las notas a main y la página de zonas a gh-pages. Sin «adelante» para la app. Claude lee en el programa de la v17 (sin probar en móvil): en circulación y examen se guardan 2 copias por clase (al terminar y al marcar los ejercicios), así que las 3 del móvil cubren poco más de 1 clase; la copia enviada lleva la fecha pero no la hora en el nombre; cambiar la contraseña no cambia las copias anteriores, que siguen con la suya.
+
+**01/01/2027, 08:49:** Tony, tras la explicación de las copias y la clave: «Todas estas cuestiones las vamos a tratar en chat». Code no cambia nada de la app y espera lo que se decida allí.
