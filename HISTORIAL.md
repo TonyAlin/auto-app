@@ -978,3 +978,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 11:24:** Tony encarga las pantallas de la v18 (literal en `diseno/encargo-v18.md`): «NO CONSTRUYAS TODAVÍA; primero dime cuánto trabajo es».
 
 **01/01/2027, 11:54:** Tony, con captura de «Línea» en la v17 (alumno de prueba): «El boton de los errores habíamos comentado que no apareciera en esta pantalla sino que al dar mal se abre una pantalla para indicar el motivo». Consta en `diseno/preguntas-v16.md` (31/12); el 1/01 a las 01:26 dijo que los estacionamientos siguen como están, y así se construyó. Para la v18.
+
+**01/01/2027, 13:00:** Tony: «Con ayuda es mal tambien. Es que yo le he ido dando indicaciones y el alumno tiene que aparcar solo. Apunta el calendario para tenerlo ya en el app para consultas [...] De momento podemos hacer un desplegable dentro de agenda». Añade 13/10 Durango, 20/01 Azpeitia, 30/11 Azkoitia, 24/06 Eibar, 27/08 Bilbao, y los posibles traslados de la fiesta de las autoescuelas, para preguntarle cuando se acerque. En `diseno/calendario-2027.md`.
