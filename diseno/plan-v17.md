@@ -9,8 +9,8 @@ Fuera: «Toca y habla» (v18); sacar los datos del visor web (sin aprobar).
 - [x] 1. Copias: tras cada clase, guardar 3, cifrada cuando haya DNI.
 - [x] 2. Km: fin de jornada con la cifra de la app y reparto; inicio del coche.
 - [x] 3. Ejercicios: 2 nuevos, cambio de nombre, sorteo y pantalla final, aviso de examen, fuera botones.
-- [ ] 4. Preguntas: 53, sorteo, momentos, gestión.
-- [ ] 5. Alumnos: datos emergentes, fecha de nacimiento, género, DNI, ficha, 7 Z, totales sin prueba, fuera pantalla de un uso, Excel sin repetidos.
+- [x] 4. Preguntas: 53, sorteo, momentos, gestión.
+- [x] 5. Alumnos: datos emergentes, fecha de nacimiento, género, DNI, ficha, 7 Z, totales sin prueba, fuera pantalla de un uso, Excel sin repetidos.
 - [ ] 6. Mapas: alumno (ejercicios y estacionamientos), día por colores, mapa Z por horas, señales nuevas en www/mapa.
 - [ ] 7. Mantenimiento: historial, estadísticas, pendientes, avisos, pinchazos y horas de avería.
 - [ ] 8. Probar todo, borrar la web de preguntas, fabricar.

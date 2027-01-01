@@ -917,7 +917,7 @@
     var n = 0;
     ST.alumnos.forEach(function (a) {
       if (a.prueba || a.genero || (a.creado && claveDia(a.creado) > META.unaVez)) return;
-      a.genero = generoDe(a.nombre); if (a.genero) n++;
+      a.genero = generoViejo(a.nombre); if (a.genero) n++;
     });
     return (n ? sync('alumnos') : Promise.resolve()).then(function () { return metaSet('v16', { fecha: Date.now(), generos: n }); })['catch'](errAlm);
   }
@@ -1436,7 +1436,7 @@
   }
   // v9: con una clase abierta, en todas las pantallas hay un botón para volver a ella
   function pintarVolverClase() {
-    var fuera = [pantClaseViva, pantEstTipos, pantCrono, pantFin].indexOf(actual) < 0;
+    var fuera = [pantClaseViva, pantEstTipos, pantCrono, pantFin, pantSorteoPq, pantMarcar, pantDato, pantClave].indexOf(actual) < 0;
     document.body.classList.toggle('con-clase', !!claseAbierta() && fuera);
   }
   $('bVolverClase').addEventListener('click', function () { raiz(null); abrir(pantClaseViva); });
@@ -1494,24 +1494,26 @@
     var l = listaFiltrada(filtroAl, busca), h = '';
     l.slice(0, 150).forEach(function (a) { h += filaAlumno(a, 'ficha'); });
     if (l.length > 150) h += '<div class="sub">Se muestran 150 de ' + l.length + '. Usa el buscador.</div>';
+    if (filtroAl === 'patron') h = filasZ(busca);
+    else if (filtroAl === 'todos' || busca.trim()) h += filasZ(busca.trim() ? busca : '');
     $('listaAl').innerHTML = h || '<div class="sub">No hay nadie con este filtro.</div>';
-    pintarFiltro(l.length);
+    pintarFiltro(filtroAl === 'patron' ? 7 : (filtroAl === 'pruebas' ? l.length : l.filter(function (a) { return !a.prueba; }).length));
   }
   // v9: selector propio, con todas las opciones y sus números en una pantalla
   var FILTROS = [['activos', 'En curso'], ['no_empezado', 'No empezados'], ['fase1', 'Fase manejo'], ['fase2', 'Fase circulación'], ['fase3', 'Examen, todos'], ['fase3con', 'Examen con fecha'],
-    ['fase3sin', 'Examen sin fecha'], ['pendiente', 'Pend. de resultado'], ['pruebas', 'Solo de prueba'], ['apto', 'Aptos'], ['baja', 'Bajas'], ['todos', 'Todos']];
+    ['fase3sin', 'Examen sin fecha'], ['pendiente', 'Pend. de resultado'], ['pruebas', 'Solo de prueba'], ['apto', 'Aptos'], ['baja', 'Bajas'], ['todos', 'Todos'], ['patron', 'Patrón']];
   var filtroAbierto = false;
   function pintarFiltro(n) {
     var nom = ''; FILTROS.forEach(function (o) { if (o[0] === filtroAl) nom = o[1]; });
-    $('filtroAl').innerHTML = '<button class="b chico" type="button" data-a="filtroVer"><span class="fila-al"><span class="nom">' + nom + (busca.trim() ? ' · «' + esc(busca.trim()) + '»' : '') + ': <b>' + n + '</b> de ' + ST.alumnos.length + '</span><span>' + (filtroAbierto ? '▲' : '▼') + '</span></span></button>' +
-      (filtroAbierto ? '<div class="filtros">' + FILTROS.map(function (o) { return '<button type="button" class="' + (o[0] === filtroAl ? 'on' : '') + '" data-a="filtroPon" data-x="' + o[0] + '"><span>' + o[1] + '</span><b>' + listaFiltrada(o[0], '').length + '</b></button>'; }).join('') + '</div>' : '');
+    $('filtroAl').innerHTML = '<button class="b chico" type="button" data-a="filtroVer"><span class="fila-al"><span class="nom">' + nom + (busca.trim() ? ' · «' + esc(busca.trim()) + '»' : '') + ': <b>' + n + '</b> de ' + reales().length + '</span><span>' + (filtroAbierto ? '▲' : '▼') + '</span></span></button>' +
+      (filtroAbierto ? '<div class="filtros">' + FILTROS.map(function (o) { return '<button type="button" class="' + (o[0] === filtroAl ? 'on' : '') + '" data-a="filtroPon" data-x="' + o[0] + '"><span>' + o[1] + '</span><b>' + (o[0] === 'patron' ? 7 : listaFiltrada(o[0], '').filter(function (a) { return o[0] === 'pruebas' || !a.prueba; }).length) + '</b></button>'; }).join('') + '</div>' : '');
   }
   ACC.filtroVer = function () { filtroAbierto = !filtroAbierto; pintarListaAl(); };
   ACC.filtroPon = function (f) { filtroAl = f; filtroAbierto = false; pintarListaAl(); };
   function pantAlumnos() {
     var hayP = ST.alumnos.some(function (a) { return a.prueba; });
     var pend = ST.alumnos.filter(function (a) { return a.estado === 'pendiente'; }).sort(cmpAl);
-    O().innerHTML = '<div class="pant"><h2>Alumnos (' + ST.alumnos.length + ')</h2>' +
+    O().innerHTML = '<div class="pant"><h2>Alumnos (' + reales().length + ')</h2>' +
       (pend.length ? '<div class="aviso-b">Pendientes de resultado (' + pend.length + ')</div>' + pend.map(function (a) { return '<div class="li">' + esc(nombreAl(a)) + botonesResultado(a) + '</div>'; }).join('') : '') +
       '<input type="search" id="busca" placeholder="Buscar por nombre o apellidos" value="' + esc(busca) + '">' +
       '<div id="filtroAl"></div>' +
@@ -1568,7 +1570,7 @@
       fa.estado = nuevoEst;
     }
     if ($('fTipo')) {
-      fa.tipo = $('fTipo').value; fa.genero = $('fGen').value; fa.edad = parseInt($('fEdad').value, 10) || null;
+      fa.tipo = $('fTipo').value; fa.genero = $('fGen').value; fa.edad = parseInt($('fEdad').value, 10) || null; ponNac(fa, $('fNac').value); if ($('fDni')) fa.dni = $('fDni').value.trim().toUpperCase();
       var teo = parseInt($('fTeo').value, 10) || null, conv = $('fConv').value.trim() === '' ? null : parseInt($('fConv').value, 10);
       if (teo !== (fa.teorico || null) && conv === (fa.conv != null ? fa.conv : null)) ponTeorico(fa, teo); else { fa.teorico = teo; fa.conv = conv; }
     }
@@ -1589,6 +1591,7 @@
       '<label>Segundo apellido (si son hermanos, añade 1 o 2)</label><input type="text" id="fAp2" value="' + esc(dosApellidos(fa)[1]) + '">' +
       '<label>Estado</label><select id="fEstado">' + ORDEN_ESTADOS.map(function (e) { return '<option value="' + e + '"' + (e === fa.estado ? ' selected' : '') + '>' + ESTADOS[e] + '</option>'; }).join('') + '</select>' +
       '<label class="check"><input type="checkbox" id="fAuto"' + (fa.faseManual ? '' : ' checked') + '> Fase automática (13 h = circulación; fecha o examen hecho = examen)</label>' +
+      (META.clave ? '<label>DNI</label><input type="text" id="fDni" value="' + esc(fa.dni || '') + '">' : '<button class="b chico centro" type="button" data-a="clave">Para apuntar el DNI, pon antes la contraseña de las copias</button>') +
       '<label>Móvil (opcional)</label><input type="tel" id="fMovil" value="' + esc(fa.movil || '') + '" placeholder="Por ejemplo 612345678">' +
       (waLink(fa.movil) ? '<a class="b azul centro" href="' + waLink(fa.movil) + '">Abrir WhatsApp con ' + esc(fa.nombre) + '</a>' : '') +
       '<label>Próximo examen (fecha, en blanco si no hay)</label><input type="date" id="fFecha" value="' + (fa.fechaExamen || '') + '">' +
@@ -1597,10 +1600,12 @@
       '<details><summary>Dirección (para la ficha DGT)</summary>' +
       '<label>Dirección</label><input type="text" id="fDir" value="' + esc(fa.dir || '') + '">' +
       '<label>Código postal</label><input type="text" inputmode="numeric" id="fCp" value="' + esc(fa.cp || '') + '">' +
-      '<label>Población</label><input type="text" id="fPob" value="' + esc(fa.pob || '') + '"></details>' +
+      '</details>' +
+      '<label>Población donde se le recoge</label><input type="text" id="fPob" value="' + esc(fa.pob || '') + '">' +
       '<details><summary>Tipo, género, edad y convocatorias</summary><label>Tipo</label><select id="fTipo">' + [['', '—']].concat(TIPOS_AL).map(function (o) { return '<option value="' + o[0] + '"' + ((fa.tipo || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
       '<label>Género</label><select id="fGen">' + [['', '—']].concat(GENEROS).map(function (o) { return '<option value="' + o[0] + '"' + ((fa.genero || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
-      '<label>Edad</label><input type="text" inputmode="numeric" id="fEdad" value="' + (fa.edad || '') + '">' +
+      '<label>Fecha de nacimiento</label><input type="date" id="fNac" value="' + (fa.nac || '') + '">' +
+      '<label>Edad (al empezar las clases)</label><input type="text" inputmode="numeric" id="fEdad" value="' + (fa.edad || '') + '">' +
       '<label>Veces que ha hecho el teórico</label><input type="text" inputmode="numeric" id="fTeo" value="' + (fa.teorico || '') + '">' +
       '<label>Convocatorias que le quedan</label><input type="text" inputmode="numeric" id="fConv" value="' + (fa.conv != null ? fa.conv : '') + '">' +
       (nuevo ? '' : '<button class="b chico centro" type="button" data-a="pagaTasa">Ha pagado la tasa (vuelve a 2)</button>') + '</details>' +
@@ -1615,7 +1620,7 @@
         (fa.faseAnterior && (fa.estado === 'baja' || fa.estado === 'pendiente') ? '<br>Estaba en ' + ESTADOS[fa.faseAnterior] : '') + '</div>';
       h += fa.pronostico ? '<div class="li">Pronóstico: <b>' + hTxt(fa.pronostico) + '</b></div>'
         : '<label>Pronóstico: horas en total (una vez guardado no se cambia)</label><input type="text" inputmode="decimal" id="fPron"><button class="b chico centro" type="button" data-a="pronostico">Guardar el pronóstico</button>';
-      h += avisoPreg(fa) + '<button class="b azul" type="button" data-a="preg" data-x="' + fa.id + '">Preguntas de examen</button>';
+      h += '<button class="b azul" type="button" data-a="preg" data-x="' + fa.id + '">Preguntas de examen</button>';
       h += '<button class="b azul" type="button" data-a="ejercicios" data-x="' + fa.id + '">Ejercicios</button><button class="b" type="button" data-a="aMano" data-x="' + fa.id + '">Habilitar a mano</button>';
       if (fa.estado === 'pendiente') h += botonesResultado(fa);
       else if (fa.estado === 'fase3' && fa.fechaExamen && fa.fechaExamen <= claveDia(Date.now())) h += '<button class="b chico centro" type="button" data-a="resNoHecho" data-x="' + fa.id + '">No presentado justificado (o no se hizo): quitar la fecha</button><button class="b chico centro" type="button" data-a="resNoPres" data-x="' + fa.id + '">No presentado sin justificar</button>';
@@ -1935,6 +1940,7 @@
     var fl = flujo; flujo = null;
     nuevaMarca('inicio_clase', fl);
     raiz(null); abrir(pantClaseViva);
+    if (!pedirDatos(claseAbierta())) lanzarPreguntas(claseAbierta(), 2);
   };
   /* ---- fin de clase ---- */
   function pantFin() {
@@ -2016,7 +2022,7 @@
     var a = alumnoPorId(ab.alumnoId);
     O().innerHTML = '<div class="pant"><div class="gt" style="margin-top:4px">' + esc(nombreAl(a)) + '</div>' +
       '<div class="sub">' + ESTADOS[a.estado] + ' · ' + hTxt(horasDe(a)) + ' hechas' + examenesTxt(a) + '<br>Clase desde las ' + hmTxt(new Date(ab.ini)) + ' · prevista ' + durTxt(ab.prevMin) + ' (hasta las ' + hmTxt(new Date(ab.ini + ab.prevMin * 60000)) + ')' + (a.pronostico ? '<br>Pronóstico: <b>' + hTxt(a.pronostico) + '</b>' : '') + '</div>' +
-      noAptosTxt(a, false) + avisoPeores(a) + avisoPreg(a) +
+      noAptosTxt(a, false) + avisoPeores(a) +
       '<div id="gpsClase" class="li" style="font-size:17px;line-height:1.4;padding:10px 14px"></div>' +
       '<div id="planClase"></div>' +
       '<div id="subEj"></div>' +
@@ -2174,7 +2180,8 @@
     var primero = historia(a, cr.tipo).ens === cr.ini;
     if (!primero) { if (bien) recuperar(a, cr.tipo); else { var oe = (a.ej || {})[cr.tipo]; if (oe) { delete oe.dom; if (oe.man === 'd') oe.man = 'e'; } var sd = subDeSitio(cr.lat, cr.lng); nublar(a, cr.tipo, sd ? sd.id : null); } }
     sync('alumnos'); toast('Anotado · ' + nomEst(cr.tipo) + ': ' + (cr.s != null ? mmss(cr.s) + ' · ' : '') + (primero ? 'enseñanza' : (bien ? 'bien' : 'mal')) + (cr.f.length ? ' · ' + cr.f.map(nomFallo).join(', ') : ''));
-    cr = null; volver();
+    var conPq = cr.tipo === 'bateria' || cr.tipo === 'linea' || cr.tipo === 'diagonal', cPq = clasePorId(cr.clase);
+    cr = null; if (!(conPq && lanzarPreguntas(cPq, 3, true))) volver();
   };
 
   /* ---- v11: glorieta e intersección ---- */
@@ -2209,69 +2216,196 @@
     } });
   };
 
-  /* ---- v11: preguntas de examen ---- */
-  var PREGUNTAS = ['Ajuste cinturón', 'Bloqueo volante', 'Chaleco - V16', 'Claxon', 'Combustible', 'Cuadro A/C', 'Cuenta revoluciones', 'Distintivo ambiental', 'Documentación', 'ITV',
-    'Limpias', 'Luces', 'Motor – capó', 'Distancia frontal', 'P de freno de mano', 'Ruedas – presiones', 'SOS', 'Tapa combustible', 'Temperatura motor'];
+  /* ---- v17: preguntas de examen ---- */
+  // importancia: 5 habitual, 2 normal, 1 no cae. Suma 1 cada vez que cae en examen
+  var GRUPOS_PQ = ['Luces', 'Limpias', 'A/C', 'Motor', 'Cuadro', 'Documentación', 'Varios'];
+  var PQ_BASE = {
+    'Luces': 'Cruce o cortas*|Carretera*|Antiniebla trasero*|Ráfagas*|Posición-|Luz automática-|Ajuste altura luces',
+    'Limpias': 'Trasero*|Delantero|Automático-|Agua delantero-|Agua trasero-',
+    'A/C': 'A/C-|Luneta térmica trasera*|Emergencia*|Anti vaho|Recirculación aire|Cierre de puertas*|Bloqueo ventanas',
+    'Motor': 'Combustible|Capó|Ruedas - presiones|Tapa combustible|Vaso de expansión*|Agua refrigeración|Aceite*|Agua limpias|Batería|Fusibles-|Radiador|Líquido de frenos|Rueda repuesto|Banda de rodadura|Dimensiones ruedas',
+    'Cuadro': 'Claxon|Cuenta revoluciones|Distancia frontal|P de freno de mano*|SOS|Temperatura motor|Freno asistido-|Nivel gasolina*|Palanca cambios-|Km coche',
+    'Documentación': 'Distintivo ambiental*|Permiso de circulación-|ITV*|Seguro-|Ficha técnica-',
+    'Varios': 'Ajuste cinturón|Bloqueo volante|Chaleco*|V-16'
+  };
+  var PQ_CAIDAS = { 'Ráfagas': 1, 'Luneta térmica trasera': 1 };   // 23/12/2026
+  var pqBaseCache = null;
+  function preguntas() {
+    if (META.preguntas) return META.preguntas;
+    if (pqBaseCache) return pqBaseCache;
+    var l = [];
+    GRUPOS_PQ.forEach(function (g) {
+      PQ_BASE[g].split('|').forEach(function (t) {
+        var imp = /\*$/.test(t) ? 5 : (/-$/.test(t) ? 1 : 2), n = t.replace(/[*-]$/, '');
+        l.push({ id: n, g: g, t: n, imp: imp, caidas: PQ_CAIDAS[n] || 0 });
+      });
+    });
+    return (pqBaseCache = l);
+  }
+  function guardaPreguntas(l) { metaSet('preguntas', l); tocar(); }
+  function copiaPreguntas() { return preguntas().map(function (q) { return { id: q.id, g: q.g, t: q.t, imp: q.imp, caidas: q.caidas || 0 }; }); }
+  function preguntaPorId(id) { return preguntas().filter(function (q) { return q.id === id; })[0] || null; }
   var pqId = null;
-  function pdatos(a, k) { return (a.preg || {})[k] || { e: 0, r: 0, rx: null }; }
-  // el aviso sale 6 días hábiles (lunes a viernes) antes del examen
-  function hayAviso(a) {
-    if (!a.fechaExamen || ['apto', 'baja', 'pendiente'].indexOf(a.estado) >= 0) return false;
-    return habilesHasta(a.fechaExamen) <= 6;
+  function pdatos(a, k) { return (a.preg || {})[k] || { e: 0, b: 0, m: 0, u: '' }; }
+  function salida(d) { return !!(d.u || d.e); }
+  function muyFalladaPq(id) {
+    var b = 0, m = 0;
+    ST.alumnos.forEach(function (a) { if (a.prueba) return; var d = pdatos(a, id); b += d.b || 0; m += d.m || 0; });
+    return b + m >= 5 && m > (b + m) / 2;
   }
-  function faltanPreg(a) {
-    return { e: PREGUNTAS.filter(function (k) { return !pdatos(a, k).e; }).length, r: PREGUNTAS.filter(function (k) { return pdatos(a, k).rx !== a.fechaExamen; }).length };
+  function pesoPq(a, q) {
+    var d = pdatos(a, q.id), como = d.u === 'm' ? 5 : (d.u === 'b' ? 1 : (salida(d) ? 3 : 7));
+    return (como + (muyFalladaPq(q.id) ? 2 : 0)) * (q.imp + (q.caidas || 0));
   }
-  function avisoPreg(a) {
-    if (!hayAviso(a) || a.pregOmit === a.fechaExamen) return '';
-    var f = faltanPreg(a);
-    if (!f.r) return '<div class="ok-b">Preguntas de examen: todas repasadas.</div>';
-    return '<div class="aviso-b"><b>Examen el ' + fechaCorta(a.fechaExamen) + '</b><br>Preguntas: ' + (f.e ? plural(f.e, 'sin explicar', 'sin explicar') + ' y ' : '') + plural(f.r, 'sin repasar', 'sin repasar') + '.' +
-      '<button class="b chico centro" type="button" data-a="preg" data-x="' + a.id + '">Abrir las preguntas</button>' +
-      (a.histExamenes > 0 ? '<button class="b chico centro" type="button" data-a="pregOmitir" data-x="' + a.id + '">Quitar este aviso: no repaso</button>' : '') + '</div>';
+  function elegirPq(a, fuera, n) {
+    var l = preguntas().filter(function (q) { return fuera.indexOf(q.id) < 0; }).map(function (q) { return [q.id, pesoPq(a, q)]; }), out = [];
+    while (l.length && out.length < n) {
+      var t = l.reduce(function (s, x) { return s + x[1]; }, 0), r = Math.random() * t, i = 0;
+      while (i < l.length - 1 && r >= l[i][1]) { r -= l[i][1]; i++; }
+      out.push(l.splice(i, 1)[0][0]);
+    }
+    return out;
   }
-  ACC.pregOmitir = function (id) {
-    if (actual !== pantClaseViva) leerFicha();
-    var a = alumnoPorId(id); if (!a) return;
-    a.pregOmit = a.fechaExamen; sync('alumnos'); render();
+  // desde la 3.ª clase o la de pronóstico; en los exámenes, ninguna
+  function tocanPreguntas(a, c) {
+    if (!a || !c || c.tipo === 'examen' || ['apto', 'baja'].indexOf(a.estado) >= 0) return false;
+    if (a.histHoras > 0 || a.pronostico || c.plan === 'pronostico') return true;
+    return ST.clases.filter(function (x) { return x.alumnoId === a.id && x.tipo !== 'examen' && (x.estado === 'hecha' || x.id === c.id); }).length >= 3;
+  }
+  var pqCola = [], pqClase = null;
+  function lanzarPreguntas(c, n, enSitio) {
+    var a = c && alumnoPorId(c.alumnoId);
+    if (!tocanPreguntas(a, c)) return false;
+    var l = elegirPq(a, c.pq || [], n);
+    if (!l.length) return false;
+    c.pq = (c.pq || []).concat(l); sync('clases');
+    pqCola = l; pqClase = c.id;
+    if (enSitio) { actual = pantSorteoPq; render(); } else abrir(pantSorteoPq);
+    return true;
+  }
+  function pantSorteoPq() {
+    var c = clasePorId(pqClase), q = pqCola.length ? preguntaPorId(pqCola[0]) : null;
+    if (!c || !q) { raiz(null); if (claseAbierta()) abrir(pantClaseViva); return; }
+    var a = alumnoPorId(c.alumnoId), d = pdatos(a, q.id);
+    O().innerHTML = '<div class="pant"><div class="sub" style="text-align:center">Pregunta de examen · ' + esc(nombreAl(a)) + (pqCola.length > 1 ? ' · quedan ' + pqCola.length : '') + '</div>' +
+      '<div class="sub" style="text-align:center;margin-top:24px">' + esc(q.g) + '</div><h2 style="text-align:center;font-size:32px">' + esc(q.t) + '</h2>' +
+      (salida(d) ? '<div class="fila2"><button class="b ok bm" type="button" data-a="pqRes" data-x="b">BIEN</button><button class="b rojo bm" type="button" data-a="pqRes" data-x="m">MAL</button></div>'
+        : '<div class="sub" style="text-align:center">Es la primera vez: explícasela.</div><button class="b ok bm" type="button" data-a="pqRes" data-x="e">Explicada</button>') +
+      '<button class="b chico centro" type="button" data-a="pqRes" data-x="" style="margin-top:26px">Ahora no</button></div>';
+  }
+  function apuntarPq(a, id, r, clase) {
+    var todas = a.preg || (a.preg = {}), d = todas[id] || (todas[id] = { e: 0, b: 0, m: 0, u: '' });
+    (a.pregLog || (a.pregLog = [])).push({ k: id, t: r, ts: Date.now(), clase: clase || null, antes: d.u || '' });
+    if (r === 'e') { d.e = (d.e || 0) + 1; if (!d.u) d.u = 'e'; } else { d[r] = (d[r] || 0) + 1; d.u = r; if (!d.e) d.e = 1; }
+    sync('alumnos'); vibrar();
+  }
+  ACC.pqRes = function (r) {
+    var c = clasePorId(pqClase), id = pqCola.shift();
+    if (r && c && id) apuntarPq(alumnoPorId(c.alumnoId), id, r, c.id);
+    if (pqCola.length) pantSorteoPq(); else volver();
   };
   ACC.preg = function (id) {
     if (actual !== pantClaseViva) guardarFichaSilencioso();
     pqId = id; abrir(pantPreg);
   };
+  function textoPq(d) {
+    if (!salida(d)) return 'sin salir';
+    var v = (d.b || 0) + (d.m || 0);
+    return v ? v + (v > 1 ? ' veces: ' : ' vez: ') + (d.b || 0) + ' bien · ' + (d.m || 0) + ' mal' : 'explicada';
+  }
   function pantPreg() {
     var a = alumnoPorId(pqId);
     if (!a) { raiz(pantAlumnos); return; }
-    // repaso: desde el aviso (o si ya se ha examinado) y solo en las ya explicadas
-    var puede = hayAviso(a) || a.histExamenes > 0, f = faltanPreg(a);
-    O().innerHTML = '<div class="pant">' + atras() + '<h2>Preguntas de examen</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' +
-      '<div class="sub">Sin explicar: ' + f.e + (hayAviso(a) ? ' · sin repasar: ' + f.r : '') + (puede ? '' : '<br>El repaso se activa con el aviso, 6 días hábiles antes del examen.') + '</div>' +
+    var ab = claseAbierta(), l = preguntas(), sin = l.filter(function (q) { return !salida(pdatos(a, q.id)); }).length;
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Preguntas de examen</h2><div class="gt">' + esc(nombreAl(a)) + '</div><div class="sub">Sin explicar: ' + sin + ' de ' + l.length + '</div>' +
       '<button class="b chico centro" type="button" data-a="pregDeshacer"' + ((a.pregLog || []).length ? '' : ' disabled') + '>Deshacer el último toque</button>' +
-      PREGUNTAS.map(function (k, i) {
-        var d = pdatos(a, k);
-        return '<div class="li preg"><span>' + esc(k) + '</span>' +
-          '<button type="button" data-a="pregE" data-x="' + i + '" class="' + (d.e ? 'hecho' : '') + '">Explicada<b>' + (d.e ? '✓ ' + d.e : '—') + '</b></button>' +
-          '<button type="button" data-a="pregR" data-x="' + i + '" class="' + (d.r && (!hayAviso(a) || d.rx === a.fechaExamen) ? 'hecho' : '') + '"' + (puede && d.e ? '' : ' disabled') + '>Repaso<b>' + (d.r ? '✓ ' + d.r : '—') + '</b></button></div>';
+      GRUPOS_PQ.map(function (g) {
+        var qs = l.filter(function (q) { return q.g === g; });
+        if (!qs.length) return '';
+        return '<details class="grupo"' + (ab && ab.alumnoId === a.id ? '' : '') + '><summary>' + esc(g) + ' (' + qs.filter(function (q) { return salida(pdatos(a, q.id)); }).length + ' de ' + qs.length + ')</summary>' + qs.map(function (q) {
+          var d = pdatos(a, q.id), x = esc(q.id);
+          return '<div class="li"><b>' + esc(q.t) + '</b><div class="sub">' + textoPq(d) + '</div><div class="ejb">' +
+            (salida(d) ? '<button type="button" class="bien" data-a="pqMano" data-x="' + x + '|b">BIEN</button><button type="button" class="mal" data-a="pqMano" data-x="' + x + '|m">MAL</button>'
+              : '<button type="button" class="ens" data-a="pqMano" data-x="' + x + '|e">Explicada</button>') + '</div></div>';
+        }).join('') + '</details>';
       }).join('') +
       '<button class="b' + (a.pregFoto ? ' ok' : ' centro') + '" type="button" data-a="pregFoto">' + (a.pregFoto ? 'Foto: hecha ✓' : 'Foto: sin hacer') + '</button></div>';
   }
-  function marcaPreg(i, t) {
-    var a = alumnoPorId(pqId), k = PREGUNTAS[+i]; if (!a || !k) return;
-    var d = (a.preg || (a.preg = {}))[k] || (a.preg[k] = { e: 0, r: 0, rx: null }), ab = claseAbierta();
-    (a.pregLog || (a.pregLog = [])).push({ k: k, t: t, ts: Date.now(), clase: ab && ab.alumnoId === a.id ? ab.id : null, rx: d.rx });
-    d[t]++;
-    if (t === 'r') d.rx = a.fechaExamen || '';
-    sync('alumnos'); vibrar(); pantPreg();
+  function repintaPq() {
+    var y = window.scrollY, ab = [].map.call(O().querySelectorAll('details'), function (d) { return d.open; });
+    pantPreg(); [].forEach.call(O().querySelectorAll('details'), function (d, i) { d.open = ab[i]; }); window.scrollTo(0, y);
   }
-  ACC.pregE = function (i) { marcaPreg(i, 'e'); };
-  ACC.pregR = function (i) { marcaPreg(i, 'r'); };
+  ACC.pqMano = function (x) {
+    var a = alumnoPorId(pqId), p = x.split('|'), c = claseAbierta(); if (!a) return;
+    apuntarPq(a, p[0], p[1], c && c.alumnoId === a.id ? c.id : null); repintaPq();
+  };
   ACC.pregDeshacer = function () {
     var a = alumnoPorId(pqId), u = a && (a.pregLog || []).pop();
     if (!u) return;
-    var d = a.preg[u.k]; d[u.t] = Math.max(0, d[u.t] - 1); if (u.t === 'r') d.rx = u.rx;
-    sync('alumnos'); toast('Deshecho: ' + u.k + ' · ' + (u.t === 'e' ? 'explicada' : 'repaso')); pantPreg();
+    var d = (a.preg || {})[u.k];
+    if (d && u.antes !== undefined) { d[u.t] = Math.max(0, (d[u.t] || 0) - 1); d.u = u.antes; if (!u.antes) delete a.preg[u.k]; }
+    sync('alumnos'); toast('Deshecho.'); repintaPq();
   };
-  ACC.pregFoto = function () { var a = alumnoPorId(pqId); if (!a) return; a.pregFoto = !a.pregFoto; sync('alumnos'); pantPreg(); };
+  ACC.pregFoto = function () { var a = alumnoPorId(pqId); if (!a) return; a.pregFoto = !a.pregFoto; sync('alumnos'); repintaPq(); };
+
+  /* ---- gestión del listado (Informes) ---- */
+  var IMPS = [[5, 'Habitual'], [2, 'Normal'], [1, 'No cae']], pqEd = null, pqModo = '';
+  function pantListaPq() {
+    var l = preguntas();
+    var h = '<div class="pant">' + atras() + '<h2>Preguntas de examen (' + l.length + ')</h2>' +
+      '<button class="b ' + (pqModo === 'examen' ? 'ok' : 'azul') + '" type="button" data-a="pqModoExamen">' + (pqModo === 'examen' ? 'He terminado de apuntar' : 'Apuntar las que han caído en examen') + '</button>' +
+      (pqModo === 'examen' ? '<div class="sub">Toca «Ha caído» una vez por cada alumno al que le haya salido.</div>' : '<button class="b" type="button" data-a="pqNueva">+ Pregunta nueva</button>');
+    GRUPOS_PQ.forEach(function (g) {
+      h += '<details class="grupo"><summary>' + esc(g) + ' (' + l.filter(function (q) { return q.g === g; }).length + ')</summary>' + l.filter(function (q) { return q.g === g; }).map(function (q) {
+        var x = esc(q.id), cab = '<b>' + esc(q.t) + '</b><div class="sub">' + IMPS.filter(function (i) { return i[0] === q.imp; })[0][1] + (q.caidas ? ' · ha caído ' + q.caidas + (q.caidas > 1 ? ' veces' : ' vez') : '') + '</div>';
+        if (pqModo === 'examen') return '<div class="li">' + cab + '<div class="ejb"><button type="button" class="bien" data-a="pqCae" data-x="' + x + '|1">Ha caído</button>' + (q.caidas ? '<button type="button" data-a="pqCae" data-x="' + x + '|-1">Quitar una</button>' : '') + '</div></div>';
+        return '<button class="b chico" type="button" data-a="pqEditar" data-x="' + x + '" style="text-align:left">' + cab + '</button>';
+      }).join('') + '</details>';
+    });
+    O().innerHTML = h + '</div>';
+  }
+  function repintaLista() {
+    var y = window.scrollY, ab = [].map.call(O().querySelectorAll('details'), function (d) { return d.open; });
+    pantListaPq(); [].forEach.call(O().querySelectorAll('details'), function (d, i) { d.open = ab[i]; }); window.scrollTo(0, y);
+  }
+  ACC.listaPq = function () { pqModo = ''; abrir(pantListaPq); };
+  ACC.pqModoExamen = function () { pqModo = pqModo ? '' : 'examen'; repintaLista(); };
+  ACC.pqCae = function (x) {
+    var p = x.split('|'), l = copiaPreguntas();
+    l.forEach(function (q) { if (q.id === p[0]) q.caidas = Math.max(0, q.caidas + +p[1]); });
+    guardaPreguntas(l); repintaLista();
+  };
+  ACC.pqNueva = function () { pqEd = null; abrir(pantPqUna); };
+  ACC.pqEditar = function (id) { pqEd = id; abrir(pantPqUna); };
+  function pantPqUna() {
+    var q = (pqEd && preguntaPorId(pqEd)) || { t: '', g: 'Varios', imp: 2 };
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>' + (pqEd ? 'Pregunta' : 'Pregunta nueva') + '</h2><label>Pregunta</label><input type="text" id="pqT" value="' + esc(q.t) + '">' +
+      '<label>Grupo</label><select id="pqG">' + GRUPOS_PQ.map(function (g) { return '<option' + (g === q.g ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select>' +
+      '<label>Importancia</label><select id="pqI">' + IMPS.map(function (i) { return '<option value="' + i[0] + '"' + (i[0] === q.imp ? ' selected' : '') + '>' + i[1] + '</option>'; }).join('') + '</select>' +
+      '<button class="b ok" type="button" data-a="pqGuardar">Guardar</button>' + (pqEd ? '<button class="b rojo" type="button" data-a="pqBorrar">Borrar esta pregunta</button>' : '') + '</div>';
+  }
+  ACC.pqGuardar = function () {
+    var t = $('pqT').value.trim(), l = copiaPreguntas();
+    if (!t) { toast('Escribe la pregunta.', true); return; }
+    if (pqEd) l.forEach(function (q) { if (q.id === pqEd) { q.t = t; q.g = $('pqG').value; q.imp = +$('pqI').value; } });
+    else l.push({ id: nuevoId('q'), t: t, g: $('pqG').value, imp: +$('pqI').value, caidas: 0 });
+    guardaPreguntas(l); toast('Guardado.'); volver();
+  };
+  ACC.pqBorrar = function () { preguntar({ txt: 'Se borra esta pregunta del listado.', si: 'Borrar', rojo: true, fn: function () { guardaPreguntas(copiaPreguntas().filter(function (q) { return q.id !== pqEd; })); volver(); } }); };
+  // lo marcado con la lista antigua pasa a las preguntas que siguen; las desglosadas empiezan de cero
+  function migrarPreguntas() {
+    if (META.v17pq) return Promise.resolve();
+    var MAPA = { 'Chaleco - V16': ['Chaleco', 'V-16'], 'Motor – capó': ['Capó'], 'Ruedas – presiones': ['Ruedas - presiones'], 'Nube de distancia': ['Distancia frontal'] }, n = 0;
+    ST.alumnos.forEach(function (a) {
+      if (!a.preg) return;
+      Object.keys(MAPA).forEach(function (k) { if (a.preg[k]) { MAPA[k].forEach(function (q) { a.preg[q] = { e: a.preg[k].e || 0, b: 0, m: 0, u: a.preg[k].e ? 'e' : '' }; }); delete a.preg[k]; } });
+      ['Luces', 'Limpias', 'Documentación', 'Cuadro A/C'].forEach(function (k) { delete a.preg[k]; });
+      Object.keys(a.preg).forEach(function (k) { var d = a.preg[k]; if (d.u === undefined) a.preg[k] = { e: d.e || 0, b: 0, m: 0, u: d.e ? 'e' : '' }; });
+      a.pregLog = (a.pregLog || []).map(function (x) { return { k: x.k, t: 'e', ts: x.ts, clase: x.clase }; });
+      n++;
+    });
+    return (n ? sync('alumnos') : Promise.resolve()).then(function () { return metaSet('v17pq', { fecha: Date.now() }); })['catch'](errAlm);
+  }
 
   /* ---- v11: pronóstico de horas, se guarda una vez y no se cambia ---- */
   ACC.pronostico = function () {
@@ -3439,6 +3573,167 @@
       return Promise.all(l.map(function (n) { return Ficheros.deleteFile({ path: n, directory: 'CACHE' })['catch'](function () {}); }));
     })['catch'](function () {});
   }
+  /* ================= v17: datos del alumno, contraseña de las copias y alumnos Z ================= */
+  function reales() { return ST.alumnos.filter(function (a) { return !a.prueba; }); }
+  function edadDe(a) {
+    if (!a.nac) return a.edad || null;
+    var f = null;
+    ST.clases.forEach(function (c) { if (c.alumnoId === a.id && c.fecha && (!f || c.fecha < f)) f = c.fecha; });
+    f = f || claveDia(Date.now());
+    var n = +f.slice(0, 4) - +a.nac.slice(0, 4) - (f.slice(5) < a.nac.slice(5) ? 1 : 0);
+    return n > 10 && n < 100 ? n : (a.edad || null);
+  }
+  function ponNac(a, v) { a.nac = v || ''; if (a.nac) a.edad = edadDe(a); }
+
+  /* ---- contraseña: las copias van cifradas antes de que haya ningún DNI ---- */
+  var enc = new TextEncoder();
+  function deB64(t) { var s = atob(t), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function derivar(clave, salt) {
+    return crypto.subtle.importKey('raw', enc.encode(clave), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: 150000, hash: 'SHA-256' }, k, 256);
+    }).then(function (b) { return new Uint8Array(b); });
+  }
+  function llaveAes(raw, uso) { return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, [uso]); }
+  function cifrar(bytes) {   // sin contraseña puesta, la copia va como siempre
+    if (!META.clave) return Promise.resolve(bytes);
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return llaveAes(deB64(META.clave.k), 'encrypt').then(function (k) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, bytes); })
+      .then(function (c) { return enc.encode(JSON.stringify({ app: 'AUTO', cif: 1, fecha: new Date().toISOString(), salt: META.clave.s, iv: b64(iv), data: b64(new Uint8Array(c)) })); });
+  }
+  var claveAlAbrir = null;   // la de la copia cifrada que se está recuperando
+  var pendienteCifrada = null;
+  function descifrar(o) {
+    return new Promise(function (ok, ko) { pendienteCifrada = { o: o, ok: ok, ko: ko }; abrir(pantDescifrar); });
+  }
+  function pantDescifrar() {
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Copia con contraseña</h2><div class="sub">Escribe la contraseña de las copias.</div><input type="password" id="dcP" autocomplete="off"><button class="b ok" type="button" data-a="dcOk">Abrir la copia</button></div>';
+  }
+  ACC.dcOk = function () {
+    var p = pendienteCifrada, t = $('dcP').value; if (!p) return;
+    var raw;
+    derivar(t, deB64(p.o.salt)).then(function (r) { raw = r; return llaveAes(r, 'decrypt'); })
+      .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(p.o.iv) }, k, deB64(p.o.data)); })
+      .then(function (b) { claveAlAbrir = { s: p.o.salt, k: b64(raw) }; pendienteCifrada = null; actual = pila.pop() || pantCopias; p.ok(new Uint8Array(b)); },
+        function () { toast('Esa contraseña no abre la copia.', true); });
+  };
+  function pantClave() {
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Contraseña de las copias</h2><div class="sub">Se pone una vez. Solo se pide al recuperar una copia. <b>Apúntala fuera del móvil: si se pierde, esa copia no se puede abrir.</b></div>' +
+      '<label>Contraseña (6 letras o números como mínimo)</label><input type="password" id="clA" autocomplete="new-password"><label>Otra vez</label><input type="password" id="clB" autocomplete="new-password"><button class="b ok" type="button" data-a="clOk">Guardar la contraseña</button></div>';
+  }
+  ACC.clave = function () { if ($('fNombre')) guardarFichaSilencioso(); abrir(pantClave); };
+  ACC.clOk = function () {
+    var a = $('clA').value, b = $('clB').value;
+    if (a.length < 6) { toast('Son pocas letras: 6 como mínimo.', true); return; }
+    if (a !== b) { toast('No son iguales. Escríbelas otra vez.', true); return; }
+    var s = crypto.getRandomValues(new Uint8Array(16));
+    derivar(a, s).then(function (r) { return metaSet('clave', { s: b64(s), k: b64(r) }); }).then(function () { toast('Contraseña guardada. Las copias van ya cifradas.'); volver(); });
+  };
+
+  /* ---- datos que faltan, uno por pantalla, al empezar la clase ---- */
+  var DATOS = [
+    ['nac', 'la fecha de nacimiento', function (a) { return !a.nac; }],
+    ['teorico', 'las veces que ha hecho el teórico', function (a) { return !a.teorico; }],
+    ['tipo', 'el tipo de alumno', function (a) { return !a.tipo; }],
+    ['genero', 'el género', function (a) { return !a.genero; }],
+    ['ap1', 'el primer apellido', function (a) { return !a.apellidos; }],
+    ['pob', 'la población donde le recoges', function (a) { return !a.pob; }],
+    ['movil', 'el teléfono', function (a) { return !a.movil; }],
+    ['dni', 'el DNI', function (a) { return !a.dni; }],
+    ['horario', 'la disponibilidad horaria', function (a) { var h = a.horario || {}; return !h.txt && !Object.keys(h.dias || {}).length; }]
+  ];
+  var datoCola = [], datoClase = null;
+  function pedirDatos(c) {
+    var a = c && alumnoPorId(c.alumnoId);
+    if (!a || c.tipo === 'examen' || ['apto', 'baja'].indexOf(a.estado) >= 0) return false;
+    datoCola = DATOS.filter(function (d) { return d[2](a); }).map(function (d) { return d[0]; });
+    if (!datoCola.length) return false;
+    datoClase = c.id; abrir(pantDato); return true;
+  }
+  function pantDato() {
+    var c = clasePorId(datoClase), d = DATOS.filter(function (x) { return x[0] === datoCola[0]; })[0];
+    if (!c || !d) { raiz(null); if (claseAbierta()) abrir(pantClaseViva); return; }
+    var a = alumnoPorId(c.alumnoId), k = d[0], campo;
+    if (k === 'nac') campo = '<input type="date" id="dv">' + (a.edad ? '<div class="sub">Tiene puesta la edad: ' + a.edad + '.</div>' : '');
+    else if (k === 'teorico') campo = '<input type="text" inputmode="numeric" id="dv">';
+    else if (k === 'tipo' || k === 'genero') campo = (k === 'tipo' ? TIPOS_AL : GENEROS).map(function (o) { return '<button class="b azul centro" type="button" data-a="datoPon" data-x="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+    else if (k === 'movil') campo = '<input type="tel" id="dv">';
+    else if (k === 'dni' && !META.clave) campo = '<div class="sub">Antes de guardar ningún DNI, las copias tienen que ir con contraseña.</div><button class="b azul" type="button" data-a="clave">Poner la contraseña</button>';
+    else if (k === 'horario') campo = horarioHtml(a.horario);
+    else campo = '<input type="text" id="dv">';
+    O().innerHTML = '<div class="pant"><div class="sub" style="margin-top:8px">' + esc(nombreAl(a)) + (datoCola.length > 1 ? ' · quedan ' + datoCola.length : '') + '</div><h2>De este alumno te falta ' + d[1] + '</h2>' + campo +
+      (k === 'tipo' || k === 'genero' || (k === 'dni' && !META.clave) ? '' : '<button class="b ok" type="button" data-a="datoPon">Guardar</button>') +
+      '<button class="b" type="button" data-a="datoLuego" style="margin-top:18px">Seguir más tarde</button>' +
+      (datoCola.length > 1 ? '<button class="b chico centro" type="button" data-a="datoTodos">Todos más tarde</button>' : '') + '</div>';
+  }
+  function datoSigue() {
+    datoCola.shift();
+    if (datoCola.length) { pantDato(); window.scrollTo(0, 0); return; }
+    var c = clasePorId(datoClase);
+    if (!(c && lanzarPreguntas(c, 2, true))) volver();
+  }
+  ACC.datoPon = function (x) {
+    var c = clasePorId(datoClase), a = c && alumnoPorId(c.alumnoId), k = datoCola[0]; if (!a) return;
+    if (k === 'horario') {
+      var dias = {};
+      [].forEach.call(document.querySelectorAll('.horario button.on'), function (b) { var y = b.getAttribute('data-x'); dias[y[0]] = (dias[y[0]] || '') + y[1]; });
+      a.horario = { dias: dias, txt: $('fHorTxt').value.trim() };
+    } else {
+      var v = (k === 'tipo' || k === 'genero') ? x : $('dv').value.trim();
+      if (!v) { toast('Está en blanco. Si no lo sabes, toca «Seguir más tarde».', true); return; }
+      if (k === 'nac') ponNac(a, v);
+      else if (k === 'teorico') ponTeorico(a, parseInt(v, 10) || null);
+      else if (k === 'ap1') { a.ap1 = v; a.ap2 = ''; a.apellidos = v; }
+      else a[k] = v;
+    }
+    sync('alumnos'); datoSigue();
+  };
+  ACC.datoLuego = function () { datoSigue(); };
+  ACC.datoTodos = function () { datoCola = datoCola.slice(0, 1); datoSigue(); };
+
+  /* ---- alumnos Z: se rellenan solos, no se tocan y no cuentan ---- */
+  function listaZ() { return PATRONES.concat([{ tipo: '', genero: '', nombre: 'Z Todos', apellidos: 'Alumnos Patron' }]); }
+  function filasZ(q) {
+    return listaZ().map(function (z, i) { return [z, i]; }).filter(function (x) { return casaAl(x[0], q); }).map(function (x) {
+      return '<button class="b" type="button" data-a="zFicha" data-x="' + x[1] + '"><span class="fila-al"><span class="nom">' + x[0].nombre + ' ' + x[0].apellidos + '<br><small style="color:#8a97a6;font-weight:400">se rellena solo</small></span><span class="chip">Patrón</span></span></button>';
+    }).join('');
+  }
+  var zSel = 6, zHoras = 10;
+  function grupoZ(l, z) { return z.tipo ? grupoDe(l, z.tipo, z.genero) : l; }
+  function pantZ() {
+    var z = listaZ()[zSel];
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>' + z.nombre + ' ' + z.apellidos + '</h2><div class="sub">Se rellena solo con tus alumnos (mediana). No se puede cambiar.</div>' +
+      '<label>Ver el mapa a las… horas</label><input type="text" inputmode="numeric" id="zH" value="' + zHoras + '"><button class="b azul" type="button" data-a="zVer">Ver el mapa</button>' +
+      '<div id="mapa2" class="mapa2"></div><div id="mapaAviso"></div><div id="zInfo" class="sub">Calculando…</div><div id="zRes" class="sub"></div></div>';
+    var m = crearMapa('mapa2');
+    if (m) dibujaZonas(m, true);
+    mapaZ(m, z, zHoras);
+    calcularPatrones().then(function (x) { var e = $('zRes'); if (e && actual === pantZ) { e.className = 'li'; e.innerHTML = htmlResumen(resumenGrupo(grupoZ(x.l, z), x.d)); } })['catch'](function () {});
+  }
+  pantZ.sec = 'alumnos';
+  ACC.zFicha = function (i) { zSel = +i; abrir(pantZ); };
+  ACC.zVer = function () { var h = parseFloat($('zH').value.replace(',', '.')); if (!(h > 0)) { toast('Escribe las horas. Por ejemplo: 10', true); return; } zHoras = h; pantZ(); };
+  // los puntos que a esas horas ya había pasado al menos la mitad del grupo (solo los que empezaron de cero)
+  function mapaZ(m, z, horas) {
+    var grupo = reales().filter(function (a) { return !a.histHoras && (!z.tipo || (a.tipo === z.tipo && a.genero === z.genero)) && ST.clases.some(function (c) { return c.alumnoId === a.id && c.estado === 'hecha' && c.tipo !== 'examen' && c.ini; }); });
+    Promise.all(grupo.map(function (a) {
+      var min = 0, cl = ST.clases.filter(function (c) { return c.alumnoId === a.id && c.estado === 'hecha' && c.tipo !== 'examen' && c.ini; }).sort(function (x, y) { return x.ini - y.ini; })
+        .filter(function (c) { if (min >= horas * 60) return false; min += factDe(c); return true; });
+      return Promise.all(cl.map(function (c) { return puntosDeClase(c.id); })).then(function (ls) { return pasadosDe(ls); });
+    })).then(function (pas) {
+      if (actual !== pantZ || (m && mp2 !== m)) return;
+      var n = grupo.length, hechos = 0, total = 0;
+      ST.pois.forEach(function (q) {
+        if (q.lat == null || !(q.paso || q.wpc)) return;
+        total++;
+        var si = n && pas.filter(function (p) { return p[q.id]; }).length * 2 >= n;
+        if (si) hechos++;
+        if (m) marcaPoi(q, si ? '#2ecc71' : '#f39c12').bindPopup('<b>' + esc(nombreP(q)) + '</b>').addTo(m);
+      });
+      var e = $('zInfo');
+      if (e) e.innerHTML = n ? 'Con ' + plural(n, 'alumno', 'alumnos') + ' de cero con recorrido. A las ' + num(horas, 1) + ' h: <b>' + hechos + '</b> de ' + total + ' CheckPoints (verde).' : 'Todavía no hay alumnos de cero con recorridos grabados: el mapa sale sin nada hecho.';
+    })['catch'](function () {});
+  }
+
   /* ---------- v16: copia que queda en el móvil (Documentos/AUTO), registro de arranques y app vacía ---------- */
   var CARPETA = 'AUTO', GUARDAR = 3, CLAVE_REG = 'auto-registro';
   var baseNueva = false, conservar = 'no disponible';
@@ -3470,7 +3765,7 @@
     if (!NATIVO || !Ficheros || !ST.alumnos.length) return Promise.resolve(false);
     return puntosTodos().then(function (pts) {
       var txt = JSON.stringify(construirCopia(pts));
-      return gzip(txt).then(function (gz) { return copiaEnMovil({ gz: gz, txt: txt }); });
+      return gzip(txt).then(function (gz) { return cifrar(gz || enc.encode(txt)); }).then(function (u) { return copiaEnMovil({ gz: u, txt: txt }); });
     })['catch'](function () { return false; });
   }
   function textoCopiaMovil() {
@@ -3537,7 +3832,7 @@
     toast('Preparando la copia…');
     return puntosTodos().then(function (pts) {
       var obj = construirCopia(pts), txt = JSON.stringify(obj);
-      return gzip(txt).then(function (gz) { return { gz: gz, txt: txt, obj: obj, n: pts.length }; });
+      return gzip(txt).then(function (gz) { return META.clave ? cifrar(gz || enc.encode(txt)) : gz; }).then(function (gz) { return { gz: gz, txt: txt, obj: obj, n: pts.length }; });
     }).then(function (r) {
       var nombre = 'AUTO copia ' + claveDia(Date.now()) + '.autocopia';
       var resumen = ST.alumnos.length + ' alumnos, ' + ST.clases.length + ' clases, ' + r.n + ' puntos de ruta y ' + entradas.length + ' puntos de referencia';
@@ -3572,7 +3867,10 @@
   function leerCopiaFichero(file) {
     return file.arrayBuffer().then(function (buf) {
       var u = new Uint8Array(buf);
-      return (u[0] === 0x1f && u[1] === 0x8b) ? gunzip(u) : new TextDecoder().decode(u);
+      claveAlAbrir = null;
+      function abre(x) { return (x[0] === 0x1f && x[1] === 0x8b) ? gunzip(x) : new TextDecoder().decode(x); }
+      if (u[0] === 123) { var c = JSON.parse(new TextDecoder().decode(u)); if (c && c.cif) return descifrar(c).then(abre); }
+      return abre(u);
     }).then(function (txt) {
       var o = JSON.parse(txt);
       if (!o || o.app !== 'AUTO' || !o.puntos) throw new Error('este archivo no es una copia de AUTO');
@@ -3583,7 +3881,7 @@
     var o = copiaLeida;
     if (!o) { raiz(pantCopias); return; }
     O().innerHTML = '<div class="pant">' + atras() + '<h2>Importar copia</h2>' +
-      '<div class="li">Copia del <b>' + fechaTxt(new Date(o.fecha)) + ' ' + hmTxt(new Date(o.fecha)) + '</b><br>' + o.alumnos.length + ' alumnos<br>' + o.clases.length + ' clases<br>' +
+      '<div class="li">Copia del <b>' + fechaTxt(new Date(o.fecha)) + ' ' + hmTxt(new Date(o.fecha)) + '</b><br>' + o.alumnos.filter(function (a) { return !a.prueba; }).length + ' alumnos<br>' + o.clases.length + ' clases<br>' +
       o.puntos.T.length + ' puntos de ruta<br>' + o.checkpoints.length + ' puntos de referencia</div>' +
       '<div class="aviso-b">Esto REEMPLAZA todo lo que hay ahora en el móvil (' + ST.alumnos.length + ' alumnos, ' + ST.clases.length + ' clases). Lo de ahora que no esté en la copia se pierde.</div>' +
       '<button class="b rojo" type="button" data-a="aplicarCopia">Sí, reemplazar todo</button></div>';
@@ -3596,6 +3894,7 @@
     Object.keys(mapa).forEach(function (n) { mapa[n].forEach(function (x) { t.objectStore(n).put(x); }); });
     decodificarPuntos(o.puntos, o.clases).forEach(function (p) { t.objectStore('puntos').add(p); });
     t.objectStore('meta').put({ k: 'migrado', v: { fecha: Date.now(), e: 0, r: 0, m: 0 } });
+    var llave = claveAlAbrir || META.clave; if (llave) t.objectStore('meta').put({ k: 'clave', v: llave });
     t.objectStore('meta').put({ k: 'copia', v: Date.parse(o.fecha) || Date.now() });
     if (o.v >= 7) t.objectStore('meta').put({ k: 'v7', v: { fecha: Date.now(), descontados: 0 } });
     if (o.v >= 8) t.objectStore('meta').put({ k: 'v10', v: { fecha: Date.now(), movidas: 0 } });
@@ -3604,7 +3903,7 @@
     ['franja', 'mapa', 'sigA', 'editor', 'area', 'entradas'].forEach(function (k) { if (o.meta && o.meta[k]) t.objectStore('meta').put({ k: k, v: o.meta[k] }); });
     if (o.meta && o.meta.escuela) t.objectStore('meta').put({ k: 'escuela', v: o.meta.escuela });
     META_V15.forEach(function (k) { if (o.meta && o.meta.v15 && o.meta.v15[k]) t.objectStore('meta').put({ k: k, v: o.meta.v15[k] }); });
-    finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { cacheZona = null; }).then(migrarV13).then(migrarV16).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
+    finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { cacheZona = null; }).then(migrarV13).then(migrarV16).then(migrarPreguntas).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
       copiaLeida = null; pintarJornada(); pintarClasesHoy(); pintar(); pintarCopia(); pintarRuta();
       toast('Copia importada: ' + ST.alumnos.length + ' alumnos y ' + ST.clases.length + ' clases.');
       raiz(pantCopias);
@@ -3659,13 +3958,14 @@
 
   function pantCopias() {
     O().innerHTML = '<div class="pant"><h2>Copias y ajustes</h2>' +
-      '<div class="li">' + ST.alumnos.length + ' alumnos · ' + ST.clases.length + ' clases · ' + entradas.length + ' puntos de referencia<br>' +
+      '<div class="li">' + reales().length + ' alumnos · ' + ST.clases.length + ' clases · ' + entradas.length + ' puntos de referencia<br>' +
       (ultimaCopia ? 'Última copia enviada: ' + fechaTxt(new Date(ultimaCopia)) + ' ' + hmTxt(new Date(ultimaCopia)) : 'Todavía no has enviado ninguna copia') + '<br>' + textoCopiaMovil() + '</div>' +
       '<button class="b ok" type="button" data-a="copiaYa">Guardar copia ahora</button>' +
       '<div class="sub">Se abre el menú de compartir con el archivo ya puesto: elige tu correo o el WhatsApp del trabajo. Esto mismo se abre solo al terminar la jornada. Además, cada copia queda guardada en el móvil, en Documentos/AUTO.</div>' +
       '<button class="b" type="button" data-a="escuela">Datos de la autoescuela (para la ficha)</button>' +
       '<button class="b" type="button" data-a="csv">Exportar la ruta y los puntos de referencia a Excel (CSV)</button>' +
       '<button class="b" type="button" data-a="importarAlumnos">Cargar lista de alumnos (CSV)</button>' +
+      '<button class="b" type="button" data-a="clave">' + (META.clave ? 'Cambiar la contraseña de las copias' : 'Poner contraseña a las copias') + '</button>' +
       '<button class="b" type="button" data-a="registro">Registro de arranques</button>' +
       '<details style="margin-top:48px"><summary>Zona delicada</summary><button class="b" type="button" data-a="importarCopia">Importar copia (reemplaza todo)</button>' +
       '<button class="b rojo" type="button" data-a="vaciar">Vaciar TODO el móvil (después de la copia)</button></details></div>';
@@ -3696,7 +3996,7 @@
       toast('Archivo «' + nombre + '» descargado.');
     })['catch'](function (err) { var t = String(err && err.message ? err.message : err); toast(/cancel/i.test(t) ? 'Has cancelado.' : 'No se pudo preparar el CSV (' + t + ').', true); });
   };
-  /* ---------- v10: ficha DGT (Mod. 12) en PDF, sin logos, sin DNI y sin firmas ---------- */
+  /* ---------- ficha DGT (Mod. 12) en PDF, sin logos y sin firmas ---------- */
   var ESCUELA = [['num', 'Número'], ['sec', 'Sección'], ['dc', 'Dígito de control'], ['den', 'Denominación'], ['dir', 'Dirección'], ['cp', 'Código postal'], ['pob', 'Población'], ['prof', 'Profesor (nombre y apellidos)']];
   function pantEscuela() {
     var e = META.escuela || {};
@@ -3784,7 +4084,7 @@
       casilla(21, 172, 300, 200, 'Dirección:', E.dir); casilla(300, 172, 392, 200, 'Código postal:', E.cp); casilla(392, 172, 574, 200, 'Población:', E.pob);
       casilla(21, 200, 433, 228, 'Profesor:', E.prof); casilla(433, 200, 574, 228, 'DNI/NIE:', '');
       caja(21, 234, 573, 250); txt(23, 245, 9, 'DATOS DEL ALUMNO');
-      casilla(21, 250, 160, 278, 'DNI/NIE:', ''); casilla(160, 250, 299, 278, 'Permiso/licencia que solicita:', 'B'); casilla(299, 250, 573, 278, 'Nombre:', a.nombre);
+      casilla(21, 250, 160, 278, 'DNI/NIE:', a.dni || ''); casilla(160, 250, 299, 278, 'Permiso/licencia que solicita:', 'B'); casilla(299, 250, 573, 278, 'Nombre:', a.nombre);
       casilla(21, 278, 299, 305, 'Primer apellido:', ap[0]); casilla(299, 278, 573, 305, 'Segundo apellido:', ap[1]);
       casilla(21, 305, 299, 333, 'Dirección:', a.dir); casilla(299, 305, 390, 333, 'Código postal:', a.cp); casilla(390, 305, 573, 333, 'Población:', a.pob);
       caja(20, 340, 572, 355); txt(22, 351, 9, 'CLASES');
@@ -4226,7 +4526,7 @@
     var sts = EJ.map(function (e) { return estadoEj(a, e.id); });
     function parte(fn) { return sts.filter(fn).length / sts.length; }
     var ensF = parte(function (s) { return s.ens; }), f50 = parte(function (s) { return cumpleEj(s, .5); }), f70 = parte(function (s) { return cumpleEj(s, .7); });
-    var preg = PREGUNTAS.every(function (k) { return pdatos(a, k).e > 0; });
+    var preg = preguntas().every(function (q) { return salida(pdatos(a, q.id)); });
     var nivel = f70 >= .9 && cpF >= .8 && preg ? 3 : (f50 >= .8 && cpF >= .6 ? 2 : (ensF >= .4 && cpF >= .4 ? 1 : 0));
     if (nivel > (logros.resto || 0)) { logros.resto = nivel; cambiado = true; }
     nivel = logros.resto || 0;
@@ -4738,7 +5038,7 @@
 
   var inf = { prev: true, prueba: false };
   function pantInformes() {
-    O().innerHTML = '<div class="pant">' + atras() + '<h2>Informes</h2>' + [['horas', 'Horas para la oficina'], ['prevision', 'Previsión de horas para examen'], ['propuestos', 'Propuestos a examen'], ['medias', 'Medias'], ['patrones', 'Alumnos patrón'], ['bolsa', 'Horas, bolsa y taller'], ['pasadas', 'Pasadas por los puntos'], ['mantenimiento', 'Mantenimiento del coche']].concat(META.unaVez ? [] : [['unaVez', 'Datos de los alumnos (una vez)']]).map(function (x) { return '<button class="b azul" type="button" data-a="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Informes</h2>' + [['horas', 'Horas para la oficina'], ['prevision', 'Previsión de horas para examen'], ['propuestos', 'Propuestos a examen'], ['medias', 'Medias'], ['patrones', 'Alumnos patrón'], ['bolsa', 'Horas, bolsa y taller'], ['pasadas', 'Pasadas por los puntos'], ['mantenimiento', 'Mantenimiento del coche'], ['listaPq', 'Preguntas de examen']].map(function (x) { return '<button class="b azul" type="button" data-a="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
   }
   ACC.informes = function () { abrir(pantInformes); };
   ACC.horas = function () { inf = { prev: true, prueba: false }; abrir(pantHoras); };
@@ -4986,8 +5286,6 @@
     var caja = $('planClase'), ab = claseAbierta();
     if (!caja || !ab) return;
     var a = alumnoPorId(ab.alumnoId), ant = conPlan(a, ab).filter(function (c) { return !c.abierta; }).pop(), pen = pendientesDe(a, ant);
-    var datos = !a.confirmado && (desdeCero(a, ab) || ab.plan === 'pronostico' || (ab.plan && NUM_CLASE[ab.plan] <= 3 && !conPlan(a, ab).length)) && ab.plan && (!a.edad || !a.teorico || !a.tipo)
-      ? '<details class="li"' + (a.edad ? '' : ' open') + '><summary><b>Datos del alumno</b></summary>' + camposAlumno(a) + '</details>' : '';
     var aviso = pen.length ? '<button class="b rojo" type="button" data-a="marcar" data-x="' + ant.id + '">Quedan ' + pen.length + ' sin marcar de la clase anterior</button>' : '';
     if (!ab.plan) {
       caja.innerHTML = aviso + '<div class="subn">¿Qué clase es?</div>' + opciones(a, ab).map(function (id) {
@@ -5003,12 +5301,11 @@
     h += '<button class="b chico centro" type="button" data-a="planCambia">Cambiar</button></div>';
     if (!ab.rec && ab.oferta) h += '<div class="subn">Recorrido</div>' + ab.oferta.map(function (r) { return '<button class="b azul clase" type="button" data-a="planRec" data-x="' + r + '">' + esc(nomRec(r)) + '</button>'; }).join('');
     if (ab.plan === 'pronostico') h += '<label class="check"><input type="checkbox" id="pAparca"' + (sabe(a) ? ' checked' : '') + '> Sabe aparcar</label>';
-    caja.innerHTML = aviso + h + datos;
-    oirCampos(caja);
+    caja.innerHTML = aviso + h;
     var p = $('pAparca');
     if (p) p.addEventListener('change', function () { planDe(a).aparca = this.checked; sync('alumnos'); });
   }
-  ACC.planElige = function (id) { var ab = claseAbierta(); if (!ab) return; elegirClase(alumnoPorId(ab.alumnoId), ab, id); pintarPlan(); pintarPunto(); };
+  ACC.planElige = function (id) { var ab = claseAbierta(); if (!ab) return; elegirClase(alumnoPorId(ab.alumnoId), ab, id); pintarPlan(); pintarPunto(); if (id === 'pronostico' && !(ab.pq || []).length) lanzarPreguntas(ab, 2); };
   ACC.planRec = function (r) { var ab = claseAbierta(); if (!ab) return; ab.rec = r; sync('clases'); pintarPlan(); };
   ACC.planCambia = function () {
     var ab = claseAbierta(); if (!ab) return;
@@ -5354,7 +5651,7 @@
   }
   pantSimulacro.sec = 'hoy';
   ACC.simulacro = function () { simBloque = 0; abrir(pantSimulacro); };
-  ACC.simEmpezar = function () { var c = claseAbierta(); if (!c) return; (c.sims || (c.sims = [])).push({ id: nuevoId('s'), ts: Date.now(), fin: null, faltas: [], horas: null }); sync('clases'); pantSimulacro(); };
+  ACC.simEmpezar = function () { var c = claseAbierta(); if (!c) return; (c.sims || (c.sims = [])).push({ id: nuevoId('s'), ts: Date.now(), fin: null, faltas: [], horas: null }); sync('clases'); pantSimulacro(); lanzarPreguntas(c, 1); };
   ACC.simBloque = function (i) { simBloque = simBloque === +i ? 0 : +i; var y = window.scrollY; pantSimulacro(); window.scrollTo(0, y); };
   // la falta cuenta como MAL en su ejercicio y le quita «Dominado»
   function malDeFalta(a, id, clase) {
@@ -5615,14 +5912,38 @@
   }
   var FEM = ['carmen', 'isabel', 'pilar', 'raquel', 'miriam', 'leire', 'irene', 'ane', 'maite', 'itziar', 'ainhoa', 'noemi', 'belen', 'ruth', 'estibaliz', 'ines', 'beatriz', 'rocio', 'june', 'nahikari', 'haizea', 'izaro', 'oihane', 'amane', 'judith', 'esther', 'mercedes', 'dolores', 'rosario', 'consuelo', 'jennifer', 'nicole', 'michelle', 'yasmin', 'iratxe', 'arantxa', 'maider', 'ainara', 'uxue', 'zuriñe', 'garazi', 'nahia', 'izarne', 'mariam'];
   var MASC_A = ['borja', 'joseba', 'gorka', 'kepa', 'luka', 'luca', 'aritza', 'joshua', 'nikita', 'mustafa', 'ilia', 'isa', 'hamza', 'yahya', 'zakaria', 'musa', 'aissa', 'bautista'];
+  var UNISEX = ['alex', 'ariel', 'amets', 'cruz', 'francis', 'jean', 'yael', 'noor', 'nour', 'sol', 'andy', 'sam', 'mel', 'gaby', 'dani', 'cris', 'chris', 'akira'];
+  var MUJ = ('maria carmen ana laura marta lucia paula sara elena irene raquel cristina isabel pilar beatriz rocio ines silvia patricia andrea sofia claudia alba nerea natalia eva sonia monica noelia julia marina lorena veronica yolanda teresa rosa angela olga miriam nuria esther judith noemi ruth belen mercedes dolores rosario consuelo jennifer nicole michelle tamara vanesa vanessa alicia daniela valeria valentina camila gabriela mariana fernanda liseth lisseth marileidy marileidi yuliana yanely yailet maribel iselin salima teresa ' +
+    'ane maite itziar ainhoa leire june maddi nahikari haizea izaro oihane amane maider ainara uxue zurine garazi nahia izarne irati irune naia naroa aitziber amaia ainhize aiora alazne alaitz arantxa arantza edurne eider ekhine enara estibaliz idoia itxaso izaskun lorea maialen malen miren nagore saioa olatz oihana goizane helene helena aurkene getari iratxe ' +
+    'aicha aisha amina asmae chaimae fatima fatiha hajar halima hanane houda ikram imane iman khadija latifa loubna malika mariam meryem naima nadia najat rachida safae salma samira sanae siham soukaina wafae yasmin yousra zineb maheen').split(/\s+/);
+  var HOM = ('antonio jose manuel francisco david juan javier daniel carlos miguel rafael pedro angel alejandro fernando pablo luis sergio jorge alberto alvaro adrian diego raul enrique ramon vicente ivan ruben oscar andres joaquin santiago eduardo victor roberto jaime mario hugo marcos ignacio alfonso salvador ricardo marc guillermo gabriel nicolas julio julian hector gonzalo samuel christian cristofer cristian steven wilker anthony gerald andrey andoni yahir didier farhan ekaitz ' +
+    'iker ander unai jon mikel asier eneko aitor julen oier xabier gorka joseba kepa josu inaki iban ibai markel jokin unax aimar beñat benat eki ekain oihan peio patxi koldo imanol egoitz endika gaizka galder hodei aritz aritza borja urko zigor gartzen ' +
+    'mohamed mohammed muhammad ahmed ali omar youssef yousef hamza yahya zakaria musa aissa mustafa ilyas anas ayoub bilal ismail karim khalid mehdi rachid said samir sofian sohaib soufiane wael walid yassine adam uday silvio paul aniel elis bousselham').split(/\s+/);
+  function primerNombre(n) { return String(n || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/)[0] || ''; }
   function generoDe(nombre) {
+    var n = primerNombre(nombre);
+    if (!n || UNISEX.indexOf(n) >= 0) return '';
+    var visto = {};   // lo que Tony ya ha puesto a alguien con ese nombre
+    ST.alumnos.forEach(function (a) { if (!a.prueba && a.genero && primerNombre(a.nombre) === n) visto[a.genero] = 1; });
+    var k = Object.keys(visto);
+    if (k.length) return k.length === 1 ? k[0] : '';
+    if (n === 'ma' || n === 'mª') return 'mujer';
+    return MUJ.indexOf(n) >= 0 ? 'mujer' : (HOM.indexOf(n) >= 0 ? 'hombre' : '');
+  }
+  function generoViejo(nombre) {
     var n = String(nombre || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/)[0];
     if (!n) return '';
     if (n === 'ma' || n === 'mª' || n === 'maria') return 'mujer';
     if (MASC_A.indexOf(n) >= 0) return 'hombre';
     return FEM.indexOf(n) >= 0 || /a$/.test(n) ? 'mujer' : 'hombre';
   }
-  function claveNombre(n, ap) { return (n + ' ' + ap).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, ' ').trim(); }
+  function claveNombre(n, ap) { return (n + ' ' + ap).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/sin apellidos?/g, '').replace(/[^a-z]+/g, ' ').replace(/y/g, 'i').replace(/([a-z])\1+/g, '$1').trim(); }
+  function casiIgual(a, b) {   // una sola letra de diferencia, en nombres largos
+    if (a === b) return true;
+    if (a.length < 10 || Math.abs(a.length - b.length) > 1) return false;
+    var i = 0; while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
+  }
   function sacarHistorico(filas) {
     var nums = Object.keys(filas).map(Number).sort(function (a, b) { return a - b; }), modo = '', ap = [], ex = [];
     nums.forEach(function (i) {
@@ -5672,7 +5993,7 @@
     h.forEach(function (x, i) { var p = { hist: i, a: null, nombre: (x.nombre + ' ' + x.apellidos).trim(), tipo: x.tipo, genero: x.genero, edad: x.edad, horas: x.horas, examenes: x.examenes, apto: true, fecha: x.fecha }; out.push(p); por[claveNombre(x.nombre, x.apellidos)] = p; });
     ST.alumnos.forEach(function (a) {
       if (a.prueba) return;
-      var p = por[claveNombre(a.nombre, a.apellidos)];
+      var ck = claveNombre(a.nombre, a.apellidos), p = por[ck] || por[Object.keys(por).filter(function (k) { return !por[k].a && casiIgual(k, ck); })[0]];
       if (p) { p.a = a; p.tipo = a.tipo || p.tipo; p.genero = a.genero || p.genero; p.edad = a.edad || p.edad; return; }
       var apto = a.estado === 'apto', hs = horasDe(a);
       out.push({ hist: null, a: a, nombre: nombreAl(a), tipo: a.tipo || '', genero: a.genero || generoDe(a.nombre), edad: a.edad || null, horas: apto && hs ? hs : null, examenes: apto && a.histExamenes ? a.histExamenes : null, apto: apto, fecha: null });
@@ -5737,12 +6058,12 @@
   }
   function grupoDe(l, tipo, genero) { return l.filter(function (p) { return p.tipo === tipo && p.genero === genero; }); }
   function pantPatrones() {
-    O().innerHTML = '<div class="pant">' + atras() + '<h2>Alumnos patrón</h2>' + botonExcel() + '<div id="patRes" class="sub">Calculando…</div></div>';
+    O().innerHTML = '<div class="pant">' + atras() + '<h2>Alumnos patrón</h2><div id="patRes" class="sub">Calculando…</div></div>';
     calcularPatrones().then(function (x) {
       var r = $('patRes'); if (!r) return;
       var lin = [], sin = x.l.filter(function (p) { return !p.tipo; }).length;
       var total = resumenGrupo(x.l, x.d);
-      var h = (sin ? '<div class="aviso-b">Hay ' + plural(sin, 'alumno', 'alumnos') + ' sin tipo. Márcalos en Informes → Datos de los alumnos.</div>' : '') +
+      var h = (sin ? '<div class="aviso-b">Hay ' + plural(sin, 'alumno', 'alumnos') + ' sin tipo. Márcalos en su ficha.</div>' : '') +
         '<div class="li destacado"><b>Todos los alumnos</b><br>' + htmlResumen(total) + '</div>';
       lin.push('*Todos los alumnos'); filasResumen(total).forEach(function (f) { lin.push(f[0] + ': ' + f[1] + ' (' + f[2] + ')'); });
       PATRONES.forEach(function (p) {
@@ -5795,7 +6116,7 @@
   }
   function ponTeorico(a, n) { a.teorico = n || null; a.conv = convInicial(a); }
   function camposAlumno(a) {
-    return '<div class="datos" data-a-id="' + a.id + '"><label>Tipo</label>' + selector('tipo', TIPOS_AL, a.tipo || '') + '<label>Género</label>' + selector('genero', GENEROS, a.genero || generoDe(a.nombre)) +
+    return '<div class="datos" data-a-id="' + a.id + '"><label>Tipo</label>' + selector('tipo', TIPOS_AL, a.tipo || '') + '<label>Género</label>' + selector('genero', GENEROS, a.genero || '') +
       '<label>Edad</label><input type="text" inputmode="numeric" data-k="edad" value="' + (a.edad || '') + '">' +
       '<label>Veces que ha hecho el teórico</label><input type="text" inputmode="numeric" data-k="teorico" value="' + (a.teorico || '') + '"></div>';
   }
@@ -5810,36 +6131,10 @@
       });
     });
   }
-  // pantalla de un solo uso: tipo, género, edad y teórico de todos
-  function pantUnaVez() {
-    var l = personas().sort(function (x, y) { return (x.a ? 0 : 1) - (y.a ? 0 : 1) || x.nombre.localeCompare(y.nombre, 'es'); });
-    var falta = l.filter(function (p) { return !p.tipo; }).length;
-    var h = '<div class="pant">' + atras() + '<h2>Datos de los alumnos</h2>' + botonExcel() + '<div class="sub">Cada cambio se guarda solo. Faltan ' + falta + ' sin tipo.</div>';
-    h += l.map(function (p) {
-      var vivo = p.a && p.a.estado !== 'apto';
-      return '<div class="li datosf" data-id="' + (p.a ? p.a.id : '') + '" data-h="' + (p.hist != null ? p.hist : '') + '"><b>' + esc(p.nombre) + '</b>' + (p.a ? '' : ' <span class="sub">(Excel)</span>') + '<div class="fdat">' +
-        selector('tipo', TIPOS_AL, p.tipo) + selector('genero', GENEROS, p.genero) + '<input type="text" inputmode="numeric" data-k="edad" placeholder="Edad" value="' + (p.edad || '') + '">' +
-        (vivo ? '<input type="text" inputmode="numeric" data-k="teorico" placeholder="Teórico" value="' + (p.a.teorico || '') + '">' : '') + '</div></div>';
-    }).join('');
-    h += '<button class="b ok" type="button" data-a="unaVezFin">Terminado</button>';
-    O().innerHTML = h + '</div>';
-    [].forEach.call(O().querySelectorAll('.datosf [data-k]'), function (i) {
-      i.addEventListener('change', function () {
-        var f = this.closest('.datosf'), a = alumnoPorId(f.getAttribute('data-id')), hi = f.getAttribute('data-h'), k = this.getAttribute('data-k');
-        var v = k === 'edad' || k === 'teorico' ? parseInt(this.value, 10) || null : this.value;
-        if (hi !== '') { var hh = META.hist; hh.aprobados[+hi][k] = v; metaSet('hist', hh); tocar(); }
-        if (a) { if (k === 'teorico') ponTeorico(a, v); else a[k] = v; sync('alumnos'); }
-      });
-    });
-  }
-  pantUnaVez.sec = 'alumnos';
-  ACC.unaVez = function () { abrir(pantUnaVez); };
-  ACC.unaVezFin = function () { preguntar({ txt: 'Das por terminados los datos de los alumnos. La pantalla deja de salir en Informes.', si: 'Terminado', fn: function () { metaSet('unaVez', claveDia(Date.now())); tocar(); volver(); } }); };
   // al acabar la clase del pronóstico, confirmar los datos
   var confId = null;
   function pantConfirmar() {
     var a = alumnoPorId(confId); if (!a) { raiz(null); return; }
-    if (!a.genero) a.genero = generoDe(a.nombre);
     O().innerHTML = '<div class="pant"><h2>Confirma los datos</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' + camposAlumno(a) + '<button class="b ok" type="button" data-a="confirmarDatos">Confirmar</button></div>';
     oirCampos(O());
   }
@@ -6213,14 +6508,14 @@
   };
   ACC.mantBorrar = function () { preguntar({ txt: 'Se borra esta anotación.', si: 'Borrar', rojo: true, fn: function () { metaSet('mant', mantenimientos().filter(function (x) { return x.id !== mantId; })); tocar(); volver(); } }); };
   ACC.cocheIni = function () { metaSet('cocheIni', { f: $('ciF').value, km: parseKm($('ciK').value) }); tocar(); toast('Guardado.'); pantMant(); };
-  var META_V15 = ['hist', 'prop', 'bolsa', 'taller', 'mant', 'cocheIni', 'unaVez'];
+  var META_V15 = ['hist', 'prop', 'bolsa', 'taller', 'mant', 'cocheIni', 'unaVez', 'preguntas'];
 
-  window.__auto = { cargarExcel: cargarExcel, personas: personas, calcularPasadas: calcularPasadas, meter: meter, prop: prop, plazo: plazo, datosBolsa: datosBolsa, pesoEj: pesoEj, sortear: sortear, peores3: peores3, nueva: function () { return ultimaPasada; }, alumnos: function () { return ST.alumnos; }, clases: function () { return ST.clases; }, meta: function () { return META; }, FALTAS: FALTAS, opciones: opciones, elegirClase: elegirClase, ofertaRec: ofertaRec, ejerciciosDeFicha: ejerciciosDeFicha, nombresClase: nombresClase, pendientesDe: pendientesDe, pdfFicha: pdfFicha, datosPrevision: datosPrevision, enviarPrevision: enviarPrevision, deshacerPrevision: deshacerPrevision, registrarExamen: registrarExamen, get punto() { return punto; }, calcularInforme: calcularInforme, enviarInforme: enviarInforme, deshacerInforme: deshacerInforme, deudaDe: deudaDe, aplicarDeuda: aplicarDeuda, factDe: factDe, horasDe: horasDe, abrirClase: abrirClase, pdfHoras: pdfHoras, clasesDeFicha: clasesDeFicha, calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, leerMapaTxt: leerMapaTxt, hayAviso: hayAviso, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
+  window.__auto = { cargarExcel: cargarExcel, personas: personas, calcularPasadas: calcularPasadas, meter: meter, prop: prop, plazo: plazo, datosBolsa: datosBolsa, pesoEj: pesoEj, sortear: sortear, peores3: peores3, nueva: function () { return ultimaPasada; }, preguntas: preguntas, elegirPq: elegirPq, pesoPq: pesoPq, preguntaPorId: preguntaPorId, generoDe: generoDe, edadDe: edadDe, alumnos: function () { return ST.alumnos; }, clases: function () { return ST.clases; }, meta: function () { return META; }, FALTAS: FALTAS, opciones: opciones, elegirClase: elegirClase, ofertaRec: ofertaRec, ejerciciosDeFicha: ejerciciosDeFicha, nombresClase: nombresClase, pendientesDe: pendientesDe, pdfFicha: pdfFicha, datosPrevision: datosPrevision, enviarPrevision: enviarPrevision, deshacerPrevision: deshacerPrevision, registrarExamen: registrarExamen, get punto() { return punto; }, calcularInforme: calcularInforme, enviarInforme: enviarInforme, deshacerInforme: deshacerInforme, deudaDe: deudaDe, aplicarDeuda: aplicarDeuda, factDe: factDe, horasDe: horasDe, abrirClase: abrirClase, pdfHoras: pdfHoras, clasesDeFicha: clasesDeFicha, calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, leerMapaTxt: leerMapaTxt, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
     puntosTodos: puntosTodos, alLeer: alLeer, abrirDB: abrirDB, poiPasado: poiPasado, poiCerca: poiCerca, porcZona: porcZona, unirVerts: unirVerts, waLink: waLink, kmLista: kmLista, parseKm: parseKm, importarZonasTxt: importarZonasTxt, get mp2() { return mp2; }, get va() { return va; }, pantZonas: pantZonas, pantVistaAlumno: pantVistaAlumno, pantVistaClase: pantVistaClase, mv: mv, zs: zs, raiz: raiz, cargarListaAlumnos: cargarListaAlumnos };
   if (!window.indexedDB) {
     $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v16.</div>');
   } else {
-    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(migrarV11).then(migrarV13).then(migrarV16).then(cargarHoy).then(iniciar)['catch'](function (e) {
+    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(migrarV11).then(migrarV13).then(migrarV16).then(migrarPreguntas).then(cargarHoy).then(iniciar)['catch'](function (e) {
       document.body.insertAdjacentHTML('afterbegin', '<div class="aviso-b">No se pudo abrir el guardado del móvil: ' + esc(String(e && e.message ? e.message : e)) + '</div>');
     });
   }
