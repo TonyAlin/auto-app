@@ -1039,7 +1039,7 @@
   /* ---------- botones de la jornada ---------- */
   var flujo = null;   // lo que se está haciendo entre pantallas: {tipo, cierre, alumnoId, prevMin}
   function nuevaMarca(tipo, fl) {
-    var p = puntoAhora(), ahora = new Date(), ms = ahora.getTime();
+    var p = puntoAhora(), ahora = new Date(), ms = ahora.getTime(), jIni = inicioJornada();
     var m = {
       id: ms + '-' + Math.floor(Math.random() * 1000),
       ts: ahora.toISOString(), tipo: tipo,
@@ -1056,6 +1056,7 @@
       if (ab.kmIni != null) puntosDeClase(ab.id).then(function (pts) { ab.kmFin = Math.round(ab.kmIni + kmLista(pts)); sync('clases'); });
       var alc = alumnoPorId(ab.alumnoId);
       if (recalc(alc)) sync('alumnos');
+      if (tipo !== 'fin_jornada') setTimeout(copiaSoloMovil, 1500);
     }
     if (fl && fl.alumnoId && tipo === 'inicio_clase') {
       var al = alumnoPorId(fl.alumnoId);
@@ -1070,6 +1071,7 @@
       marcasOrdenadas().forEach(function (x) { if (x.tipo === 'inicio_examen') ini = x; });
       if (ini) m.examen = registrarExamen(ini.ids || [], claveDia(new Date(ini.ts).getTime()));
     }
+    if (tipo === 'fin_jornada') repartirKm(m, jIni, ms);
     sync('clases');
     marcas.push(m);
     persistirMarcas();
@@ -1081,9 +1083,23 @@
     mensaje(ETIQUETA[tipo] + ' · ' + hmTxt(ahora) + (p ? '' : ' (sin GPS)'));
     if (tipo === 'fin_jornada') setTimeout(function () { hacerCopia(true); }, 400);
   }
+  // v17: lo que el cuentakilómetros se aparta de la app se reparte entre todos los recorridos, cada uno su parte
+  function repartirKm(m, ini, ms) {
+    if (!ini || ini.km == null || m.km == null || m.kmApp == null || m.kmApp <= ini.km || m.km < ini.km) return;
+    var f = (m.km - ini.km) / (m.kmApp - ini.km), desde = new Date(ini.ts).getTime(), pr = clasesPruebaIds(), antes = [];
+    if (f === 1) return;
+    ST.clases.forEach(function (c) {
+      if (pr[c.id] || c.kmIni == null || !c.ini || c.ini < desde || c.ini > ms || c.abierta) return;
+      antes.push({ id: c.id, ini: c.kmIni, fin: c.kmFin });
+      c.kmIni = Math.round(ini.km + (c.kmIni - ini.km) * f);
+      if (c.kmFin != null) c.kmFin = Math.round(ini.km + (c.kmFin - ini.km) * f);
+    });
+    if (antes.length) m.reparto = antes;
+  }
   function deshacerMarca() {
     var um = ultimaMarca();
     if (!um) return;
+    if (um.reparto) { um.reparto.forEach(function (x) { var c = clasePorId(x.id); if (c) { c.kmIni = x.ini; c.kmFin = x.fin; } }); sync('clases'); }
     if (um.abrio) {
       var c = clasePorId(um.abrio);
       if (c) {
@@ -1947,16 +1963,20 @@
     if (!flujo) { raiz(null); return; }
     var fin = flujo.tipo === 'fin_jornada', fl = flujo;
     var ij = fin ? inicioJornada() : null, sinKm = !!ij && ij.km == null;   // jornada empezada sin km (otro coche)
-    if (fl.kmProp === undefined) fl.kmProp = sinKm ? null : ultimoKm();
+    if (fl.kmProp === undefined) fl.kmProp = sinKm || fin ? null : ultimoKm();
     O().innerHTML = '<div class="pant">' + atras() + '<h2>' + ETIQUETA[fl.tipo] + '</h2>' +
       '<label>Km del coche ahora (cuentakilómetros)</label><input type="text" inputmode="numeric" id="kKm" value="' + (fl.kmTxt !== undefined ? esc(fl.kmTxt) : (fl.kmProp != null ? fl.kmProp : '')) + '">' +
-      '<div class="sub">' + (fl.kmProp != null ? 'Sale la última anotación: ' + kmFmt(fl.kmProp) + '. Corrige lo que haga falta.' : (sinKm ? 'Empezaste la jornada sin km: puedes dejarlo en blanco.' : 'No hay ninguna anotación anterior: escríbelos.')) + '</div>' +
+      '<div class="sub" id="kSub">' + (sinKm ? 'Empezaste la jornada sin km: puedes dejarlo en blanco.' : (fin ? 'Calculando lo que dice la app…' : (fl.kmProp != null ? 'Sale la última anotación: ' + kmFmt(fl.kmProp) + '. Corrige lo que haga falta.' : 'No hay ninguna anotación anterior: escríbelos.'))) + '</div>' +
       '<div class="sub" id="kApp"></div>' +
       '<button class="b ok" type="button" data-a="kmOk">' + ETIQUETA[fl.tipo] + '</button></div>';
     $('kKm').addEventListener('input', function () { fl.kmTxt = this.value; });
     if (fin) kmApp().then(function (k) {
       fl.kmApp = k;
-      var e = $('kApp'); if (e && k != null) e.textContent = 'Según la app deberían ser ' + kmFmt(k) + '.';
+      var i = $('kKm'), e = $('kSub');
+      if (!i || flujo !== fl || sinKm) return;
+      if (k == null) { k = ultimoKm(); } else fl.kmProp = k;
+      if (fl.kmTxt === undefined && k != null) i.value = k;
+      if (e && k != null) e.textContent = 'Según la app son ' + kmFmt(k) + '. Ajústalo con el cuentakilómetros: la diferencia se reparte entre los recorridos.';
     });
   }
   ACC.kmOk = function () {
@@ -1966,6 +1986,8 @@
       preguntar({ txt: 'La casilla de los km está en blanco.', si: 'Seguir sin km', no: 'Volver a escribirlos', fn: function () { kmSeguir(fl); } });
     } else if (fl.tipo === 'fin_jornada' && fl.km != null && ini && ini.km != null && fl.km < ini.km) {
       preguntar({ txt: 'Has puesto ' + kmFmt(fl.km) + ', menos que al empezar (' + kmFmt(ini.km) + ').', si: 'Guardar así', no: 'Corregir los km', fn: function () { kmSeguir(fl); } });
+    } else if (fl.tipo === 'fin_jornada' && fl.km != null && fl.kmApp != null && Math.abs(fl.km - fl.kmApp) > Math.max(15, .25 * (ini && ini.km != null ? fl.kmApp - ini.km : 0))) {
+      preguntar({ txt: 'Has puesto ' + kmFmt(fl.km) + ' y la app calcula ' + kmFmt(fl.kmApp) + '.', si: 'Está bien así', no: 'Corregir los km', fn: function () { kmSeguir(fl); } });
     } else kmSeguir(fl);
   };
   function kmSeguir(fl) {
@@ -3456,7 +3478,7 @@
     })['catch'](function () {});
   }
   /* ---------- v16: copia que queda en el móvil (Documentos/AUTO), registro de arranques y app vacía ---------- */
-  var CARPETA = 'AUTO', GUARDAR = 15, CLAVE_REG = 'auto-registro';
+  var CARPETA = 'AUTO', GUARDAR = 3, CLAVE_REG = 'auto-registro';
   var baseNueva = false, conservar = 'no disponible';
   function esCopia(n) { return /^AUTO copia .*\.autocopia$/.test(n); }
   function copiasDelMovil() {   // las que esta instalación puede leer, la más nueva la primera
@@ -3480,6 +3502,14 @@
       toast('OJO: la copia NO ha quedado guardada en el móvil. Envíatela.', true);
       return false;
     });
+  }
+  // v17: al terminar cada clase, una copia solo en el móvil, sin preguntar
+  function copiaSoloMovil() {
+    if (!NATIVO || !Ficheros || !ST.alumnos.length) return Promise.resolve(false);
+    return puntosTodos().then(function (pts) {
+      var txt = JSON.stringify(construirCopia(pts));
+      return gzip(txt).then(function (gz) { return copiaEnMovil({ gz: gz, txt: txt }); });
+    })['catch'](function () { return false; });
   }
   function textoCopiaMovil() {
     var c = META.copiaMovil;
@@ -5854,7 +5884,7 @@
     var l = personas().filter(function (p) { return p.apto; });
     var hs = l.map(function (p) { return p.horas; }).filter(function (x) { return x != null; }), es = l.map(function (p) { return p.examenes; }).filter(function (x) { return x != null; });
     var ex = examenesPorFecha(), pres = ex.reduce(function (s, x) { return s + x.pres; }, 0), aptos = ex.reduce(function (s, x) { return s + x.aptos; }, 0);
-    var mant = mantenimientos(), um = mant[mant.length - 1], coche = META.cocheIni || {};
+    var mant = mantenimientos(), um = mant[mant.length - 1], coche = cocheInicio();
     var anio = claveDia(Date.now()).slice(0, 4), c = cifrasAnio(anio);
     var dUlt = um ? kmDesde(um.f, um.km) : null, dIni = kmDesde(coche.f, coche.km);
     var h = '<div class="pant">' + atras() + '<h2>Medias</h2>' + botonExcel() +
@@ -6135,13 +6165,15 @@
 
   /* ================= 7. mantenimiento del coche ================= */
   var PIEZAS = [['rd', 'Ruedas delanteras'], ['rt', 'Ruedas traseras'], ['zd', 'Zapatas delanteras'], ['zt', 'Zapatas traseras'], ['em', 'Embrague']];
+  // v17: Tony empezó con el coche el 15/10/2024 con 96.377 km
+  function cocheInicio() { return META.cocheIni && META.cocheIni.f ? META.cocheIni : { f: '2024-10-15', km: 96377 }; }
   function mantenimientos() {
     var l = META.mant || [{ id: 'm0', f: '2026-12-23', km: 206696, q: ['rd', 'zd', 'zt'], otro: '', prox: null }];
     return l.slice().sort(function (a, b) { return a.km - b.km; });
   }
   function textoMant(m) { return PIEZAS.filter(function (p) { return (m.q || []).indexOf(p[0]) >= 0; }).map(function (p) { return p[1]; }).concat(m.otro ? [m.otro] : []).join(', '); }
   function pantMant() {
-    var l = mantenimientos(), k = ultimoKm(), coche = META.cocheIni || {}, lin = ['*Cuánto duran'];
+    var l = mantenimientos(), k = ultimoKm(), coche = cocheInicio(), lin = ['*Cuánto duran'];
     var dur = PIEZAS.map(function (p) {
       var ms = l.filter(function (m) { return (m.q || []).indexOf(p[0]) >= 0; });
       if (!ms.length) return null;
