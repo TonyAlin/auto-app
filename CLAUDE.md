@@ -25,15 +25,9 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0011-CODE abierta el 30/12/2026; lo que se piense o valore, en AUT0011-A)
-- **AUT0011: mejoras en las visualizaciones** (Tony, 30/12). Limpiar pantallas: app «mucho mas agil y práctica sin quitar datos». Se apuntan en `diseno/encargo-v16.md` y se hacen todas juntas en la v16. Sin «adelante». «Toca y habla», para la v17: no tocar.
 - **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. **Instalada en el móvil** (se ve en sus capturas del 30/12); datos intactos, sin confirmar. Ver «v15, construida».
-- **Siguiente:** Tony sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
-- **v16 ya apuntado:** Excel cerrado a fin de año (hojas, columnas y cálculos); revisar la tabla `diseno/faltas-v15.md`; quitar la pantalla de un solo uso.
-- **Preguntas de examen (31/12), para la v16:** reglas, sorteo y listado de 53 en `diseno/preguntas-v16.md`. Dudas contestadas el 31/12. Sin «adelante». Con la v16 se elimina la web de preguntas (`preguntas.html`).
-- **Mantenimiento del coche (31/12), para la v16:** `diseno/mantenimiento-v16.md`. Sin «adelante».
-- **Señales nuevas en la web (31/12):** rebasar obstáculos y dirección prohibida (R-101), solo en `gh-pages`: `www/mapa/index.html` va por detrás hasta la v16. Son 2 ejercicios nuevos de la v16.
-- **Evaluación de ejercicios, para la v16:** `diseno/evaluacion-v16.md` (sustituye la validación al pasar el punto o al acabar la clase). Sin «adelante».
-- **«Adelante en 2 entregas» (1/01/2027):** v16 = copia automática en Documentos/AUTO, pedir a Android que conserve los datos, recuperar si sale vacía, registro de arranques, géneros y «Última copia» (**fabricada v16-16** el 1/01, misma firma que la v15: https://github.com/TonyAlin/auto-app/releases/download/v16-16/AUTO-v16.apk ; **instalada el 1/01**: 100 alumnos, y la copia se guarda en Documentos/AUTO (visto en captura). Sin ver: registro de arranques y recuperación). v17 = el resto de `diseno/encargo-v16.md`. «Toca y habla», v18.
+- **v17 (1/01/2027, «Vamos a por la v17»):** el resto del encargo. Construida en la rama; pruebas finales en curso, sin fabricar; ver «v17, construida». «Toca y habla», v18.
+- **v16-16 instalada el 1/01:** copia en Documentos/AUTO funcionando; «conservar datos: no» (Android no lo concede).
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico. **DNI y copia cifrada:** a la v16 (30/12).
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
 - En el móvil: AUTO v15. El mapa de la página, «mas o menos definido».
@@ -69,9 +63,9 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Sin numeración general:** el botón de numerar, quitado (27/12). Las zonas van por su nombre; para los niveles, 1 Ermua-Eibar, 2 Glorietas de Durango, 3 Eibar-Azkarate.
 - Señales: stop (doble, dos señales), ceda, giro a izquierda o derecha y jaula (orientadas con el sentido de marcha), doble sentido (P-25), glorieta (R-402), motor (M, no es paso obligado), estrechamiento (P-17), S-50c, S-50d, S-52a, cruces (P-1, P-1a a P-1d y P-2), rampa (P-16b), bajada (P-16a), paso de peatones (S-13) y su aviso (P-20a), según BOE-A-2025-12199. Semáforo y carriles de aceleración y deceleración, con dibujo de Tony. Los puntos antiguos «cruce» siguen redondos hasta elegir su señal. Se eligen en un desplegable con los dibujos. Un punto con 2 sentidos se valida por separado. **CheckPoint:** heptágono morado con un check; si lleva señal, se ve la señal con halo morado. **WPC:** marca aparte sobre cualquier punto; heptágono amarillo con W negra que tapa la señal o el CheckPoint hasta cumplir el nivel 3.
 
-**Preguntas de examen:** «Explicada» y «Repaso» con contador, mínimo 1 y 1; «Deshacer»; aviso 5 días antes; el repaso, después del aviso y solo en las explicadas; tras «No apto», nuevo aviso y Tony decide. «Foto», 1 vez o ninguna, no se guarda. En la ficha DGT, solo «Preguntas de examen». Lista abierta: faltan por dictar.
+**Preguntas de examen (v17):** 53, con importancia (habitual 5, normal 2, no cae 1; +1 por cada vez que cae). Sorteo por alumno; 2 al empezar (desde la 3.ª clase o la de pronóstico), 3 tras batería, línea o diagonal, 1 al arrancar el simulacro. «Explicada» la primera vez, luego BIEN o MAL; «Ahora no». Sin «Repaso» ni su aviso. Gestión en INFORMES. Reglas en `diseno/preguntas-v16.md`.
 
-**En la clase:** botones «Glorieta» e «Intersección» (muy despacio, muy deprisa, sin ceder el paso); «Clase de valoración»; pronóstico de horas, se guarda 1 vez y no se cambia. «Agenda», en construcción. El simulacro, en la v15.
+**En la clase (v17):** «Estacionamiento» y un desplegable «Preguntas, simulacro y ejercicios». Al pasar por un punto no sale nada. Al terminar (circulación y examen), 4 ejercicios sorteados entre los pasados; solo la glorieta pide motivo. Reglas en `diseno/evaluacion-v16.md`. En fase examen, aviso al empezar con los 3 que peor lleva. «Clase de valoración»; pronóstico de horas, se guarda 1 vez. «Agenda», en construcción.
 
 ## v13, construida (detalle de las reglas, más abajo y en `diseno/encargo-v13.md`)
 **De Tony, en la página:** flecha de sentido en los puntos 1 a 4 de Puerto Viejo; subzona Elgoibar dentro de Eibar-Azkarate, si no está; puntos de observación y distancias (tipos nuevos).
@@ -94,6 +88,24 @@ Encargo y 18 respuestas en `diseno/encargo-v15.md` (las respuestas mandan).
 - **Excel:** se elige en el móvil (Medias, Patrones o Datos) y queda dentro de la app y de sus copias. Nunca en GitHub.
 - **Alumnos de prueba:** no suman a km del coche, horas, informes ni pasadas; tampoco los trayectos ni los km de una jornada en la que solo hay clases de prueba.
 - Convocatorias, plazos y «No presentado sin justificar».
+
+## v17, construida (1/01/2027; pruebas finales en curso, sin fabricar)
+- Ejercicios: 24. Nuevos «Rebasar obstáculos» y «Dirección prohibida»; «Posición correcta de carril en giro» sustituye a «Doble sentido». Cada pasada cuenta como enseñado o repetido.
+- Datos que faltan, uno por pantalla al empezar la clase. Fecha de nacimiento, DNI (impreso en la ficha DGT), población de recogida. Contraseña de copias obligatoria antes de guardar un DNI.
+- 7 alumnos Z en la lista y el buscador, con mapa «a las x horas». Ni ellos ni los de prueba cuentan como alumnos.
+- Mapas: ejercicios y estacionamientos marcados; el de Hoy, un color por clase e «Información del día».
+- Km: al terminar la jornada sale la cifra de la app y la diferencia se reparte.
+- Coche: historial cargado, lo que toca, avisos (lunes a miércoles) y pinchazos. Reglas en `diseno/mantenimiento-v16.md`.
+- Copia al acabar cada clase; en el móvil, 3.
+- La web de preguntas se elimina al fabricar (pendiente).
+
+## Puesto por Claude en la v17, sin revisar por Tony
+- Sorteo de ejercicios: los «Dominado» no entran; en examen, uno fallado por la mayoría de alumnos suma 2.
+- Avisos del coche: cada cosa tiene su día (lunes, martes o miércoles); ITV y escobillas vuelven al año.
+- Datos al empezar: además de «Seguir más tarde», «Todos más tarde».
+- Excel: nombres con una sola letra de diferencia cuentan como el mismo alumno.
+- Mapa Z: cuenta CheckPoints; en el mapa de un alumno, verde bien, rojo mal y azul enseñanza.
+- Km: avisa antes de guardar si tu cifra se aparta mucho de la de la app.
 
 ## Reglas de la v13
 **Despeje del mapa (27/12, para la v13; «por ahora no construyas nada»)**
