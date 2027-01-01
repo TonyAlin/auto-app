@@ -106,7 +106,8 @@ https://github.com/TonyAlin/auto-app/releases/download/v17-17/AUTO-v17.apk (mism
 - Copia al acabar cada clase; en el móvil, 3.
 - La web de preguntas, eliminada de `gh-pages` el 1/01.
 
-## v18, construida (1/01/2027; probada solo en ordenador)
+## v18, construida (1/01/2027; fabricada v18-18, sin instalar; probada solo en ordenador)
+https://github.com/TonyAlin/auto-app/releases/download/v18-18/AUTO-v18.apk (misma firma que la v17, comprobada sobre el archivo publicado).
 Encargo y respuestas en `diseno/encargo-v18.md`.
 - «Hoy»: Ajustes, GPS (verde ≤10 m, amarillo ≤100, rojo; la ruta se sigue descartando a más de 50 m), botón grande (Iniciar jornada / Iniciar clase / Volver a la clase / Final de examen), horas y km en clase de hoy y del mes (botón «Más»: día, semana, meses, año), clases de hoy, Informes, Agenda y «Terminar jornada» (2 toques).
 - Claro u oscuro según el sol, o fijo (Ajustes). «Volver», siempre verde azulado. Sin desplegables: cada botón abre su pantalla.

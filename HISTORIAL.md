@@ -992,3 +992,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 21:20:** Tony contesta las dudas de la v18 (en `diseno/encargo-v18.md`): «Yo te dejo haciéndolo y ya está». Claude lo toma como «adelante».
 
 **01/01/2027, noche:** v18 construida y probada en ordenador con alumnos inventados (móvil simulado). Sin probar en el móvil.
+
+**01/01/2027, 21:40:** v18-18 fabricada y publicada; firma igual que la v17. Página de zonas actualizada en gh-pages (mapa por defecto).
