@@ -972,3 +972,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 09:53:** Tony, con 4 capturas de la v17: «Siguen todos los alumnos. Pero no veo las rutas de sus clases. Tengo pocas rutas hechas, pero algunas si». En las capturas: la ruta de una clase de examen y 2 mapas de alumno. Probado en ordenador con datos inventados: la ruta de una clase práctica se pinta en verde. Sin comprobar con sus datos.
 
 **01/01/2027, 09:57:** Tony manda capturas de 2 clases prácticas del 21/12 con su ruta en verde en «Ruta de la clase»: las rutas están guardadas. Claude propone, sin aprobar, pintarlas también en el mapa del alumno.
+
+**01/01/2027, 10:00:** Tony: «Sí, apúntalo para la v18. Y voy a salir a hacer un paseo probando hoy con uno de los de prueba. El prueba C perdimos todos sus datos. Había ido a deba para probar limpiar nubes y todo. Hoy haré pruebas andando de paseo».
