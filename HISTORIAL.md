@@ -994,3 +994,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, noche:** v18 construida y probada en ordenador con alumnos inventados (móvil simulado). Sin probar en el móvil.
 
 **01/01/2027, 21:40:** v18-18 fabricada y publicada; firma igual que la v17. Página de zonas actualizada en gh-pages (mapa por defecto).
+
+**01/01/2027, noche:** Tony enseña un logo suyo (una tortuga) y pregunta si gusta. Después: «Nos vamos a la sesion 13 para continuar con la siguiente versión que básicamente es mejorar la interfaz». Se cierra AUT0012-CODE; traspaso en `diseno/traspaso-aut0013.md`.

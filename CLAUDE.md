@@ -24,8 +24,8 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - `LEEME.txt`: guía de instalación.
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
-## Dónde estamos (AUT0012-CODE abierta el 1/01/2027; lo que se piense o valore, en AUT0012-A)
-- **Traspaso:** `diseno/traspaso-aut0012.md` (qué se hizo, qué falta, qué hace y qué no la app).
+## Dónde estamos (AUT0012-CODE cerrada el 1/01/2027; sigue AUT0013: v19, mejorar la interfaz)
+- **Traspaso:** `diseno/traspaso-aut0013.md` (lo anterior, en `traspaso-aut0012.md`).
 - **v18 (1/01, adelante de Tony: «Yo te dejo haciéndolo»):** construida; ver «v18, construida». Probada solo en ordenador.
 - **Fuera de la v18:** corregir puntos con «Toca y habla» (primero ver si la app recoge bien los puntos a 10 m y, con el tiempo, por dónde no pasa nunca); comparar clases con recorridos de examen (sin aclarar si la quiere); estilo nuevo en el editor del mapa.
 - **Regla para las pantallas (Tony, 1/01):** en clase, el teléfono solo al principio, al final (anotar fallos) y en los estacionamientos.
@@ -36,7 +36,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **v16-16 instalada el 1/01:** copia en Documentos/AUTO funcionando; «conservar datos: no» (Android no lo concede).
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico.
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
-- En el móvil: AUTO v17 (instalada; siguen todos los alumnos); la v18, sin instalar. Las rutas de las clases prácticas se ven en «Ver la ruta de una clase» (móvil, 1/01). El mapa del alumno no pinta línea; **para la v18 (aprobado, sin «adelante»):** pintar en verde en el mapa del alumno las rutas de todas sus clases.
+- En el móvil: AUTO v17 como mínimo; **v18-18 fabricada, sin confirmar que esté instalada**.
 - **Mapa de zonas y puntos, acabado** («Creo que con esto he acabado», 27/12). Informe del 27/12: 218 puntos, 200 CheckPoints, 9 WPC, ninguno fuera de zona, hay «Bossa». Nombres de los puntos puestos (44 zonas). Archivo guardado y en el correo. «Subzona 36», borrada. El pico del límite de Exámenes, quitado. Los «puntos de referencia» se quedan en la app.
 - Con la v12 entra el mapa nuevo: Tony acepta que el porcentaje de Exámenes baje hasta la niebla nueva.
 - La v12 y la v13 no hace falta instalarlas: la v14 lleva todo lo suyo (encargo de la v13 en `diseno/encargo-v13.md`).
@@ -53,7 +53,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - La ruta solo se graba con la jornada abierta. Los km se piden al iniciar y al terminar la jornada.
 - Examen: recorrido en morado, no va a los alumnos. «No apto» borra la fecha, suma examen y pide lo más grave (va en la nota privada). Si no se hizo, no cuenta.
 
-**Estacionamientos:** batería, línea, diagonal, parada (sin cronómetro) y jaula. Tipo → PARAR → fallos (bordillo, ejecución, señalización, lugar inapropiado, con ayuda) → BIEN o MAL. Más de 2:00 es mal. Objetivo de buenos: 50 % en circulación, 80 % en examen.
+**Estacionamientos:** batería, línea, diagonal, parada (sin cronómetro) y jaula. Tipo → PARAR → BIEN o MAL; con MAL, los fallos (bordillo, ejecución, señalización, lugar inapropiado, con ayuda). «Con ayuda» es MAL. Más de 2:00 es mal. Objetivo de buenos: 50 % en circulación, 80 % en examen.
 
 **Mapa**
 - Sin pasar, niebla blanca media; pasado, niebla ligera. Desde la v12, la fase de examen ya no despeja. Franja de 150 m a cada lado, un único ajuste para todos («si se limpia mucho, rebajamos a 100»).
