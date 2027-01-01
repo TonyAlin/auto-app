@@ -982,3 +982,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **01/01/2027, 13:00:** Tony: «Con ayuda es mal tambien. Es que yo le he ido dando indicaciones y el alumno tiene que aparcar solo. Apunta el calendario para tenerlo ya en el app para consultas [...] De momento podemos hacer un desplegable dentro de agenda». Añade 13/10 Durango, 20/01 Azpeitia, 30/11 Azkoitia, 24/06 Eibar, 27/08 Bilbao, y los posibles traslados de la fiesta de las autoescuelas, para preguntarle cuando se acerque. En `diseno/calendario-2027.md`.
 
 **01/01/2027, 13:02:** Tony: «Me vale boton agenda que lleva a una pantalla donde estara el calendario. No dije quitar agenda sino que no la voy a trabajar de momento, pero el boton lo tenemos previsto».
+
+**01/01/2027, 20:28:** Tony ha ordenado documentos en el PC y tiene el Drive con sitio de sobra (2 capturas: 1,25 GB de 15). Ha probado la app por la mañana, ha cerrado jornada y la copia está en Gmail. Pregunta por dónde vamos. Drive para la app sigue descartado.
