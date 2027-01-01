@@ -1010,3 +1010,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **02/01/2027, 00:51:** Tony enseña otro logo (tortuga con palmera, sol y olas, sin letras; fondos blanco, marino y azul): «Valora estas». Claude lo valora; nada decidido ni cambiado.
 
 **02/01/2027, 00:54:** Tony, sobre ese logo: «Son divertidas [...] mi app no es comercial [...] estoy pensando en hacer un app para las vacaciones». Idea aparte de AUTO; sin encargo.
+
+**02/01/2027, 00:55:** Tony, app de vacaciones: «Hacer rutas... pero Seguimos con la v19». Queda aparcada.
