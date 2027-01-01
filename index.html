@@ -438,8 +438,11 @@
 
   /* ---------- mapa ---------- */
   var mapa = L.map('mapa', { zoomControl: true }).setView([43.19, -2.48], 11);
-  if (AUTO) L.tileLayer(AUTO.fondo, { maxZoom: 19, attribution: '© IGN' }).addTo(mapa);
-  else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
+  var fOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
+  if (AUTO) {   // dentro de AUTO se puede pasar a IGN; por defecto, OpenStreetMap
+    var fCtl = L.control.layers({ 'OpenStreetMap': fOsm, 'IGN': L.tileLayer(AUTO.fondo, { maxZoom: 19, attribution: '© IGN' }) }).addTo(mapa);
+    mapa.on('baselayerchange', function () { fCtl.collapse(); });
+  }
   var lienzo = L.svg({ padding: .5 });
   var cZonas = L.layerGroup().addTo(mapa), cAsas = L.layerGroup().addTo(mapa), cPuntos = L.layerGroup().addTo(mapa);
   var MUNDO = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
