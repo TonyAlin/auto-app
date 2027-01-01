@@ -918,3 +918,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **31/12/2026, 16:52:** Tony, con captura de «Mantenimiento del coche» de la v15: «Tenemos esta pagina prevista». Es la pantalla donde van las estadísticas del coche.
 
 **31/12/2026, 00:39:** Tony, con el dibujo de rebasar obstáculos: «Añade en la web del mapa dos señales nuevas para poder poner puntos: 1. Rebasar obstáculos. 2. Dirección prohibida (señal de entrada prohibida, R-101). Cada una corresponde a un ejercicio nuevo de la app». Publicadas en `gh-pages`, probadas solo en ordenador.
+
+**01/01/2027, 01:06:** Tony: «V16 · Evaluación de ejercicios (apúntalo; no construyas todavía)». Literal en `diseno/evaluacion-v16.md`, con 5 dudas de Claude.

@@ -75,6 +75,8 @@
 21. **2 ejercicios nuevos (31/12): «Rebasar obstáculos» y «Dirección prohibida» (R-101).** Quedan 24. En la web ya se pueden poner sus puntos (tipos `rebasar obstáculos` y `dirección prohibida`). La app v15 los pinta como punto redondo.
     - **Ojo al construir:** copiar `index.html` de `gh-pages` en `www/mapa/index.html` (no se ha copiado aún para no fabricar versión). El dibujo de Rebasar obstáculos es de Tony y va dentro de ese archivo.
 
+22. **Evaluación de ejercicios.** Todo en `diseno/evaluacion-v16.md`. Sustituye la validación actual.
+
 ## Propuesto por Claude, sin aprobar
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.

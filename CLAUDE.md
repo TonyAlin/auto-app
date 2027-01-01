@@ -32,6 +32,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - **Preguntas de examen (31/12), para la v16:** reglas, sorteo y listado de 53 en `diseno/preguntas-v16.md`. Dudas contestadas el 31/12. Sin «adelante». Con la v16 se elimina la web de preguntas (`preguntas.html`).
 - **Mantenimiento del coche (31/12), para la v16:** `diseno/mantenimiento-v16.md`. Sin «adelante».
 - **Señales nuevas en la web (31/12):** rebasar obstáculos y dirección prohibida (R-101), solo en `gh-pages`: `www/mapa/index.html` va por detrás hasta la v16. Son 2 ejercicios nuevos de la v16.
+- **Evaluación de ejercicios, para la v16:** `diseno/evaluacion-v16.md` (sustituye la validación al pasar el punto o al acabar la clase). Sin «adelante».
 - **Aparcado:** tiempo. **Más adelante:** agenda. **Sin fecha:** repaso filtrado, firmas, sello, archivo histórico. **DNI y copia cifrada:** a la v16 (30/12).
 - Nunca reinstalar una versión anterior: cualquier arreglo sale como versión nueva, encima y con copia antes. No quitar nada que funcione.
 - En el móvil: AUTO v15. El mapa de la página, «mas o menos definido».
