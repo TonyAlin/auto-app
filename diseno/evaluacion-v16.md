@@ -22,7 +22,13 @@ Al empezar la clase, aviso con los ejercicios que peor lleva ese alumno.
 ## Glorietas
 Quitar el sistema actual de la app y sustituirlo por este, manteniendo los motivos del MAL.
 
-## Dudas de Claude, sin contestar
+## Contestado (31/12-1/01)
+- Duda 2 («Ok»): fuera los botones que salen al pasar y el de «Intersección»; «Ejercicios» queda para consultar y corregir.
+- Duda 3 («si»): MAL 5, sin evaluar 3, BIEN 1; críticos 3, semáforo 2, normales 1.
+- Duda 4 («si»): la pantalla final se puede dejar para luego; quedan sin evaluar.
+- Duda 1: Tony pide que se le recuerde cómo se despejaban las nubes.
+
+## Dudas de Claude (quedan la 1 y la 5)
 1. Habilidades (subzonas y nubes) piden «enseñado» y «repetido»: ¿pasar por el punto en manejo cuenta como enseñado?
 2. ¿Desaparecen también los botones que salen al pasar, «Intersección» y el marcar a mano desde «Ejercicios»?
 3. Números del sorteo. Propuesta: MAL 5, sin evaluar 3, BIEN 1; críticos 3, semáforo 2, normales 1.
