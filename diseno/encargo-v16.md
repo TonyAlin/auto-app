@@ -3,13 +3,12 @@
 **Sin «adelante». Nada construido.** Idea general (Tony, 30/12/2026): «limpiando pantallas»; «un app mucho mas agil y práctica sin quitar datos». Se juntan las mejoras y se hacen todas a la vez.
 
 ## De Tony (30/12/2026)
-**En el aire (Tony, 30/12):** «vamos viendo. No lo tengo claro. Y los motivos tampoco el cuando ponerlo». El MAL y sus motivos, los bloques de ejercicios y «Toca y habla» se valoran en AUT0011-A. Lo de abajo es punto de partida, no decisión.
+**Cerrado el 1/01/2027** (lo anterior sobre motivos, grupos y «Toca y habla», en `HISTORIAL.md`).
 
-1. **BIEN y MAL.** En los ejercicios se ven solo BIEN y MAL. Al tocar MAL se abren los motivos.
-2. **Motivos.** Donde aún no hay lista, se dicta o se escribe el motivo. Con suficientes, se recopilan todos y pasan a ser opciones para elegir.
-3. **Glorieta e Intersección** dejan de estar sueltos en la pantalla de la clase: son redundantes.
-4. **Un desplegable** con Preguntas, Simulacro y Ejercicios. En Ejercicios, todos, «quizas» con botones por grupos.
-5. **«Toca y habla»:** no le ve utilidad práctica ahora. Se valora en AUT0011-A. No tocar.
+1-2. **MAL sin motivos**, salvo en glorietas. Los estacionamientos siguen como están (con sus fallos).
+3. **Glorieta e Intersección** dejan de estar sueltos; la glorieta entra en el sorteo del final de clase (ver `evaluacion-v16.md`).
+4. **Desplegable y grupos de ejercicios:** sin decidir.
+5. **«Toca y habla»:** para la v17. No tocar.
 
 6. **Alumnos patrón:** «No veo a los alumnos Z patrón» en la lista de Alumnos. En la v15 solo están en el botón «Alumnos patrón» (al final de Alumnos y en Informes); ni en la lista ni en el buscador.
 
@@ -77,27 +76,19 @@
 
 22. **Evaluación de ejercicios.** Todo en `diseno/evaluacion-v16.md`. Sustituye la validación actual.
 
+23. **Alumnos Z (1/01).** Son **7**: los 6 por tipo y género, y 1 que representa a todos. Se rellenan solos; sus campos no se pueden modificar.
+    - **Mapa del alumno Z:** la mediana estadística de los recorridos, con un campo para poner horas y ver cómo estaría el mapa a las x horas (10, 25…).
+24. **DNI** impreso en la ficha DGT con el resto de datos del alumno, cuando se tengan.
+25. **Pantallas emergentes:** preguntan también género y tipo.
+
 ## Propuesto por Claude, sin aprobar
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.
 - Mapa del alumno: color verde si está bien, rojo si está mal y azul la enseñanza. Porcentaje de bien del alumno y, en los tiempos, mediana. Sin patrón con datos, «todavía sin datos». Vale en «Ruta de la clase» y en «Mapa de un alumno».
 - Mapa del día: el morado sigue para el examen; el trayecto pasa de azul a gris fino para dejar los colores a las clases. Muestra de los 10 colores antes de construir. Desplegable: jornada (horas, clases, km), alumnos con su color, estacionamientos (bien y mal por tipo), ejercicios (bien y mal) y puntos pasados con las veces.
-- Alumnos patrón: las 6 fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro propio «Patrón». Bloqueadas, sin sumar en los totales ni salir al empezar una clase (esto último ya lo decidió Tony en la v15).
-- MAL se guarda al tocarlo; el motivo es opcional y se puede poner después.
-- Grupos (los 22 ejercicios de hoy):
-  - Estacionamientos (5): batería, línea, diagonal, parada, jaula
-  - Stops y ceda (4): stop doble, izquierda y derecha, ceda
-  - Glorieta y giros (3): glorieta, giro izquierda, giro derecha
-  - Carriles (3): aceleración, deceleración, señales de carriles
-  - Vía y entorno (7): rampa, estrechamiento, doble sentido, paso de peatones, semáforo, observación, distancias laterales
-- Los motivos que ya existen se quedan como opciones: los 5 de estacionamiento, y «muy despacio», «muy deprisa» y «sin ceder el paso» en glorieta, stops y ceda.
+- Alumnos patrón: las fichas Z, al final de la lista en «Todos» y en el buscador, con un filtro «Patrón».
+- Grupos de ejercicios: estacionamientos; stops y ceda; glorieta y giros; carriles; vía y entorno.
 - Lo ya anotado se conserva.
-
-## Preguntas abiertas
-- ¿El DNI sale impreso en la ficha DGT? (Hasta ahora, decidido sin DNI.)
-- Hoy se puede guardar un estacionamiento BIEN con fallos marcados (p. ej. «con ayuda»). Si los motivos solo salen con MAL, eso ya no se podría anotar. ¿Vale así?
-- Hoy «muy despacio», «muy deprisa» y «sin ceder el paso» se apuntan sin contar como MAL. Como motivos, contarían como MAL. ¿Vale?
-- ¿Valen los 5 grupos?
 
 ## Venía de antes
 - Excel cerrado a fin de año, revisar `faltas-v15.md`, quitar la pantalla de un solo uso, y lo que falle en la prueba de la v15.

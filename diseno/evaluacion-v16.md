@@ -30,3 +30,8 @@ Quitar el sistema actual de la app y sustituirlo por este, manteniendo los motiv
 - Duda 5: **3 ejercicios** (los que peor lleva) en el aviso de fase examen. Antes dijo 4; corregido: «con los 3 qud peor lleva. No 4».
 
 No quedan dudas abiertas.
+
+## Añadido (1/01)
+- MAL sin motivos, salvo en glorieta: ahí, al salir en el sorteo, el MAL pide motivo. La glorieta pierde su pantalla propia.
+- Estacionamientos, como están y fuera del sorteo.
+- En fase examen, los MAL pesan el doble que en circulación.

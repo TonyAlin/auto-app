@@ -25,7 +25,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 - Rama `gh-pages`: la página de zonas (`index.html`) y las muestras de nubes (`nubes.html`, https://tonyalin.github.io/auto-app/nubes.html), aparte de AUTO. Subir ahí no fabrica versión. https://tonyalin.github.io/auto-app/
 
 ## Dónde estamos (AUT0011-CODE abierta el 30/12/2026; lo que se piense o valore, en AUT0011-A)
-- **AUT0011: mejoras en las visualizaciones** (Tony, 30/12). Limpiar pantallas: app «mucho mas agil y práctica sin quitar datos». Se apuntan en `diseno/encargo-v16.md` y se hacen todas juntas en la v16. Sin «adelante». «Toca y habla», a valorar en AUT0011-A: no tocar.
+- **AUT0011: mejoras en las visualizaciones** (Tony, 30/12). Limpiar pantallas: app «mucho mas agil y práctica sin quitar datos». Se apuntan en `diseno/encargo-v16.md` y se hacen todas juntas en la v16. Sin «adelante». «Toca y habla», para la v17: no tocar.
 - **v15 fabricada (v15-15, 30/12)**, con su «adelante»; misma firma que la v11, comprobada sobre el archivo publicado. https://github.com/TonyAlin/auto-app/releases/download/v15-15/AUTO-v15.apk Probada solo en ordenador, con datos inventados y leyendo su Excel provisional. **Instalada en el móvil** (se ve en sus capturas del 30/12); datos intactos, sin confirmar. Ver «v15, construida».
 - **Siguiente:** Tony sale a probar con su coche particular y un alumno de prueba de 0 h. Lo que salga mal o quede pendiente, a la **v16**, con su «adelante».
 - **v16 ya apuntado:** Excel cerrado a fin de año (hojas, columnas y cálculos); revisar la tabla `diseno/faltas-v15.md`; quitar la pantalla de un solo uso.
