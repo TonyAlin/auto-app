@@ -35,3 +35,4 @@ No quedan dudas abiertas.
 - MAL sin motivos, salvo en glorieta: ahí, al salir en el sorteo, el MAL pide motivo. La glorieta pierde su pantalla propia.
 - Estacionamientos, como están y fuera del sorteo.
 - En fase examen, los MAL pesan el doble que en circulación.
+- Pantalla de final de clase aprobada como se le enseñó (1/01): BIEN y MAL por ejercicio, «Listo» y «Dejar para luego»; en glorieta, un motivo obligatorio con el MAL.

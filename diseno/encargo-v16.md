@@ -78,6 +78,8 @@
 
 23. **Alumnos Z (1/01).** Son **7**: los 6 por tipo y género, y 1 que representa a todos. Se rellenan solos; sus campos no se pueden modificar.
     - **Mapa del alumno Z:** la mediana estadística de los recorridos, con un campo para poner horas y ver cómo estaría el mapa a las x horas (10, 25…).
+    - Aprobado (1/01): un punto o zona se da por hecho a las x horas si al menos la mitad del grupo ya lo había hecho; las 7 Z, al final de la lista y en el buscador.
+    - **Ni los Z ni los de prueba cuentan como alumnos** en ningún total.
 24. **DNI** impreso en la ficha DGT con el resto de datos del alumno, cuando se tengan.
 25. **Pantallas emergentes:** preguntan también género y tipo.
 
