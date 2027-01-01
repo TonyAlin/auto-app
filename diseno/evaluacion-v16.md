@@ -26,11 +26,7 @@ Quitar el sistema actual de la app y sustituirlo por este, manteniendo los motiv
 - Duda 2 («Ok»): fuera los botones que salen al pasar y el de «Intersección»; «Ejercicios» queda para consultar y corregir.
 - Duda 3 («si»): MAL 5, sin evaluar 3, BIEN 1; críticos 3, semáforo 2, normales 1.
 - Duda 4 («si»): la pantalla final se puede dejar para luego; quedan sin evaluar.
-- Duda 1: Tony pide que se le recuerde cómo se despejaban las nubes.
+- Duda 1 («El resto de acuerdo»): cada pasada por el punto cuenta como enseñado la primera vez y como repetición otro día; el % de bien sale solo de lo marcado al final de la clase. Las reglas de las nubes, igual, con «todas las preguntas enseñadas» sobre las 53 nuevas.
+- Duda 5: **4 ejercicios** en el aviso de fase examen.
 
-## Dudas de Claude (quedan la 1 y la 5)
-1. Habilidades (subzonas y nubes) piden «enseñado» y «repetido»: ¿pasar por el punto en manejo cuenta como enseñado?
-2. ¿Desaparecen también los botones que salen al pasar, «Intersección» y el marcar a mano desde «Ejercicios»?
-3. Números del sorteo. Propuesta: MAL 5, sin evaluar 3, BIEN 1; críticos 3, semáforo 2, normales 1.
-4. ¿Se puede dejar la pantalla final para otro momento?
-5. ¿Cuántos ejercicios salen en el aviso de fase examen? Propuesta: 3.
+No quedan dudas abiertas.
