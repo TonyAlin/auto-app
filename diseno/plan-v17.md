@@ -12,5 +12,5 @@ Fuera: «Toca y habla» (v18); sacar los datos del visor web (sin aprobar).
 - [x] 4. Preguntas: 53, sorteo, momentos, gestión.
 - [x] 5. Alumnos: datos emergentes, fecha de nacimiento, género, DNI, ficha, 7 Z, totales sin prueba, fuera pantalla de un uso, Excel sin repetidos.
 - [x] 6. Mapas: alumno (ejercicios y estacionamientos), día por colores, mapa Z por horas, señales nuevas en www/mapa.
-- [ ] 7. Mantenimiento: historial, estadísticas, pendientes, avisos, pinchazos y horas de avería.
+- [x] 7. Mantenimiento: historial, estadísticas, pendientes, avisos, pinchazos y horas de avería.
 - [ ] 8. Probar todo, borrar la web de preguntas, fabricar.

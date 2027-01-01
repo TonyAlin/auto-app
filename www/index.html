@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
-<title>AUTO-v16</title>
+<title>AUTO-v17</title>
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -238,7 +238,7 @@
 </head>
 <body>
 
-<h1 id="h1">AUTO-v16 · Mapa, zonas y alumnos</h1>
+<h1 id="h1">AUTO-v17 · Mapa, zonas y alumnos</h1>
 
 <div id="hoy">
 <div id="gps" class="bad"><span class="dot"></span><span id="gpsTxt">Buscando el GPS…</span></div>
@@ -2008,6 +2008,7 @@
       nuevaMarca(fl.tipo, fl);
       flujo = null;
       raiz(null);
+      if (fl.tipo === 'inicio_jornada') lanzarAvisos();
     });
   }
 
@@ -2027,10 +2028,11 @@
       '<div id="gpsClase" class="li" style="font-size:17px;line-height:1.4;padding:10px 14px"></div>' +
       '<div id="planClase"></div>' +
       '<div id="subEj"></div>' +
-      '<details id="practicas"><summary>Estacionamientos y prácticas</summary>' +
       '<button class="b azul" type="button" data-a="estac">Estacionamiento</button>' +
+      '<details id="practicas"><summary>Preguntas, simulacro y ejercicios</summary>' +
       '<button class="b azul" type="button" data-a="preg" data-x="' + a.id + '">Preguntas de examen</button>' +
-      '<button class="b azul" type="button" data-a="simulacro">Simulacro de examen</button>' + estResumen(a) + viaResumen(a) + '</details>' +
+      '<button class="b azul" type="button" data-a="simulacro">Simulacro de examen</button>' +
+      '<button class="b azul" type="button" data-a="ejercicios" data-x="' + a.id + '">Ejercicios</button>' + estResumen(a) + viaResumen(a) + '</details>' +
       '<div id="ranura"></div>' +
       '<details id="vivaMapa"><summary>Su mapa</summary><div id="vivaHueco"></div></details>' +
       '<label class="check"><input type="checkbox" id="vValor"' + (ab.valoracion ? ' checked' : '') + '> Clase de valoración</label>' +
@@ -3778,7 +3780,7 @@
     return c.ok ? 'En el móvil (Documentos/AUTO): ' + cuando : '<span style="color:#ffd24a">En el móvil NO se pudo guardar (' + cuando + '): ' + esc(c.err || '') + '</span>';
   }
   function registrar() {
-    var d = new Date(), linea = fechaTxt(d) + ' ' + hmTxt(d) + ' · AUTO-v16 · ' + ST.alumnos.length + ' alumnos · ' + ST.clases.length + ' clases' +
+    var d = new Date(), linea = fechaTxt(d) + ' ' + hmTxt(d) + ' · AUTO-v17 · ' + ST.alumnos.length + ' alumnos · ' + ST.clases.length + ' clases' +
       (baseNueva ? ' · BASE RECIÉN CREADA' : '') + (!ST.alumnos.length ? ' · VACÍA' : '') + ' · conservar datos: ' + conservar;
     try { var l = leer(CLAVE_REG, []); l.push(linea); localStorage.setItem(CLAVE_REG, JSON.stringify(l.slice(-200))); } catch (e) {}
     if (!NATIVO || !Ficheros || !Ficheros.appendFile) return;
@@ -3906,7 +3908,7 @@
     ['franja', 'mapa', 'sigA', 'editor', 'area', 'entradas'].forEach(function (k) { if (o.meta && o.meta[k]) t.objectStore('meta').put({ k: k, v: o.meta[k] }); });
     if (o.meta && o.meta.escuela) t.objectStore('meta').put({ k: 'escuela', v: o.meta.escuela });
     META_V15.forEach(function (k) { if (o.meta && o.meta.v15 && o.meta.v15[k]) t.objectStore('meta').put({ k: k, v: o.meta.v15[k] }); });
-    finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { cacheZona = null; }).then(migrarV13).then(migrarV16).then(migrarPreguntas).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
+    finTx(t).then(cargarTodo).then(migrarV10).then(migrarV11).then(function () { cacheZona = null; }).then(migrarV13).then(migrarV16).then(migrarPreguntas).then(migrarMant).then(function () { migrarV7(); recalcTodos(); }).then(cargarHoy).then(function () {
       copiaLeida = null; pintarJornada(); pintarClasesHoy(); pintar(); pintarCopia(); pintarRuta();
       toast('Copia importada: ' + ST.alumnos.length + ' alumnos y ' + ST.clases.length + ' clases.');
       raiz(pantCopias);
@@ -4819,14 +4821,22 @@
     if (completa && s.ens) h += '<button type="button" data-a="ejDom" data-x="' + e.id + '">' + (s.dom ? 'Quitar dominado' : 'Dominado') + '</button>';
     return h + '</div>';
   }
+  var GRUPOS_EJ = [['Estacionamientos', ['bateria', 'linea', 'diagonal', 'parada', 'jaula']], ['Stops y ceda', ['stopD', 'stopI', 'stopR', 'ceda']], ['Glorieta y giros', ['glorieta', 'giroI', 'giroD', 'dosSentidos']],
+    ['Carriles', ['acel', 'decel', 'senCarril']], ['Vía y entorno', ['rampa', 'estrecho', 'rebasar', 'dirPro', 'peatones', 'semaforo', 'observacion', 'distancias']]];
   function pantEjercicios() {
     var a = alumnoPorId(ejAl);
     if (!a) { raiz(pantAlumnos); return; }
     O().innerHTML = '<div class="pant">' + atras() + '<h2>Ejercicios</h2><div class="gt">' + esc(nombreAl(a)) + '</div>' +
-      EJ.map(function (e) { return filaEj(a, e, true, null); }).join('') + '</div>';
+      GRUPOS_EJ.map(function (g) {
+        return '<details class="grupo"><summary>' + g[0] + ' (' + g[1].length + ')</summary>' + g[1].map(function (id) { return filaEj(a, ejPorId(id), true, null); }).join('') + '</details>';
+      }).join('') + '</div>';
   }
   ACC.ejercicios = function (id) { if ($("fNombre")) guardarFichaSilencioso(); ejAl = id; abrir(pantEjercicios); };
-  function repintarEj() { var y = window.scrollY; if (actual === pantEjercicios) pantEjercicios(); else pintarPunto(); window.scrollTo(0, y); }
+  function repintarEj() {
+    if (actual !== pantEjercicios) return;
+    var y = window.scrollY, ab = [].map.call(O().querySelectorAll('details'), function (d) { return d.open; });
+    pantEjercicios(); [].forEach.call(O().querySelectorAll('details'), function (d, i) { d.open = ab[i]; }); window.scrollTo(0, y);
+  }
   ACC.ejApunta = function (x) {
     var p = x.split('|'), a = alumnoPorId(actual === pantEjercicios ? ejAl : (claseAbierta() || {}).alumnoId);
     if (!a) return;
@@ -5413,7 +5423,7 @@
   function mirarPunto() {}   // v17: al pasar ya no sale nada; las pasadas se anotan al terminar la clase
   function pintarPunto() {
     var caja = $('subEj'), ab = claseAbierta();
-    if (caja && ab) caja.innerHTML = '<button class="b azul" type="button" data-a="ejercicios" data-x="' + ab.alumnoId + '">Ejercicios</button>';
+    if (caja) caja.innerHTML = '';
   }
   /* ---- v17: evaluación al final de la clase ---- */
   var CRITICOS = { stopD: 3, glorieta: 3, giroI: 3, distancias: 3, semaforo: 2 };
@@ -6495,7 +6505,8 @@
       '<div class="sub">La bolsa empieza el 1/01/2027 con ' + BOLSA_INI + ' h. Toca un mes para cambiar lo cobrado.</div>';
     Object.keys(anios).sort().reverse().forEach(function (y) {
       var r = resumenAnio(anios[y]);
-      h += '<h2>' + y + '</h2><div class="li">Total: <b>' + num(r.sinAgosto, 1) + ' h</b> de 1.540 <span class="sub">(sin agosto)</span><br>Con agosto: ' + num(r.hechas, 1) + ' h · cobradas ' + num(r.cobradas, 1) + ' h<br>Media diaria del año: ' + num(r.dia, 2) + ' h<br>Perdidas por taller: ' + num(r.taller, 1) + ' h</div>';
+      var TOT = { 2025: 1624.5, 2026: 1682 };
+      h += '<h2>' + y + '</h2>' + (TOT[y] && !r.hechas ? '<div class="li">Total del año: <b>' + num(TOT[y], 1) + ' h</b> <span class="sub">(sin desglose por meses)</span></div>' : '') + '<div class="li">Total: <b>' + num(r.sinAgosto, 1) + ' h</b> de 1.540 <span class="sub">(sin agosto)</span><br>Con agosto: ' + num(r.hechas, 1) + ' h · cobradas ' + num(r.cobradas, 1) + ' h<br>Media diaria del año: ' + num(r.dia, 2) + ' h<br>Perdidas por taller: ' + num(r.taller, 1) + ' h</div>';
       lin.push('*' + y + ': ' + num(r.sinAgosto, 1) + ' h de 1540 (sin agosto). Con agosto ' + num(r.hechas, 1) + '. Media diaria ' + num(r.dia, 2) + '. Taller ' + num(r.taller, 1));
       anios[y].slice().reverse().forEach(function (m) {
         var t = 'Hechas ' + num(m.hechas, 1) + ' · cobradas ' + num(m.cobradas, 1) + (m.app ? ' · bolsa ' + (m.mov > 0 ? '+' : '') + num(m.mov, 1) + ' · saldo ' + num(m.saldo, 1) : '') + (m.taller ? ' · taller ' + num(m.taller, 1) : '') + ' · ' + num(m.dia, 2) + ' h/día';
@@ -6543,61 +6554,187 @@
   };
   ACC.tallerQuita = function (d) { preguntar({ txt: 'Se quita el taller del ' + fechaCorta(d) + '.', si: 'Quitar', rojo: true, fn: function () { var t = META.taller || {}; delete t[d]; metaSet('taller', t); tocar(); pantTaller(); } }); };
 
-  /* ================= 7. mantenimiento del coche ================= */
-  var PIEZAS = [['rd', 'Ruedas delanteras'], ['rt', 'Ruedas traseras'], ['zd', 'Zapatas delanteras'], ['zt', 'Zapatas traseras'], ['em', 'Embrague']];
+  /* ================= 7. mantenimiento del coche (v17) ================= */
+  var PIEZAS = [['gen', 'Revisión general'], ['rd', 'Ruedas delanteras'], ['rt', 'Ruedas traseras'], ['zd', 'Pastillas delanteras'], ['zt', 'Pastillas traseras'], ['dd', 'Discos delanteros'], ['dt', 'Discos traseros'],
+    ['dist', 'Distribución y bomba de agua'], ['caja', 'Aceite de caja'], ['esc', 'Escobillas'], ['filt', 'Filtro de combustible'], ['em', 'Embrague'], ['adblue', 'AdBlue'], ['itv', 'ITV']];
+  function nomPieza(k) { var p = PIEZAS.filter(function (x) { return x[0] === k; })[0]; return p ? p[1] : k; }
   // v17: Tony empezó con el coche el 15/10/2024 con 96.377 km
   function cocheInicio() { return META.cocheIni && META.cocheIni.f ? META.cocheIni : { f: '2024-10-15', km: 96377 }; }
+  var HISTORIA_COCHE = [   // lo que Tony apuntó el 31/12/2026
+    ['', 155000, ['em'], ''], ['2025-07-29', 133000, ['gen', 'rd', 'zt'], ''], ['2025-12-26', 152000, ['gen'], ''], ['2026-02-13', 159000, ['zd', 'zt', 'dist', 'caja'], ''],
+    ['2026-02-28', 162000, ['rd', 'rt'], 'Nexen 195/55 R16 91V'], ['2026-05-07', 172000, ['gen', 'esc'], ''], ['2026-09-04', 189000, ['gen'], ''],
+    ['2026-12-05', 204000, ['filt'], 'Por avería'], ['2026-12-23', 206696, ['gen', 'rd', 'zd', 'dd', 'dist'], 'Distribución en garantía']];
+  function mantBase() { return HISTORIA_COCHE.map(function (h, i) { return { id: 'h' + i, f: h[0], km: h[1], q: h[2].slice(), otro: h[3], prox: null }; }); }
   function mantenimientos() {
-    var l = META.mant || [{ id: 'm0', f: '2026-12-23', km: 206696, q: ['rd', 'zd', 'zt'], otro: '', prox: null }];
+    var l = META.mant || mantBase();
     return l.slice().sort(function (a, b) { return a.km - b.km; });
   }
-  function textoMant(m) { return PIEZAS.filter(function (p) { return (m.q || []).indexOf(p[0]) >= 0; }).map(function (p) { return p[1]; }).concat(m.otro ? [m.otro] : []).join(', '); }
+  // lo que ya había apuntado en la app se junta con la historia; el 23/12 no se cambiaron las pastillas traseras
+  function migrarMant() {
+    if (META.v17mant) return Promise.resolve();
+    var l = mantBase();
+    (META.mant || []).forEach(function (m) {
+      var igual = l.filter(function (x) { return x.f === m.f; })[0], q = (m.q || []).slice();
+      if (m.f === '2026-12-23') q = q.filter(function (k) { return k !== 'zt'; });
+      if (!igual) { l.push({ id: m.id, f: m.f, km: m.km, q: q, otro: m.otro || '', prox: m.prox || null }); return; }
+      if (m.km) igual.km = m.km;
+      q.forEach(function (k) { if (igual.q.indexOf(k) < 0) igual.q.push(k); });
+      if (m.otro && igual.otro.indexOf(m.otro) < 0) igual.otro = [igual.otro, m.otro].filter(Boolean).join(' · ');
+      if (m.prox) igual.prox = m.prox;
+    });
+    return metaSet('mant', l).then(function () { return metaSet('v17mant', { fecha: Date.now() }); });
+  }
+  function textoMant(m) { return (m.q || []).map(nomPieza).concat(m.otro ? [m.otro] : []).join(', '); }
+  function kmMiles(n) { return kmFmt(Math.round(n / 1000) * 1000); }
+  function ultimoDe(k) { var l = mantenimientos().filter(function (m) { return (m.q || []).indexOf(k) >= 0; }); return l.length ? l[l.length - 1] : null; }
+
+  /* ---- lo que toca y los avisos ---- */
+  function sumaDias(f, n) { var d = new Date(f + 'T12:00:00'); d.setDate(d.getDate() + n); return claveDia(d.getTime()); }
+  function masAnios(f, n) { return (+f.slice(0, 4) + n) + f.slice(4); }
+  function tareas() {
+    var hechos = META.hechos || {}, out = [];
+    function porKm(id, nom, pieza, cada, nota) { var u = ultimoDe(pieza); if (u) out.push({ id: id, nom: nom, piezas: [pieza], km: id === 'gen' ? Math.round((u.km + cada) / 1000) * 1000 : u.km + cada, nota: nota || '' }); }
+    porKm('gen', 'Revisión general (aceite, líquidos, filtros)', 'gen', 20000);
+    var ad = ultimoDe('adblue');
+    out.push({ id: 'adblue', nom: 'Rellenar AdBlue', piezas: ['adblue'], km: ad ? ad.km + 6000 : (ultimoKm() || 207000), antesKm: 1000, nota: ad ? '' : 'Ya toca.' });
+    var itv = ultimoDe('itv');
+    out.push({ id: 'itv', nom: 'Pasar la ITV', piezas: ['itv'], fecha: itv ? masAnios(itv.f, 1) : '2027-04-30', desde: itv ? null : '2027-03-08', nota: 'Vence a finales de abril. En Semana Santa o primeros de abril.' });
+    if (!hechos.traseros) out.push({ id: 'traseros', nom: 'Discos y pastillas traseros', piezas: ['dt', 'zt'], fecha: '2027-01-21', nota: 'Del 21/01 al 4/02. Al hacerlo, revisar el aceite de la caja; si no, en el próximo mantenimiento.' });
+    var es = ultimoDe('esc');
+    out.push({ id: 'esc', nom: 'Escobillas', piezas: ['esc'], fecha: es && es.f >= '2027-07-01' ? masAnios(es.f, 1) : '2027-09-01', nota: 'En el primer mantenimiento después del verano.' });
+    var em = ultimoDe('em');
+    out.push({ id: 'em', nom: 'Embrague (posible cambio)', piezas: ['em'], km: em ? em.km + 82000 : 237000, nota: '' });
+    porKm('vruedas', 'Mirar las ruedas', 'rd', 10000, 'Echar un vistazo.');
+    porKm('vpast', 'Mirar las pastillas', 'zd', 10000, 'Echar un vistazo.');
+    porKm('vdist', 'Mirar distribución y bomba de agua', 'dist', 10000, 'Echar un vistazo.');
+    // las revisiones a la vista ya hechas cuentan desde la última mirada
+    out.forEach(function (t) { var h = hechos[t.id]; if (h && h.km != null && t.id.charAt(0) === 'v') t.km = Math.max(t.km, h.km + 10000); });
+    return out;
+  }
+  function kmDia() { var c = cocheInicio(), d = kmDesde(c.f, c.km); return d || 150; }
+  // días que faltan (los de kilómetros, con la media diaria de días hábiles)
+  function faltaDias(t, hoy) {
+    if (t.fecha) return Math.round((new Date(t.fecha + 'T12:00:00') - new Date(hoy + 'T12:00:00')) / 86400000);
+    var k = ultimoKm() || 207000;
+    return Math.ceil((t.km - k) / kmDia() * 7 / 5);
+  }
+  // 0: aún no; 1: dos semanas antes; 2: una semana; 3: el día; y luego uno por semana
+  function momento(t, hoy) {
+    var d = faltaDias(t, hoy);
+    if (t.antesKm) { var k = ultimoKm() || 207000; if (t.km - k > t.antesKm) return 0; return t.km > k ? 1 : 3 + Math.floor(Math.max(0, -d) / 7); }
+    if (t.desde && hoy >= t.desde && d > 14) return 1;
+    return d > 14 ? 0 : (d > 7 ? 1 : (d > 0 ? 2 : 3 + Math.floor(-d / 7)));
+  }
+  // lunes, martes y miércoles; viernes y fin de semana, nada
+  function avisosHoy(hoy) {
+    var dow = new Date(hoy + 'T12:00:00').getDay(), est = META.avisos || {};
+    if (dow < 1 || dow > 3) return [];
+    return tareas().filter(function (t, i) {
+      var m = momento(t, hoy), e = est[t.id] || {};
+      if (!m || (e.leido && e.leido >= m) || (e.hasta && hoy < e.hasta)) return false;
+      return dow >= 1 + i % 3 || faltaDias(t, hoy) <= (1 + i % 3) - dow;
+    });
+  }
+  function textoTarea(t, hoy) {
+    var k = ultimoKm() || 207000;
+    if (t.fecha) { var d = faltaDias(t, hoy); return fechaCorta(t.fecha) + (d > 0 ? ' · faltan ' + d + ' días' : ' · ya toca'); }
+    return 'a los ' + kmFmt(t.km) + ' km' + (t.km > k ? ' · faltan ' + kmFmt(t.km - k) : ' · ya toca');
+  }
+  var avisoCola = [];
+  function lanzarAvisos() {
+    avisoCola = avisosHoy(claveDia(Date.now())).map(function (t) { return t.id; });
+    if (avisoCola.length) abrir(pantAviso);
+  }
+  function pantAviso() {
+    var hoy = claveDia(Date.now()), t = tareas().filter(function (x) { return x.id === avisoCola[0]; })[0];
+    if (!t) { raiz(null); return; }
+    O().innerHTML = '<div class="pant"><div class="sub" style="margin-top:8px">El coche' + (avisoCola.length > 1 ? ' · quedan ' + avisoCola.length : '') + '</div><h2>' + esc(t.nom) + '</h2><div class="aviso-b">' + textoTarea(t, hoy) + (t.nota ? '<br>' + esc(t.nota) : '') + '</div>' +
+      '<button class="b ok" type="button" data-a="avHecho">Hecho</button><button class="b" type="button" data-a="avPosponer">Posponer</button><button class="b chico centro" type="button" data-a="avLeido">Leído</button></div>';
+  }
+  function avSigue() { avisoCola.shift(); if (avisoCola.length) { pantAviso(); window.scrollTo(0, 0); } else volver(); }
+  function ponAviso(id, k, v) { var e = META.avisos || {}; (e[id] || (e[id] = {}))[k] = v; metaSet('avisos', e); tocar(); }
+  ACC.avPosponer = function () {
+    var f = sumaDias(claveDia(Date.now()), 2), d = new Date(f + 'T12:00:00').getDay();
+    if (d === 5) f = sumaDias(f, 3); else if (d === 6) f = sumaDias(f, 2); else if (d === 0) f = sumaDias(f, 1);
+    ponAviso(avisoCola[0], 'hasta', f); toast('Te lo recuerdo el ' + fechaCorta(f) + '.'); avSigue();
+  };
+  ACC.avLeido = function () {
+    var t = tareas().filter(function (x) { return x.id === avisoCola[0]; })[0];
+    if (t) ponAviso(t.id, 'leido', momento(t, claveDia(Date.now())));
+    avSigue();
+  };
+  ACC.avHecho = function () {
+    var t = tareas().filter(function (x) { return x.id === avisoCola[0]; })[0]; if (!t) return;
+    var hoy = claveDia(Date.now()), k = ultimoKm() || 207000, h = META.hechos || {};
+    h[t.id] = { f: hoy, km: k }; metaSet('hechos', h);
+    if (t.id.charAt(0) !== 'v') { var l = mantenimientos(); l.push({ id: nuevoId('m'), f: hoy, km: k, q: t.piezas.slice(), otro: '', prox: null }); metaSet('mant', l); }
+    var av = META.avisos || {}; delete av[t.id]; metaSet('avisos', av); tocar();
+    toast('Apuntado: ' + t.nom + ' · ' + kmFmt(k) + ' km.'); avSigue();
+  };
+
+  /* ---- pantalla ---- */
   function pantMant() {
-    var l = mantenimientos(), k = ultimoKm(), coche = cocheInicio(), lin = ['*Cuánto duran'];
-    var dur = PIEZAS.map(function (p) {
+    var l = mantenimientos(), k = ultimoKm(), coche = cocheInicio(), hoy = claveDia(Date.now()), lin = ['*Lo que toca'];
+    var toca = tareas().slice().sort(function (a, b) { return faltaDias(a, hoy) - faltaDias(b, hoy); });
+    toca.forEach(function (t) { lin.push(t.nom + ': ' + textoTarea(t, hoy)); });
+    lin.push('', '*Cuánto duran');
+    var est = PIEZAS.map(function (p) {
       var ms = l.filter(function (m) { return (m.q || []).indexOf(p[0]) >= 0; });
-      if (!ms.length) return null;
-      var tramos = []; for (var i = 1; i < ms.length; i++) tramos.push(ms[i].km - ms[i - 1].km);
-      var t = p[1] + ': ' + (tramos.length ? 'han durado ' + tramos.map(kmFmt).join(' y ') + ' km. ' : '') + (k != null && k >= ms[ms.length - 1].km ? 'Las de ahora llevan ' + kmFmt(k - ms[ms.length - 1].km) + ' km.' : 'Puestas a los ' + kmFmt(ms[ms.length - 1].km) + ' km.');
-      return t.replace('Las de ahora llevan', p[0] === 'em' ? 'El de ahora lleva' : 'Las de ahora llevan');
-    }).filter(Boolean);
-    lin = lin.concat(dur, ['', '*Anotaciones'], l.map(function (m) { return fechaCorta(m.f) + ' · ' + kmFmt(m.km) + ' km · ' + textoMant(m) + (m.prox ? ' · siguiente a los ' + kmFmt(m.prox) : ''); }));
-    var prox = l.filter(function (m) { return m.prox; }).pop();
-    var h = '<div class="pant">' + atras() + '<h2>Mantenimiento del coche</h2>' + (prox ? '<div class="aviso-b">Siguiente: ' + kmFmt(prox.prox) + ' km' + (k != null ? ' (faltan ' + kmFmt(Math.max(0, prox.prox - k)) + ')' : '') + '</div>' : '') +
-      '<div class="li">' + (dur.map(esc).join('<br>') || 'Sin datos.') + '</div>' +
+      if (!ms.length) return '';
+      var tr = []; for (var i = 1; i < ms.length; i++) tr.push(ms[i].km - ms[i - 1].km);
+      var u = ms[ms.length - 1];
+      var t = (tr.length ? 'duración: ' + tr.map(kmMiles).join(' · ') + ' km (media ' + kmMiles(tr.reduce(function (s, x) { return s + x; }, 0) / tr.length) + ')' : 'una sola vez, a los ' + kmMiles(u.km)) +
+        (k != null && k >= u.km && p[0] !== 'itv' ? ' · lleva ' + kmMiles(k - u.km) : '');
+      lin.push(p[1] + ': ' + t);
+      return '<div class="li"><b>' + p[1] + '</b><div class="sub">' + t + '</div></div>';
+    }).join('');
+    lin = lin.concat(['', '*Anotaciones'], l.map(function (m) { return (m.f ? fechaCorta(m.f) : 'sin fecha') + ' · ' + kmFmt(m.km) + ' km · ' + textoMant(m); }));
+    var pin = (META.pinchazos || []).slice().sort(function (a, b) { return a.f < b.f ? 1 : -1; });
+    var h = '<div class="pant">' + atras() + '<h2>Mantenimiento del coche</h2>' +
+      toca.map(function (t) { return '<div class="li"><b>' + esc(t.nom) + '</b><div class="sub">' + textoTarea(t, hoy) + '</div></div>'; }).join('') +
       '<button class="b azul" type="button" data-a="mant" data-x="">+ Anotar un mantenimiento</button>' +
-      l.slice().reverse().map(function (m) { return '<button class="b chico" type="button" data-a="mant" data-x="' + m.id + '" style="text-align:left">' + fechaCorta(m.f) + ' · ' + kmFmt(m.km) + ' km<br><span style="font-weight:400">' + esc(textoMant(m)) + (m.prox ? ' · siguiente ' + kmFmt(m.prox) : '') + '</span></button>'; }).join('') +
+      '<details class="grupo"><summary>Cuánto dura cada cosa</summary>' + est + '</details>' +
+      '<details class="grupo"><summary>Historial (' + l.length + ')</summary>' + l.slice().reverse().map(function (m) { return '<button class="b chico" type="button" data-a="mant" data-x="' + m.id + '" style="text-align:left">' + (m.f ? fechaCorta(m.f) : 'sin fecha') + ' · ' + kmFmt(m.km) + ' km<br><span style="font-weight:400">' + esc(textoMant(m)) + '</span></button>'; }).join('') + '</details>' +
+      '<details class="grupo"><summary>Pinchazos (' + pin.length + ')</summary><label>Fecha</label><input type="date" id="piF" value="' + hoy + '"><label>Horas perdidas</label><input type="text" inputmode="decimal" id="piH" value="1"><button class="b ok" type="button" data-a="pinchazo">Apuntar pinchazo</button>' +
+      pin.map(function (p) { return '<div class="li">' + fechaCorta(p.f) + (p.km ? ' · ' + kmFmt(p.km) + ' km' : '') + ' · ' + num(p.h, 1) + ' h</div>'; }).join('') + '</details>' +
+      '<button class="b" type="button" data-a="taller">Coche en taller (horas perdidas)</button>' +
       '<details class="li"><summary>Inicio del coche (para los km por día)</summary><label>Fecha</label><input type="date" id="ciF" value="' + (coche.f || '') + '"><label>Km</label><input type="text" inputmode="numeric" id="ciK" value="' + (coche.km != null ? coche.km : '') + '"><button class="b ok" type="button" data-a="cocheIni">Guardar</button></details>' + botonPdf();
     lineasPdf = { t: 'Mantenimiento', l: lin };
     O().innerHTML = h + '</div>';
   }
+  ACC.pinchazo = function () {
+    var f = $('piF').value, hp = leeNum($('piH').value);
+    if (!f || hp == null) { toast('Faltan la fecha o las horas.', true); return; }
+    var l = (META.pinchazos || []).concat([{ f: f, km: ultimoKm(), h: hp }]), t = META.taller || {};
+    metaSet('pinchazos', l); t[f] = (t[f] || 0) + hp; metaSet('taller', t); tocar(); toast('Pinchazo apuntado.'); pantMant();
+  };
   var mantId = null;
   function pantMantUno() {
     var m = mantenimientos().filter(function (x) { return x.id === mantId; })[0] || { f: claveDia(Date.now()), km: ultimoKm(), q: [], otro: '', prox: null };
     O().innerHTML = '<div class="pant">' + atras() + '<h2>Mantenimiento</h2><label>Fecha</label><input type="date" id="mF" value="' + m.f + '"><label>Km</label><input type="text" inputmode="numeric" id="mK" value="' + (m.km != null ? m.km : '') + '">' +
       PIEZAS.map(function (p) { return '<label class="check"><input type="checkbox" class="pieza" value="' + p[0] + '"' + ((m.q || []).indexOf(p[0]) >= 0 ? ' checked' : '') + '> ' + p[1] + '</label>'; }).join('') +
-      '<label>Otra cosa</label><input type="text" id="mO" value="' + esc(m.otro || '') + '"><label>Km del siguiente</label><input type="text" inputmode="numeric" id="mP" value="' + (m.prox || '') + '">' +
+      '<label>Otra cosa</label><input type="text" id="mO" value="' + esc(m.otro || '') + '">' +
       '<button class="b ok" type="button" data-a="mantGuardar">Guardar</button>' + (mantId ? '<button class="b rojo" type="button" data-a="mantBorrar">Borrar esta anotación</button>' : '') + '</div>';
   }
   ACC.mantenimiento = function () { abrir(pantMant); };
   ACC.mant = function (id) { mantId = id || null; abrir(pantMantUno); };
   ACC.mantGuardar = function () {
-    var f = $('mF').value, km = parseKm($('mK').value);
-    if (!f || km == null) { toast('Faltan la fecha o los km.', true); return; }
+    var f = $('mF').value, km = parseKm($('mK').value), vieja = mantenimientos().filter(function (x) { return x.id === mantId; })[0];
+    if ((!f && !(vieja && !vieja.f)) || km == null) { toast('Faltan la fecha o los km.', true); return; }
     var l = mantenimientos().filter(function (x) { return x.id !== mantId; });
-    l.push({ id: mantId || nuevoId('m'), f: f, km: km, q: [].slice.call(O().querySelectorAll('.pieza:checked')).map(function (i) { return i.value; }), otro: $('mO').value.trim(), prox: parseKm($('mP').value) });
+    l.push({ id: mantId || nuevoId('m'), f: f, km: km, q: [].slice.call(O().querySelectorAll('.pieza:checked')).map(function (i) { return i.value; }), otro: $('mO').value.trim(), prox: null });
     metaSet('mant', l); tocar(); toast('Guardado.'); volver();
   };
   ACC.mantBorrar = function () { preguntar({ txt: 'Se borra esta anotación.', si: 'Borrar', rojo: true, fn: function () { metaSet('mant', mantenimientos().filter(function (x) { return x.id !== mantId; })); tocar(); volver(); } }); };
   ACC.cocheIni = function () { metaSet('cocheIni', { f: $('ciF').value, km: parseKm($('ciK').value) }); tocar(); toast('Guardado.'); pantMant(); };
-  var META_V15 = ['hist', 'prop', 'bolsa', 'taller', 'mant', 'cocheIni', 'unaVez', 'preguntas'];
+  var META_V15 = ['hist', 'prop', 'bolsa', 'taller', 'mant', 'cocheIni', 'unaVez', 'preguntas', 'v17mant', 'hechos', 'avisos', 'pinchazos'];
 
-  window.__auto = { cargarExcel: cargarExcel, personas: personas, calcularPasadas: calcularPasadas, meter: meter, prop: prop, plazo: plazo, datosBolsa: datosBolsa, pesoEj: pesoEj, sortear: sortear, peores3: peores3, nueva: function () { return ultimaPasada; }, preguntas: preguntas, elegirPq: elegirPq, pesoPq: pesoPq, preguntaPorId: preguntaPorId, generoDe: generoDe, edadDe: edadDe, alumnos: function () { return ST.alumnos; }, clases: function () { return ST.clases; }, meta: function () { return META; }, FALTAS: FALTAS, opciones: opciones, elegirClase: elegirClase, ofertaRec: ofertaRec, ejerciciosDeFicha: ejerciciosDeFicha, nombresClase: nombresClase, pendientesDe: pendientesDe, pdfFicha: pdfFicha, datosPrevision: datosPrevision, enviarPrevision: enviarPrevision, deshacerPrevision: deshacerPrevision, registrarExamen: registrarExamen, get punto() { return punto; }, calcularInforme: calcularInforme, enviarInforme: enviarInforme, deshacerInforme: deshacerInforme, deudaDe: deudaDe, aplicarDeuda: aplicarDeuda, factDe: factDe, horasDe: horasDe, abrirClase: abrirClase, pdfHoras: pdfHoras, clasesDeFicha: clasesDeFicha, calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, leerMapaTxt: leerMapaTxt, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
+  window.__auto = { cargarExcel: cargarExcel, personas: personas, calcularPasadas: calcularPasadas, meter: meter, prop: prop, plazo: plazo, datosBolsa: datosBolsa, pesoEj: pesoEj, sortear: sortear, peores3: peores3, nueva: function () { return ultimaPasada; }, tareas: tareas, momento: momento, avisosHoy: avisosHoy, mantenimientos: mantenimientos, preguntas: preguntas, elegirPq: elegirPq, pesoPq: pesoPq, preguntaPorId: preguntaPorId, generoDe: generoDe, edadDe: edadDe, alumnos: function () { return ST.alumnos; }, clases: function () { return ST.clases; }, meta: function () { return META; }, FALTAS: FALTAS, opciones: opciones, elegirClase: elegirClase, ofertaRec: ofertaRec, ejerciciosDeFicha: ejerciciosDeFicha, nombresClase: nombresClase, pendientesDe: pendientesDe, pdfFicha: pdfFicha, datosPrevision: datosPrevision, enviarPrevision: enviarPrevision, deshacerPrevision: deshacerPrevision, registrarExamen: registrarExamen, get punto() { return punto; }, calcularInforme: calcularInforme, enviarInforme: enviarInforme, deshacerInforme: deshacerInforme, deudaDe: deudaDe, aplicarDeuda: aplicarDeuda, factDe: factDe, horasDe: horasDe, abrirClase: abrirClase, pdfHoras: pdfHoras, clasesDeFicha: clasesDeFicha, calcularHab: calcularHab, listasDe: listasDe, apuntarEj: apuntarEj, estadoEj: estadoEj, historiaAlumno: historiaAlumno, habilesHasta: habilesHasta, leerMapaTxt: leerMapaTxt, migrarV11: migrarV11, pdfFicha: pdfFicha, partirApellidos: partirApellidos, clasesDe: clasesDe, get ultimaFicha() { return ultimaFicha; }, get mapaHoy() { return mapa; }, registrarRuta: registrarRuta, construirCopia: construirCopia, recalcTodos: recalcTodos, estBueno: estBueno, noAptosDe: noAptosDe, listaFiltrada: listaFiltrada, jornadaAbierta: jornadaAbierta, get gpsOn() { return gpsOn; }, get ruta() { return ruta; }, get marcasRef() { return marcas; }, ST: ST, ACC: ACC, get META() { return META; }, get entradas() { return entradas; }, get marcas() { return marcas; }, hacerCopia: hacerCopia, get ultimoArchivo() { return ultimoArchivo; },
     puntosTodos: puntosTodos, alLeer: alLeer, abrirDB: abrirDB, poiPasado: poiPasado, poiCerca: poiCerca, porcZona: porcZona, unirVerts: unirVerts, waLink: waLink, kmLista: kmLista, parseKm: parseKm, importarZonasTxt: importarZonasTxt, get mp2() { return mp2; }, get va() { return va; }, pantZonas: pantZonas, pantVistaAlumno: pantVistaAlumno, pantVistaClase: pantVistaClase, mv: mv, zs: zs, raiz: raiz, cargarListaAlumnos: cargarListaAlumnos };
   if (!window.indexedDB) {
-    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v16.</div>');
+    $('hoy').insertAdjacentHTML('afterbegin', '<div class="aviso-b">Este navegador no tiene el guardado que necesita AUTO-v17.</div>');
   } else {
-    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(migrarV11).then(migrarV13).then(migrarV16).then(migrarPreguntas).then(cargarHoy).then(iniciar)['catch'](function (e) {
+    abrirDB().then(cargarTodo).then(migrar).then(migrarV10).then(migrarV11).then(migrarV13).then(migrarV16).then(migrarPreguntas).then(migrarMant).then(cargarHoy).then(iniciar)['catch'](function (e) {
       document.body.insertAdjacentHTML('afterbegin', '<div class="aviso-b">No se pudo abrir el guardado del móvil: ' + esc(String(e && e.message ? e.message : e)) + '</div>');
     });
   }
