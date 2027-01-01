@@ -87,6 +87,7 @@
 27. **Para la v17: guardar en el móvil solo 3 copias** («Para que quieto 15? Que vaya borrando las mas antiguas»). La v16 guarda 15.
 
 ## Propuesto por Claude, sin aprobar
+- v17: estudiar guardar los datos fuera del visor web (en la parte propia de Android), porque en el móvil «conservar datos» sale «no». No está demostrado que eso causara el vaciado.
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.
 - Mapa del alumno: color verde si está bien, rojo si está mal y azul la enseñanza. Porcentaje de bien del alumno y, en los tiempos, mediana. Sin patrón con datos, «todavía sin datos». Vale en «Ruta de la clase» y en «Mapa de un alumno».
