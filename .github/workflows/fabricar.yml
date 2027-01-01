@@ -44,6 +44,9 @@ jobs:
           grep -n "uses-permission" $M
           npx cap sync android
 
+      - name: Poner el icono de la app
+        run: cp -r recursos/icono/. android/app/src/main/res/
+
       - name: Poner icono y textos propios al aviso fijo
         run: |
           R=android/app/src/main/res

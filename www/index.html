@@ -277,7 +277,7 @@
   .crono { font-size: 84px; margin: 4px 0; }
   /* ---------- «Hoy» ---------- */
   #cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  #cab svg { height: 40px; width: auto; }
+  #logo img { height: 84px; width: auto; display: block; } #logo .dia, html.claro #logo .noche { display: none; } html.claro #logo .dia { display: block; }
   #bAjustes { border: 1px solid var(--linea); border-radius: 12px; background: var(--boton); color: var(--texto); font-size: 16px; font-weight: 600; padding: 10px 14px; }
   #gps { margin-top: 6px; padding: 7px 12px; font-size: 16px; background: var(--tarjeta); border: 1px solid var(--linea); }
   #ruta { display: none; }
@@ -344,7 +344,7 @@
 <h1 id="h1">AUTO-v18 · Mapa, zonas y alumnos</h1>
 
 <div id="hoy">
-<div id="cab"><svg viewBox="0 0 190 48" aria-label="AUTO"><text x="0" y="38" font-size="40" font-weight="900" font-style="italic" fill="var(--texto)" font-family="system-ui, sans-serif">AUTO</text><path d="M114 40 C150 38 172 24 152 8" fill="none" stroke="#f5c400" stroke-width="8" stroke-linecap="round"/><path d="M134 41 C176 38 196 22 172 8" fill="none" stroke="var(--texto)" stroke-width="5" stroke-linecap="round"/></svg><button id="bAjustes" type="button">⚙ Ajustes</button></div>
+<div id="cab"><div id="logo" role="img" aria-label="AUTO Tony Alin"><img class="dia" src="img/logo-dia.png" alt=""><img class="noche" src="img/logo-noche.png" alt=""></div><button id="bAjustes" type="button">⚙ Ajustes</button></div>
 <div id="gps" class="bad"><span class="dot"></span><span id="gpsTxt">Buscando el GPS…</span></div>
 <div id="ruta"><span id="rutaTxt">Ruta: esperando GPS…</span></div>
 <div id="fondo"><span id="fondoTxt">Segundo plano: comprobando…</span><button id="ajustes" class="sec" type="button" style="display:none">Permisos</button></div>
