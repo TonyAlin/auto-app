@@ -83,6 +83,9 @@
 24. **DNI** impreso en la ficha DGT con el resto de datos del alumno, cuando se tengan.
 25. **Pantallas emergentes:** preguntan también género y tipo.
 
+26. **Para la v17: copia al terminar cada clase (1/01)**, sola y sin preguntar, solo en el móvil («sí, apúntala para v17»).
+27. **Para la v17: guardar en el móvil solo 3 copias** («Para que quieto 15? Que vaya borrando las mas antiguas»). La v16 guarda 15.
+
 ## Propuesto por Claude, sin aprobar
 - Km: lo que se corrige al iniciar es de antes de la jornada y no se reparte. Al terminar se corrigen los km de inicio y fin de cada clase, que son los que salen en la ficha DGT.
 - Datos emergentes: también tipo y género. En una ficha nueva se rellena todo de una vez en «Alta de alumno», y al empezar la clase solo se pregunta lo que quedó en blanco.
