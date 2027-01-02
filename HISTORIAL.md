@@ -1016,3 +1016,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **02/01/2027, 08:18:** Tony manda capturas de «Previsión para examen» y de «Clase nueva» (desde «+ Clase prevista»): «No tengo claro estas para que son». Claude lo explica y propone, sin aprobar, que desde la previsión solo se pidan fecha, horas y Guardar.
 
 **02/01/2027, 10:01:** Tony manda los cambios de la v19 (literal en `diseno/encargo-v19.md`): «No decidas nada por tu cuenta: pregunta». Claude hace las primeras preguntas.
+
+**02/01/2027, 11:16:** Tony contesta (dictado) las primeras dudas de la v19; recogido en `diseno/encargo-v19.md`.
