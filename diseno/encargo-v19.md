@@ -68,3 +68,12 @@ Literal: «Que en la ficha tambien pueda cambiar las horas. El 2 no lo se, de mo
 - Sin confirmar, las horas permanecen y no se repiten.
 - Tope: el día siguiente al examen. Si no hay confirmación, quedan pendientes con avisos hasta que la haya, desde las 10:30.
 - «¿La sustituyes?»: descartada.
+
+## Aprobado (02/01/2027, 11:40)
+Literal: «Vale los dos teniendo en cuenta quf ni lo puedo controlar todo ni nada es urgente porque todo lo podemos ir modificando.»
+
+- Sin confirmar, las horas no salen en «Horas para la oficina». Si la oficina no las cobró y la clase se dio, salen ahí.
+- Aviso: 1 al día, a las 10:30, de lunes a viernes, notificación del móvil, desde el día siguiente al examen.
+- Criterio: nada es urgente y todo se puede modificar.
+
+Tony sigue revisando pantallas.

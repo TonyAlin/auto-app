@@ -26,7 +26,7 @@ Este archivo se lee al empezar cada sesión y solo lleva lo que vale hoy. La his
 
 ## Dónde estamos (AUT0012-CODE cerrada el 1/01/2027; sigue AUT0013: v19, mejorar la interfaz)
 - **v19, preparado y sin fabricar:** logo (tortuga, «AUTO Tony Alin») en el icono del móvil y en «Hoy», uno de día y otro de noche. Fondo del icono azul (aprobado por Tony). El código está **solo en la rama `claude/optimistic-babbage-2yglj7`**: a `main` sube con el «adelante» a la v19. Probado solo en ordenador. Hasta entonces, las notas suben a `main` sin ese código.
-- **Encargo de la v19:** `diseno/encargo-v19.md` (previsión de examen, «No viene», avería y mantenimiento, recuento). Sin «adelante»; dudas por contestar.
+- **Encargo de la v19:** `diseno/encargo-v19.md` (previsión de examen, «No viene», avería y mantenimiento, recuento). Sin «adelante». Contestado: previsión, cobro, avisos y sustituciones (las respuestas mandan). Tony sigue revisando pantallas.
 - **Traspaso:** `diseno/traspaso-aut0013.md` (lo anterior, en `traspaso-aut0012.md`).
 - **v18 (1/01, adelante de Tony: «Yo te dejo haciéndolo»):** construida; ver «v18, construida». Probada solo en ordenador.
 - **Fuera de la v18:** corregir puntos con «Toca y habla» (primero ver si la app recoge bien los puntos a 10 m y, con el tiempo, por dónde no pasa nunca); comparar clases con recorridos de examen (sin aclarar si la quiere); estilo nuevo en el editor del mapa.
