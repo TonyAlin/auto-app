@@ -1020,3 +1020,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **02/01/2027, 11:16:** Tony contesta (dictado) las primeras dudas de la v19; recogido en `diseno/encargo-v19.md`.
 
 **02/01/2027, 11:31:** Tony contesta 4 dudas de la v19; recogido en `diseno/encargo-v19.md`.
+
+**02/01/2027, 11:40:** Tony: «Vale los dos [...]». «Puedes apuntar estas modificaciones y sigo mirando mas cosas».
