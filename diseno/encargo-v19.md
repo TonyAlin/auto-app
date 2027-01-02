@@ -52,3 +52,10 @@ SIN DECIDIR (no construir)
 - Si los festivos cuentan en avería o mantenimiento.
 
 No decidas nada por tu cuenta: pregunta.
+
+## Respuestas de Tony (02/01/2027, 11:16)
+- **Enviado no es cobrado.** Sigue a la vista y se puede cambiar hasta que la oficina confirme que lo ha cobrado: «El único momento en el que se queda cerrado es cuando ya la oficina me confirma que eso está cobrado». «No hagamos una regla tan estricta que yo no pueda luego hacer modificaciones». Va preguntando poco a poco.
+- **Se descuenta:** «¿Se ha cobrado? Pues entonces se la debo. Si no se la ha cobrado, no».
+- **Sustituir:** no se pregunta. «Centrarnos solo en que el alumno no ha venido y el motivo». Puede cobrarse al que avisó tarde y también al que ocupa su franja.
+- **Avería:** sustituye a «Coche en taller» («me gusta más avería»). Una sola pantalla; puede haber botones en varias que lleven a ella: «no quiero es que esté en 2 sitios distintos».
+- **«No viene»:** al iniciar la clase (o, ya iniciada, finalizarla y marcarlo); si avisa antes, desde la ficha del alumno, con la fecha. Con las 2 h que le tocan y el motivo. «No lo sé muy bien cómo hacerlo»: abierto a propuesta.
