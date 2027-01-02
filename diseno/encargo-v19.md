@@ -1,0 +1,54 @@
+# Encargo de la v19
+
+Recibido de Tony el 02/01/2027, 10:01. **Sin «adelante»: no construir.** «No decidas nada por tu cuenta: pregunta.»
+
+## Ya aprobado antes (preparado en la rama `claude/optimistic-babbage-2yglj7`)
+- Logo en el icono del móvil (fondo azul) y en «Hoy».
+
+## Texto de Tony (literal)
+AUT0013 — Cambios para la siguiente versión de AUTO
+Antes de instalar nada, los datos actuales deben conservarse.
+
+1. PREVISIÓN DE EXAMEN
+- Nombre: «Horas previstas hasta examen».
+- Se abre desde varios sitios (la lista y la ficha del alumno).
+- Pantalla para ver cómo queda el PDF y enviarlo desde ahí.
+- Enviar no hace desaparecer nada.
+- Las fechas que no han pasado se pueden cambiar o borrar.
+- Se puede modificar hasta el día siguiente al examen.
+- Incidencia por causa del alumno: se cobra. Por causa ajena: se descuenta.
+
+2. «NO VIENE» (en vez de «No vino»)
+- Se marca en el momento, alumno por alumno, con desplegable de motivo (aquí sí hay desplegable).
+- Se cobra: No avisó a tiempo (NV).
+- No se cobran: Error DGT (incluye examinador de baja), Error administrativo, Ausencia justificada, Asunto Personal (Tony).
+- En cualquier PDF: «Asunto Personal», sin «(Tony)».
+- En la ficha DGT solo salen los NV que se cobran.
+
+3. AVERÍA / MANTENIMIENTO
+- Un solo botón, con desplegable: Avería o Mantenimiento. En Avería: Pinchazo u Otra.
+- Al dejar el coche, Tony pone las horas perdidas ese día.
+- Mientras esté abierto no se puede iniciar clase.
+- Corren 8 h por día laborable. Sábados no cuentan.
+- El mismo botón pasa a «Fin»: Tony pone las horas del último día. Si es el mismo día, corrige las que puso.
+- Sin tope de 8 h en el día de dejar o recoger.
+- En una clase cortada: se apunta la hora dada y el resto pasa a avería.
+
+4. RECUENTO (en «Horas, bolsa y taller»)
+- Horas no cobradas, por motivo. Las de un alumno solo si no se han sustituido.
+- Avería y Mantenimiento por separado.
+- Número de pinchazos.
+
+PROPUESTAS SIN CONFIRMAR (preguntar antes de hacerlas)
+- Al marcar «No viene», preguntar «¿La sustituyes?».
+- «Clase nueva» desde la previsión: solo fecha, horas, guardar y volver.
+- No proponer domingo como fecha de clase.
+- Aviso «cambios desde lo enviado».
+- Asunto Personal de un día entero: marcarlo una sola vez.
+
+SIN DECIDIR (no construir)
+- Hora ya cobrada y perdida sin más clases antes del examen.
+- Si un cambio tras enviar pide PDF nuevo a la oficina.
+- Si los festivos cuentan en avería o mantenimiento.
+
+No decidas nada por tu cuenta: pregunta.
