@@ -1018,3 +1018,5 @@ Sustituye a los anteriores (quedan en el historial de GitHub) y contesta las 2 r
 **02/01/2027, 10:01:** Tony manda los cambios de la v19 (literal en `diseno/encargo-v19.md`): «No decidas nada por tu cuenta: pregunta». Claude hace las primeras preguntas.
 
 **02/01/2027, 11:16:** Tony contesta (dictado) las primeras dudas de la v19; recogido en `diseno/encargo-v19.md`.
+
+**02/01/2027, 11:31:** Tony contesta 4 dudas de la v19; recogido en `diseno/encargo-v19.md`.

@@ -59,3 +59,12 @@ No decidas nada por tu cuenta: pregunta.
 - **Sustituir:** no se pregunta. «Centrarnos solo en que el alumno no ha venido y el motivo». Puede cobrarse al que avisó tarde y también al que ocupa su franja.
 - **Avería:** sustituye a «Coche en taller» («me gusta más avería»). Una sola pantalla; puede haber botones en varias que lleven a ella: «no quiero es que esté en 2 sitios distintos».
 - **«No viene»:** al iniciar la clase (o, ya iniciada, finalizarla y marcarlo); si avisa antes, desde la ficha del alumno, con la fecha. Con las 2 h que le tocan y el motivo. «No lo sé muy bien cómo hacerlo»: abierto a propuesta.
+
+## Más respuestas de Tony (02/01/2027, 11:31)
+Literal: «Que en la ficha tambien pueda cambiar las horas. El 2 no lo se, de momento las dos cosas.  3. Peligro si repetimos horas. Asi que permanecen mientras que la oficina no confirma si salen o no. 4. Hay que poner un tope porque sino se quedarían colgando. Al día siguiente la ificina me tiene que haber confirmado todo. Podemos dejarlo pendiente hasta confirmación con avisos hasta la confirmación. Y que estos avisos salgan a partir de las 10:30 porque la oficina no empieza a trabajar hasta las 10.»
+
+- «No viene»: en la ficha se cambian también las horas.
+- Marcar cobrado: alumno entero o fecha a fecha, las 2 (de momento).
+- Sin confirmar, las horas permanecen y no se repiten.
+- Tope: el día siguiente al examen. Si no hay confirmación, quedan pendientes con avisos hasta que la haya, desde las 10:30.
+- «¿La sustituyes?»: descartada.
